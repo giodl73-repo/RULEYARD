@@ -547,7 +547,42 @@ continuity total_gain=228 average_continuity_score=153.6
 inspect=memory,carryover,reputation,loss_ledger,continuity_score
 ```
 
+### Campaign launcher telemetry
+
+Use `--launcher-telemetry --priority <priority>` to emit stable fields that
+future UI/save surfaces can consume without parsing prose:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-telemetry --priority continuity
+```
+
+Current continuity telemetry:
+
+```text
+telemetry:version=pilgrim-loss-launcher-telemetry-v1
+telemetry:session_id=pilgrim-loss-public-chronicle-continuity-slice-smoke
+telemetry:session_status=started
+telemetry:resume_status=ready
+telemetry:report_status=compared
+telemetry:preset=public-chronicle
+telemetry:priority=continuity
+telemetry:first_goal=reputation
+telemetry:first_plan=public-legacy
+telemetry:pack=memory-chest
+telemetry:route=ridge-pass
+telemetry:anchor=open-common
+telemetry:start_seed=slice-smoke
+telemetry:resume_seed=slice-smoke-next-next-next
+telemetry:seed_advanced=true
+telemetry:start_run=cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest --route ridge-pass --anchor open-common
+telemetry:resume_run=cargo run --quiet -- --stream playable --seed slice-smoke-next-next-next --pack memory-chest --route ridge-pass --anchor open-common
+telemetry:replay_contract=cargo run --quiet -- --stream playable --seed slice-smoke --policy pilgrim-loss --campaign-replay --campaign-preset public-chronicle
+telemetry:total_gain=228
+telemetry:average_continuity_score=153.6
+telemetry:inspect_targets=memory,carryover,reputation,loss_ledger,continuity_score
+```
+
 ## Next implementation step
 
-The next implementation should add launcher session telemetry fields that future
-UI/save surfaces can consume without parsing prose.
+The next implementation should add a launcher save manifest that groups those
+telemetry fields into a single text-first save boundary.

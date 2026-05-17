@@ -647,6 +647,12 @@ struct PlayableCampaignLauncherReport {
     unchanged_plan: String,
 }
 
+#[derive(Debug, Clone)]
+struct PlayableCampaignLauncherTelemetry {
+    version: &'static str,
+    report: PlayableCampaignLauncherReport,
+}
+
 #[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
@@ -3179,6 +3185,16 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_pilgrim_loss_policy)
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    if has_flag("--launcher-telemetry") || has_flag("--launcher-session-telemetry") {
+        let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
+        let telemetry = export_campaign_launcher_telemetry(seed, policy, &priority);
+        println!("BANISH playable vertical slice: campaign launcher telemetry");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        print_campaign_launcher_telemetry(&telemetry);
+        return;
+    }
+
     if has_flag("--launcher-report") || has_flag("--launcher-session-report") {
         let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
         let report = report_campaign_launcher_session(seed, policy, &priority);
@@ -8261,6 +8277,17 @@ fn report_campaign_launcher_session(
     }
 }
 
+fn export_campaign_launcher_telemetry(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+    priority: &str,
+) -> PlayableCampaignLauncherTelemetry {
+    PlayableCampaignLauncherTelemetry {
+        version: "pilgrim-loss-launcher-telemetry-v1",
+        report: report_campaign_launcher_session(seed, policy, priority),
+    }
+}
+
 fn normalize_playable_goal(goal: &str) -> &'static str {
     match goal {
         "memory" | "remembered" => "memory",
@@ -8757,6 +8784,45 @@ fn print_campaign_launcher_report(report: &PlayableCampaignLauncherReport) {
         preview.contract.log.total_continuity_gain, preview.contract.log.average_continuity_score
     );
     println!("inspect={}", resume.inspect_targets.join(","));
+}
+
+fn print_campaign_launcher_telemetry(telemetry: &PlayableCampaignLauncherTelemetry) {
+    let report = &telemetry.report;
+    let resume = &report.resume;
+    let session = &resume.session;
+    let confirmation = &session.confirmation;
+    let preview = &confirmation.action.export.checklist.preview;
+    let plan = preview.first_plan;
+    println!("telemetry:version={}", telemetry.version);
+    println!("telemetry:session_id={}", session.session_id);
+    println!("telemetry:session_status={}", session.status);
+    println!("telemetry:resume_status={}", resume.status);
+    println!("telemetry:report_status={}", report.status);
+    println!("telemetry:preset={}", preview.recommendation.preset.name);
+    println!("telemetry:priority={}", preview.recommendation.priority);
+    println!("telemetry:first_goal={}", preview.first_goal);
+    println!("telemetry:first_plan={}", plan.name);
+    println!("telemetry:pack={}", plan.pack);
+    println!("telemetry:route={}", plan.route);
+    println!("telemetry:anchor={}", plan.anchor);
+    println!("telemetry:start_seed={}", report.start_seed);
+    println!("telemetry:resume_seed={}", report.resume_seed);
+    println!("telemetry:seed_advanced={}", report.seed_advanced);
+    println!("telemetry:start_run={}", confirmation.action.run_command);
+    println!("telemetry:resume_run={}", resume.resume_command);
+    println!("telemetry:replay_contract={}", confirmation.replay_command);
+    println!(
+        "telemetry:total_gain={}",
+        preview.contract.log.total_continuity_gain
+    );
+    println!(
+        "telemetry:average_continuity_score={:.1}",
+        preview.contract.log.average_continuity_score
+    );
+    println!(
+        "telemetry:inspect_targets={}",
+        resume.inspect_targets.join(",")
+    );
 }
 
 fn print_plan_delta(metric: &str, baseline: f64, candidate: f64) {
@@ -9598,6 +9664,52 @@ mod tests {
             report.unchanged_plan,
             "pack=memory-chest route=ridge-pass anchor=open-common"
         );
+        assert_eq!(
+            report.resume.inspect_targets,
+            vec![
+                "memory",
+                "carryover",
+                "reputation",
+                "loss_ledger",
+                "continuity_score"
+            ]
+        );
+    }
+
+    #[test]
+    fn campaign_launcher_telemetry_exports_stable_fields() {
+        let telemetry = export_campaign_launcher_telemetry(
+            "slice-smoke",
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+            "continuity",
+        );
+        let report = &telemetry.report;
+        let preview = &report
+            .resume
+            .session
+            .confirmation
+            .action
+            .export
+            .checklist
+            .preview;
+
+        assert_eq!(telemetry.version, "pilgrim-loss-launcher-telemetry-v1");
+        assert_eq!(
+            report.resume.session.session_id,
+            "pilgrim-loss-public-chronicle-continuity-slice-smoke"
+        );
+        assert_eq!(report.resume.session.status, "started");
+        assert_eq!(report.resume.status, "ready");
+        assert_eq!(report.status, "compared");
+        assert_eq!(preview.recommendation.preset.name, "public-chronicle");
+        assert_eq!(preview.recommendation.priority, "continuity");
+        assert_eq!(preview.first_plan.pack, "memory-chest");
+        assert_eq!(preview.first_plan.route, "ridge-pass");
+        assert_eq!(preview.first_plan.anchor, "open-common");
+        assert_eq!(report.start_seed, "slice-smoke");
+        assert_eq!(report.resume_seed, "slice-smoke-next-next-next");
+        assert!(report.seed_advanced);
+        assert_eq!(preview.contract.log.total_continuity_gain, 228);
         assert_eq!(
             report.resume.inspect_targets,
             vec![
