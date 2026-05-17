@@ -85,9 +85,10 @@ to be solved, cashed out, abandoned, moved, restored, or repeated.
 
 **Dominant axes:** settlement tempo, resource legibility, meta-progression fit.
 
-**BANISH implication:** This becomes the **Storm Cycle** stream. It should stay
+**BANISH implication:** This is now the **Storm Cycle** stream. It stays
 separate from First Winter because "durable town" and "repeatable settlement
-run" produce different design questions.
+run" produce different design questions: completion, abandonment, carryover,
+reputation, and campaign pressure.
 
 ## New BANISH category map
 
@@ -113,6 +114,7 @@ Recommended next implementation order:
 2. **Logistics Flow** because it is the strongest corpus-wide axis. This stream
    is now active.
 3. **Storm Cycle** because it changes settlement tempo and campaign structure.
+   This stream is now active.
 4. **Story Colony** after households/groups exist.
 
 See [`streams.md`](streams.md) for active CLI commands and current policy

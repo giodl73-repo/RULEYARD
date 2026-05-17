@@ -137,6 +137,40 @@ struct LogisticsSummary {
     average_maintenance_debt: f64,
 }
 
+#[derive(Debug, Clone, Copy)]
+struct StormPolicy {
+    name: &'static str,
+    carryover_bonus: i32,
+    reputation_bonus: i32,
+    salvage_bonus: i32,
+    impatience_shift: i32,
+    abandonment_cost: i32,
+}
+
+#[derive(Debug, Clone)]
+struct StormResult {
+    run: SimulationRun,
+    cycles: u32,
+    settlements_completed: u32,
+    settlements_abandoned: u32,
+    carryover: i32,
+    reputation: i32,
+    impatience: i32,
+    trace: ActorTrace,
+    metrics: Vec<SimulationMetric>,
+    report: ValidationReport,
+}
+
+#[derive(Debug, Clone)]
+struct StormSummary {
+    runs: usize,
+    completion_rate: f64,
+    abandonment_rate: f64,
+    average_carryover: f64,
+    average_reputation: f64,
+    average_impatience: f64,
+}
+
 const BASELINE: SettlementVariant = SettlementVariant {
     name: "baseline",
     food_bonus: 0,
@@ -330,6 +364,51 @@ const LOGISTICS_POLICIES: &[LogisticsPolicy] = &[
     },
 ];
 
+const STORM_BASELINE: StormPolicy = StormPolicy {
+    name: "baseline",
+    carryover_bonus: 0,
+    reputation_bonus: 0,
+    salvage_bonus: 0,
+    impatience_shift: 0,
+    abandonment_cost: 0,
+};
+
+const STORM_POLICIES: &[StormPolicy] = &[
+    STORM_BASELINE,
+    StormPolicy {
+        name: "fast-charter",
+        carryover_bonus: -4,
+        reputation_bonus: 10,
+        salvage_bonus: 0,
+        impatience_shift: -5,
+        abandonment_cost: 4,
+    },
+    StormPolicy {
+        name: "salvage-law",
+        carryover_bonus: 4,
+        reputation_bonus: -2,
+        salvage_bonus: 16,
+        impatience_shift: 3,
+        abandonment_cost: -8,
+    },
+    StormPolicy {
+        name: "reputation-first",
+        carryover_bonus: 0,
+        reputation_bonus: 18,
+        salvage_bonus: 2,
+        impatience_shift: -2,
+        abandonment_cost: 6,
+    },
+    StormPolicy {
+        name: "pilgrim-engine",
+        carryover_bonus: 14,
+        reputation_bonus: 8,
+        salvage_bonus: 10,
+        impatience_shift: -8,
+        abandonment_cost: -10,
+    },
+];
+
 fn main() {
     let seed = option_value("--seed").unwrap_or_else(|| "first-winter-smoke".to_string());
     let years = option_value("--years")
@@ -350,6 +429,10 @@ fn main() {
     }
     if stream == "logistics" {
         run_logistics_cli(&seed, runs);
+        return;
+    }
+    if stream == "storm" || stream == "storm-cycle" {
+        run_storm_cli(&seed, runs);
         return;
     }
 
@@ -528,6 +611,13 @@ fn find_household_policy(name: &str) -> Option<HouseholdPolicy> {
 
 fn find_logistics_policy(name: &str) -> Option<LogisticsPolicy> {
     LOGISTICS_POLICIES
+        .iter()
+        .copied()
+        .find(|policy| policy.name == name)
+}
+
+fn find_storm_policy(name: &str) -> Option<StormPolicy> {
+    STORM_POLICIES
         .iter()
         .copied()
         .find(|policy| policy.name == name)
@@ -714,6 +804,89 @@ fn run_logistics_cli(seed: &str, runs: usize) {
     println!("bottlenecks: {}", result.bottlenecks);
     println!("service_failures: {}", result.service_failures);
     println!("maintenance_debt: {}", result.maintenance_debt);
+    println!("planner_actions: {}", result.trace.actions);
+    for metric in &result.metrics {
+        println!("metric:{}={:.2}", metric.name, metric.value);
+    }
+    for finding in &result.report.findings {
+        println!("{}:{}: {}", finding.severity, finding.code, finding.message);
+    }
+}
+
+fn run_storm_cli(seed: &str, runs: usize) {
+    let cycles = option_value("--cycles")
+        .and_then(|value| value.parse::<u32>().ok())
+        .unwrap_or(5);
+    if has_flag("--compare-policies") {
+        let runs = runs.max(24);
+        let baseline =
+            summarize_storm_batch(&simulate_storm_batch(seed, runs, cycles, STORM_BASELINE));
+        println!("BANISH simulator: Storm Cycle policy comparison");
+        println!("seed: {seed}");
+        println!("cycles: {cycles}");
+        println!("runs_per_policy: {runs}");
+        for policy in STORM_POLICIES {
+            let summary = summarize_storm_batch(&simulate_storm_batch(seed, runs, cycles, *policy));
+            let comparison = compare_storm_to_baseline(&baseline, policy.name, &summary);
+            let status = if policy.name == "baseline" {
+                "baseline".to_string()
+            } else {
+                comparison.status().to_string()
+            };
+            let improved = if policy.name == "baseline" {
+                "-".to_string()
+            } else {
+                format!(
+                    "{}/{}",
+                    comparison.improved_count(),
+                    comparison.deltas.len()
+                )
+            };
+            println!(
+                "policy:{} status={} improved={} completion_rate={:.1}% abandonment_rate={:.1}% avg_carryover={:.1} avg_reputation={:.1} avg_impatience={:.1}",
+                policy.name,
+                status,
+                improved,
+                summary.completion_rate,
+                summary.abandonment_rate,
+                summary.average_carryover,
+                summary.average_reputation,
+                summary.average_impatience
+            );
+        }
+        return;
+    }
+
+    let policy = option_value("--policy")
+        .as_deref()
+        .and_then(find_storm_policy)
+        .unwrap_or(STORM_BASELINE);
+    if runs > 1 {
+        let summary = summarize_storm_batch(&simulate_storm_batch(seed, runs, cycles, policy));
+        println!("BANISH simulator: Storm Cycle batch");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        println!("cycles: {cycles}");
+        println!("runs: {}", summary.runs);
+        println!("completion_rate: {:.1}%", summary.completion_rate);
+        println!("abandonment_rate: {:.1}%", summary.abandonment_rate);
+        println!("average_carryover: {:.1}", summary.average_carryover);
+        println!("average_reputation: {:.1}", summary.average_reputation);
+        println!("average_impatience: {:.1}", summary.average_impatience);
+        return;
+    }
+
+    let result = simulate_storm(seed, cycles, policy);
+    println!("BANISH simulator: Storm Cycle");
+    println!("run_id: {}", result.run.run_id);
+    println!("policy: {}", policy.name);
+    println!("status: {}", result.report.status());
+    println!("cycles: {}", result.cycles);
+    println!("settlements_completed: {}", result.settlements_completed);
+    println!("settlements_abandoned: {}", result.settlements_abandoned);
+    println!("carryover: {}", result.carryover);
+    println!("reputation: {}", result.reputation);
+    println!("impatience: {}", result.impatience);
     println!("planner_actions: {}", result.trace.actions);
     for metric in &result.metrics {
         println!("metric:{}={:.2}", metric.name, metric.value);
@@ -1373,6 +1546,162 @@ fn compare_logistics_to_baseline(
     report
 }
 
+fn simulate_storm(seed: &str, cycles: u32, policy: StormPolicy) -> StormResult {
+    let run = SimulationRun::new("banish", &format!("storm-cycle-{}", policy.name), seed);
+    let mut rng = run.rng();
+    let mut trace = ActorTrace::new("viceroy", "cycle-planner");
+    let mut settlements_completed = 0;
+    let mut settlements_abandoned = 0;
+    let mut carryover = 24 + policy.carryover_bonus;
+    let mut reputation = 30 + policy.reputation_bonus;
+    let mut impatience = 24 + policy.impatience_shift;
+
+    for cycle in 1..=cycles {
+        trace.record_action();
+        let storm_pressure = 18 + cycle as i32 * 4 + rng.next_bounded(18) as i32;
+        let preparation = carryover / 2 + reputation / 3 + rng.next_bounded(16) as i32;
+        let completion_score = preparation - storm_pressure - impatience / 4;
+        if completion_score >= 0 {
+            settlements_completed += 1;
+            reputation += 10 + policy.reputation_bonus / 4;
+            carryover += 8 + policy.carryover_bonus / 3;
+            impatience = (impatience - 6).max(0);
+        } else if completion_score + policy.salvage_bonus >= -10 {
+            settlements_abandoned += 1;
+            let salvage = 6 + policy.salvage_bonus + rng.next_bounded(8) as i32;
+            carryover += salvage - policy.abandonment_cost;
+            reputation -= 4 + policy.abandonment_cost.max(0) / 2;
+            impatience += 8 + policy.impatience_shift.max(0);
+            trace.record_blocked_turn();
+        } else {
+            settlements_abandoned += 1;
+            carryover = (carryover / 2 + policy.salvage_bonus / 2 - policy.abandonment_cost).max(0);
+            reputation -= 12 + policy.abandonment_cost.max(0);
+            impatience += 16 + policy.impatience_shift.max(0);
+            trace.record_blocked_turn();
+        }
+        carryover = carryover.clamp(0, 160);
+        reputation = reputation.clamp(0, 160);
+        impatience = impatience.clamp(0, 160);
+    }
+
+    let completion_rate = percent_of(settlements_completed, cycles);
+    let abandonment_rate = percent_of(settlements_abandoned, cycles);
+    let mut findings = Vec::new();
+    if completion_rate < 50.0 {
+        findings.push(ValidationFinding::warning(
+            "low-cycle-completion",
+            "docs/evolved-categories.md#5-storm-cycle--run-settlement",
+            "fewer than half of settlement cycles reached completion",
+        ));
+    }
+    if abandonment_rate > 50.0 {
+        findings.push(ValidationFinding::warning(
+            "abandonment-spiral",
+            "docs/original-designs.md#design-007---pilgrim-engine",
+            "abandonment became the dominant run outcome",
+        ));
+    }
+    if impatience > reputation {
+        findings.push(ValidationFinding::warning(
+            "impatience-leads",
+            "docs/streams.md#planned-streams",
+            "campaign pressure exceeded reputation by the end of the cycle",
+        ));
+    }
+
+    StormResult {
+        run,
+        cycles,
+        settlements_completed,
+        settlements_abandoned,
+        carryover,
+        reputation,
+        impatience,
+        trace,
+        metrics: vec![
+            SimulationMetric::new("completion_rate", completion_rate),
+            SimulationMetric::new("abandonment_rate", abandonment_rate),
+            SimulationMetric::new("carryover", carryover as f64),
+            SimulationMetric::new("reputation", reputation as f64),
+            SimulationMetric::new("impatience", impatience as f64),
+        ],
+        report: ValidationReport {
+            subject: "storm-cycle".to_string(),
+            findings,
+        },
+    }
+}
+
+fn simulate_storm_batch(
+    seed: &str,
+    runs: usize,
+    cycles: u32,
+    policy: StormPolicy,
+) -> Vec<StormResult> {
+    (0..runs)
+        .map(|idx| simulate_storm(&format!("{seed}-{idx}"), cycles, policy))
+        .collect()
+}
+
+fn summarize_storm_batch(results: &[StormResult]) -> StormSummary {
+    let completed = results
+        .iter()
+        .map(|result| result.settlements_completed)
+        .sum::<u32>();
+    let abandoned = results
+        .iter()
+        .map(|result| result.settlements_abandoned)
+        .sum::<u32>();
+    let cycles = results.iter().map(|result| result.cycles).sum::<u32>();
+    let carryover_sum = results.iter().map(|result| result.carryover).sum::<i32>();
+    let reputation_sum = results.iter().map(|result| result.reputation).sum::<i32>();
+    let impatience_sum = results.iter().map(|result| result.impatience).sum::<i32>();
+
+    StormSummary {
+        runs: results.len(),
+        completion_rate: percent_of(completed, cycles),
+        abandonment_rate: percent_of(abandoned, cycles),
+        average_carryover: carryover_sum as f64 / results.len().max(1) as f64,
+        average_reputation: reputation_sum as f64 / results.len().max(1) as f64,
+        average_impatience: impatience_sum as f64 / results.len().max(1) as f64,
+    }
+}
+
+fn compare_storm_to_baseline(
+    baseline: &StormSummary,
+    candidate_id: &str,
+    candidate: &StormSummary,
+) -> ComparisonReport {
+    let mut report = ComparisonReport::new("storm-cycle", "baseline", candidate_id);
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "completion_rate",
+        baseline.completion_rate,
+        candidate.completion_rate,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "abandonment_rate",
+        baseline.abandonment_rate,
+        candidate.abandonment_rate,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_carryover",
+        baseline.average_carryover,
+        candidate.average_carryover,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_reputation",
+        baseline.average_reputation,
+        candidate.average_reputation,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "average_impatience",
+        baseline.average_impatience,
+        candidate.average_impatience,
+    ));
+    report
+}
+
 fn average_household_value(
     households: &[HouseholdState],
     value: impl Fn(&HouseholdState) -> i32,
@@ -1500,5 +1829,24 @@ mod tests {
 
         assert!(maintenance.delivery_rate >= baseline.delivery_rate);
         assert!(maintenance.service_failure_rate <= baseline.service_failure_rate);
+    }
+
+    #[test]
+    fn pilgrim_engine_improves_storm_cycle_carryover() {
+        let baseline = summarize_storm_batch(&simulate_storm_batch(
+            "storm-variant",
+            24,
+            5,
+            STORM_BASELINE,
+        ));
+        let pilgrim = summarize_storm_batch(&simulate_storm_batch(
+            "storm-variant",
+            24,
+            5,
+            find_storm_policy("pilgrim-engine").unwrap(),
+        ));
+
+        assert!(pilgrim.completion_rate >= baseline.completion_rate);
+        assert!(pilgrim.average_carryover >= baseline.average_carryover);
     }
 }

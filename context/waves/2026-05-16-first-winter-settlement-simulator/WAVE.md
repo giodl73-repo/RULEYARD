@@ -21,6 +21,7 @@ that can compare settlement-opening policies without cloning any existing game.
 - Interpret the 50-game rubric into evolved simulator categories and next
   implementation streams.
 - Activate Household Stability and Logistics Flow as separate simulator streams.
+- Activate Storm Cycle as a repeated-settlement campaign stream.
 - Document BANISH as the world-building/video-game design stream.
 
 ## Non-goals
@@ -39,6 +40,7 @@ that can compare settlement-opening policies without cloning any existing game.
 | [Pulse 03 - Corpus 50](pulses/pulse-03.md) | Active | Review 50 world-building games and derive original BANISH design seeds. |
 | [Pulse 04 - Evolved categories](pulses/pulse-04.md) | Active | Interpret the corpus into BANISH simulator streams. |
 | [Pulse 05 - Multiple streams](pulses/pulse-05.md) | Active | Add Household Stability and Logistics Flow simulators. |
+| [Pulse 06 - Storm Cycle](pulses/pulse-06.md) | Active | Add the repeated-settlement campaign simulator. |
 
 ## Validation
 
@@ -50,4 +52,5 @@ cargo run --quiet -- --seed first-winter-smoke --compare-variants --runs 24 --ye
 cargo run --quiet -- --seed first-winter-smoke --compare-profiles --runs 24 --years 5
 cargo run --quiet -- --stream household --seed household-smoke --compare-policies --runs 24 --seasons 8
 cargo run --quiet -- --stream logistics --seed logistics-smoke --compare-policies --runs 24 --days 30
+cargo run --quiet -- --stream storm --seed storm-smoke --compare-policies --runs 24 --cycles 5
 ```

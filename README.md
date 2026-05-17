@@ -30,6 +30,7 @@ cargo run --quiet -- --seed first-winter-smoke --compare-variants --runs 24 --ye
 cargo run --quiet -- --seed first-winter-smoke --compare-profiles --runs 24 --years 5
 cargo run --quiet -- --stream household --seed household-smoke --compare-policies --runs 24 --seasons 8
 cargo run --quiet -- --stream logistics --seed logistics-smoke --compare-policies --runs 24 --days 30
+cargo run --quiet -- --stream storm --seed storm-smoke --compare-policies --runs 24 --cycles 5
 ```
 
 Variants:
