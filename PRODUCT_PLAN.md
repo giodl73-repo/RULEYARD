@@ -118,6 +118,17 @@ withdrawal control, and free-riding control, but creates a spoilage tradeoff.
 `open-ledger` is the lower-risk alternative when avoiding waste matters more
 than maximum reserves.
 
+## Prototype thesis: Legible Loss
+
+The active prototypes now roll up into one thesis: BANISH should make crisis
+loss legible. A good run should teach what was packed, shared, revealed, wasted,
+or remembered after pressure hits.
+
+Current synthesis signal: `--stream loss` scores the prototype set strongly
+overall, with the weakest dimensions being revelation and memory. That points
+the next design work toward clearer observability and more durable campaign or
+community memory.
+
 ## Upstream dependencies
 
 - RALLY is required now for seeded simulation, metrics, validation findings, and

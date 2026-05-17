@@ -16,7 +16,37 @@ BANISH has moved from stream discovery into concrete prototype tracks.
 cargo run --quiet -- --stream pilgrim --seed pilgrim-smoke --compare-policies --runs 24 --migrations 6
 cargo run --quiet -- --stream market --seed market-smoke --compare-policies --runs 24 --seasons 8
 cargo run --quiet -- --stream granary --seed granary-smoke --compare-policies --runs 24 --seasons 8
+cargo run --quiet -- --stream loss --seed loss-smoke --runs 24
 ```
+
+## Legible Loss thesis
+
+The current prototype thesis is **legible loss**: a crisis is useful when the
+player can understand what survived, what failed, and what meaning carried
+forward.
+
+| Dimension | Prototype source | Meaning |
+|---|---|---|
+| Packed | Pilgrim Engine | What can move forward without losing identity. |
+| Shared | Common Granary | What the community can trust enough to pool. |
+| Revealed | Last Market Day | What shortages become visible before collapse. |
+| Wasted | Common Granary + Market | What abundance or hoarding destroys. |
+| Remembered | Pilgrim + Granary + Market | What remains as community or campaign memory. |
+
+Current smoke signal:
+
+| Metric | Value |
+|---|---:|
+| Packed | 103.0 |
+| Shared | 99.4 |
+| Revealed | 84.8 |
+| Wasted | 6.8 |
+| Remembered | 77.0 |
+| Legibility score | 91.5 |
+
+Interpretation: BANISH has a strong material/social prototype base. The next
+design pressure should improve **revealed** and **remembered** losses: clearer
+observability before crisis and more durable memory after crisis.
 
 ## Pilgrim Engine interpretation
 

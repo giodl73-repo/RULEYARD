@@ -28,6 +28,7 @@ that can compare settlement-opening policies without cloning any existing game.
 - Activate Pilgrim Engine as the first concrete prototype stream.
 - Activate The Last Market Day as the second concrete prototype stream.
 - Activate The Common Granary as the third concrete prototype stream.
+- Add Legible Loss as the cross-prototype thesis layer.
 - Document BANISH as the world-building/video-game design stream.
 
 ## Non-goals
@@ -52,6 +53,7 @@ that can compare settlement-opening policies without cloning any existing game.
 | [Pulse 09 - Pilgrim Engine prototype](pulses/pulse-09.md) | Active | Add the first moving-settlement prototype stream. |
 | [Pulse 10 - Last Market Day prototype](pulses/pulse-10.md) | Active | Add the periodic-distribution prototype stream. |
 | [Pulse 11 - Common Granary prototype](pulses/pulse-11.md) | Active | Add the shared-storage legitimacy prototype stream. |
+| [Pulse 12 - Legible Loss thesis](pulses/pulse-12.md) | Active | Synthesize prototypes into a cross-prototype thesis. |
 
 ## Validation
 
@@ -69,4 +71,5 @@ cargo run --quiet -- --stream prototype --seed prototype-smoke --runs 24
 cargo run --quiet -- --stream pilgrim --seed pilgrim-smoke --compare-policies --runs 24 --migrations 6
 cargo run --quiet -- --stream market --seed market-smoke --compare-policies --runs 24 --seasons 8
 cargo run --quiet -- --stream granary --seed granary-smoke --compare-policies --runs 24 --seasons 8
+cargo run --quiet -- --stream loss --seed loss-smoke --runs 24
 ```

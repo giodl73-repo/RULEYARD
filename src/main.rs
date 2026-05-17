@@ -337,6 +337,31 @@ struct GranarySummary {
     average_spoilage: f64,
 }
 
+#[derive(Debug, Clone)]
+struct LegibleLossResult {
+    run: SimulationRun,
+    packed: f64,
+    shared: f64,
+    revealed: f64,
+    wasted: f64,
+    remembered: f64,
+    legibility_score: f64,
+    trace: ActorTrace,
+    metrics: Vec<SimulationMetric>,
+    report: ValidationReport,
+}
+
+#[derive(Debug, Clone)]
+struct LegibleLossSummary {
+    runs: usize,
+    packed: f64,
+    shared: f64,
+    revealed: f64,
+    wasted: f64,
+    remembered: f64,
+    legibility_score: f64,
+}
+
 const BASELINE: SettlementVariant = SettlementVariant {
     name: "baseline",
     food_bonus: 0,
@@ -880,6 +905,10 @@ fn main() {
     }
     if stream == "granary" || stream == "common-granary" {
         run_granary_cli(&seed, runs);
+        return;
+    }
+    if stream == "loss" || stream == "legible-loss" {
+        run_legible_loss_cli(&seed, runs);
         return;
     }
 
@@ -1751,6 +1780,33 @@ fn run_granary_cli(seed: &str, runs: usize) {
     }
     for finding in &result.report.findings {
         println!("{}:{}: {}", finding.severity, finding.code, finding.message);
+    }
+}
+
+fn run_legible_loss_cli(seed: &str, runs: usize) {
+    let runs = runs.max(24);
+    let summary = summarize_legible_loss_batch(&simulate_legible_loss_batch(seed, runs));
+    println!("BANISH prototype thesis: Legible Loss");
+    println!("seed: {seed}");
+    println!("runs: {}", summary.runs);
+    println!("packed: {:.1}", summary.packed);
+    println!("shared: {:.1}", summary.shared);
+    println!("revealed: {:.1}", summary.revealed);
+    println!("wasted: {:.1}", summary.wasted);
+    println!("remembered: {:.1}", summary.remembered);
+    println!("legibility_score: {:.1}", summary.legibility_score);
+
+    if runs == 1 {
+        let result = simulate_legible_loss(seed);
+        println!("status: {}", result.report.status());
+        println!("run_id: {}", result.run.run_id);
+        println!("planner_actions: {}", result.trace.actions);
+        for metric in &result.metrics {
+            println!("metric:{}={:.2}", metric.name, metric.value);
+        }
+        for finding in &result.report.findings {
+            println!("{}:{}: {}", finding.severity, finding.code, finding.message);
+        }
     }
 }
 
@@ -3407,6 +3463,109 @@ fn compare_granary_to_baseline(
     report
 }
 
+fn simulate_legible_loss(seed: &str) -> LegibleLossResult {
+    let run = SimulationRun::new("banish", "legible-loss", seed);
+    let mut trace = ActorTrace::new("prototype-council", "loss-reader");
+    let pilgrim = summarize_pilgrim_batch(&simulate_pilgrim_batch(
+        seed,
+        24,
+        6,
+        find_pilgrim_policy("balanced-pilgrim").unwrap(),
+    ));
+    trace.record_action();
+    let market = summarize_market_batch(&simulate_market_batch(
+        seed,
+        24,
+        8,
+        find_market_policy("market-commons").unwrap(),
+    ));
+    trace.record_action();
+    let granary = summarize_granary_batch(&simulate_granary_batch(
+        seed,
+        24,
+        8,
+        find_granary_policy("open-ledger").unwrap(),
+    ));
+    trace.record_action();
+
+    let packed = (pilgrim.average_cargo + (100.0 - pilgrim.abandonment_rate)) / 2.0;
+    let shared = (granary.average_trust + granary.contribution_rate.min(120.0)) / 2.0;
+    let revealed = (market.service_rate + (100.0 - market.hidden_shortage_rate)) / 2.0;
+    let wasted = ((granary.average_spoilage + market.average_hoarding) / 2.0).min(100.0);
+    let remembered =
+        (pilgrim.average_identity + granary.average_trust + market.average_trust) / 3.0;
+    let legibility_score = (packed + shared + revealed + remembered + (100.0 - wasted)) / 5.0;
+    let mut findings = Vec::new();
+
+    if revealed < 65.0 {
+        findings.push(ValidationFinding::warning(
+            "loss-not-visible",
+            "docs/prototypes.md#legible-loss-thesis",
+            "crisis losses are not visible early enough to become decisions",
+        ));
+    }
+    if wasted > 35.0 {
+        findings.push(ValidationFinding::warning(
+            "waste-too-high",
+            "docs/prototypes.md#common-granary-interpretation",
+            "successful reserves are turning into waste instead of meaningful tradeoff",
+        ));
+    }
+    if remembered < 70.0 {
+        findings.push(ValidationFinding::warning(
+            "weak-memory",
+            "docs/prototypes.md#pilgrim-engine-interpretation",
+            "prototype outcomes do not yet preserve enough campaign/community memory",
+        ));
+    }
+
+    LegibleLossResult {
+        run,
+        packed,
+        shared,
+        revealed,
+        wasted,
+        remembered,
+        legibility_score,
+        trace,
+        metrics: vec![
+            SimulationMetric::new("packed", packed),
+            SimulationMetric::new("shared", shared),
+            SimulationMetric::new("revealed", revealed),
+            SimulationMetric::new("wasted", wasted),
+            SimulationMetric::new("remembered", remembered),
+            SimulationMetric::new("legibility_score", legibility_score),
+        ],
+        report: ValidationReport {
+            subject: "legible-loss".to_string(),
+            findings,
+        },
+    }
+}
+
+fn simulate_legible_loss_batch(seed: &str, runs: usize) -> Vec<LegibleLossResult> {
+    (0..runs)
+        .map(|idx| simulate_legible_loss(&format!("{seed}-{idx}")))
+        .collect()
+}
+
+fn summarize_legible_loss_batch(results: &[LegibleLossResult]) -> LegibleLossSummary {
+    let count = results.len().max(1) as f64;
+    LegibleLossSummary {
+        runs: results.len(),
+        packed: results.iter().map(|result| result.packed).sum::<f64>() / count,
+        shared: results.iter().map(|result| result.shared).sum::<f64>() / count,
+        revealed: results.iter().map(|result| result.revealed).sum::<f64>() / count,
+        wasted: results.iter().map(|result| result.wasted).sum::<f64>() / count,
+        remembered: results.iter().map(|result| result.remembered).sum::<f64>() / count,
+        legibility_score: results
+            .iter()
+            .map(|result| result.legibility_score)
+            .sum::<f64>()
+            / count,
+    }
+}
+
 fn average_household_value(
     households: &[HouseholdState],
     value: impl Fn(&HouseholdState) -> i32,
@@ -3645,5 +3804,15 @@ mod tests {
 
         assert!(covenant.average_trust >= baseline.average_trust);
         assert!(covenant.average_free_riding <= baseline.average_free_riding);
+    }
+
+    #[test]
+    fn legible_loss_summarizes_active_prototypes() {
+        let summary = summarize_legible_loss_batch(&simulate_legible_loss_batch("loss-variant", 4));
+
+        assert_eq!(summary.runs, 4);
+        assert!(summary.packed > 0.0);
+        assert!(summary.shared > 0.0);
+        assert!(summary.legibility_score > 0.0);
     }
 }
