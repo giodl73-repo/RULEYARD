@@ -23,6 +23,8 @@ that can compare settlement-opening policies without cloning any existing game.
 - Activate Household Stability and Logistics Flow as separate simulator streams.
 - Activate Storm Cycle as a repeated-settlement campaign stream.
 - Activate Story Colony as a character/event continuity stream.
+- Add a prototype selector that ranks original design seeds against stream
+  signals.
 - Document BANISH as the world-building/video-game design stream.
 
 ## Non-goals
@@ -43,6 +45,7 @@ that can compare settlement-opening policies without cloning any existing game.
 | [Pulse 05 - Multiple streams](pulses/pulse-05.md) | Active | Add Household Stability and Logistics Flow simulators. |
 | [Pulse 06 - Storm Cycle](pulses/pulse-06.md) | Active | Add the repeated-settlement campaign simulator. |
 | [Pulse 07 - Story Colony](pulses/pulse-07.md) | Active | Add the character/event continuity simulator. |
+| [Pulse 08 - Prototype selector](pulses/pulse-08.md) | Active | Rank original design seeds against simulator signals. |
 
 ## Validation
 
@@ -56,4 +59,5 @@ cargo run --quiet -- --stream household --seed household-smoke --compare-policie
 cargo run --quiet -- --stream logistics --seed logistics-smoke --compare-policies --runs 24 --days 30
 cargo run --quiet -- --stream storm --seed storm-smoke --compare-policies --runs 24 --cycles 5
 cargo run --quiet -- --stream story --seed story-smoke --compare-policies --runs 24 --chapters 8
+cargo run --quiet -- --stream prototype --seed prototype-smoke --runs 24
 ```

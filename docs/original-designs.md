@@ -111,3 +111,26 @@ household state.
 | Information/observability as a survival pressure | Lantern Census, Last Market Day |
 | Moving or repeated settlements | Pilgrim Engine |
 | Living terrain / infrastructure co-evolution | Rootwater |
+
+## Prototype selector
+
+The active selector compares these design seeds against the five simulator
+streams: First Winter, Household Stability, Logistics Flow, Storm Cycle, and
+Story Colony.
+
+```powershell
+cargo run --quiet -- --stream prototype --seed prototype-smoke --runs 24
+```
+
+Current ranking:
+
+| Rank | Design | Strongest stream | Signal policy |
+|---|---|---|---|
+| 1 | Pilgrim Engine | Storm Cycle | `pilgrim-engine` |
+| 2 | The Last Market Day | Logistics Flow | `maintenance-first` |
+| 3 | The Common Granary | Household Stability | `common-granary` |
+| 4 | Lantern Census | Story Colony | `chronicle-keepers` |
+
+Decision: move **Pilgrim Engine** toward the first prototype because the
+repeated-settlement stream has the cleanest current signal and gives BANISH a
+distinct campaign-loop identity.

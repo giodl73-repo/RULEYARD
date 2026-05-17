@@ -84,6 +84,15 @@ simulator.
 | Storm Cycle | Active | `pilgrim-engine` improves completion, abandonment, carryover, reputation, and impatience pressure together. |
 | Story Colony | Active | `chronicle-keepers` improves continuity, bonds, stress, harm, and memorable incidents together. |
 
+## Prototype selection
+
+The prototype selector scores original design seeds against the five active
+stream signals. The current ranking puts **Pilgrim Engine** first, ahead of
+**The Last Market Day**, **The Common Granary**, and **Lantern Census**.
+
+Next prototype target: **Pilgrim Engine**, because it turns BANISH's strongest
+new signal into a distinct moving-settlement loop.
+
 ## Upstream dependencies
 
 - RALLY is required now for seeded simulation, metrics, validation findings, and

@@ -22,6 +22,7 @@ cargo run --quiet -- --stream household --seed household-smoke --compare-policie
 cargo run --quiet -- --stream logistics --seed logistics-smoke --compare-policies --runs 24 --days 30
 cargo run --quiet -- --stream storm --seed storm-smoke --compare-policies --runs 24 --cycles 5
 cargo run --quiet -- --stream story --seed story-smoke --compare-policies --runs 24 --chapters 8
+cargo run --quiet -- --stream prototype --seed prototype-smoke --runs 24
 ```
 
 ## Current interpretation
@@ -40,3 +41,8 @@ first Household Stability prototype, **The Last Market Day** becomes the first
 Logistics Flow prototype, or **Pilgrim Engine** becomes the first campaign-loop
 prototype. **Lantern Census** now has a concrete Story Colony path through the
 `chronicle-keepers` policy.
+
+The prototype selector currently ranks **Pilgrim Engine** first, followed by
+**The Last Market Day**, **The Common Granary**, and **Lantern Census**. That
+means the next implementation wave should prototype a moving settlement loop
+before expanding the market, granary, or observability concepts.

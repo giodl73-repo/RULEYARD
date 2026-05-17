@@ -214,6 +214,23 @@ struct StorySummary {
     average_continuity: f64,
 }
 
+#[derive(Debug, Clone, Copy)]
+struct PrototypeCandidate {
+    name: &'static str,
+    stream_weights: [f64; 5],
+    readiness_bonus: f64,
+    risk_penalty: f64,
+    signal_policy: &'static str,
+}
+
+#[derive(Debug, Clone)]
+struct PrototypeScore {
+    name: &'static str,
+    score: f64,
+    strongest_stream: &'static str,
+    signal_policy: &'static str,
+}
+
 const BASELINE: SettlementVariant = SettlementVariant {
     name: "baseline",
     food_bonus: 0,
@@ -497,6 +514,87 @@ const STORY_POLICIES: &[StoryPolicy] = &[
     },
 ];
 
+const STREAM_NAMES: [&str; 5] = [
+    "first-winter",
+    "household",
+    "logistics",
+    "storm-cycle",
+    "story-colony",
+];
+
+const PROTOTYPE_CANDIDATES: &[PrototypeCandidate] = &[
+    PrototypeCandidate {
+        name: "Hearthline",
+        stream_weights: [0.45, 0.25, 0.25, 0.00, 0.05],
+        readiness_bonus: 8.0,
+        risk_penalty: 4.0,
+        signal_policy: "storehouse-first",
+    },
+    PrototypeCandidate {
+        name: "Lowland Bell",
+        stream_weights: [0.35, 0.05, 0.35, 0.15, 0.10],
+        readiness_bonus: 5.0,
+        risk_penalty: 7.0,
+        signal_policy: "maintenance-first",
+    },
+    PrototypeCandidate {
+        name: "The Common Granary",
+        stream_weights: [0.20, 0.50, 0.25, 0.00, 0.05],
+        readiness_bonus: 12.0,
+        risk_penalty: 2.0,
+        signal_policy: "common-granary",
+    },
+    PrototypeCandidate {
+        name: "Rootwater",
+        stream_weights: [0.10, 0.05, 0.65, 0.05, 0.15],
+        readiness_bonus: 6.0,
+        risk_penalty: 8.0,
+        signal_policy: "maintenance-first",
+    },
+    PrototypeCandidate {
+        name: "Salt Year",
+        stream_weights: [0.35, 0.15, 0.20, 0.20, 0.10],
+        readiness_bonus: 5.0,
+        risk_penalty: 8.0,
+        signal_policy: "salvage-law",
+    },
+    PrototypeCandidate {
+        name: "Lantern Census",
+        stream_weights: [0.10, 0.25, 0.20, 0.05, 0.40],
+        readiness_bonus: 10.0,
+        risk_penalty: 3.0,
+        signal_policy: "chronicle-keepers",
+    },
+    PrototypeCandidate {
+        name: "Pilgrim Engine",
+        stream_weights: [0.10, 0.05, 0.15, 0.65, 0.05],
+        readiness_bonus: 11.0,
+        risk_penalty: 3.0,
+        signal_policy: "pilgrim-engine",
+    },
+    PrototypeCandidate {
+        name: "Orchard Law",
+        stream_weights: [0.15, 0.45, 0.15, 0.00, 0.25],
+        readiness_bonus: 7.0,
+        risk_penalty: 5.0,
+        signal_policy: "common-granary",
+    },
+    PrototypeCandidate {
+        name: "Blacksoil Compact",
+        stream_weights: [0.20, 0.35, 0.25, 0.05, 0.15],
+        readiness_bonus: 6.0,
+        risk_penalty: 7.0,
+        signal_policy: "common-granary",
+    },
+    PrototypeCandidate {
+        name: "The Last Market Day",
+        stream_weights: [0.05, 0.25, 0.55, 0.00, 0.15],
+        readiness_bonus: 9.0,
+        risk_penalty: 3.0,
+        signal_policy: "maintenance-first",
+    },
+];
+
 fn main() {
     let seed = option_value("--seed").unwrap_or_else(|| "first-winter-smoke".to_string());
     let years = option_value("--years")
@@ -525,6 +623,10 @@ fn main() {
     }
     if stream == "story" || stream == "story-colony" {
         run_story_cli(&seed, runs);
+        return;
+    }
+    if stream == "prototype" || stream == "prototypes" {
+        run_prototype_cli(&seed, runs);
         return;
     }
 
@@ -1088,6 +1190,24 @@ fn run_story_cli(seed: &str, runs: usize) {
     }
     for finding in &result.report.findings {
         println!("{}:{}: {}", finding.severity, finding.code, finding.message);
+    }
+}
+
+fn run_prototype_cli(seed: &str, runs: usize) {
+    let runs = runs.max(24);
+    let scores = score_prototypes(seed, runs);
+    println!("BANISH simulator: Prototype selector");
+    println!("seed: {seed}");
+    println!("runs_per_signal: {runs}");
+    for (rank, score) in scores.iter().enumerate() {
+        println!(
+            "rank:{} design=\"{}\" score={:.1} strongest_stream={} signal_policy={}",
+            rank + 1,
+            score.name,
+            score.score,
+            score.strongest_stream,
+            score.signal_policy
+        );
     }
 }
 
@@ -2111,6 +2231,120 @@ fn compare_story_to_baseline(
     report
 }
 
+fn score_prototypes(seed: &str, runs: usize) -> Vec<PrototypeScore> {
+    let signal_strengths = stream_signal_strengths(seed, runs);
+    let mut scores = PROTOTYPE_CANDIDATES
+        .iter()
+        .map(|candidate| {
+            let stream_score = candidate
+                .stream_weights
+                .iter()
+                .zip(signal_strengths.iter())
+                .map(|(weight, signal)| weight * signal)
+                .sum::<f64>();
+            let strongest_stream_index = candidate
+                .stream_weights
+                .iter()
+                .enumerate()
+                .max_by(|left, right| left.1.total_cmp(right.1))
+                .map(|(idx, _)| idx)
+                .unwrap_or(0);
+            PrototypeScore {
+                name: candidate.name,
+                score: stream_score + candidate.readiness_bonus - candidate.risk_penalty,
+                strongest_stream: STREAM_NAMES[strongest_stream_index],
+                signal_policy: candidate.signal_policy,
+            }
+        })
+        .collect::<Vec<_>>();
+    scores.sort_by(|left, right| right.score.total_cmp(&left.score));
+    scores
+}
+
+fn stream_signal_strengths(seed: &str, runs: usize) -> [f64; 5] {
+    let first_winter_baseline =
+        summarize_batch(&simulate_batch(seed, runs, 5, BASELINE, EXILE_VILLAGE));
+    let first_winter_candidate = summarize_batch(&simulate_batch(
+        seed,
+        runs,
+        5,
+        find_variant("storehouse-first").unwrap(),
+        EXILE_VILLAGE,
+    ));
+    let household_baseline =
+        summarize_household_batch(&simulate_household_batch(seed, runs, 8, HOUSEHOLD_BASELINE));
+    let household_candidate = summarize_household_batch(&simulate_household_batch(
+        seed,
+        runs,
+        8,
+        find_household_policy("common-granary").unwrap(),
+    ));
+    let logistics_baseline = summarize_logistics_batch(&simulate_logistics_batch(
+        seed,
+        runs,
+        30,
+        LOGISTICS_BASELINE,
+    ));
+    let logistics_candidate = summarize_logistics_batch(&simulate_logistics_batch(
+        seed,
+        runs,
+        30,
+        find_logistics_policy("maintenance-first").unwrap(),
+    ));
+    let storm_baseline =
+        summarize_storm_batch(&simulate_storm_batch(seed, runs, 5, STORM_BASELINE));
+    let storm_candidate = summarize_storm_batch(&simulate_storm_batch(
+        seed,
+        runs,
+        5,
+        find_storm_policy("pilgrim-engine").unwrap(),
+    ));
+    let story_baseline =
+        summarize_story_batch(&simulate_story_batch(seed, runs, 8, STORY_BASELINE));
+    let story_candidate = summarize_story_batch(&simulate_story_batch(
+        seed,
+        runs,
+        8,
+        find_story_policy("chronicle-keepers").unwrap(),
+    ));
+
+    [
+        comparison_strength(&compare_to_baseline(
+            &first_winter_baseline,
+            "storehouse-first",
+            &first_winter_candidate,
+        )),
+        comparison_strength(&compare_household_to_baseline(
+            &household_baseline,
+            "common-granary",
+            &household_candidate,
+        )),
+        comparison_strength(&compare_logistics_to_baseline(
+            &logistics_baseline,
+            "maintenance-first",
+            &logistics_candidate,
+        )),
+        comparison_strength(&compare_storm_to_baseline(
+            &storm_baseline,
+            "pilgrim-engine",
+            &storm_candidate,
+        )),
+        comparison_strength(&compare_story_to_baseline(
+            &story_baseline,
+            "chronicle-keepers",
+            &story_candidate,
+        )),
+    ]
+}
+
+fn comparison_strength(report: &ComparisonReport) -> f64 {
+    if report.deltas.is_empty() {
+        0.0
+    } else {
+        percent_of(report.improved_count() as u32, report.deltas.len() as u32)
+    }
+}
+
 fn average_household_value(
     households: &[HouseholdState],
     value: impl Fn(&HouseholdState) -> i32,
@@ -2283,5 +2517,14 @@ mod tests {
 
         assert!(chronicle.average_continuity >= baseline.average_continuity);
         assert!(chronicle.average_bond >= baseline.average_bond);
+    }
+
+    #[test]
+    fn prototype_selector_ranks_all_original_designs() {
+        let scores = score_prototypes("prototype-variant", 24);
+
+        assert_eq!(scores.len(), PROTOTYPE_CANDIDATES.len());
+        assert!(scores.first().unwrap().score >= scores.last().unwrap().score);
+        assert!(scores.iter().any(|score| score.name == "Pilgrim Engine"));
     }
 }

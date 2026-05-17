@@ -32,6 +32,7 @@ cargo run --quiet -- --stream household --seed household-smoke --compare-policie
 cargo run --quiet -- --stream logistics --seed logistics-smoke --compare-policies --runs 24 --days 30
 cargo run --quiet -- --stream storm --seed storm-smoke --compare-policies --runs 24 --cycles 5
 cargo run --quiet -- --stream story --seed story-smoke --compare-policies --runs 24 --chapters 8
+cargo run --quiet -- --stream prototype --seed prototype-smoke --runs 24
 ```
 
 Variants:
@@ -55,6 +56,10 @@ simulator streams are summarized in [`docs/streams.md`](docs/streams.md). The
 simulator uses abstract genre profiles such as `exile-village`,
 `society-survival`, `story-colony`, `deep-fortress`, and `storm-cycle`; these
 are design-pressure models, not clones of reference games.
+
+The current prototype selector ranks **Pilgrim Engine** as the first design seed
+to move toward a prototype because the Storm Cycle stream has the strongest
+carryover and abandonment signal.
 
 ## Relationship to other game-design repos
 
