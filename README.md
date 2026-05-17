@@ -53,6 +53,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --compare-plans
 cargo run --quiet -- --stream playable --seed slice-smoke --recommend-plan --goal memory
 cargo run --quiet -- --stream playable --seed slice-smoke --campaign-handoff --goal memory
 cargo run --quiet -- --stream playable --seed slice-smoke --campaign-summary --goal memory
+cargo run --quiet -- --stream playable --seed slice-smoke --campaign-log --goals memory,safety,reputation
 ```
 
 Variants:

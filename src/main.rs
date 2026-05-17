@@ -528,6 +528,17 @@ struct PlayableCampaignSummary {
     total_gain: i32,
 }
 
+#[derive(Debug, Clone)]
+struct PlayableCampaignLog {
+    goals: Vec<&'static str>,
+    entries: Vec<PlayableCampaignSummary>,
+    total_continuity_gain: i32,
+    average_continuity_score: f64,
+    final_seed: String,
+    best_goal: &'static str,
+    best_plan: PlayablePlan,
+}
+
 #[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
@@ -3030,6 +3041,16 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_pilgrim_loss_policy)
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    if has_flag("--campaign-log") {
+        let goals = option_value("--goals");
+        let log = simulate_campaign_log(seed, policy, goals.as_deref());
+        println!("BANISH playable vertical slice: campaign log");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        print_campaign_log(seed, &log);
+        return;
+    }
+
     if has_flag("--campaign-summary") {
         let goal = option_value("--goal").unwrap_or_else(|| "readiness".to_string());
         let summary = simulate_campaign_summary(seed, policy, &goal);
@@ -7530,6 +7551,75 @@ fn summarize_campaign_handoff(
     }
 }
 
+fn simulate_campaign_log(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+    goals_arg: Option<&str>,
+) -> PlayableCampaignLog {
+    let goals = parse_campaign_log_goals(goals_arg);
+    let mut current_seed = seed.to_string();
+    let mut entries = Vec::new();
+
+    for goal in &goals {
+        let summary = simulate_campaign_summary(&current_seed, policy, goal);
+        current_seed = format!("{current_seed}-next");
+        entries.push(summary);
+    }
+
+    summarize_campaign_log(goals, entries, current_seed)
+}
+
+fn parse_campaign_log_goals(goals_arg: Option<&str>) -> Vec<&'static str> {
+    let goals = goals_arg.unwrap_or("memory,salvage,safety");
+    let mut normalized = goals
+        .split(',')
+        .map(str::trim)
+        .filter(|goal| !goal.is_empty())
+        .map(normalize_playable_goal)
+        .collect::<Vec<_>>();
+    if normalized.is_empty() {
+        normalized.push("readiness");
+    }
+    normalized
+}
+
+fn summarize_campaign_log(
+    goals: Vec<&'static str>,
+    entries: Vec<PlayableCampaignSummary>,
+    final_seed: String,
+) -> PlayableCampaignLog {
+    let total_continuity_gain = entries.iter().map(|entry| entry.total_gain).sum::<i32>();
+    let average_continuity_score = if entries.is_empty() {
+        0.0
+    } else {
+        entries
+            .iter()
+            .map(|entry| entry.handoff.continuity_score)
+            .sum::<f64>()
+            / entries.len() as f64
+    };
+    let best_entry = entries
+        .iter()
+        .max_by(|left, right| {
+            left.handoff
+                .continuity_score
+                .total_cmp(&right.handoff.continuity_score)
+        })
+        .expect("campaign log always has at least one entry");
+    let best_goal = best_entry.handoff.goal;
+    let best_plan = best_entry.handoff.plan;
+
+    PlayableCampaignLog {
+        goals,
+        entries,
+        total_continuity_gain,
+        average_continuity_score,
+        final_seed,
+        best_goal,
+        best_plan,
+    }
+}
+
 fn normalize_playable_goal(goal: &str) -> &'static str {
     match goal {
         "memory" | "remembered" => "memory",
@@ -7706,6 +7796,43 @@ fn print_campaign_summary(seed: &str, summary: &PlayableCampaignSummary) {
         "summary_prompt:Carry {} forward as the remembered opening state for {}.",
         summary.handoff.plan.label,
         format!("{seed}-next")
+    );
+}
+
+fn print_campaign_log(seed: &str, log: &PlayableCampaignLog) {
+    println!(
+        "log entries={} goals={} total_gain={} average_continuity_score={:.1} final_seed={}",
+        log.entries.len(),
+        log.goals.join(","),
+        log.total_continuity_gain,
+        log.average_continuity_score,
+        log.final_seed
+    );
+    let mut current_seed = seed.to_string();
+    for (index, entry) in log.entries.iter().enumerate() {
+        let next_seed = format!("{current_seed}-next");
+        println!(
+            "log_entry:{} seed={} goal={} plan={} inherited_total={} total_gain={} continuity_score={:.1} next_seed={}",
+            index + 1,
+            current_seed,
+            entry.handoff.goal,
+            entry.handoff.plan.name,
+            entry.inherited_total,
+            entry.total_gain,
+            entry.handoff.continuity_score,
+            next_seed
+        );
+        current_seed = next_seed;
+    }
+    println!(
+        "log_best goal={} plan={} label=\"{}\"",
+        log.best_goal, log.best_plan.name, log.best_plan.label
+    );
+    println!(
+        "log_prompt:Continue from {} with {} remembered continuity gained across {} handoffs.",
+        log.final_seed,
+        log.total_continuity_gain,
+        log.entries.len()
     );
 }
 
@@ -8216,6 +8343,29 @@ mod tests {
             .arc_lines
             .iter()
             .any(|line| line.contains("campaign_meaning")));
+    }
+
+    #[test]
+    fn campaign_log_collects_multiple_handoffs() {
+        let log = simulate_campaign_log(
+            "slice-smoke",
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+            Some("memory,safety,reputation"),
+        );
+
+        assert_eq!(log.goals, vec!["memory", "safety", "reputation"]);
+        assert_eq!(log.entries.len(), 3);
+        assert_eq!(log.final_seed, "slice-smoke-next-next-next");
+        assert!(log.total_continuity_gain > 0);
+        assert!(log.average_continuity_score > 0.0);
+        assert!(log
+            .entries
+            .iter()
+            .all(|entry| entry.next_inherited_total > entry.next_base_total));
+        assert!(log
+            .entries
+            .iter()
+            .any(|entry| entry.handoff.goal == log.best_goal));
     }
 
     #[test]

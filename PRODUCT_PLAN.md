@@ -238,6 +238,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --compare-plans
 cargo run --quiet -- --stream playable --seed slice-smoke --recommend-plan --goal memory
 cargo run --quiet -- --stream playable --seed slice-smoke --campaign-handoff --goal memory
 cargo run --quiet -- --stream playable --seed slice-smoke --campaign-summary --goal memory
+cargo run --quiet -- --stream playable --seed slice-smoke --campaign-log --goals memory,safety,reputation
 ```
 
 Acceptance gates:
@@ -276,9 +277,11 @@ Campaign handoff can now run the recommended plan and carry memory, carryover,
 and reputation into the next settlement seed.
 Campaign summary now turns that two-run handoff into a readable arc that names
 the first settlement, inheritance, second settlement, and continuity gain.
+Campaign log now chains multiple campaign summaries into one compact run history
+with per-entry continuity gain, final seed, and best-performing plan.
 
-The next step is giving that summary a compact campaign log format that can
-collect several handoffs into a longer run history.
+The next step is turning the campaign log into a replay contract with stable
+inputs and outputs for future UI or save-file work.
 
 ## Upstream dependencies
 

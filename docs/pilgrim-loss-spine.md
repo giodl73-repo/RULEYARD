@@ -20,6 +20,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --compare-plans
 cargo run --quiet -- --stream playable --seed slice-smoke --recommend-plan --goal memory
 cargo run --quiet -- --stream playable --seed slice-smoke --campaign-handoff --goal memory
 cargo run --quiet -- --stream playable --seed slice-smoke --campaign-summary --goal memory
+cargo run --quiet -- --stream playable --seed slice-smoke --campaign-log --goals memory,safety,reputation
 ```
 
 ## Spine policies
@@ -81,3 +82,5 @@ Use `--campaign-handoff --goal <goal>` to run the recommended plan and carry its
 memory, carryover, and reputation into the next settlement seed.
 Use `--campaign-summary --goal <goal>` to print that two-settlement handoff as a
 readable campaign arc with inherited totals and continuity gain.
+Use `--campaign-log --goals memory,safety,reputation` to chain multiple
+summaries into a compact run history with a final seed and best plan.

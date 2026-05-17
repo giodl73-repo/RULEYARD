@@ -84,6 +84,7 @@ that can compare settlement-opening policies without cloning any existing game.
 | [Pulse 30 - Recommendation prompt](pulses/pulse-30.md) | Active | Turn recommended strategies into next-run prompts and commands. |
 | [Pulse 31 - Campaign handoff](pulses/pulse-31.md) | Active | Feed recommended-plan memory and carryover into the next settlement. |
 | [Pulse 32 - Campaign summary](pulses/pulse-32.md) | Active | Turn a two-settlement handoff into a readable campaign arc. |
+| [Pulse 33 - Campaign log](pulses/pulse-33.md) | Active | Chain several campaign summaries into a compact run history. |
 
 ## Validation
 
@@ -118,4 +119,5 @@ cargo run --quiet -- --stream playable --seed slice-smoke --compare-plans
 cargo run --quiet -- --stream playable --seed slice-smoke --recommend-plan --goal memory
 cargo run --quiet -- --stream playable --seed slice-smoke --campaign-handoff --goal memory
 cargo run --quiet -- --stream playable --seed slice-smoke --campaign-summary --goal memory
+cargo run --quiet -- --stream playable --seed slice-smoke --campaign-log --goals memory,safety,reputation
 ```

@@ -274,7 +274,28 @@ arc:campaign_meaning=the next settlement gains 76 total continuity and reaches s
 summary_prompt:Carry Memory pilgrimage forward as the remembered opening state for slice-smoke-next.
 ```
 
+### Campaign log
+
+Use `--campaign-log` to chain several summaries into one compact run history.
+The default goals are `memory,salvage,safety`; pass `--goals` for a specific
+sequence:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --campaign-log --goals memory,safety,reputation
+```
+
+Current three-entry log:
+
+```text
+log entries=3 goals=memory,safety,reputation total_gain=221 average_continuity_score=148.0 final_seed=slice-smoke-next-next-next
+log_entry:1 seed=slice-smoke goal=memory plan=memory-pilgrimage inherited_total=81 total_gain=76 continuity_score=154.1 next_seed=slice-smoke-next
+log_entry:2 seed=slice-smoke-next goal=safety plan=safe-caravan inherited_total=69 total_gain=69 continuity_score=135.6 next_seed=slice-smoke-next-next
+log_entry:3 seed=slice-smoke-next-next goal=reputation plan=public-legacy inherited_total=81 total_gain=76 continuity_score=154.2 next_seed=slice-smoke-next-next-next
+log_best goal=reputation plan=public-legacy label="Public legacy"
+log_prompt:Continue from slice-smoke-next-next-next with 221 remembered continuity gained across 3 handoffs.
+```
+
 ## Next implementation step
 
-The next implementation should turn campaign summaries into a compact campaign
-log that can collect several handoffs into a longer run history.
+The next implementation should turn the campaign log into a replay contract with
+stable inputs and outputs for future UI or save-file work.
