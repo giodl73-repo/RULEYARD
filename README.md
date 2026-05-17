@@ -27,6 +27,7 @@ cargo test --quiet
 cargo run --quiet -- --seed first-winter-smoke
 cargo run --quiet -- --seed first-winter-smoke --runs 24 --years 5
 cargo run --quiet -- --seed first-winter-smoke --compare-variants --runs 24 --years 5
+cargo run --quiet -- --seed first-winter-smoke --compare-profiles --runs 24 --years 5
 ```
 
 Variants:
@@ -38,6 +39,12 @@ Variants:
 | `shelter-first` | Tests whether housing capacity is the first bottleneck. |
 | `forester-camp` | Tests whether fuel resilience matters more than food. |
 | `hard-winter` | Stress case for harsh-weather tuning. |
+
+Analysis starts in [`docs/world-builder-rubric.md`](docs/world-builder-rubric.md)
+and [`docs/game-analysis.md`](docs/game-analysis.md). The simulator uses abstract
+genre profiles such as `exile-village`, `society-survival`, `story-colony`,
+`deep-fortress`, and `storm-cycle`; these are design-pressure models, not
+clones of reference games.
 
 ## Relationship to other game-design repos
 

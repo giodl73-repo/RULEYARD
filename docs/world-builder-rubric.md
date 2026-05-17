@@ -1,0 +1,74 @@
+# BANISH World-Builder Rubric
+
+## Decision supported
+
+This rubric supports BANISH's first analysis decision: which world-building
+design dimensions should become simulator inputs before any interactive game
+engine work begins.
+
+## Source basis
+
+The first pass uses public, high-level product descriptions only. It extracts
+genre patterns, not copied rules, balance tables, UI layouts, maps, art, event
+text, or named content.
+
+| Reference | Public source | Design signal used |
+|---|---|---|
+| Banished | Shining Rock describes exiled travelers building a new village, managing workers/inventory, crafting, trading, winter/disaster survival, and a mix of hunting/gathering/farming for food: https://www.shiningrocksoftware.com/game/ | Local resource survival and village self-sufficiency. |
+| Frostpunk | 11 bit studios describes Frostpunk as a "society survival game" about managing citizens and infrastructure as ruler of the last city on Earth: https://www.frostpunkgame.com/ | Central crisis, infrastructure survival, and social stability. |
+| RimWorld | The Steam page describes a colony sim driven by an AI storyteller, colonist moods/needs/relationships, generated worlds, weather, fires, and raids: https://store.steampowered.com/app/294100/RimWorld/ | Event-story pressure and individual colonist state. |
+| Dwarf Fortress | The Steam page emphasizes generated worlds, civilizations, personalities, fortress survival, starvation, madness, weather, geology, and detailed material/body systems: https://store.steampowered.com/app/975370/Dwarf_Fortress/ | Deep simulation texture and failure as discovery. |
+| Against the Storm | The Steam page describes a roguelite city builder with networks of settlements, species needs, storms, biomes, modifiers, queen impatience, and meta-progression: https://store.steampowered.com/app/1336490/Against_the_Storm/ | Run-based settlement tempo and external countdown pressure. |
+
+## Rubric axes
+
+Score each axis 0-9. A score is not a quality rating; it is a pressure rating.
+
+| Axis | Measures | First simulator proxy |
+|---|---|---|
+| Survival Pressure | How quickly basic needs can collapse the settlement. | `survival_rate`, `collapse_rate`, shortage deaths. |
+| Resource Legibility | Whether players can understand which resource loop failed. | Separate food, wood/fuel, and housing metrics. |
+| Logistics Friction | How much transport, storage, and work ordering matter. | `logistics_drag`, shortage years, blocked planner turns. |
+| Environmental Hostility | How strongly weather/biome/events perturb a stable plan. | `fuel_volatility`, event years, winter penalty. |
+| Population Individuality | Whether people are fungible labor or distinct agents. | Planned; currently abstracted as social/growth pressure. |
+| Social Stability | Whether morale, law, fear, or trust becomes a survival system. | `stability`, social pressure, low-stability findings. |
+| Event Story Pressure | Whether external incidents co-author the run. | `event_pressure`, event year rate. |
+| Settlement Tempo | Whether the design rewards one durable town or repeated starts. | Compare five-year survival versus profile pressure. |
+| Failure Texture | Whether failure teaches what to change next. | Validation findings plus comparison reports. |
+| Meta-Progression Fit | Whether a run feeds a larger campaign layer. | Planned; out of scope for First Winter. |
+
+## Initial genre profiles
+
+These profiles are abstract simulator inputs. They are not replicas of named
+games.
+
+| Profile | Inspired pattern | Simulator emphasis |
+|---|---|---|
+| `exile-village` | Small local survival town. | Food/fuel/housing balance with moderate events. |
+| `society-survival` | Central crisis society. | Fuel volatility and social stability. |
+| `story-colony` | Character-driven colony. | Event pressure and social volatility. |
+| `deep-fortress` | Deep simulation fortress. | Logistics drag and many interacting failure points. |
+| `storm-cycle` | Run-based storm settlement. | High event pressure, volatile resources, faster growth/collapse. |
+
+## Recommendations
+
+### Adopt now
+
+1. Add profile comparison to First Winter so BANISH can compare design patterns,
+   not only opening policies.
+2. Treat `stability` and `event_year_rate` as first-class metrics alongside
+   survival, collapse, and shortage years.
+3. Keep analysis docs pattern-level and cite public descriptions only.
+
+### Prototype behind a compatibility boundary
+
+1. Population individuality should become a second simulator after First Winter,
+   likely with household/worker traits rather than named characters.
+2. Meta-progression should wait until BANISH has at least two local simulations.
+
+### Reject or defer
+
+1. Do not copy rule tables, exact resource recipes, events, text, UI, or maps
+   from any reference game.
+2. Do not build a general engine until the rubric produces repeated simulator
+   findings worth making interactive.

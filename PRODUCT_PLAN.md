@@ -35,6 +35,23 @@ The first simulator should answer:
 4. Which metrics best expose settlement risk: survival, final population,
    shortage years, or collapse rate?
 
+## Rubric-driven analysis
+
+BANISH analyzes world-building games at the pattern level, then converts those
+patterns into simulator hypotheses. The first rubric axes are documented in
+`docs/world-builder-rubric.md` and include survival pressure, resource
+legibility, logistics friction, environmental hostility, population
+individuality, social stability, event story pressure, settlement tempo, failure
+texture, and meta-progression fit.
+
+The first implementation uses abstract profiles rather than exact game rules:
+
+- `exile-village`
+- `society-survival`
+- `story-colony`
+- `deep-fortress`
+- `storm-cycle`
+
 ## Upstream dependencies
 
 - RALLY is required now for seeded simulation, metrics, validation findings, and

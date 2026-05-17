@@ -15,6 +15,8 @@ that can compare settlement-opening policies without cloning any existing game.
 - Track population, food, wood/fuel, housing, winter pressure, shortage years,
   and collapse risk.
 - Compare first-start variants with RALLY comparison reports.
+- Add a cited world-builder rubric and abstract simulator profiles for
+  genre-pattern analysis.
 - Document BANISH as the world-building/video-game design stream.
 
 ## Non-goals
@@ -29,6 +31,7 @@ that can compare settlement-opening policies without cloning any existing game.
 | Pulse | Status | Purpose |
 |---|---|---|
 | [Pulse 01 - First Winter scaffold](pulses/pulse-01.md) | Active | Create the repo, simulator, docs, and dependency intake. |
+| [Pulse 02 - Rubric profiles](pulses/pulse-02.md) | Active | Analyze reference patterns, build the first rubric, and add simulator profiles. |
 
 ## Validation
 
@@ -37,4 +40,5 @@ cargo test --quiet
 cargo run --quiet -- --seed first-winter-smoke
 cargo run --quiet -- --seed first-winter-smoke --runs 24 --years 5
 cargo run --quiet -- --seed first-winter-smoke --compare-variants --runs 24 --years 5
+cargo run --quiet -- --seed first-winter-smoke --compare-profiles --runs 24 --years 5
 ```
