@@ -1,0 +1,58 @@
+# BANISH
+
+**A world-building simulator lab for video-game design.**
+
+BANISH starts the video-game design series with settlement survival and
+world-building systems: food, shelter, labor, weather, population pressure, and
+the design decisions that make a simulated town feel alive. It is interested in
+the genre space around survival city-builders and colony/world simulators, not in
+recreating any one commercial game.
+
+## What this repo does
+
+- Builds deterministic Rust simulators for world-building game loops.
+- Uses [RALLY](https://github.com/giodl73-repo/RALLY) for seeded runs,
+  actor traces, metrics, validation findings, and variant comparison reports.
+- Keeps BANISH-specific settlement policy local to this repo.
+- Records design waves and pulses so simulator output can become product
+  guidance instead of throwaway test output.
+
+## First simulator
+
+The first simulator is **First Winter**: a small settlement tries to survive five
+years of food, fuel, housing, population, and winter pressure.
+
+```powershell
+cargo test --quiet
+cargo run --quiet -- --seed first-winter-smoke
+cargo run --quiet -- --seed first-winter-smoke --runs 24 --years 5
+cargo run --quiet -- --seed first-winter-smoke --compare-variants --runs 24 --years 5
+```
+
+Variants:
+
+| Variant | Purpose |
+|---|---|
+| `baseline` | Current starter-settlement pressure model. |
+| `storehouse-first` | Tests whether early food buffers dominate survival. |
+| `shelter-first` | Tests whether housing capacity is the first bottleneck. |
+| `forester-camp` | Tests whether fuel resilience matters more than food. |
+| `hard-winter` | Stress case for harsh-weather tuning. |
+
+## Relationship to other game-design repos
+
+HUNT owns puzzle-hunt production. QUEST owns tabletop RPG workshop structure.
+TIGRIS owns board-game design. AMAZE owns escape-room/trailer-scale simulation.
+BANISH is the video-game/world-building stream.
+
+## Non-goals
+
+- BANISH is not a clone, rules recreation, asset pack, or walkthrough for any
+  existing commercial game.
+- BANISH will not move settlement-specific policy into RALLY.
+- BANISH will not become a game engine before the design simulator proves which
+  systems are worth making interactive.
+
+## License
+
+[MIT](LICENSE) - © 2026 Gio Della-Libera.

@@ -1,0 +1,52 @@
+# BANISH Product Plan
+
+## Thesis
+
+Video-game design needs the same disciplined simulation loop that TIGRIS brought
+to board games: small deterministic models, visible design pressure, repeatable
+variant comparisons, and documented promotion from simulator finding to product
+decision.
+
+BANISH begins with world-building simulators: settlements, resource chains,
+population pressure, seasonal risk, and player-authored planning constraints.
+
+## First product wedge: First Winter
+
+First Winter is a compact settlement survival model. A starting town must last
+five years while balancing:
+
+- population and labor,
+- food production and storage,
+- wood/fuel production,
+- housing capacity,
+- winter severity,
+- shortage and collapse risk.
+
+The point is not visual fidelity. The point is to learn which pressure loops
+create legible world-building decisions.
+
+## Pressure model
+
+The first simulator should answer:
+
+1. Does early storage dominate all other starts?
+2. Does shelter-first planning prevent population fragility?
+3. Does fuel resilience matter only in hard winters or in ordinary runs too?
+4. Which metrics best expose settlement risk: survival, final population,
+   shortage years, or collapse rate?
+
+## Upstream dependencies
+
+- RALLY is required now for seeded simulation, metrics, validation findings, and
+  comparison reports.
+- ROLES is planned for video-game design review panels once the first simulator
+  produces product decisions.
+- PROOF/MDPATH are out of scope until the repo has enough docs to justify a doc
+  validation gate.
+
+## Non-goals
+
+- Do not copy commercial game systems, names, data, UI, art, maps, or balance
+  tables.
+- Do not build a general game engine before simulator findings justify it.
+- Do not make TRACKER or RALLY own BANISH-specific simulation policy.

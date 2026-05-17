@@ -1,0 +1,40 @@
+# First Winter - Settlement Simulator
+
+## Status
+
+Active.
+
+## Goal
+
+Start the video-game design series with a RALLY-backed world-building simulator
+that can compare settlement-opening policies without cloning any existing game.
+
+## Scope
+
+- Add a Rust CLI simulator for a five-year starter settlement.
+- Track population, food, wood/fuel, housing, winter pressure, shortage years,
+  and collapse risk.
+- Compare first-start variants with RALLY comparison reports.
+- Document BANISH as the world-building/video-game design stream.
+
+## Non-goals
+
+- No commercial-game data, rules recreation, UI, art, or names beyond generic
+  genre discussion.
+- No engine/runtime work until simulator results justify an interactive layer.
+- No product-specific logic in RALLY.
+
+## Pulses
+
+| Pulse | Status | Purpose |
+|---|---|---|
+| [Pulse 01 - First Winter scaffold](pulses/pulse-01.md) | Active | Create the repo, simulator, docs, and dependency intake. |
+
+## Validation
+
+```powershell
+cargo test --quiet
+cargo run --quiet -- --seed first-winter-smoke
+cargo run --quiet -- --seed first-winter-smoke --runs 24 --years 5
+cargo run --quiet -- --seed first-winter-smoke --compare-variants --runs 24 --years 5
+```
