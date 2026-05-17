@@ -919,7 +919,32 @@ choice:available_slots=start,resume
 choice:next_boundary=launch-command
 ```
 
-## Next implementation step
+### Campaign launcher command receipt
 
-The next implementation should add a launcher command receipt that confirms the
-selected start or resume command is ready to execute.
+Use `--launcher-command-receipt --priority <priority> --choice <start|resume>`
+to confirm the selected command is ready to execute:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-command-receipt --priority continuity --choice resume
+```
+
+Current continuity resume command receipt:
+
+```text
+command_receipt:version=pilgrim-loss-launcher-command-receipt-v1
+command_receipt:id=command-receipt-choice-screen-render-adopt-receipt-export-compare-start-card-public-chronicle-continuity-slice-smoke-card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke-resume
+command_receipt:ready=true
+command_receipt:kind=resume-command
+command_receipt:choice_id=choice-screen-render-adopt-receipt-export-compare-start-card-public-chronicle-continuity-slice-smoke-card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke-resume
+command_receipt:selected_slot=resume
+command_receipt:selected_card=card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
+command_receipt:selected_seed=slice-smoke-next-next-next
+command_receipt:command=cargo run --quiet -- --stream playable --seed slice-smoke-next-next-next --pack memory-chest --route ridge-pass --anchor open-common
+command_receipt:checks=slot-selected,seed-bound,command-present
+command_receipt:next_boundary=execute-launch-command
+```
+
+## Good stopping point
+
+The text-first launcher can now present start/resume options, record a player
+choice, and confirm the selected command is ready to execute.

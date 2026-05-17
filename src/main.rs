@@ -802,6 +802,17 @@ struct PlayableCampaignLauncherPlayerChoicePacket {
     status: &'static str,
 }
 
+#[derive(Debug, Clone)]
+struct PlayableCampaignLauncherCommandReceipt {
+    version: &'static str,
+    choice: PlayableCampaignLauncherPlayerChoicePacket,
+    receipt_id: String,
+    command_ready: bool,
+    command_kind: &'static str,
+    checks: Vec<&'static str>,
+    next_boundary: &'static str,
+}
+
 #[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
@@ -3334,6 +3345,17 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_pilgrim_loss_policy)
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    if has_flag("--launcher-command-receipt") || has_flag("--launcher-launch-receipt") {
+        let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
+        let choice = option_value("--choice").unwrap_or_else(|| "start".to_string());
+        let receipt = receipt_campaign_launcher_command(seed, policy, &priority, &choice);
+        println!("BANISH playable vertical slice: campaign launcher command receipt");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        print_campaign_launcher_command_receipt(&receipt);
+        return;
+    }
+
     if has_flag("--launcher-player-choice") || has_flag("--launcher-choice-packet") {
         let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
         let choice = option_value("--choice").unwrap_or_else(|| "start".to_string());
@@ -9045,6 +9067,35 @@ fn build_campaign_launcher_player_choice_packet(
     }
 }
 
+fn receipt_campaign_launcher_command(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+    priority: &str,
+    choice: &str,
+) -> PlayableCampaignLauncherCommandReceipt {
+    let choice = build_campaign_launcher_player_choice_packet(seed, policy, priority, choice);
+    let command_ready = !choice.selected_command.is_empty()
+        && choice.selected_command.contains("--stream playable")
+        && choice
+            .selected_command
+            .contains(&format!("--seed {}", choice.selected_seed));
+    let command_kind = if choice.selected_slot == "resume" {
+        "resume-command"
+    } else {
+        "start-command"
+    };
+
+    PlayableCampaignLauncherCommandReceipt {
+        receipt_id: format!("command-receipt-{}", choice.choice_id),
+        choice,
+        command_ready,
+        command_kind,
+        checks: vec!["slot-selected", "seed-bound", "command-present"],
+        next_boundary: "execute-launch-command",
+        version: "pilgrim-loss-launcher-command-receipt-v1",
+    }
+}
+
 fn normalize_playable_goal(goal: &str) -> &'static str {
     match goal {
         "memory" | "remembered" => "memory",
@@ -9958,6 +10009,32 @@ fn print_campaign_launcher_player_choice_packet(
             .join(",")
     );
     println!("choice:next_boundary=launch-command");
+}
+
+fn print_campaign_launcher_command_receipt(receipt: &PlayableCampaignLauncherCommandReceipt) {
+    println!("command_receipt:version={}", receipt.version);
+    println!("command_receipt:id={}", receipt.receipt_id);
+    println!("command_receipt:ready={}", receipt.command_ready);
+    println!("command_receipt:kind={}", receipt.command_kind);
+    println!("command_receipt:choice_id={}", receipt.choice.choice_id);
+    println!(
+        "command_receipt:selected_slot={}",
+        receipt.choice.selected_slot
+    );
+    println!(
+        "command_receipt:selected_card={}",
+        receipt.choice.selected_card_id
+    );
+    println!(
+        "command_receipt:selected_seed={}",
+        receipt.choice.selected_seed
+    );
+    println!(
+        "command_receipt:command={}",
+        receipt.choice.selected_command
+    );
+    println!("command_receipt:checks={}", receipt.checks.join(","));
+    println!("command_receipt:next_boundary={}", receipt.next_boundary);
 }
 
 fn print_plan_delta(metric: &str, baseline: f64, candidate: f64) {
@@ -11375,6 +11452,44 @@ mod tests {
             .selected_card_id
             .contains("card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle"));
         assert!(resume
+            .selected_command
+            .contains("--seed slice-smoke-next-next-next"));
+    }
+
+    #[test]
+    fn campaign_launcher_command_receipt_confirms_selected_command() {
+        let start = receipt_campaign_launcher_command(
+            "slice-smoke",
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+            "continuity",
+            "start",
+        );
+        let resume = receipt_campaign_launcher_command(
+            "slice-smoke",
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+            "continuity",
+            "resume",
+        );
+
+        assert_eq!(start.version, "pilgrim-loss-launcher-command-receipt-v1");
+        assert!(start.receipt_id.contains(
+            "choice-screen-render-adopt-receipt-export-compare-start-card-public-chronicle"
+        ));
+        assert!(start.command_ready);
+        assert_eq!(start.command_kind, "start-command");
+        assert_eq!(start.choice.selected_slot, "start");
+        assert_eq!(start.choice.selected_seed, "slice-smoke");
+        assert_eq!(
+            start.checks,
+            vec!["slot-selected", "seed-bound", "command-present"]
+        );
+        assert_eq!(start.next_boundary, "execute-launch-command");
+        assert!(resume.command_ready);
+        assert_eq!(resume.command_kind, "resume-command");
+        assert_eq!(resume.choice.selected_slot, "resume");
+        assert_eq!(resume.choice.selected_seed, "slice-smoke-next-next-next");
+        assert!(resume
+            .choice
             .selected_command
             .contains("--seed slice-smoke-next-next-next"));
     }

@@ -81,6 +81,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-adoption-pa
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-ui-render-packet --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-ui-screen --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-player-choice --priority continuity --choice resume
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-command-receipt --priority continuity --choice resume
 ```
 
 Variants:

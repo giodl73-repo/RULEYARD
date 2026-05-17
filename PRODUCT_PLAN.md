@@ -267,6 +267,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-adoption-pa
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-ui-render-packet --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-ui-screen --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-player-choice --priority continuity --choice resume
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-command-receipt --priority continuity --choice resume
 ```
 
 Acceptance gates:
@@ -370,9 +371,11 @@ slots, and player-choice boundary.
 Campaign launcher player choice packet now records whether the player selected
 the start or resume slot, with selected card id, seed, command, available slots,
 and launch-command boundary.
+Campaign launcher command receipt now confirms the selected start or resume
+command is seed-bound, present, and ready for execution.
 
-The next step is adding a launcher command receipt that confirms the selected
-start or resume command is ready to execute.
+Good stopping point: the text-first launcher can now present start/resume, record
+a player choice, and confirm the selected command is ready to execute.
 
 ## Upstream dependencies
 

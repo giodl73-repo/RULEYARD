@@ -114,6 +114,7 @@ that can compare settlement-opening policies without cloning any existing game.
 | [Pulse 59 - Launcher UI render packet](pulses/pulse-59.md) | Active | Turn the accepted adoption packet into render-ready card slots. |
 | [Pulse 60 - Launcher UI screen summary](pulses/pulse-60.md) | Active | Frame render-ready card slots as a player-facing launch screen. |
 | [Pulse 61 - Launcher player choice packet](pulses/pulse-61.md) | Active | Record whether the player selected start or resume. |
+| [Pulse 62 - Launcher command receipt](pulses/pulse-62.md) | Active | Confirm the selected start or resume command is ready to execute. |
 
 ## Validation
 
@@ -176,4 +177,5 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-adoption-pa
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-ui-render-packet --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-ui-screen --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-player-choice --priority continuity --choice resume
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-command-receipt --priority continuity --choice resume
 ```

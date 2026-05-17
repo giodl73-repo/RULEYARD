@@ -48,6 +48,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-adoption-pa
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-ui-render-packet --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-ui-screen --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-player-choice --priority continuity --choice resume
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-command-receipt --priority continuity --choice resume
 ```
 
 ## Spine policies
@@ -164,3 +165,5 @@ Use `--launcher-ui-screen --priority <priority>` to frame the render packet as a
 player-facing launch screen.
 Use `--launcher-player-choice --priority <priority> --choice <start|resume>` to
 record which launcher card the player selected.
+Use `--launcher-command-receipt --priority <priority> --choice <start|resume>`
+to confirm the selected launcher command is ready to execute.
