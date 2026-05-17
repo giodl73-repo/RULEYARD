@@ -697,7 +697,29 @@ handoff_continuity total_gain=228 average_continuity_score=153.6
 handoff_inspect_targets=memory,carryover,reputation,loss_ledger,continuity_score
 ```
 
+### Campaign launcher UI summary
+
+Use `--launcher-ui --priority <priority>` to turn the handoff packet into a
+player-facing ready card:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-ui --priority continuity
+```
+
+Current continuity UI summary:
+
+```text
+launcher_ui version=pilgrim-loss-launcher-ui-v1 card=card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke ready=true target=future-ui
+ui_title=Resume Public chronicle / Public legacy
+ui_subtitle=Continue from slice-smoke-next-next-next with 5 inspect targets
+ui_meta preset=public-chronicle priority=continuity plan=public-legacy
+ui_cta=Resume pilgrimage
+ui_resume=cargo run --quiet -- --stream playable --seed slice-smoke-next-next-next --pack memory-chest --route ridge-pass --anchor open-common
+ui_progress total_gain=228 average_continuity_score=153.6
+ui_inspect=memory,carryover,reputation,loss_ledger,continuity_score
+```
+
 ## Next implementation step
 
-The next implementation should add a launcher UI summary that turns the handoff
-packet into a player-facing ready card.
+The next implementation should add a launcher start card that presents the
+initial confirmed run before the save/restore path.

@@ -103,6 +103,7 @@ that can compare settlement-opening policies without cloning any existing game.
 | [Pulse 49 - Launcher receipt](pulses/pulse-49.md) | Active | Mark verified restore manifests as resumed. |
 | [Pulse 50 - Launcher closeout](pulses/pulse-50.md) | Active | Record completed receipt work and remaining inspect targets. |
 | [Pulse 51 - Launcher handoff](pulses/pulse-51.md) | Active | Bundle closeout, resumed command, and inspect targets for UI. |
+| [Pulse 52 - Launcher UI summary](pulses/pulse-52.md) | Active | Turn the handoff packet into a player-facing ready card. |
 
 ## Validation
 
@@ -156,4 +157,5 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-restore --p
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-receipt --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-closeout --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-handoff --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-ui --priority continuity
 ```

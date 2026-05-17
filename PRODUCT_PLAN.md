@@ -257,6 +257,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-restore --p
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-receipt --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-closeout --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-handoff --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-ui --priority continuity
 ```
 
 Acceptance gates:
@@ -336,9 +337,12 @@ Campaign launcher closeout now records what the receipt completed and what
 remains inspectable after the resumed command.
 Campaign launcher handoff now bundles the closeout, resumed command, continuity
 summary, and remaining inspect targets for a future UI.
+Campaign launcher UI summary now turns that handoff packet into a player-facing
+ready card with title, subtitle, CTA, resume command, progress, and inspect
+targets.
 
-The next step is adding a launcher UI summary that turns the handoff packet into
-a player-facing ready card.
+The next step is adding a launcher start card that presents the initial confirmed
+run before the save/restore path.
 
 ## Upstream dependencies
 

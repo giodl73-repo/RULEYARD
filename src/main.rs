@@ -698,6 +698,16 @@ struct PlayableCampaignLauncherHandoffPacket {
     handoff_ready: bool,
 }
 
+#[derive(Debug, Clone)]
+struct PlayableCampaignLauncherUiSummary {
+    version: &'static str,
+    packet: PlayableCampaignLauncherHandoffPacket,
+    card_id: String,
+    title: String,
+    subtitle: String,
+    cta: &'static str,
+}
+
 #[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
@@ -3230,6 +3240,16 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_pilgrim_loss_policy)
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    if has_flag("--launcher-ui") || has_flag("--launcher-ui-summary") {
+        let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
+        let summary = build_campaign_launcher_ui_summary(seed, policy, &priority);
+        println!("BANISH playable vertical slice: campaign launcher UI summary");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        print_campaign_launcher_ui_summary(&summary);
+        return;
+    }
+
     if has_flag("--launcher-handoff") || has_flag("--launcher-handoff-packet") {
         let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
         let packet = build_campaign_launcher_handoff_packet(seed, policy, &priority);
@@ -8493,6 +8513,44 @@ fn build_campaign_launcher_handoff_packet(
     }
 }
 
+fn build_campaign_launcher_ui_summary(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+    priority: &str,
+) -> PlayableCampaignLauncherUiSummary {
+    let packet = build_campaign_launcher_handoff_packet(seed, policy, priority);
+    let packet_id = packet.packet_id.clone();
+    let receipt = &packet.closeout.receipt;
+    let preview = &receipt
+        .checklist
+        .manifest
+        .telemetry
+        .report
+        .resume
+        .session
+        .confirmation
+        .action
+        .export
+        .checklist
+        .preview;
+
+    PlayableCampaignLauncherUiSummary {
+        card_id: format!("card-{packet_id}"),
+        title: format!(
+            "Resume {} / {}",
+            preview.recommendation.preset.label, preview.first_plan.label
+        ),
+        subtitle: format!(
+            "Continue from {} with {} inspect targets",
+            receipt.resumed_seed,
+            packet.closeout.remaining_inspect.len()
+        ),
+        packet,
+        cta: "Resume pilgrimage",
+        version: "pilgrim-loss-launcher-ui-v1",
+    }
+}
+
 fn normalize_playable_goal(goal: &str) -> &'static str {
     match goal {
         "memory" | "remembered" => "memory",
@@ -9174,6 +9232,40 @@ fn print_campaign_launcher_handoff_packet(packet: &PlayableCampaignLauncherHando
         "handoff_inspect_targets={}",
         closeout.remaining_inspect.join(",")
     );
+}
+
+fn print_campaign_launcher_ui_summary(summary: &PlayableCampaignLauncherUiSummary) {
+    let packet = &summary.packet;
+    let closeout = &packet.closeout;
+    let receipt = &closeout.receipt;
+    let report = &receipt.checklist.manifest.telemetry.report;
+    let preview = &report
+        .resume
+        .session
+        .confirmation
+        .action
+        .export
+        .checklist
+        .preview;
+    println!(
+        "launcher_ui version={} card={} ready={} target={}",
+        summary.version, summary.card_id, packet.handoff_ready, packet.target
+    );
+    println!("ui_title={}", summary.title);
+    println!("ui_subtitle={}", summary.subtitle);
+    println!(
+        "ui_meta preset={} priority={} plan={}",
+        preview.recommendation.preset.name,
+        preview.recommendation.priority,
+        preview.first_plan.name
+    );
+    println!("ui_cta={}", summary.cta);
+    println!("ui_resume={}", receipt.resumed_command);
+    println!(
+        "ui_progress total_gain={} average_continuity_score={:.1}",
+        preview.contract.log.total_continuity_gain, preview.contract.log.average_continuity_score
+    );
+    println!("ui_inspect={}", closeout.remaining_inspect.join(","));
 }
 
 fn print_plan_delta(metric: &str, baseline: f64, candidate: f64) {
@@ -10235,6 +10327,43 @@ mod tests {
             .contains("--seed slice-smoke-next-next-next"));
         assert_eq!(
             packet.closeout.remaining_inspect,
+            vec![
+                "memory",
+                "carryover",
+                "reputation",
+                "loss_ledger",
+                "continuity_score"
+            ]
+        );
+    }
+
+    #[test]
+    fn campaign_launcher_ui_summary_builds_ready_card() {
+        let summary = build_campaign_launcher_ui_summary(
+            "slice-smoke",
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+            "continuity",
+        );
+
+        assert_eq!(summary.version, "pilgrim-loss-launcher-ui-v1");
+        assert_eq!(
+            summary.card_id,
+            "card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke"
+        );
+        assert!(summary.packet.handoff_ready);
+        assert_eq!(summary.packet.target, "future-ui");
+        assert_eq!(summary.cta, "Resume pilgrimage");
+        assert!(summary.title.contains("Public chronicle"));
+        assert!(summary.title.contains("Public legacy"));
+        assert!(summary.subtitle.contains("slice-smoke-next-next-next"));
+        assert!(summary
+            .packet
+            .closeout
+            .receipt
+            .resumed_command
+            .contains("--seed slice-smoke-next-next-next"));
+        assert_eq!(
+            summary.packet.closeout.remaining_inspect,
             vec![
                 "memory",
                 "carryover",
