@@ -410,4 +410,31 @@ mod tests {
         assert!(host.state().manifest_ready);
         assert_eq!(host.resource_panel()[2].value, "ready");
     }
+
+    #[test]
+    fn product_owned_muddle_host_resumes_from_command_save() {
+        let mut host = pilgrim_loss_muddle_host();
+        let mut session = MuddleSession::for_host(&host).expect("host has start room");
+        session
+            .play_turn(&mut host, MuddleCommand::parse("choose resume"))
+            .expect("resume starts session");
+        session
+            .play_turn(&mut host, MuddleCommand::parse("inspect manifest"))
+            .expect("manifest can be inspected");
+
+        let save = session.save();
+        let mut resumed_host = pilgrim_loss_muddle_host();
+        let mut resumed = MuddleSession::resume_for_host(&mut resumed_host, &save)
+            .expect("session resumes by replaying commands");
+        resumed
+            .play_turn(&mut resumed_host, MuddleCommand::parse("go trail"))
+            .expect("resumed manifest state permits trail entry");
+
+        assert_eq!(resumed.current_room, "migration-trail");
+        assert!(resumed_host.state().manifest_ready);
+        assert_eq!(
+            resumed_host.state().selected_choice.as_deref(),
+            Some("resume")
+        );
+    }
 }
