@@ -870,7 +870,32 @@ render_slot:resume card=card-handoff-closeout-resume-save-pilgrim-loss-public-ch
 render:next_boundary=launcher-ui-screen
 ```
 
+### Campaign launcher UI screen summary
+
+Use `--launcher-ui-screen --priority <priority>` to frame the render packet as a
+player-facing launch screen:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-ui-screen --priority continuity
+```
+
+Current continuity UI screen summary:
+
+```text
+screen:version=pilgrim-loss-launcher-ui-screen-v1
+screen:id=screen-render-adopt-receipt-export-compare-start-card-public-chronicle-continuity-slice-smoke-card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
+screen:status=render-ready
+screen:render_id=render-adopt-receipt-export-compare-start-card-public-chronicle-continuity-slice-smoke-card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
+screen:title=Public chronicle launcher
+screen:subtitle=Choose start or resume for Public legacy with 228 continuity gain
+screen:slots primary=start secondary=resume
+screen:progress total_gain=228 average_continuity_score=153.6
+screen_slot:start card=start-card-public-chronicle-continuity-slice-smoke cta=Start pilgrimage command=cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest --route ridge-pass --anchor open-common
+screen_slot:resume card=card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke cta=Resume pilgrimage command=cargo run --quiet -- --stream playable --seed slice-smoke-next-next-next --pack memory-chest --route ridge-pass --anchor open-common
+screen:next_boundary=player-choice
+```
+
 ## Next implementation step
 
-The next implementation should add a launcher UI screen summary that frames the
-render packet as a player-facing launch screen.
+The next implementation should add a launcher player choice packet that records
+whether the player starts fresh or resumes from the saved seed.

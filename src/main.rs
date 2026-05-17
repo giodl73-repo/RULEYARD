@@ -778,6 +778,18 @@ struct PlayableCampaignLauncherUiRenderPacket {
     slots: Vec<PlayableCampaignLauncherRenderCardSlot>,
 }
 
+#[derive(Debug, Clone)]
+struct PlayableCampaignLauncherUiScreenSummary {
+    version: &'static str,
+    render: PlayableCampaignLauncherUiRenderPacket,
+    screen_id: String,
+    title: String,
+    subtitle: String,
+    primary_slot: &'static str,
+    secondary_slot: &'static str,
+    status: &'static str,
+}
+
 #[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
@@ -3310,6 +3322,16 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_pilgrim_loss_policy)
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    if has_flag("--launcher-ui-screen") || has_flag("--launcher-screen-summary") {
+        let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
+        let screen = build_campaign_launcher_ui_screen_summary(seed, policy, &priority);
+        println!("BANISH playable vertical slice: campaign launcher UI screen summary");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        print_campaign_launcher_ui_screen_summary(&screen);
+        return;
+    }
+
     if has_flag("--launcher-ui-render-packet") || has_flag("--launcher-render-packet") {
         let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
         let packet = build_campaign_launcher_ui_render_packet(seed, policy, &priority);
@@ -8907,6 +8929,44 @@ fn build_campaign_launcher_ui_render_packet(
     }
 }
 
+fn build_campaign_launcher_ui_screen_summary(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+    priority: &str,
+) -> PlayableCampaignLauncherUiScreenSummary {
+    let render = build_campaign_launcher_ui_render_packet(seed, policy, priority);
+    let comparison = &render.adoption.receipt.export.comparison;
+    let preview = &comparison
+        .start
+        .confirmation
+        .action
+        .export
+        .checklist
+        .preview;
+    let screen_id = format!("screen-{}", render.packet_id);
+    let title = format!("{} launcher", preview.recommendation.preset.label);
+    let subtitle = format!(
+        "Choose start or resume for {} with {} continuity gain",
+        preview.first_plan.label, preview.contract.log.total_continuity_gain
+    );
+    let status = if render.render_ready {
+        "render-ready"
+    } else {
+        "blocked"
+    };
+
+    PlayableCampaignLauncherUiScreenSummary {
+        screen_id,
+        title,
+        subtitle,
+        render,
+        primary_slot: "start",
+        secondary_slot: "resume",
+        status,
+        version: "pilgrim-loss-launcher-ui-screen-v1",
+    }
+}
+
 fn normalize_playable_goal(goal: &str) -> &'static str {
     match goal {
         "memory" | "remembered" => "memory",
@@ -9763,6 +9823,38 @@ fn print_campaign_launcher_ui_render_packet(packet: &PlayableCampaignLauncherUiR
         );
     }
     println!("render:next_boundary=launcher-ui-screen");
+}
+
+fn print_campaign_launcher_ui_screen_summary(screen: &PlayableCampaignLauncherUiScreenSummary) {
+    let comparison = &screen.render.adoption.receipt.export.comparison;
+    let preview = &comparison
+        .start
+        .confirmation
+        .action
+        .export
+        .checklist
+        .preview;
+    println!("screen:version={}", screen.version);
+    println!("screen:id={}", screen.screen_id);
+    println!("screen:status={}", screen.status);
+    println!("screen:render_id={}", screen.render.packet_id);
+    println!("screen:title={}", screen.title);
+    println!("screen:subtitle={}", screen.subtitle);
+    println!(
+        "screen:slots primary={} secondary={}",
+        screen.primary_slot, screen.secondary_slot
+    );
+    println!(
+        "screen:progress total_gain={} average_continuity_score={:.1}",
+        preview.contract.log.total_continuity_gain, preview.contract.log.average_continuity_score
+    );
+    for slot in &screen.render.slots {
+        println!(
+            "screen_slot:{} card={} cta={} command={}",
+            slot.slot, slot.card_id, slot.cta, slot.command
+        );
+    }
+    println!("screen:next_boundary=player-choice");
 }
 
 fn print_plan_delta(metric: &str, baseline: f64, candidate: f64) {
@@ -11122,6 +11214,29 @@ mod tests {
         assert!(packet.slots[1]
             .command
             .contains("--seed slice-smoke-next-next-next"));
+    }
+
+    #[test]
+    fn campaign_launcher_ui_screen_summary_frames_render_packet() {
+        let screen = build_campaign_launcher_ui_screen_summary(
+            "slice-smoke",
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+            "continuity",
+        );
+
+        assert_eq!(screen.version, "pilgrim-loss-launcher-ui-screen-v1");
+        assert!(screen
+            .screen_id
+            .contains("render-adopt-receipt-export-compare-start-card-public-chronicle"));
+        assert_eq!(screen.status, "render-ready");
+        assert_eq!(screen.primary_slot, "start");
+        assert_eq!(screen.secondary_slot, "resume");
+        assert!(screen.title.contains("Public chronicle"));
+        assert!(screen.subtitle.contains("Public legacy"));
+        assert!(screen.subtitle.contains("228 continuity gain"));
+        assert_eq!(screen.render.slots.len(), 2);
+        assert_eq!(screen.render.slots[0].cta, "Start pilgrimage");
+        assert_eq!(screen.render.slots[1].cta, "Resume pilgrimage");
     }
 
     #[test]
