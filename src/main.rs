@@ -403,9 +403,26 @@ struct PlayableSliceDecision {
     consequence: String,
 }
 
+#[derive(Debug, Clone, Copy)]
+struct PlayablePackChoice {
+    name: &'static str,
+    label: &'static str,
+    pack_shift: i32,
+    cargo_shift: i32,
+    identity_shift: i32,
+    strain_shift: i32,
+    anchor_shift: i32,
+    abandon_shift: i32,
+    carryover_shift: i32,
+    reputation_shift: i32,
+    memory_shift: i32,
+    readiness_shift: f64,
+}
+
 #[derive(Debug, Clone)]
 struct PlayableSliceResult {
     run: SimulationRun,
+    pack_choice: &'static str,
     decisions: Vec<PlayableSliceDecision>,
     packed_structures: i32,
     anchored_structures: i32,
@@ -1529,6 +1546,81 @@ const PILGRIM_LOSS_POLICIES: &[PilgrimLossPolicy] = &[
     },
 ];
 
+const BALANCED_PACK_CHOICE: PlayablePackChoice = PlayablePackChoice {
+    name: "balanced",
+    label: "Balanced caravan",
+    pack_shift: 0,
+    cargo_shift: 0,
+    identity_shift: 0,
+    strain_shift: 0,
+    anchor_shift: 0,
+    abandon_shift: 0,
+    carryover_shift: 0,
+    reputation_shift: 0,
+    memory_shift: 0,
+    readiness_shift: 0.0,
+};
+
+const PLAYABLE_PACK_CHOICES: &[PlayablePackChoice] = &[
+    BALANCED_PACK_CHOICE,
+    PlayablePackChoice {
+        name: "light-carts",
+        label: "Light carts",
+        pack_shift: -8,
+        cargo_shift: -12,
+        identity_shift: -4,
+        strain_shift: -10,
+        anchor_shift: -3,
+        abandon_shift: -1,
+        carryover_shift: -2,
+        reputation_shift: 2,
+        memory_shift: -6,
+        readiness_shift: -1.0,
+    },
+    PlayablePackChoice {
+        name: "hearth-kit",
+        label: "Hearth kit",
+        pack_shift: 4,
+        cargo_shift: 3,
+        identity_shift: 8,
+        strain_shift: 5,
+        anchor_shift: 5,
+        abandon_shift: 0,
+        carryover_shift: 4,
+        reputation_shift: 4,
+        memory_shift: 10,
+        readiness_shift: 2.0,
+    },
+    PlayablePackChoice {
+        name: "memory-chest",
+        label: "Memory chest",
+        pack_shift: -2,
+        cargo_shift: -4,
+        identity_shift: 4,
+        strain_shift: 2,
+        anchor_shift: 0,
+        abandon_shift: 0,
+        carryover_shift: 0,
+        reputation_shift: 6,
+        memory_shift: 18,
+        readiness_shift: 2.0,
+    },
+    PlayablePackChoice {
+        name: "heavy-wagons",
+        label: "Heavy wagons",
+        pack_shift: 12,
+        cargo_shift: 16,
+        identity_shift: 2,
+        strain_shift: 14,
+        anchor_shift: 2,
+        abandon_shift: 1,
+        carryover_shift: 8,
+        reputation_shift: -2,
+        memory_shift: 2,
+        readiness_shift: -3.0,
+    },
+];
+
 fn main() {
     let seed = option_value("--seed").unwrap_or_else(|| "first-winter-smoke".to_string());
     let years = option_value("--years")
@@ -1885,6 +1977,13 @@ fn find_pilgrim_loss_policy(name: &str) -> Option<PilgrimLossPolicy> {
         .iter()
         .copied()
         .find(|policy| policy.name == name)
+}
+
+fn find_playable_pack_choice(name: &str) -> Option<PlayablePackChoice> {
+    PLAYABLE_PACK_CHOICES
+        .iter()
+        .copied()
+        .find(|choice| choice.name == name)
 }
 
 fn run_household_cli(seed: &str, runs: usize) {
@@ -2648,11 +2747,16 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_pilgrim_loss_policy)
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
-    let result = simulate_playable_slice(seed, policy);
+    let pack_choice = option_value("--pack")
+        .as_deref()
+        .and_then(find_playable_pack_choice)
+        .unwrap_or(BALANCED_PACK_CHOICE);
+    let result = simulate_playable_slice(seed, policy, pack_choice);
 
     println!("BANISH playable vertical slice: Pilgrim Loss");
     println!("seed: {seed}");
     println!("policy: {}", policy.name);
+    println!("pack_choice: {}", result.pack_choice);
     println!("status: {}", result.report.status());
     println!("run_id: {}", result.run.run_id);
     println!("planner_actions: {}", result.trace.actions);
@@ -6623,7 +6727,11 @@ fn compare_pilgrim_loss_to_baseline(
     report
 }
 
-fn simulate_playable_slice(seed: &str, policy: PilgrimLossPolicy) -> PlayableSliceResult {
+fn simulate_playable_slice(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+    pack_choice: PlayablePackChoice,
+) -> PlayableSliceResult {
     let run = SimulationRun::new("banish", &format!("playable-slice-{}", policy.name), seed);
     let mut trace = ActorTrace::new("spine-council", "playable-slice-planner");
     let pilgrim_policy = find_pilgrim_policy(policy.pilgrim_policy).unwrap();
@@ -6637,20 +6745,34 @@ fn simulate_playable_slice(seed: &str, policy: PilgrimLossPolicy) -> PlayableSli
     let spine = simulate_pilgrim_loss(seed, policy);
     trace.record_action();
 
-    let forced_abandonment = ((pilgrim.strain + storm.impatience) / 55).max(1);
+    let cargo = (pilgrim.cargo + pack_choice.cargo_shift).clamp(0, 180);
+    let identity = (pilgrim.identity + pack_choice.identity_shift).clamp(0, 180);
+    let strain = (pilgrim.strain + pack_choice.strain_shift).clamp(0, 180);
+    let forced_abandonment = ((strain + storm.impatience) / 55 + pack_choice.abandon_shift).max(1);
     let abandoned_structures = (pilgrim.abandoned + forced_abandonment).max(1);
-    let packed_structures = pilgrim.packed.max(0);
-    let anchored_structures = (pilgrim.permanent + storm.carryover / 8).max(0);
-    let carryover =
-        (storm.carryover + pilgrim.cargo / 3 + loss.remembered.round() as i32 / 5).clamp(0, 180);
-    let reputation =
-        (storm.reputation + pilgrim.identity / 4 + loss.shared.round() as i32 / 6).clamp(0, 180);
-    let memory = (loss.remembered.round() as i32 + pilgrim.identity / 3 + anchored_structures / 2)
+    let packed_structures = (pilgrim.packed + pack_choice.pack_shift).clamp(0, 180);
+    let anchored_structures =
+        (pilgrim.permanent + storm.carryover / 8 + pack_choice.anchor_shift).max(0);
+    let carryover = (storm.carryover
+        + cargo / 3
+        + loss.remembered.round() as i32 / 5
+        + pack_choice.carryover_shift)
         .clamp(0, 180);
-    let playable_readiness = ((spine.spine_score * 0.45)
+    let reputation = (storm.reputation
+        + identity / 4
+        + loss.shared.round() as i32 / 6
+        + pack_choice.reputation_shift)
+        .clamp(0, 180);
+    let memory = (loss.remembered.round() as i32
+        + identity / 3
+        + anchored_structures / 2
+        + pack_choice.memory_shift)
+        .clamp(0, 180);
+    let playable_readiness = (((spine.spine_score * 0.45)
         + (spine.movement_identity * 0.2)
         + (spine.campaign_continuity * 0.2)
         + (loss.legibility_score * 0.15))
+        + pack_choice.readiness_shift)
         .clamp(0.0, 120.0);
 
     let decisions = vec![
@@ -6658,15 +6780,15 @@ fn simulate_playable_slice(seed: &str, policy: PilgrimLossPolicy) -> PlayableSli
             phase: "prepare",
             verb: "pack",
             decision: format!(
-                "pack {} mobile structures and {} cargo",
-                packed_structures, pilgrim.cargo
+                "choose {} and pack {} mobile structures with {} cargo",
+                pack_choice.label, packed_structures, cargo
             ),
-            consequence: format!("identity starts at {}", pilgrim.identity),
+            consequence: format!("identity starts at {}", identity),
         },
         PlayableSliceDecision {
             phase: "migrate",
             verb: "move",
-            decision: format!("accept {} route strain", pilgrim.strain),
+            decision: format!("accept {} route strain", strain),
             consequence: format!(
                 "leave {} structure(s) for visible loss",
                 abandoned_structures
@@ -6720,6 +6842,7 @@ fn simulate_playable_slice(seed: &str, policy: PilgrimLossPolicy) -> PlayableSli
 
     PlayableSliceResult {
         run,
+        pack_choice: pack_choice.name,
         decisions,
         packed_structures,
         anchored_structures,
@@ -7018,8 +7141,10 @@ mod tests {
         let slice = simulate_playable_slice(
             "slice-smoke",
             find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+            BALANCED_PACK_CHOICE,
         );
 
+        assert_eq!(slice.pack_choice, "balanced");
         assert_eq!(slice.decisions.len(), 5);
         assert_eq!(slice.decisions[0].phase, "prepare");
         assert_eq!(slice.decisions[1].phase, "migrate");
@@ -7032,6 +7157,31 @@ mod tests {
         assert!(slice.carryover > 0);
         assert!(slice.memory > 0);
         assert!(slice.playable_readiness >= 85.0);
+    }
+
+    #[test]
+    fn pack_choices_change_playable_outcomes() {
+        let policy = find_pilgrim_loss_policy("pilgrim-loss").unwrap();
+        let light = simulate_playable_slice(
+            "slice-smoke",
+            policy,
+            find_playable_pack_choice("light-carts").unwrap(),
+        );
+        let heavy = simulate_playable_slice(
+            "slice-smoke",
+            policy,
+            find_playable_pack_choice("heavy-wagons").unwrap(),
+        );
+        let memory = simulate_playable_slice(
+            "slice-smoke",
+            policy,
+            find_playable_pack_choice("memory-chest").unwrap(),
+        );
+
+        assert!(light.abandoned_structures <= heavy.abandoned_structures);
+        assert!(heavy.carryover > light.carryover);
+        assert!(memory.memory > light.memory);
+        assert_ne!(light.decisions[0].decision, heavy.decisions[0].decision);
     }
 
     #[test]

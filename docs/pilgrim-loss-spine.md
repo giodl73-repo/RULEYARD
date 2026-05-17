@@ -13,6 +13,7 @@ core streams:
 ```powershell
 cargo run --quiet -- --stream pilgrim-loss --seed spine-smoke --compare-policies --runs 12
 cargo run --quiet -- --stream playable --seed slice-smoke
+cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest
 ```
 
 ## Spine policies
@@ -52,3 +53,6 @@ The vertical-slice contract and first playable state model are in
 [`vertical-slice.md`](vertical-slice.md). The playable stream runs one departure,
 one migration, one settlement, one visible loss report, and one carry-forward
 result.
+
+The first selectable decision is `--pack`, which currently supports `balanced`,
+`light-carts`, `hearth-kit`, `memory-chest`, and `heavy-wagons`.

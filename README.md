@@ -46,6 +46,7 @@ cargo run --quiet -- --stream rootwater --seed rootwater-smoke --compare-policie
 cargo run --quiet -- --stream loss --seed loss-smoke --runs 24
 cargo run --quiet -- --stream pilgrim-loss --seed spine-smoke --compare-policies --runs 12
 cargo run --quiet -- --stream playable --seed slice-smoke
+cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest
 ```
 
 Variants:

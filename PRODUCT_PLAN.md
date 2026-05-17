@@ -231,6 +231,7 @@ Legible Loss. It now has a runnable state-model smoke:
 
 ```powershell
 cargo run --quiet -- --stream playable --seed slice-smoke
+cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest
 ```
 
 Acceptance gates:
@@ -244,9 +245,13 @@ Acceptance gates:
 | Loss legibility | Above `90.0`. |
 
 The current playable state model runs one departure, one migration, one
-settlement, one visible loss report, and one carry-forward result. The next step
-is making the prepare phase selectable so pack choices visibly change migration,
-settlement, loss, and memory outcomes.
+settlement, one visible loss report, and one carry-forward result. The prepare
+phase is now selectable with `balanced`, `light-carts`, `hearth-kit`,
+`memory-chest`, and `heavy-wagons`; those choices visibly change strain,
+anchoring, carryover, reputation, memory, and readiness.
+
+The next step is adding a route choice after packing so migration can become the
+second player-facing decision.
 
 ## Upstream dependencies
 

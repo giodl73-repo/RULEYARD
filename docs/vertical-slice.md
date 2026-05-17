@@ -64,6 +64,7 @@ The contract now has a smallest runnable state model:
 
 ```powershell
 cargo run --quiet -- --stream playable --seed slice-smoke
+cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest
 ```
 
 The model runs one complete loop:
@@ -88,9 +89,30 @@ Current smoke result:
 | Memory | 138 |
 | Playable readiness | 95.5 |
 
+### Selectable prepare choices
+
+The prepare phase is now the first interaction surface. Use `--pack` to choose
+what kind of caravan leaves the old settlement:
+
+| Pack choice | Intent | Tradeoff |
+|---|---|---|
+| `balanced` | Default caravan. | Keeps the original smoke profile. |
+| `light-carts` | Move lighter. | Lower strain and smaller cargo/carryover. |
+| `hearth-kit` | Preserve settlement identity. | More anchored structures and memory with moderate strain. |
+| `memory-chest` | Preserve community memory. | Highest memory/readiness, less cargo than balanced. |
+| `heavy-wagons` | Carry more material. | Highest cargo/carryover, more route strain. |
+
+Current choice smoke results:
+
+| Pack choice | Packed | Anchored | Abandoned | Carryover | Reputation | Memory | Readiness |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `light-carts` | 30 | 30 | 1 | 86 | 83 | 130 | 94.5 |
+| `balanced` | 38 | 33 | 1 | 92 | 82 | 138 | 95.5 |
+| `memory-chest` | 36 | 33 | 1 | 90 | 89 | 157 | 97.5 |
+| `heavy-wagons` | 50 | 35 | 1 | 105 | 81 | 142 | 92.5 |
+
 ## Next implementation step
 
-The next implementation should turn the state model into the first interaction
-surface: expose the prepare decision as selectable pack choices, then show how
-that choice changes migration strain, settlement anchoring, visible loss, and
-carry-forward memory.
+The next implementation should add a second decision point: after the pack choice
+sets caravan posture, expose a migration route choice that changes strain,
+abandonment, settlement anchoring, and visible-loss severity.

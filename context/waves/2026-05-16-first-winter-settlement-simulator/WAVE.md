@@ -75,6 +75,7 @@ that can compare settlement-opening policies without cloning any existing game.
 | [Pulse 21 - Pilgrim Loss spine](pulses/pulse-21.md) | Active | Add the first focused playable-spine convergence stream. |
 | [Pulse 22 - First vertical slice](pulses/pulse-22.md) | Active | Define the Pilgrim Loss playable slice contract and acceptance gates. |
 | [Pulse 23 - Playable state model](pulses/pulse-23.md) | Active | Add the first runnable prepare-to-carry-forward state model. |
+| [Pulse 24 - Selectable pack choices](pulses/pulse-24.md) | Active | Make the prepare phase selectable and outcome-changing. |
 
 ## Validation
 
@@ -102,4 +103,5 @@ cargo run --quiet -- --stream rootwater --seed rootwater-smoke --compare-policie
 cargo run --quiet -- --stream loss --seed loss-smoke --runs 24
 cargo run --quiet -- --stream pilgrim-loss --seed spine-smoke --compare-policies --runs 12
 cargo run --quiet -- --stream playable --seed slice-smoke
+cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest
 ```
