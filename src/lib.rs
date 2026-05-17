@@ -2,7 +2,7 @@ use std::collections::HashMap;
 
 use muddle_core::{
     MuddleCommand, MuddleCommandHint, MuddleCommandOutcome, MuddleError, MuddleExit, MuddleHost,
-    MuddleResource, MuddleRoom,
+    MuddleInventoryItem, MuddleResource, MuddleRoom,
 };
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -249,6 +249,29 @@ impl MuddleHost for BanishPilgrimLossMuddleHost {
         ]
     }
 
+    fn inventory_panel(&self) -> Vec<MuddleInventoryItem> {
+        let mut items = vec![MuddleInventoryItem {
+            label: "memory chest".to_string(),
+            detail: "packed continuity anchor".to_string(),
+        }];
+
+        if self.state.session_started {
+            items.push(MuddleInventoryItem {
+                label: "resume token".to_string(),
+                detail: "selected launcher choice".to_string(),
+            });
+        }
+
+        if self.state.manifest_ready {
+            items.push(MuddleInventoryItem {
+                label: "replay manifest".to_string(),
+                detail: "start_run resume_run inspect_targets".to_string(),
+            });
+        }
+
+        items
+    }
+
     fn map_panel(&self, current_room: &str) -> Option<String> {
         Some(format!(
             "{} Launcher -- {} Brief -- {} Trail",
@@ -409,6 +432,10 @@ mod tests {
         assert_eq!(session.current_room, "migration-trail");
         assert!(host.state().manifest_ready);
         assert_eq!(host.resource_panel()[2].value, "ready");
+        assert!(host
+            .inventory_panel()
+            .iter()
+            .any(|item| item.label == "replay manifest"));
     }
 
     #[test]
