@@ -558,6 +558,20 @@ struct PlayableCampaignReplayContract {
     replay_command: String,
 }
 
+#[derive(Debug, Clone)]
+struct PlayableCampaignPresetResult {
+    preset: PlayableCampaignPreset,
+    log: PlayableCampaignLog,
+}
+
+#[derive(Debug, Clone)]
+struct PlayableCampaignPresetComparison {
+    results: Vec<PlayableCampaignPresetResult>,
+    best_preset: PlayableCampaignPreset,
+    best_total_gain: i32,
+    best_average_score: f64,
+}
+
 #[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
@@ -3090,6 +3104,15 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_pilgrim_loss_policy)
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    if has_flag("--compare-campaign-presets") || has_flag("--compare-presets") {
+        let comparison = compare_campaign_presets(seed, policy);
+        println!("BANISH playable vertical slice: campaign preset comparison");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        print_campaign_preset_comparison(&comparison);
+        return;
+    }
+
     if has_flag("--campaign-replay") {
         let goals = option_value("--goals");
         let preset = option_value("--campaign-preset").or_else(|| option_value("--preset"));
@@ -7736,6 +7759,42 @@ fn campaign_replay_command(
     }
 }
 
+fn compare_campaign_presets(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+) -> PlayableCampaignPresetComparison {
+    let mut results = PLAYABLE_CAMPAIGN_PRESETS
+        .iter()
+        .copied()
+        .map(|preset| PlayableCampaignPresetResult {
+            preset,
+            log: simulate_campaign_log(seed, policy, None, Some(preset.name)),
+        })
+        .collect::<Vec<_>>();
+    results.sort_by(|left, right| {
+        right
+            .log
+            .total_continuity_gain
+            .cmp(&left.log.total_continuity_gain)
+            .then_with(|| {
+                right
+                    .log
+                    .average_continuity_score
+                    .total_cmp(&left.log.average_continuity_score)
+            })
+    });
+    let best = results
+        .first()
+        .expect("campaign presets are always configured");
+
+    PlayableCampaignPresetComparison {
+        best_preset: best.preset,
+        best_total_gain: best.log.total_continuity_gain,
+        best_average_score: best.log.average_continuity_score,
+        results,
+    }
+}
+
 fn normalize_playable_goal(goal: &str) -> &'static str {
     match goal {
         "memory" | "remembered" => "memory",
@@ -7993,6 +8052,30 @@ fn print_campaign_replay_contract(contract: &PlayableCampaignReplayContract) {
         contract.log.best_goal, contract.log.best_plan.name
     );
     println!("replay_command:{}", contract.replay_command);
+}
+
+fn print_campaign_preset_comparison(comparison: &PlayableCampaignPresetComparison) {
+    println!(
+        "best_preset name={} label=\"{}\" total_gain={} average_continuity_score={:.1}",
+        comparison.best_preset.name,
+        comparison.best_preset.label,
+        comparison.best_total_gain,
+        comparison.best_average_score
+    );
+    for (index, result) in comparison.results.iter().enumerate() {
+        println!(
+            "preset_rank:{} name={} label=\"{}\" goals={} total_gain={} average_continuity_score={:.1} best_goal={} best_plan={} final_seed={}",
+            index + 1,
+            result.preset.name,
+            result.preset.label,
+            result.preset.goals.join(","),
+            result.log.total_continuity_gain,
+            result.log.average_continuity_score,
+            result.log.best_goal,
+            result.log.best_plan.name,
+            result.log.final_seed
+        );
+    }
 }
 
 fn print_plan_delta(metric: &str, baseline: f64, candidate: f64) {
@@ -8564,6 +8647,26 @@ mod tests {
         assert!(contract
             .replay_command
             .contains("--campaign-preset safe-legacy"));
+    }
+
+    #[test]
+    fn campaign_preset_comparison_ranks_named_arcs() {
+        let comparison = compare_campaign_presets(
+            "slice-smoke",
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+        );
+
+        assert_eq!(comparison.results.len(), PLAYABLE_CAMPAIGN_PRESETS.len());
+        assert!(comparison.best_total_gain > 0);
+        assert!(comparison.best_average_score > 0.0);
+        assert_eq!(
+            comparison.best_total_gain,
+            comparison.results[0].log.total_continuity_gain
+        );
+        assert!(comparison
+            .results
+            .windows(2)
+            .all(|pair| pair[0].log.total_continuity_gain >= pair[1].log.total_continuity_gain));
     }
 
     #[test]

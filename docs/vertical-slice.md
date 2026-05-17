@@ -344,7 +344,25 @@ input:goals=safety,memory,reputation
 replay_command:cargo run --quiet -- --stream playable --seed slice-smoke --policy pilgrim-loss --campaign-replay --campaign-preset safe-legacy
 ```
 
+### Campaign preset comparison
+
+Use `--compare-campaign-presets` to rank every named arc before replaying one:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --compare-campaign-presets
+```
+
+Current preset ranking:
+
+```text
+best_preset name=public-chronicle label="Public chronicle" total_gain=228 average_continuity_score=153.6
+preset_rank:1 name=public-chronicle label="Public chronicle" goals=reputation,memory,readiness total_gain=228 average_continuity_score=153.6 best_goal=readiness best_plan=memory-pilgrimage final_seed=slice-smoke-next-next-next
+preset_rank:2 name=memory-road label="Memory road" goals=memory,salvage,safety total_gain=225 average_continuity_score=149.2 best_goal=salvage best_plan=material-salvage final_seed=slice-smoke-next-next-next
+preset_rank:3 name=hard-salvage label="Hard salvage" goals=salvage,safety,readiness total_gain=224 average_continuity_score=149.1 best_goal=salvage best_plan=material-salvage final_seed=slice-smoke-next-next-next
+preset_rank:4 name=safe-legacy label="Safe legacy" goals=safety,memory,reputation total_gain=221 average_continuity_score=148.0 best_goal=reputation best_plan=public-legacy final_seed=slice-smoke-next-next-next
+```
+
 ## Next implementation step
 
-The next implementation should add a preset comparison command so named arcs can
-be ranked before choosing one for replay.
+The next implementation should add a preset recommendation command that picks
+the best arc for a selected campaign priority.

@@ -23,6 +23,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --campaign-summary --g
 cargo run --quiet -- --stream playable --seed slice-smoke --campaign-log --goals memory,safety,reputation
 cargo run --quiet -- --stream playable --seed slice-smoke --campaign-replay --goals memory,safety,reputation
 cargo run --quiet -- --stream playable --seed slice-smoke --campaign-replay --campaign-preset safe-legacy
+cargo run --quiet -- --stream playable --seed slice-smoke --compare-campaign-presets
 ```
 
 ## Spine policies
@@ -90,3 +91,4 @@ Use `--campaign-replay --goals memory,safety,reputation` to emit a stable replay
 contract with inputs, outputs, entry rows, best plan, and exact replay command.
 Use `--campaign-preset <name>` with log or replay commands to pick a named arc:
 `memory-road`, `safe-legacy`, `public-chronicle`, or `hard-salvage`.
+Use `--compare-campaign-presets` to rank those named arcs before replaying one.

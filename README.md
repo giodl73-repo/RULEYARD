@@ -56,6 +56,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --campaign-summary --g
 cargo run --quiet -- --stream playable --seed slice-smoke --campaign-log --goals memory,safety,reputation
 cargo run --quiet -- --stream playable --seed slice-smoke --campaign-replay --goals memory,safety,reputation
 cargo run --quiet -- --stream playable --seed slice-smoke --campaign-replay --campaign-preset safe-legacy
+cargo run --quiet -- --stream playable --seed slice-smoke --compare-campaign-presets
 ```
 
 Variants:
