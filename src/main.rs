@@ -583,6 +583,44 @@ struct HearthlineSummary {
     cold_break_rate: f64,
 }
 
+#[derive(Debug, Clone, Copy)]
+struct RootwaterPolicy {
+    name: &'static str,
+    water_root_bonus: i32,
+    farm_root_bonus: i32,
+    road_root_bonus: i32,
+    housing_root_bonus: i32,
+    overgrowth_risk: i32,
+}
+
+#[derive(Debug, Clone)]
+struct RootwaterResult {
+    run: SimulationRun,
+    seasons: u32,
+    water_flow: i32,
+    farm_yield: i32,
+    route_capacity: i32,
+    housing_canopy: i32,
+    terrain_health: i32,
+    overgrowth: i32,
+    drought_breaks: u32,
+    trace: ActorTrace,
+    metrics: Vec<SimulationMetric>,
+    report: ValidationReport,
+}
+
+#[derive(Debug, Clone)]
+struct RootwaterSummary {
+    runs: usize,
+    average_water_flow: f64,
+    average_farm_yield: f64,
+    average_route_capacity: f64,
+    average_housing_canopy: f64,
+    average_terrain_health: f64,
+    average_overgrowth: f64,
+    drought_break_rate: f64,
+}
+
 const BASELINE: SettlementVariant = SettlementVariant {
     name: "baseline",
     food_bonus: 0,
@@ -1352,6 +1390,51 @@ const HEARTHLINE_POLICIES: &[HearthlinePolicy] = &[
     },
 ];
 
+const ROOTWATER_BASELINE: RootwaterPolicy = RootwaterPolicy {
+    name: "baseline",
+    water_root_bonus: 0,
+    farm_root_bonus: 0,
+    road_root_bonus: 0,
+    housing_root_bonus: 0,
+    overgrowth_risk: 0,
+};
+
+const ROOTWATER_POLICIES: &[RootwaterPolicy] = &[
+    ROOTWATER_BASELINE,
+    RootwaterPolicy {
+        name: "deep-wells",
+        water_root_bonus: 16,
+        farm_root_bonus: -2,
+        road_root_bonus: -4,
+        housing_root_bonus: 0,
+        overgrowth_risk: 8,
+    },
+    RootwaterPolicy {
+        name: "terrace-roots",
+        water_root_bonus: 5,
+        farm_root_bonus: 16,
+        road_root_bonus: 2,
+        housing_root_bonus: 4,
+        overgrowth_risk: 5,
+    },
+    RootwaterPolicy {
+        name: "living-causeways",
+        water_root_bonus: 4,
+        farm_root_bonus: 5,
+        road_root_bonus: 16,
+        housing_root_bonus: 6,
+        overgrowth_risk: -3,
+    },
+    RootwaterPolicy {
+        name: "rootwater",
+        water_root_bonus: 13,
+        farm_root_bonus: 12,
+        road_root_bonus: 12,
+        housing_root_bonus: 10,
+        overgrowth_risk: -6,
+    },
+];
+
 fn main() {
     let seed = option_value("--seed").unwrap_or_else(|| "first-winter-smoke".to_string());
     let years = option_value("--years")
@@ -1424,6 +1507,10 @@ fn main() {
     }
     if stream == "hearthline" || stream == "hearth" {
         run_hearthline_cli(&seed, runs);
+        return;
+    }
+    if stream == "rootwater" || stream == "root" {
+        run_rootwater_cli(&seed, runs);
         return;
     }
 
@@ -1679,6 +1766,13 @@ fn find_lowland_policy(name: &str) -> Option<LowlandPolicy> {
 
 fn find_hearthline_policy(name: &str) -> Option<HearthlinePolicy> {
     HEARTHLINE_POLICIES
+        .iter()
+        .copied()
+        .find(|policy| policy.name == name)
+}
+
+fn find_rootwater_policy(name: &str) -> Option<RootwaterPolicy> {
+    ROOTWATER_POLICIES
         .iter()
         .copied()
         .find(|policy| policy.name == name)
@@ -2934,6 +3028,111 @@ fn run_hearthline_cli(seed: &str, runs: usize) {
     println!("travel_exposure: {}", result.travel_exposure);
     println!("civic_warmth: {}", result.civic_warmth);
     println!("cold_breaks: {}", result.cold_breaks);
+    println!("planner_actions: {}", result.trace.actions);
+    for metric in &result.metrics {
+        println!("metric:{}={:.2}", metric.name, metric.value);
+    }
+    for finding in &result.report.findings {
+        println!("{}:{}: {}", finding.severity, finding.code, finding.message);
+    }
+}
+
+fn run_rootwater_cli(seed: &str, runs: usize) {
+    let seasons = option_value("--seasons")
+        .or_else(|| option_value("--years"))
+        .and_then(|value| value.parse::<u32>().ok())
+        .unwrap_or(10);
+    if has_flag("--compare-policies") {
+        let runs = runs.max(24);
+        let baseline = summarize_rootwater_batch(&simulate_rootwater_batch(
+            seed,
+            runs,
+            seasons,
+            ROOTWATER_BASELINE,
+        ));
+        println!("BANISH prototype: Rootwater policy comparison");
+        println!("seed: {seed}");
+        println!("seasons: {seasons}");
+        println!("runs_per_policy: {runs}");
+        for policy in ROOTWATER_POLICIES {
+            let summary =
+                summarize_rootwater_batch(&simulate_rootwater_batch(seed, runs, seasons, *policy));
+            let comparison = compare_rootwater_to_baseline(&baseline, policy.name, &summary);
+            let status = if policy.name == "baseline" {
+                "baseline".to_string()
+            } else {
+                comparison.status().to_string()
+            };
+            let improved = if policy.name == "baseline" {
+                "-".to_string()
+            } else {
+                format!(
+                    "{}/{}",
+                    comparison.improved_count(),
+                    comparison.deltas.len()
+                )
+            };
+            println!(
+                "policy:{} status={} improved={} avg_water={:.1} avg_farm={:.1} avg_routes={:.1} avg_housing={:.1} avg_health={:.1} avg_overgrowth={:.1} drought_break_rate={:.1}%",
+                policy.name,
+                status,
+                improved,
+                summary.average_water_flow,
+                summary.average_farm_yield,
+                summary.average_route_capacity,
+                summary.average_housing_canopy,
+                summary.average_terrain_health,
+                summary.average_overgrowth,
+                summary.drought_break_rate
+            );
+        }
+        return;
+    }
+
+    let policy = option_value("--policy")
+        .as_deref()
+        .and_then(find_rootwater_policy)
+        .unwrap_or(ROOTWATER_BASELINE);
+    if runs > 1 {
+        let summary =
+            summarize_rootwater_batch(&simulate_rootwater_batch(seed, runs, seasons, policy));
+        println!("BANISH prototype: Rootwater batch");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        println!("seasons: {seasons}");
+        println!("runs: {}", summary.runs);
+        println!("average_water_flow: {:.1}", summary.average_water_flow);
+        println!("average_farm_yield: {:.1}", summary.average_farm_yield);
+        println!(
+            "average_route_capacity: {:.1}",
+            summary.average_route_capacity
+        );
+        println!(
+            "average_housing_canopy: {:.1}",
+            summary.average_housing_canopy
+        );
+        println!(
+            "average_terrain_health: {:.1}",
+            summary.average_terrain_health
+        );
+        println!("average_overgrowth: {:.1}", summary.average_overgrowth);
+        println!("drought_break_rate: {:.1}%", summary.drought_break_rate);
+        return;
+    }
+
+    let result = simulate_rootwater(seed, seasons, policy);
+    println!("BANISH prototype: Rootwater");
+    println!("run_id: {}", result.run.run_id);
+    println!("policy: {}", policy.name);
+    println!("status: {}", result.report.status());
+    println!("seasons: {}", result.seasons);
+    println!("water_flow: {}", result.water_flow);
+    println!("farm_yield: {}", result.farm_yield);
+    println!("route_capacity: {}", result.route_capacity);
+    println!("housing_canopy: {}", result.housing_canopy);
+    println!("terrain_health: {}", result.terrain_health);
+    println!("overgrowth: {}", result.overgrowth);
+    println!("drought_breaks: {}", result.drought_breaks);
     println!("planner_actions: {}", result.trace.actions);
     for metric in &result.metrics {
         println!("metric:{}={:.2}", metric.name, metric.value);
@@ -5675,6 +5874,193 @@ fn compare_hearthline_to_baseline(
     report
 }
 
+fn simulate_rootwater(seed: &str, seasons: u32, policy: RootwaterPolicy) -> RootwaterResult {
+    let run = SimulationRun::new("banish", &format!("rootwater-{}", policy.name), seed);
+    let mut rng = run.rng();
+    let mut trace = ActorTrace::new("root-council", "water-gardener");
+    let mut water_flow = 30 + policy.water_root_bonus;
+    let mut farm_yield = 28 + policy.farm_root_bonus;
+    let mut route_capacity = 22 + policy.road_root_bonus;
+    let mut housing_canopy = 20 + policy.housing_root_bonus;
+    let mut terrain_health = 36;
+    let mut overgrowth = 22 + policy.overgrowth_risk.max(0);
+    let mut drought_breaks = 0;
+
+    for season in 1..=seasons {
+        trace.record_action();
+        let drought = 12 + rng.next_bounded(14) as i32 + if season % 4 == 0 { 10 } else { 0 };
+        let root_balance = policy.water_root_bonus
+            + policy.farm_root_bonus
+            + policy.road_root_bonus
+            + policy.housing_root_bonus;
+        let tending = root_balance / 5 + terrain_health / 12 - policy.overgrowth_risk;
+
+        water_flow += policy.water_root_bonus / 3 + tending / 4 - drought / 4;
+        farm_yield += policy.farm_root_bonus / 3 + water_flow / 12 - drought / 5;
+        route_capacity += policy.road_root_bonus / 3 + terrain_health / 14 - overgrowth / 8;
+        housing_canopy += policy.housing_root_bonus / 3 + terrain_health / 16 - drought / 8;
+        terrain_health += root_balance / 8 + water_flow / 18 - overgrowth / 7 - drought / 10;
+        overgrowth +=
+            policy.overgrowth_risk + farm_yield / 22 + housing_canopy / 24 - route_capacity / 8;
+
+        if water_flow < 35 || route_capacity < 35 || terrain_health < 40 {
+            drought_breaks += 1;
+            farm_yield -= 8;
+            housing_canopy -= 5;
+            trace.record_blocked_turn();
+        } else {
+            terrain_health += 4;
+            overgrowth -= 5;
+        }
+
+        water_flow = water_flow.clamp(0, 170);
+        farm_yield = farm_yield.clamp(0, 170);
+        route_capacity = route_capacity.clamp(0, 170);
+        housing_canopy = housing_canopy.clamp(0, 170);
+        terrain_health = terrain_health.clamp(0, 180);
+        overgrowth = overgrowth.clamp(0, 160);
+    }
+
+    let drought_break_rate = percent_of(drought_breaks, seasons);
+    let mut findings = Vec::new();
+    if terrain_health < 65 {
+        findings.push(ValidationFinding::warning(
+            "terrain-health-low",
+            "docs/original-designs.md#design-004---rootwater",
+            "living terrain did not recover enough after root infrastructure choices",
+        ));
+    }
+    if route_capacity < 60 {
+        findings.push(ValidationFinding::warning(
+            "root-routes-low",
+            "docs/prototypes.md#rootwater-interpretation",
+            "root roads could not keep pace with water, farm, and housing growth",
+        ));
+    }
+    if drought_break_rate > 35.0 {
+        findings.push(ValidationFinding::warning(
+            "drought-breaks",
+            "PRODUCT_PLAN.md#prototype-thesis-legible-loss",
+            "drought repeatedly broke the living infrastructure network",
+        ));
+    }
+
+    RootwaterResult {
+        run,
+        seasons,
+        water_flow,
+        farm_yield,
+        route_capacity,
+        housing_canopy,
+        terrain_health,
+        overgrowth,
+        drought_breaks,
+        trace,
+        metrics: vec![
+            SimulationMetric::new("water_flow", water_flow as f64),
+            SimulationMetric::new("farm_yield", farm_yield as f64),
+            SimulationMetric::new("route_capacity", route_capacity as f64),
+            SimulationMetric::new("housing_canopy", housing_canopy as f64),
+            SimulationMetric::new("terrain_health", terrain_health as f64),
+            SimulationMetric::new("overgrowth", overgrowth as f64),
+            SimulationMetric::new("drought_break_rate", drought_break_rate),
+        ],
+        report: ValidationReport {
+            subject: "rootwater".to_string(),
+            findings,
+        },
+    }
+}
+
+fn simulate_rootwater_batch(
+    seed: &str,
+    runs: usize,
+    seasons: u32,
+    policy: RootwaterPolicy,
+) -> Vec<RootwaterResult> {
+    (0..runs)
+        .map(|idx| simulate_rootwater(&format!("{seed}-{idx}"), seasons, policy))
+        .collect()
+}
+
+fn summarize_rootwater_batch(results: &[RootwaterResult]) -> RootwaterSummary {
+    let count = results.len().max(1) as f64;
+    let drought_breaks = results
+        .iter()
+        .map(|result| result.drought_breaks)
+        .sum::<u32>();
+    let total_seasons = results.iter().map(|result| result.seasons).sum::<u32>();
+    RootwaterSummary {
+        runs: results.len(),
+        average_water_flow: results.iter().map(|result| result.water_flow).sum::<i32>() as f64
+            / count,
+        average_farm_yield: results.iter().map(|result| result.farm_yield).sum::<i32>() as f64
+            / count,
+        average_route_capacity: results
+            .iter()
+            .map(|result| result.route_capacity)
+            .sum::<i32>() as f64
+            / count,
+        average_housing_canopy: results
+            .iter()
+            .map(|result| result.housing_canopy)
+            .sum::<i32>() as f64
+            / count,
+        average_terrain_health: results
+            .iter()
+            .map(|result| result.terrain_health)
+            .sum::<i32>() as f64
+            / count,
+        average_overgrowth: results.iter().map(|result| result.overgrowth).sum::<i32>() as f64
+            / count,
+        drought_break_rate: percent_of(drought_breaks, total_seasons),
+    }
+}
+
+fn compare_rootwater_to_baseline(
+    baseline: &RootwaterSummary,
+    candidate_id: &str,
+    candidate: &RootwaterSummary,
+) -> ComparisonReport {
+    let mut report = ComparisonReport::new("rootwater", "baseline", candidate_id);
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_water_flow",
+        baseline.average_water_flow,
+        candidate.average_water_flow,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_farm_yield",
+        baseline.average_farm_yield,
+        candidate.average_farm_yield,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_route_capacity",
+        baseline.average_route_capacity,
+        candidate.average_route_capacity,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_housing_canopy",
+        baseline.average_housing_canopy,
+        candidate.average_housing_canopy,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_terrain_health",
+        baseline.average_terrain_health,
+        candidate.average_terrain_health,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "average_overgrowth",
+        baseline.average_overgrowth,
+        candidate.average_overgrowth,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "drought_break_rate",
+        baseline.drought_break_rate,
+        candidate.drought_break_rate,
+    ));
+    report
+}
+
 fn simulate_legible_loss(seed: &str) -> LegibleLossResult {
     let run = SimulationRun::new("banish", "legible-loss", seed);
     let mut trace = ActorTrace::new("prototype-council", "loss-reader");
@@ -5741,6 +6127,13 @@ fn simulate_legible_loss(seed: &str) -> LegibleLossResult {
         find_hearthline_policy("hearthline").unwrap(),
     ));
     trace.record_action();
+    let rootwater = summarize_rootwater_batch(&simulate_rootwater_batch(
+        seed,
+        24,
+        10,
+        find_rootwater_policy("rootwater").unwrap(),
+    ));
+    trace.record_action();
 
     let packed = (pilgrim.average_cargo
         + (100.0 - pilgrim.abandonment_rate)
@@ -5751,8 +6144,9 @@ fn simulate_legible_loss(seed: &str) -> LegibleLossResult {
         + granary.contribution_rate.min(120.0)
         + blacksoil.average_compact_trust.min(120.0)
         + salt.average_seed_reserve.min(120.0)
-        + hearthline.average_civic_warmth.min(120.0))
-        / 5.0;
+        + hearthline.average_civic_warmth.min(120.0)
+        + rootwater.average_terrain_health.min(120.0))
+        / 6.0;
     let revealed = (market.service_rate
         + (100.0 - market.hidden_shortage_rate)
         + lantern.visibility_rate
@@ -5769,8 +6163,10 @@ fn simulate_legible_loss(seed: &str) -> LegibleLossResult {
         + lowland.average_flood_loss
         + lowland.stranded_rate
         + hearthline.average_travel_exposure
-        + hearthline.cold_break_rate)
-        / 11.0)
+        + hearthline.cold_break_rate
+        + rootwater.average_overgrowth
+        + rootwater.drought_break_rate)
+        / 13.0)
         .min(100.0);
     let remembered = (pilgrim.average_identity
         + granary.average_trust
@@ -5781,8 +6177,9 @@ fn simulate_legible_loss(seed: &str) -> LegibleLossResult {
         + blacksoil.average_compact_trust.min(120.0)
         + salt.average_recovery_memory
         + lowland.average_recovery_memory
-        + hearthline.average_civic_warmth.min(120.0))
-        / 10.0;
+        + hearthline.average_civic_warmth.min(120.0)
+        + rootwater.average_terrain_health.min(120.0))
+        / 11.0;
     let legibility_score = (packed + shared + revealed + remembered + (100.0 - wasted)) / 5.0;
     let mut findings = Vec::new();
 
@@ -6217,5 +6614,25 @@ mod tests {
         assert!(hearthline.connection_rate >= baseline.connection_rate);
         assert!(hearthline.average_travel_exposure <= baseline.average_travel_exposure);
         assert!(hearthline.cold_break_rate <= baseline.cold_break_rate);
+    }
+
+    #[test]
+    fn rootwater_balances_living_infrastructure() {
+        let baseline = summarize_rootwater_batch(&simulate_rootwater_batch(
+            "rootwater-variant",
+            24,
+            10,
+            ROOTWATER_BASELINE,
+        ));
+        let rootwater = summarize_rootwater_batch(&simulate_rootwater_batch(
+            "rootwater-variant",
+            24,
+            10,
+            find_rootwater_policy("rootwater").unwrap(),
+        ));
+
+        assert!(rootwater.average_terrain_health >= baseline.average_terrain_health);
+        assert!(rootwater.average_route_capacity >= baseline.average_route_capacity);
+        assert!(rootwater.drought_break_rate <= baseline.drought_break_rate);
     }
 }

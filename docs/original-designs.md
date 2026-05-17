@@ -45,7 +45,9 @@ housing, water conduits, farms, or roads.
 **Core pressure:** The map is alive; infrastructure choices change future
 terrain.
 
-**Simulator target:** Logistics Flow with growing/shrinking route capacity.
+**Simulator target:** Active as `--stream rootwater`; tests whether water roots,
+farm roots, road roots, housing canopy, terrain health, overgrowth, and drought
+breaks can co-evolve as living infrastructure.
 
 ## Design 005 - Salt Year
 

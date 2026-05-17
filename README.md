@@ -42,6 +42,7 @@ cargo run --quiet -- --stream blacksoil --seed blacksoil-smoke --compare-policie
 cargo run --quiet -- --stream salt --seed salt-smoke --compare-policies --runs 24 --years 9
 cargo run --quiet -- --stream lowland --seed lowland-smoke --compare-policies --runs 24 --years 8
 cargo run --quiet -- --stream hearthline --seed hearthline-smoke --compare-policies --runs 24 --winters 7
+cargo run --quiet -- --stream rootwater --seed rootwater-smoke --compare-policies --runs 24 --seasons 10
 cargo run --quiet -- --stream loss --seed loss-smoke --runs 24
 ```
 
@@ -84,7 +85,8 @@ must be traded against future food. **Salt Year** adds coastal storm debt, where
 disaster fertility must be managed before it ruins fields. **Lowland Bell** adds
 flood warning and evacuation pressure where partial recovery matters more than
 perfect walls. **Hearthline** adds connected civic warmth where survival depends
-on heated paths, not isolated homes.
+on heated paths, not isolated homes. **Rootwater** adds living infrastructure
+where water, farms, roads, and housing reshape future terrain together.
 
 ## Relationship to other game-design repos
 

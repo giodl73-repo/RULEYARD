@@ -163,6 +163,15 @@ Current policy signal: `hearthline` improves connection rate, heated rooms, fuel
 buffer, travel exposure, civic warmth, and cold break rate. `isolated-stoves`
 regresses because private heat does not create a traversable civic network.
 
+Rootwater is now active as the tenth prototype stream. It tests whether a living
+root city can assign roots to water, farms, roads, and housing without collapsing
+future terrain.
+
+Current policy signal: `rootwater` improves water flow, farm yield, route
+capacity, housing canopy, terrain health, overgrowth, and drought break rate.
+Single-purpose root policies expose the danger: deep wells or terrace roots can
+starve other living infrastructure.
+
 ## Prototype thesis: Legible Loss
 
 The active prototypes now roll up into one thesis: BANISH should make crisis
@@ -173,10 +182,11 @@ Current synthesis signal: `--stream loss` scores the prototype set strongly
 overall. Lantern Census lifts revelation, Orchard Law strengthens memory, and
 Blacksoil Compact makes delayed industrial debt legible, Salt Year makes
 disaster fertility legible, Lowland Bell makes disaster warning legible, and
-Hearthline makes winter movement legible. The next design pressure is not more
-abundance; it is deciding which prosperity, warning, or connection should be
-maintained before it becomes food debt, field ruin, flood loss, cold exposure, or
-ecological memory.
+Hearthline makes winter movement legible. Rootwater makes living terrain legible.
+The next design pressure is not more abundance; it is deciding which prosperity,
+warning, connection, or terrain growth should be maintained before it becomes
+food debt, field ruin, flood loss, cold exposure, overgrowth, or ecological
+memory.
 
 ## Upstream dependencies
 

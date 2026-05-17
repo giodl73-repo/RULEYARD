@@ -15,6 +15,7 @@ BANISH has moved from stream discovery into concrete prototype tracks.
 | Salt Year | `--stream salt` | Can coastal storms be both fertility and field debt? | `salt-year` prevents ruin and builds recovery memory, but gives up peak storm harvest. |
 | Lowland Bell | `--stream lowland` | Can flood warnings save what walls cannot? | `lowland-bell` eliminates stranding and saves goods, while flood cleanup remains visible. |
 | Hearthline | `--stream hearthline` | Can connected warmth prevent winter collapse before starvation? | `hearthline` connects homes, preserves fuel, and eliminates cold breaks; isolated stoves regress. |
+| Rootwater | `--stream rootwater` | Can living terrain serve water, farms, roads, and housing without collapsing? | `rootwater` balances all living-infrastructure metrics; single-purpose roots collapse other systems. |
 
 ## Commands
 
@@ -28,6 +29,7 @@ cargo run --quiet -- --stream blacksoil --seed blacksoil-smoke --compare-policie
 cargo run --quiet -- --stream salt --seed salt-smoke --compare-policies --runs 24 --years 9
 cargo run --quiet -- --stream lowland --seed lowland-smoke --compare-policies --runs 24 --years 8
 cargo run --quiet -- --stream hearthline --seed hearthline-smoke --compare-policies --runs 24 --winters 7
+cargo run --quiet -- --stream rootwater --seed rootwater-smoke --compare-policies --runs 24 --seasons 10
 cargo run --quiet -- --stream loss --seed loss-smoke --runs 24
 ```
 
@@ -40,26 +42,27 @@ forward.
 | Dimension | Prototype source | Meaning |
 |---|---|---|
 | Packed | Pilgrim Engine + Lowland Bell | What can move forward without losing identity. |
-| Shared | Common Granary + Blacksoil Compact + Salt Year + Hearthline | What the community can trust enough to pool, repair, reseed, or warm. |
+| Shared | Common Granary + Blacksoil Compact + Salt Year + Hearthline + Rootwater | What the community can trust enough to pool, repair, reseed, warm, or tend. |
 | Revealed | Last Market Day + Lantern Census + Lowland Bell | What shortages or flood warnings become visible before collapse. |
-| Wasted | Common Granary + Market + Orchard Law + Blacksoil Compact + Salt Year + Lowland Bell + Hearthline | What abundance, hoarding, living-place failure, industry, storms, floods, or cold destroy. |
-| Remembered | Pilgrim + Granary + Market + Lantern + Orchard Law + Blacksoil Compact + Salt Year + Lowland Bell + Hearthline | What remains as community or campaign memory. |
+| Wasted | Common Granary + Market + Orchard Law + Blacksoil Compact + Salt Year + Lowland Bell + Hearthline + Rootwater | What abundance, hoarding, living-place failure, industry, storms, floods, cold, or overgrowth destroy. |
+| Remembered | Pilgrim + Granary + Market + Lantern + Orchard Law + Blacksoil Compact + Salt Year + Lowland Bell + Hearthline + Rootwater | What remains as community or campaign memory. |
 
 Current smoke signal:
 
 | Metric | Value |
 |---|---:|
 | Packed | 99.0 |
-| Shared | 107.0 |
+| Shared | 109.2 |
 | Revealed | 87.7 |
-| Wasted | 7.2 |
-| Remembered | 100.6 |
-| Legibility score | 97.4 |
+| Wasted | 6.9 |
+| Remembered | 102.4 |
+| Legibility score | 98.3 |
 
 Interpretation: BANISH now has a strong material/social/visibility prototype
-base. Blacksoil Compact, Salt Year, Lowland Bell, and Hearthline show the next
-pressure clearly: prosperity, recovery, warning, and warmth are strongest when
-they become visible civic connections instead of invisible upkeep taxes.
+base. Blacksoil Compact, Salt Year, Lowland Bell, Hearthline, and Rootwater show
+the next pressure clearly: prosperity, recovery, warning, warmth, and terrain
+growth are strongest when they become visible civic connections instead of
+invisible upkeep taxes.
 
 ## Pilgrim Engine interpretation
 
@@ -191,3 +194,18 @@ survival is a connected civic network:
 dimensions and eliminates cold-break runs. `isolated-stoves` regresses because
 private warmth does not make the town traversable. That makes warmth a spatial
 commitment, not a household stat.
+
+## Rootwater interpretation
+
+Rootwater should not be a static infrastructure menu. The prototype signal says
+the map is alive, and every root assignment changes future terrain:
+
+- **Water flow:** whether drought can be carried through the living city.
+- **Route capacity:** whether root roads keep pace with farms and housing.
+- **Terrain health:** whether infrastructure growth repairs the map instead of
+  exhausting it.
+
+`rootwater` is the first strong policy because it improves all tracked
+dimensions and drops drought-break rate from total collapse to recoverable
+pressure. `deep-wells` and `terrace-roots` prove the danger of single-purpose
+growth: maximizing one root role can starve roads, homes, and terrain health.
