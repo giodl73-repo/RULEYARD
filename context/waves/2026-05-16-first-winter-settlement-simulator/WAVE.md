@@ -101,6 +101,7 @@ that can compare settlement-opening policies without cloning any existing game.
 | [Pulse 47 - Launcher manifest](pulses/pulse-47.md) | Active | Group launcher telemetry into a save boundary. |
 | [Pulse 48 - Launcher restore](pulses/pulse-48.md) | Active | Verify the save manifest before resuming. |
 | [Pulse 49 - Launcher receipt](pulses/pulse-49.md) | Active | Mark verified restore manifests as resumed. |
+| [Pulse 50 - Launcher closeout](pulses/pulse-50.md) | Active | Record completed receipt work and remaining inspect targets. |
 
 ## Validation
 
@@ -152,4 +153,5 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-telemetry -
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-manifest --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-restore --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-receipt --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-closeout --priority continuity
 ```

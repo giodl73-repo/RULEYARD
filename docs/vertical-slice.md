@@ -657,7 +657,27 @@ receipt_checks count=8 verified=true
 receipt_inspect=memory,carryover,reputation,loss_ledger,continuity_score
 ```
 
+### Campaign launcher closeout
+
+Use `--launcher-closeout --priority <priority>` to record what the receipt
+completed and what remains inspectable:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-closeout --priority continuity
+```
+
+Current continuity closeout:
+
+```text
+launcher_closeout version=pilgrim-loss-launcher-closeout-v1 id=closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke status=closed
+closeout_receipt id=resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke resumed=true seed=slice-smoke-next-next-next
+completed=manifest_verified,restore_resumed,receipt_recorded
+resumed_run=cargo run --quiet -- --stream playable --seed slice-smoke-next-next-next --pack memory-chest --route ridge-pass --anchor open-common
+continuity total_gain=228 average_continuity_score=153.6
+remaining_inspect=memory,carryover,reputation,loss_ledger,continuity_score
+```
+
 ## Next implementation step
 
-The next implementation should add a launcher closeout summary that records what
-the receipt completed and what remains inspectable.
+The next implementation should add a launcher handoff packet that bundles
+closeout, remaining inspect targets, and the resumed command for a future UI.

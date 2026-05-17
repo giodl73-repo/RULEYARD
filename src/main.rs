@@ -679,6 +679,16 @@ struct PlayableCampaignLauncherRestoreReceipt {
     resumed_command: String,
 }
 
+#[derive(Debug, Clone)]
+struct PlayableCampaignLauncherCloseout {
+    version: &'static str,
+    receipt: PlayableCampaignLauncherRestoreReceipt,
+    closeout_id: String,
+    status: &'static str,
+    completed: Vec<&'static str>,
+    remaining_inspect: Vec<&'static str>,
+}
+
 #[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
@@ -3211,6 +3221,16 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_pilgrim_loss_policy)
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    if has_flag("--launcher-closeout") || has_flag("--launcher-closeout-summary") {
+        let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
+        let closeout = build_campaign_launcher_closeout(seed, policy, &priority);
+        println!("BANISH playable vertical slice: campaign launcher closeout");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        print_campaign_launcher_closeout(&closeout);
+        return;
+    }
+
     if has_flag("--launcher-receipt") || has_flag("--launcher-restore-receipt") {
         let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
         let receipt = build_campaign_launcher_restore_receipt(seed, policy, &priority);
@@ -8411,6 +8431,32 @@ fn build_campaign_launcher_restore_receipt(
     }
 }
 
+fn build_campaign_launcher_closeout(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+    priority: &str,
+) -> PlayableCampaignLauncherCloseout {
+    let receipt = build_campaign_launcher_restore_receipt(seed, policy, priority);
+    let receipt_id = receipt.receipt_id.clone();
+    let inspect_targets = receipt
+        .checklist
+        .manifest
+        .telemetry
+        .report
+        .resume
+        .inspect_targets
+        .clone();
+
+    PlayableCampaignLauncherCloseout {
+        closeout_id: format!("closeout-{receipt_id}"),
+        receipt,
+        status: "closed",
+        completed: vec!["manifest_verified", "restore_resumed", "receipt_recorded"],
+        remaining_inspect: inspect_targets,
+        version: "pilgrim-loss-launcher-closeout-v1",
+    }
+}
+
 fn normalize_playable_goal(goal: &str) -> &'static str {
     match goal {
         "memory" | "remembered" => "memory",
@@ -9040,6 +9086,29 @@ fn print_campaign_launcher_restore_receipt(receipt: &PlayableCampaignLauncherRes
         checklist.ready
     );
     println!("receipt_inspect={}", resume.inspect_targets.join(","));
+}
+
+fn print_campaign_launcher_closeout(closeout: &PlayableCampaignLauncherCloseout) {
+    let receipt = &closeout.receipt;
+    let checklist = &receipt.checklist;
+    let report = &checklist.manifest.telemetry.report;
+    let resume = &report.resume;
+    let preview = &resume.session.confirmation.action.export.checklist.preview;
+    println!(
+        "launcher_closeout version={} id={} status={}",
+        closeout.version, closeout.closeout_id, closeout.status
+    );
+    println!(
+        "closeout_receipt id={} resumed={} seed={}",
+        receipt.receipt_id, receipt.resumed, receipt.resumed_seed
+    );
+    println!("completed={}", closeout.completed.join(","));
+    println!("resumed_run={}", receipt.resumed_command);
+    println!(
+        "continuity total_gain={} average_continuity_score={:.1}",
+        preview.contract.log.total_continuity_gain, preview.contract.log.average_continuity_score
+    );
+    println!("remaining_inspect={}", closeout.remaining_inspect.join(","));
 }
 
 fn print_plan_delta(metric: &str, baseline: f64, candidate: f64) {
@@ -10035,6 +10104,42 @@ mod tests {
         assert_eq!(
             receipt.checklist.manifest.manifest_id,
             "save-pilgrim-loss-public-chronicle-continuity-slice-smoke"
+        );
+    }
+
+    #[test]
+    fn campaign_launcher_closeout_records_completed_and_inspectable() {
+        let closeout = build_campaign_launcher_closeout(
+            "slice-smoke",
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+            "continuity",
+        );
+
+        assert_eq!(closeout.version, "pilgrim-loss-launcher-closeout-v1");
+        assert_eq!(
+            closeout.closeout_id,
+            "closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke"
+        );
+        assert_eq!(closeout.status, "closed");
+        assert_eq!(
+            closeout.completed,
+            vec!["manifest_verified", "restore_resumed", "receipt_recorded"]
+        );
+        assert!(closeout.receipt.resumed);
+        assert_eq!(closeout.receipt.resumed_seed, "slice-smoke-next-next-next");
+        assert!(closeout
+            .receipt
+            .resumed_command
+            .contains("--seed slice-smoke-next-next-next"));
+        assert_eq!(
+            closeout.remaining_inspect,
+            vec![
+                "memory",
+                "carryover",
+                "reputation",
+                "loss_ledger",
+                "continuity_score"
+            ]
         );
     }
 
