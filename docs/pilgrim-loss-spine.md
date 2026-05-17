@@ -46,3 +46,5 @@ The spine needs both halves:
 The first playable BANISH loop should therefore start with **prepare -> migrate
 -> settle -> lose visibly -> carry forward**. Other streams should stay outside
 the first vertical slice unless they directly support one of those verbs.
+
+The vertical-slice contract is in [`vertical-slice.md`](vertical-slice.md).

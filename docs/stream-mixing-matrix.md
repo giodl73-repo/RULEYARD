@@ -64,3 +64,5 @@ The current BANISH convergence pass has prototyped **Pilgrim Loss** as the
 flagship spine. Keep **Civic Scarcity**, **Disaster Commons**, and **Living
 Infrastructure** as separate candidate products or expansions unless they support
 the first playable loop: prepare, migrate, settle, lose visibly, carry forward.
+
+The first vertical-slice contract is in [`vertical-slice.md`](vertical-slice.md).

@@ -223,6 +223,25 @@ Current signal:
 Decision: the first playable loop should start with **prepare -> migrate ->
 settle -> lose visibly -> carry forward**.
 
+## First vertical slice
+
+The first vertical slice is defined in [`docs/vertical-slice.md`](docs/vertical-slice.md).
+It deliberately keeps the playable scope to Pilgrim Engine, Storm Cycle, and
+Legible Loss.
+
+Acceptance gates:
+
+| Gate | Target |
+|---|---|
+| Spine score | `pilgrim-loss` remains above `90.0`. |
+| Movement identity | Above `85.0`. |
+| Campaign continuity | Above `85.0`. |
+| Abandonment pressure | Below `25.0`. |
+| Loss legibility | Above `90.0`. |
+
+The next implementation step is a smallest playable state model: one departure,
+one migration, one settlement, one loss report, and one carry-forward result.
+
 ## Upstream dependencies
 
 - RALLY is required now for seeded simulation, metrics, validation findings, and

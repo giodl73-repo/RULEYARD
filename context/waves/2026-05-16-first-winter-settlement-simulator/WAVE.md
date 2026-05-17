@@ -38,6 +38,7 @@ that can compare settlement-opening policies without cloning any existing game.
 - Activate Rootwater as the living-terrain prototype stream.
 - Add a stream mixing matrix for choosing focused game spines.
 - Add Pilgrim Loss as the first runnable playable-spine convergence stream.
+- Define the Pilgrim Loss first vertical-slice contract.
 - Document BANISH as the world-building/video-game design stream.
 
 ## Non-goals
@@ -72,6 +73,7 @@ that can compare settlement-opening policies without cloning any existing game.
 | [Pulse 19 - Rootwater prototype](pulses/pulse-19.md) | Active | Add the living-terrain and root-infrastructure prototype stream. |
 | [Pulse 20 - Stream mixing matrix](pulses/pulse-20.md) | Active | Define reusable stream mixes for focused game spines. |
 | [Pulse 21 - Pilgrim Loss spine](pulses/pulse-21.md) | Active | Add the first focused playable-spine convergence stream. |
+| [Pulse 22 - First vertical slice](pulses/pulse-22.md) | Active | Define the Pilgrim Loss playable slice contract and acceptance gates. |
 
 ## Validation
 

@@ -94,7 +94,8 @@ where water, farms, roads, and housing reshape future terrain together.
 The streams should now be mixed into focused game spines rather than combined
 all at once. The current recommendation is **Pilgrim Loss** as the first playable
 spine: Pilgrim Engine + Storm Cycle + Legible Loss. The runnable spine notes are
-in [`docs/pilgrim-loss-spine.md`](docs/pilgrim-loss-spine.md).
+in [`docs/pilgrim-loss-spine.md`](docs/pilgrim-loss-spine.md), and the first
+vertical-slice contract is in [`docs/vertical-slice.md`](docs/vertical-slice.md).
 
 ## Relationship to other game-design repos
 
