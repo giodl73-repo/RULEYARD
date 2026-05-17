@@ -47,6 +47,7 @@ cargo run --quiet -- --stream loss --seed loss-smoke --runs 24
 cargo run --quiet -- --stream pilgrim-loss --seed spine-smoke --compare-policies --runs 12
 cargo run --quiet -- --stream playable --seed slice-smoke
 cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest
+cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --route sheltered-valley
 ```
 
 Variants:

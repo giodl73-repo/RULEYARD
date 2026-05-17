@@ -65,6 +65,7 @@ The contract now has a smallest runnable state model:
 ```powershell
 cargo run --quiet -- --stream playable --seed slice-smoke
 cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest
+cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --route sheltered-valley
 ```
 
 The model runs one complete loop:
@@ -111,8 +112,31 @@ Current choice smoke results:
 | `memory-chest` | 36 | 33 | 1 | 90 | 89 | 157 | 97.5 |
 | `heavy-wagons` | 50 | 35 | 1 | 105 | 81 | 142 | 92.5 |
 
+### Selectable route choices
+
+The migrate phase is now the second interaction surface. Use `--route` after
+packing:
+
+| Route choice | Intent | Tradeoff |
+|---|---|---|
+| `old-road` | Default path. | Keeps the original playable smoke profile. |
+| `river-road` | Safer travel with better carryover. | Lower strain and loss severity, fewer anchors and less memory. |
+| `ridge-pass` | Hard road that becomes memorable. | More strain and visible loss severity, more anchors/reputation/memory. |
+| `marsh-cut` | Risky shortcut through difficult ground. | Highest carryover, worst severity and reputation. |
+| `sheltered-valley` | Safer settling corridor. | Best anchoring and readiness with moderate carryover. |
+
+Current route smoke results with `--pack balanced`:
+
+| Route choice | Strain | Anchored | Abandoned | Carryover | Reputation | Memory | Loss severity | Readiness |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `river-road` | 12 | 31 | 1 | 97 | 83 | 133 | 8.4 | 96.5 |
+| `old-road` | 20 | 33 | 1 | 92 | 82 | 138 | 14.4 | 95.5 |
+| `ridge-pass` | 30 | 36 | 1 | 89 | 87 | 148 | 22.4 | 94.5 |
+| `marsh-cut` | 34 | 29 | 1 | 102 | 77 | 141 | 28.4 | 91.5 |
+| `sheltered-valley` | 17 | 39 | 1 | 94 | 85 | 148 | 12.4 | 97.5 |
+
 ## Next implementation step
 
-The next implementation should add a second decision point: after the pack choice
-sets caravan posture, expose a migration route choice that changes strain,
-abandonment, settlement anchoring, and visible-loss severity.
+The next implementation should add the third decision point: after packing and
+route selection, expose a settlement anchor choice that decides what becomes
+permanent, what is salvaged, and what turns into campaign memory.
