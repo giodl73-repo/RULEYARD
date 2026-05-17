@@ -518,6 +518,16 @@ struct PlayableCampaignHandoff {
     continuity_score: f64,
 }
 
+#[derive(Debug, Clone)]
+struct PlayableCampaignSummary {
+    handoff: PlayableCampaignHandoff,
+    arc_lines: Vec<String>,
+    inherited_total: i32,
+    next_base_total: i32,
+    next_inherited_total: i32,
+    total_gain: i32,
+}
+
 #[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
@@ -3020,6 +3030,16 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_pilgrim_loss_policy)
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    if has_flag("--campaign-summary") {
+        let goal = option_value("--goal").unwrap_or_else(|| "readiness".to_string());
+        let summary = simulate_campaign_summary(seed, policy, &goal);
+        println!("BANISH playable vertical slice: campaign summary");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        print_campaign_summary(seed, &summary);
+        return;
+    }
+
     if has_flag("--campaign-handoff") {
         let goal = option_value("--goal").unwrap_or_else(|| "readiness".to_string());
         let handoff = simulate_campaign_handoff(seed, policy, &goal);
@@ -7455,6 +7475,61 @@ fn simulate_campaign_handoff(
     }
 }
 
+fn simulate_campaign_summary(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+    goal: &str,
+) -> PlayableCampaignSummary {
+    let handoff = simulate_campaign_handoff(seed, policy, goal);
+    summarize_campaign_handoff(seed, handoff)
+}
+
+fn summarize_campaign_handoff(
+    seed: &str,
+    handoff: PlayableCampaignHandoff,
+) -> PlayableCampaignSummary {
+    let next_seed = format!("{seed}-next");
+    let inherited_total =
+        handoff.inherited_memory + handoff.inherited_carryover + handoff.inherited_reputation;
+    let next_base_total =
+        handoff.next_run.memory + handoff.next_run.carryover + handoff.next_run.reputation;
+    let next_inherited_total =
+        handoff.next_memory + handoff.next_carryover + handoff.next_reputation;
+    let total_gain = next_inherited_total - next_base_total;
+    let arc_lines = vec![
+        format!(
+            "first_settlement={} leaves memory {}, carryover {}, reputation {}, readiness {:.1}, and visible loss {:.1}.",
+            handoff.plan.label,
+            handoff.first_run.memory,
+            handoff.first_run.carryover,
+            handoff.first_run.reputation,
+            handoff.first_run.playable_readiness,
+            handoff.first_run.visible_loss_severity
+        ),
+        format!(
+            "inheritance={} memory, {} carryover, and {} reputation move forward from the loss ledger.",
+            handoff.inherited_memory, handoff.inherited_carryover, handoff.inherited_reputation
+        ),
+        format!(
+            "second_settlement={} base values become memory {}, carryover {}, reputation {} after inheritance.",
+            next_seed, handoff.next_memory, handoff.next_carryover, handoff.next_reputation
+        ),
+        format!(
+            "campaign_meaning=the next settlement gains {} total continuity and reaches score {:.1}.",
+            total_gain, handoff.continuity_score
+        ),
+    ];
+
+    PlayableCampaignSummary {
+        handoff,
+        arc_lines,
+        inherited_total,
+        next_base_total,
+        next_inherited_total,
+        total_gain,
+    }
+}
+
 fn normalize_playable_goal(goal: &str) -> &'static str {
     match goal {
         "memory" | "remembered" => "memory",
@@ -7612,6 +7687,25 @@ fn print_campaign_handoff(seed: &str, handoff: &PlayableCampaignHandoff) {
     println!(
         "next_command:{}",
         playable_plan_command(&next_seed, handoff.plan)
+    );
+}
+
+fn print_campaign_summary(seed: &str, summary: &PlayableCampaignSummary) {
+    print_campaign_handoff(seed, &summary.handoff);
+    println!(
+        "summary inherited_total={} next_base_total={} next_inherited_total={} total_gain={}",
+        summary.inherited_total,
+        summary.next_base_total,
+        summary.next_inherited_total,
+        summary.total_gain
+    );
+    for line in &summary.arc_lines {
+        println!("arc:{line}");
+    }
+    println!(
+        "summary_prompt:Carry {} forward as the remembered opening state for {}.",
+        summary.handoff.plan.label,
+        format!("{seed}-next")
     );
 }
 
@@ -8095,6 +8189,33 @@ mod tests {
         assert!(handoff.next_memory > handoff.next_run.memory);
         assert!(handoff.next_carryover > handoff.next_run.carryover);
         assert!(handoff.continuity_score > handoff.next_run.playable_readiness);
+    }
+
+    #[test]
+    fn campaign_summary_reads_as_two_settlement_arc() {
+        let summary = simulate_campaign_summary(
+            "slice-smoke",
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+            "memory",
+        );
+
+        assert_eq!(summary.handoff.plan.name, "memory-pilgrimage");
+        assert!(summary.inherited_total > 0);
+        assert!(summary.next_inherited_total > summary.next_base_total);
+        assert!(summary.total_gain > 0);
+        assert!(summary.total_gain <= summary.inherited_total);
+        assert!(summary
+            .arc_lines
+            .iter()
+            .any(|line| line.contains("first_settlement")));
+        assert!(summary
+            .arc_lines
+            .iter()
+            .any(|line| line.contains("second_settlement=slice-smoke-next")));
+        assert!(summary
+            .arc_lines
+            .iter()
+            .any(|line| line.contains("campaign_meaning")));
     }
 
     #[test]

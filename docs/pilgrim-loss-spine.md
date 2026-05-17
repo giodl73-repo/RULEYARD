@@ -19,6 +19,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --ro
 cargo run --quiet -- --stream playable --seed slice-smoke --compare-plans
 cargo run --quiet -- --stream playable --seed slice-smoke --recommend-plan --goal memory
 cargo run --quiet -- --stream playable --seed slice-smoke --campaign-handoff --goal memory
+cargo run --quiet -- --stream playable --seed slice-smoke --campaign-summary --goal memory
 ```
 
 ## Spine policies
@@ -78,3 +79,5 @@ Recommendations now include a playable prompt plus an exact `try_command` for
 the next run.
 Use `--campaign-handoff --goal <goal>` to run the recommended plan and carry its
 memory, carryover, and reputation into the next settlement seed.
+Use `--campaign-summary --goal <goal>` to print that two-settlement handoff as a
+readable campaign arc with inherited totals and continuity gain.

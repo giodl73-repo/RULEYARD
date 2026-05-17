@@ -242,6 +242,7 @@ memory, carryover, and reputation into a second settlement seed:
 
 ```powershell
 cargo run --quiet -- --stream playable --seed slice-smoke --campaign-handoff --goal memory
+cargo run --quiet -- --stream playable --seed slice-smoke --campaign-summary --goal memory
 ```
 
 Current memory-goal handoff:
@@ -259,8 +260,21 @@ The generated next command is:
 cargo run --quiet -- --stream playable --seed slice-smoke-next --pack hearth-kit --route sheltered-valley --anchor memory-stone
 ```
 
+### Campaign summary
+
+Use `--campaign-summary --goal <goal>` when the handoff needs to read like a
+campaign arc instead of just a ledger:
+
+```text
+summary inherited_total=81 next_base_total=377 next_inherited_total=453 total_gain=76
+arc:first_settlement=Memory pilgrimage leaves memory 180, carryover 101, reputation 97, readiness 101.5, and visible loss 11.4.
+arc:inheritance=45 memory, 20 carryover, and 16 reputation move forward from the loss ledger.
+arc:second_settlement=slice-smoke-next base values become memory 220, carryover 136, reputation 97 after inheritance.
+arc:campaign_meaning=the next settlement gains 76 total continuity and reaches score 154.1.
+summary_prompt:Carry Memory pilgrimage forward as the remembered opening state for slice-smoke-next.
+```
+
 ## Next implementation step
 
-The next implementation should turn the handoff into a campaign summary that
-compares first settlement, inherited values, and second settlement outcomes as
-one readable arc.
+The next implementation should turn campaign summaries into a compact campaign
+log that can collect several handoffs into a longer run history.

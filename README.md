@@ -52,6 +52,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --ro
 cargo run --quiet -- --stream playable --seed slice-smoke --compare-plans
 cargo run --quiet -- --stream playable --seed slice-smoke --recommend-plan --goal memory
 cargo run --quiet -- --stream playable --seed slice-smoke --campaign-handoff --goal memory
+cargo run --quiet -- --stream playable --seed slice-smoke --campaign-summary --goal memory
 ```
 
 Variants:
