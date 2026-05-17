@@ -266,6 +266,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-export
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-adoption-packet --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-ui-render-packet --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-ui-screen --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-player-choice --priority continuity --choice resume
 ```
 
 Acceptance gates:
@@ -366,9 +367,12 @@ layout, and next screen boundary.
 Campaign launcher UI screen summary now frames those render-ready slots as a
 player-facing launch screen with title, subtitle, progress, primary/secondary
 slots, and player-choice boundary.
+Campaign launcher player choice packet now records whether the player selected
+the start or resume slot, with selected card id, seed, command, available slots,
+and launch-command boundary.
 
-The next step is adding a launcher player choice packet that records whether the
-player starts fresh or resumes from the saved seed.
+The next step is adding a launcher command receipt that confirms the selected
+start or resume command is ready to execute.
 
 ## Upstream dependencies
 

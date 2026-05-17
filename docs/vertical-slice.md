@@ -895,7 +895,31 @@ screen_slot:resume card=card-handoff-closeout-resume-save-pilgrim-loss-public-ch
 screen:next_boundary=player-choice
 ```
 
+### Campaign launcher player choice packet
+
+Use `--launcher-player-choice --priority <priority> --choice <start|resume>` to
+record whether the player starts fresh or resumes from the saved seed:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-player-choice --priority continuity --choice resume
+```
+
+Current continuity resume choice:
+
+```text
+choice:version=pilgrim-loss-launcher-player-choice-v1
+choice:id=choice-screen-render-adopt-receipt-export-compare-start-card-public-chronicle-continuity-slice-smoke-card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke-resume
+choice:status=choice-recorded
+choice:screen_id=screen-render-adopt-receipt-export-compare-start-card-public-chronicle-continuity-slice-smoke-card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
+choice:selected_slot=resume
+choice:selected_card=card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
+choice:selected_seed=slice-smoke-next-next-next
+choice:selected_command=cargo run --quiet -- --stream playable --seed slice-smoke-next-next-next --pack memory-chest --route ridge-pass --anchor open-common
+choice:available_slots=start,resume
+choice:next_boundary=launch-command
+```
+
 ## Next implementation step
 
-The next implementation should add a launcher player choice packet that records
-whether the player starts fresh or resumes from the saved seed.
+The next implementation should add a launcher command receipt that confirms the
+selected start or resume command is ready to execute.
