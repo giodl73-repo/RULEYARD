@@ -637,7 +637,27 @@ restore_resume=cargo run --quiet -- --stream playable --seed slice-smoke-next-ne
 restore_inspect=memory,carryover,reputation,loss_ledger,continuity_score
 ```
 
+### Campaign launcher receipt
+
+Use `--launcher-receipt --priority <priority>` to mark a verified manifest as
+resumed:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-receipt --priority continuity
+```
+
+Current continuity receipt:
+
+```text
+restore_receipt version=pilgrim-loss-launcher-receipt-v1 id=resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke resumed=true
+receipt_manifest id=save-pilgrim-loss-public-chronicle-continuity-slice-smoke ready=true save_status=ready
+receipt_resume seed=slice-smoke-next-next-next command=cargo run --quiet -- --stream playable --seed slice-smoke-next-next-next --pack memory-chest --route ridge-pass --anchor open-common
+receipt_status session=started resume=ready report=compared
+receipt_checks count=8 verified=true
+receipt_inspect=memory,carryover,reputation,loss_ledger,continuity_score
+```
+
 ## Next implementation step
 
-The next implementation should add a launcher restore receipt that marks a
-verified manifest as resumed.
+The next implementation should add a launcher closeout summary that records what
+the receipt completed and what remains inspectable.

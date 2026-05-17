@@ -669,6 +669,16 @@ struct PlayableCampaignLauncherRestoreChecklist {
     ready: bool,
 }
 
+#[derive(Debug, Clone)]
+struct PlayableCampaignLauncherRestoreReceipt {
+    version: &'static str,
+    checklist: PlayableCampaignLauncherRestoreChecklist,
+    receipt_id: String,
+    resumed: bool,
+    resumed_seed: String,
+    resumed_command: String,
+}
+
 #[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
@@ -3201,6 +3211,16 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_pilgrim_loss_policy)
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    if has_flag("--launcher-receipt") || has_flag("--launcher-restore-receipt") {
+        let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
+        let receipt = build_campaign_launcher_restore_receipt(seed, policy, &priority);
+        println!("BANISH playable vertical slice: campaign launcher restore receipt");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        print_campaign_launcher_restore_receipt(&receipt);
+        return;
+    }
+
     if has_flag("--launcher-restore") || has_flag("--launcher-restore-checklist") {
         let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
         let checklist = build_campaign_launcher_restore_checklist(seed, policy, &priority);
@@ -8372,6 +8392,25 @@ fn build_campaign_launcher_restore_checklist(
     }
 }
 
+fn build_campaign_launcher_restore_receipt(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+    priority: &str,
+) -> PlayableCampaignLauncherRestoreReceipt {
+    let checklist = build_campaign_launcher_restore_checklist(seed, policy, priority);
+    let manifest_id = checklist.manifest.manifest_id.clone();
+    let report = &checklist.manifest.telemetry.report;
+
+    PlayableCampaignLauncherRestoreReceipt {
+        receipt_id: format!("resume-{manifest_id}"),
+        resumed_seed: report.resume_seed.clone(),
+        resumed_command: report.resume.resume_command.clone(),
+        checklist,
+        resumed: true,
+        version: "pilgrim-loss-launcher-receipt-v1",
+    }
+}
+
 fn normalize_playable_goal(goal: &str) -> &'static str {
     match goal {
         "memory" | "remembered" => "memory",
@@ -8972,6 +9011,35 @@ fn print_campaign_launcher_restore_checklist(checklist: &PlayableCampaignLaunche
     }
     println!("restore_resume={}", resume.resume_command);
     println!("restore_inspect={}", resume.inspect_targets.join(","));
+}
+
+fn print_campaign_launcher_restore_receipt(receipt: &PlayableCampaignLauncherRestoreReceipt) {
+    let checklist = &receipt.checklist;
+    let manifest = &checklist.manifest;
+    let report = &manifest.telemetry.report;
+    let resume = &report.resume;
+    println!(
+        "restore_receipt version={} id={} resumed={}",
+        receipt.version, receipt.receipt_id, receipt.resumed
+    );
+    println!(
+        "receipt_manifest id={} ready={} save_status={}",
+        manifest.manifest_id, checklist.ready, manifest.save_status
+    );
+    println!(
+        "receipt_resume seed={} command={}",
+        receipt.resumed_seed, receipt.resumed_command
+    );
+    println!(
+        "receipt_status session={} resume={} report={}",
+        resume.session.status, resume.status, report.status
+    );
+    println!(
+        "receipt_checks count={} verified={}",
+        checklist.checks.len(),
+        checklist.ready
+    );
+    println!("receipt_inspect={}", resume.inspect_targets.join(","));
 }
 
 fn print_plan_delta(metric: &str, baseline: f64, candidate: f64) {
@@ -9941,6 +10009,33 @@ mod tests {
             .checks
             .iter()
             .any(|check| check.contains("inspect_targets=memory,carryover")));
+    }
+
+    #[test]
+    fn campaign_launcher_restore_receipt_marks_resume() {
+        let receipt = build_campaign_launcher_restore_receipt(
+            "slice-smoke",
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+            "continuity",
+        );
+
+        assert_eq!(receipt.version, "pilgrim-loss-launcher-receipt-v1");
+        assert_eq!(
+            receipt.receipt_id,
+            "resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke"
+        );
+        assert!(receipt.resumed);
+        assert_eq!(receipt.resumed_seed, "slice-smoke-next-next-next");
+        assert!(receipt
+            .resumed_command
+            .contains("--seed slice-smoke-next-next-next"));
+        assert!(receipt.checklist.ready);
+        assert_eq!(receipt.checklist.checks.len(), 8);
+        assert_eq!(receipt.checklist.manifest.save_status, "ready");
+        assert_eq!(
+            receipt.checklist.manifest.manifest_id,
+            "save-pilgrim-loss-public-chronicle-continuity-slice-smoke"
+        );
     }
 
     #[test]

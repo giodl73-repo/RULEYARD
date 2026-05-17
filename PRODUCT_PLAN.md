@@ -254,6 +254,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-report --pr
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-telemetry --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-manifest --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-restore --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-receipt --priority continuity
 ```
 
 Acceptance gates:
@@ -327,9 +328,11 @@ boundary with a version, manifest id, save status, commands, continuity state,
 and inspect targets.
 Campaign launcher restore now verifies that manifest boundary with explicit
 checks before exposing the resume command.
+Campaign launcher receipt now marks the verified manifest as resumed with a
+deterministic receipt id, resumed seed, resumed command, and verified checks.
 
-The next step is adding a launcher restore receipt that marks a verified
-manifest as resumed.
+The next step is adding a launcher closeout summary that records what the
+receipt completed and what remains inspectable.
 
 ## Upstream dependencies
 
