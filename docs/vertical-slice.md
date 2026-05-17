@@ -193,6 +193,7 @@ Complete strategies can now be compared directly:
 ```powershell
 cargo run --quiet -- --stream playable --seed slice-smoke --compare-plans
 cargo run --quiet -- --stream playable --seed slice-smoke --compare-plans --baseline-plan safe-caravan --candidate-plan material-salvage
+cargo run --quiet -- --stream playable --seed slice-smoke --recommend-plan --goal safety
 ```
 
 Named plans:
@@ -215,8 +216,19 @@ Default comparison:
 Default deltas: readiness `+6.0`, memory `+39`, carryover `+3`, loss severity
 `+1.5`, abandoned structures `0`.
 
+### Goal recommendations
+
+Use `--recommend-plan --goal <goal>` to pick a named plan for a player goal:
+
+| Goal | Recommended plan | Why |
+|---|---|---|
+| `memory` | `memory-pilgrimage` | Memory `180`, readiness `101.5`. |
+| `salvage` | `material-salvage` | Carryover `145`, salvaged `9`. |
+| `safety` | `safe-caravan` | Loss severity `0.0`, abandoned `1`. |
+| `reputation` | `public-legacy` | Reputation `103`, memory `180`. |
+| `readiness` | `memory-pilgrimage` | Highest readiness at `101.5`. |
+
 ## Next implementation step
 
-The next implementation should make the plan comparison recommend which
-tradeoff a player should try next based on their goal: memory, salvage, safety,
-reputation, or readiness.
+The next implementation should turn recommendations into a playable prompt that
+names the chosen plan, explains the tradeoff, and invites the next run.

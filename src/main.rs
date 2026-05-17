@@ -493,6 +493,15 @@ struct PlayablePlanComparison {
     report: ComparisonReport,
 }
 
+#[derive(Debug, Clone)]
+struct PlayablePlanRecommendation {
+    goal: &'static str,
+    plan: PlayablePlan,
+    result: PlayableSliceResult,
+    score: f64,
+    reason: String,
+}
+
 #[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
@@ -2995,6 +3004,16 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_pilgrim_loss_policy)
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    if has_flag("--recommend-plan") {
+        let goal = option_value("--goal").unwrap_or_else(|| "readiness".to_string());
+        let recommendation = recommend_playable_plan(seed, policy, &goal);
+        println!("BANISH playable vertical slice: plan recommendation");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        print_playable_recommendation(&recommendation);
+        return;
+    }
+
     if has_flag("--compare-plans") {
         let baseline_plan = option_value("--baseline-plan")
             .as_deref()
@@ -3042,6 +3061,9 @@ fn run_playable_slice_cli(seed: &str) {
             comparison.baseline.abandoned_structures as f64,
             comparison.candidate.abandoned_structures as f64,
         );
+        let goal = option_value("--goal").unwrap_or_else(|| "readiness".to_string());
+        let recommendation = recommend_playable_plan(seed, policy, &goal);
+        print_playable_recommendation(&recommendation);
         return;
     }
 
@@ -7342,6 +7364,83 @@ fn compare_playable_plans(
     }
 }
 
+fn recommend_playable_plan(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+    goal: &str,
+) -> PlayablePlanRecommendation {
+    let normalized_goal = normalize_playable_goal(goal);
+    let mut best_plan = BALANCED_PLAYABLE_PLAN;
+    let mut best_result = simulate_playable_plan(seed, policy, best_plan);
+    let mut best_score = score_playable_plan(&best_result, normalized_goal);
+
+    for plan in PLAYABLE_PLANS.iter().copied().skip(1) {
+        let result = simulate_playable_plan(seed, policy, plan);
+        let score = score_playable_plan(&result, normalized_goal);
+        if score > best_score {
+            best_plan = plan;
+            best_result = result;
+            best_score = score;
+        }
+    }
+
+    PlayablePlanRecommendation {
+        goal: normalized_goal,
+        plan: best_plan,
+        reason: playable_goal_reason(normalized_goal, &best_result),
+        result: best_result,
+        score: best_score,
+    }
+}
+
+fn normalize_playable_goal(goal: &str) -> &'static str {
+    match goal {
+        "memory" | "remembered" => "memory",
+        "salvage" | "carryover" | "material" => "salvage",
+        "safety" | "safe" | "low-loss" => "safety",
+        "reputation" | "public" | "trust" => "reputation",
+        _ => "readiness",
+    }
+}
+
+fn score_playable_plan(result: &PlayableSliceResult, goal: &str) -> f64 {
+    match goal {
+        "memory" => result.memory as f64 + result.playable_readiness * 0.25,
+        "salvage" => result.carryover as f64 + result.salvaged_structures as f64 * 4.0,
+        "safety" => {
+            120.0 - result.visible_loss_severity - result.abandoned_structures as f64 * 12.0
+                + result.playable_readiness * 0.2
+        }
+        "reputation" => result.reputation as f64 + result.memory as f64 * 0.15,
+        _ => result.playable_readiness,
+    }
+}
+
+fn playable_goal_reason(goal: &str, result: &PlayableSliceResult) -> String {
+    match goal {
+        "memory" => format!(
+            "maximizes carry-forward memory at {} with readiness {:.1}",
+            result.memory, result.playable_readiness
+        ),
+        "salvage" => format!(
+            "maximizes material continuity with carryover {} and {} salvaged",
+            result.carryover, result.salvaged_structures
+        ),
+        "safety" => format!(
+            "minimizes visible loss with severity {:.1} and {} abandoned",
+            result.visible_loss_severity, result.abandoned_structures
+        ),
+        "reputation" => format!(
+            "maximizes public reputation at {} while preserving memory {}",
+            result.reputation, result.memory
+        ),
+        _ => format!(
+            "maximizes playable readiness at {:.1}",
+            result.playable_readiness
+        ),
+    }
+}
+
 fn print_playable_plan_summary(label: &str, plan: PlayablePlan, result: &PlayableSliceResult) {
     println!(
         "plan:{} name={} label=\"{}\" pack={} route={} anchor={} readiness={:.1} memory={} carryover={} reputation={} loss_severity={:.1} abandoned={} salvaged={} anchored={}",
@@ -7359,6 +7458,26 @@ fn print_playable_plan_summary(label: &str, plan: PlayablePlan, result: &Playabl
         result.abandoned_structures,
         result.salvaged_structures,
         result.anchored_structures
+    );
+}
+
+fn print_playable_recommendation(recommendation: &PlayablePlanRecommendation) {
+    println!(
+        "recommendation goal={} plan={} label=\"{}\" pack={} route={} anchor={} score={:.1} readiness={:.1} memory={} carryover={} reputation={} loss_severity={:.1} abandoned={} reason={}",
+        recommendation.goal,
+        recommendation.plan.name,
+        recommendation.plan.label,
+        recommendation.result.pack_choice,
+        recommendation.result.route_choice,
+        recommendation.result.anchor_choice,
+        recommendation.score,
+        recommendation.result.playable_readiness,
+        recommendation.result.memory,
+        recommendation.result.carryover,
+        recommendation.result.reputation,
+        recommendation.result.visible_loss_severity,
+        recommendation.result.abandoned_structures,
+        recommendation.reason
     );
 }
 
@@ -7811,6 +7930,19 @@ mod tests {
         assert!(comparison.candidate.memory > comparison.baseline.memory);
         assert!(comparison.candidate.playable_readiness > comparison.baseline.playable_readiness);
         assert_eq!(comparison.report.deltas.len(), 5);
+    }
+
+    #[test]
+    fn playable_plan_recommendations_match_goals() {
+        let policy = find_pilgrim_loss_policy("pilgrim-loss").unwrap();
+        let memory = recommend_playable_plan("slice-smoke", policy, "memory");
+        let safety = recommend_playable_plan("slice-smoke", policy, "safety");
+        let salvage = recommend_playable_plan("slice-smoke", policy, "salvage");
+
+        assert_eq!(memory.plan.name, "memory-pilgrimage");
+        assert_eq!(safety.plan.name, "safe-caravan");
+        assert_eq!(salvage.plan.name, "material-salvage");
+        assert!(memory.reason.contains("memory"));
     }
 
     #[test]

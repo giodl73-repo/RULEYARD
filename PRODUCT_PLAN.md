@@ -235,6 +235,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest
 cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --route sheltered-valley
 cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --route sheltered-valley --anchor memory-stone
 cargo run --quiet -- --stream playable --seed slice-smoke --compare-plans
+cargo run --quiet -- --stream playable --seed slice-smoke --recommend-plan --goal memory
 ```
 
 Acceptance gates:
@@ -265,10 +266,11 @@ is explainable instead of just numeric.
 Complete named plans can now be compared side by side with `--compare-plans`.
 The current named plans are `balanced`, `memory-pilgrimage`, `material-salvage`,
 `safe-caravan`, and `public-legacy`.
+The comparison can also recommend a plan for `memory`, `salvage`, `safety`,
+`reputation`, or `readiness`.
 
-The next step is making the plan comparison recommend which tradeoff a player
-should try next based on their goal: memory, salvage, safety, reputation, or
-readiness.
+The next step is turning recommendations into a playable prompt that names the
+chosen plan, explains the tradeoff, and invites the next run.
 
 ## Upstream dependencies
 

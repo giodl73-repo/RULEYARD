@@ -50,6 +50,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest
 cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --route sheltered-valley
 cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --route sheltered-valley --anchor memory-stone
 cargo run --quiet -- --stream playable --seed slice-smoke --compare-plans
+cargo run --quiet -- --stream playable --seed slice-smoke --recommend-plan --goal memory
 ```
 
 Variants:
