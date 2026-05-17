@@ -253,6 +253,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-resume --pr
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-report --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-telemetry --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-manifest --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-restore --priority continuity
 ```
 
 Acceptance gates:
@@ -324,9 +325,11 @@ session, preset, plan, seeds, commands, continuity scores, and inspect targets.
 Campaign launcher manifest now groups that telemetry into a text-first save
 boundary with a version, manifest id, save status, commands, continuity state,
 and inspect targets.
+Campaign launcher restore now verifies that manifest boundary with explicit
+checks before exposing the resume command.
 
-The next step is adding a launcher restore checklist that verifies the manifest
-before resuming from it.
+The next step is adding a launcher restore receipt that marks a verified
+manifest as resumed.
 
 ## Upstream dependencies
 

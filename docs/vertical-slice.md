@@ -611,7 +611,33 @@ manifest:inspect_targets=memory,carryover,reputation,loss_ledger,continuity_scor
 manifest:boundary=save-ready
 ```
 
+### Campaign launcher restore
+
+Use `--launcher-restore --priority <priority>` to verify the manifest before
+resuming from it:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-restore --priority continuity
+```
+
+Current continuity restore checklist:
+
+```text
+restore_checklist version=pilgrim-loss-launcher-restore-v1 manifest=save-pilgrim-loss-public-chronicle-continuity-slice-smoke ready=true
+restore_status save=ready resume=ready report=compared
+restore_check:1=manifest_version=pilgrim-loss-launcher-manifest-v1
+restore_check:2=manifest_id=save-pilgrim-loss-public-chronicle-continuity-slice-smoke
+restore_check:3=save_status=ready
+restore_check:4=session_id=pilgrim-loss-public-chronicle-continuity-slice-smoke
+restore_check:5=resume_seed=slice-smoke-next-next-next
+restore_check:6=resume_command=cargo run --quiet -- --stream playable --seed slice-smoke-next-next-next --pack memory-chest --route ridge-pass --anchor open-common
+restore_check:7=continuity=total_gain:228 average_score:153.6
+restore_check:8=inspect_targets=memory,carryover,reputation,loss_ledger,continuity_score
+restore_resume=cargo run --quiet -- --stream playable --seed slice-smoke-next-next-next --pack memory-chest --route ridge-pass --anchor open-common
+restore_inspect=memory,carryover,reputation,loss_ledger,continuity_score
+```
+
 ## Next implementation step
 
-The next implementation should add a launcher restore checklist that verifies
-the manifest before resuming from it.
+The next implementation should add a launcher restore receipt that marks a
+verified manifest as resumed.

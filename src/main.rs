@@ -661,6 +661,14 @@ struct PlayableCampaignLauncherManifest {
     save_status: &'static str,
 }
 
+#[derive(Debug, Clone)]
+struct PlayableCampaignLauncherRestoreChecklist {
+    version: &'static str,
+    manifest: PlayableCampaignLauncherManifest,
+    checks: Vec<String>,
+    ready: bool,
+}
+
 #[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
@@ -3193,6 +3201,16 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_pilgrim_loss_policy)
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    if has_flag("--launcher-restore") || has_flag("--launcher-restore-checklist") {
+        let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
+        let checklist = build_campaign_launcher_restore_checklist(seed, policy, &priority);
+        println!("BANISH playable vertical slice: campaign launcher restore checklist");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        print_campaign_launcher_restore_checklist(&checklist);
+        return;
+    }
+
     if has_flag("--launcher-manifest") || has_flag("--launcher-save-manifest") {
         let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
         let manifest = build_campaign_launcher_manifest(seed, policy, &priority);
@@ -8322,6 +8340,38 @@ fn build_campaign_launcher_manifest(
     }
 }
 
+fn build_campaign_launcher_restore_checklist(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+    priority: &str,
+) -> PlayableCampaignLauncherRestoreChecklist {
+    let manifest = build_campaign_launcher_manifest(seed, policy, priority);
+    let report = &manifest.telemetry.report;
+    let resume = &report.resume;
+    let session = &resume.session;
+    let preview = &session.confirmation.action.export.checklist.preview;
+
+    PlayableCampaignLauncherRestoreChecklist {
+        checks: vec![
+            format!("manifest_version={}", manifest.version),
+            format!("manifest_id={}", manifest.manifest_id),
+            format!("save_status={}", manifest.save_status),
+            format!("session_id={}", session.session_id),
+            format!("resume_seed={}", report.resume_seed),
+            format!("resume_command={}", resume.resume_command),
+            format!(
+                "continuity=total_gain:{} average_score:{:.1}",
+                preview.contract.log.total_continuity_gain,
+                preview.contract.log.average_continuity_score
+            ),
+            format!("inspect_targets={}", resume.inspect_targets.join(",")),
+        ],
+        manifest,
+        ready: true,
+        version: "pilgrim-loss-launcher-restore-v1",
+    }
+}
+
 fn normalize_playable_goal(goal: &str) -> &'static str {
     match goal {
         "memory" | "remembered" => "memory",
@@ -8903,6 +8953,25 @@ fn print_campaign_launcher_manifest(manifest: &PlayableCampaignLauncherManifest)
         resume.inspect_targets.join(",")
     );
     println!("manifest:boundary=save-ready");
+}
+
+fn print_campaign_launcher_restore_checklist(checklist: &PlayableCampaignLauncherRestoreChecklist) {
+    let manifest = &checklist.manifest;
+    let report = &manifest.telemetry.report;
+    let resume = &report.resume;
+    println!(
+        "restore_checklist version={} manifest={} ready={}",
+        checklist.version, manifest.manifest_id, checklist.ready
+    );
+    println!(
+        "restore_status save={} resume={} report={}",
+        manifest.save_status, resume.status, report.status
+    );
+    for (index, check) in checklist.checks.iter().enumerate() {
+        println!("restore_check:{}={}", index + 1, check);
+    }
+    println!("restore_resume={}", resume.resume_command);
+    println!("restore_inspect={}", resume.inspect_targets.join(","));
 }
 
 fn print_plan_delta(metric: &str, baseline: f64, candidate: f64) {
@@ -9839,6 +9908,39 @@ mod tests {
             .confirmation
             .replay_command
             .contains("--campaign-preset public-chronicle"));
+    }
+
+    #[test]
+    fn campaign_launcher_restore_checklist_verifies_manifest() {
+        let checklist = build_campaign_launcher_restore_checklist(
+            "slice-smoke",
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+            "continuity",
+        );
+
+        assert_eq!(checklist.version, "pilgrim-loss-launcher-restore-v1");
+        assert!(checklist.ready);
+        assert_eq!(checklist.manifest.save_status, "ready");
+        assert_eq!(
+            checklist.manifest.manifest_id,
+            "save-pilgrim-loss-public-chronicle-continuity-slice-smoke"
+        );
+        assert_eq!(checklist.checks.len(), 8);
+        assert!(checklist.checks[0].contains("manifest_version="));
+        assert!(checklist.checks[1].contains("manifest_id=save-pilgrim-loss"));
+        assert!(checklist.checks[2].contains("save_status=ready"));
+        assert!(checklist
+            .checks
+            .iter()
+            .any(|check| check.contains("resume_seed=slice-smoke-next-next-next")));
+        assert!(checklist
+            .checks
+            .iter()
+            .any(|check| check.contains("--seed slice-smoke-next-next-next")));
+        assert!(checklist
+            .checks
+            .iter()
+            .any(|check| check.contains("inspect_targets=memory,carryover")));
     }
 
     #[test]

@@ -35,6 +35,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-resume --pr
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-report --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-telemetry --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-manifest --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-restore --priority continuity
 ```
 
 ## Spine policies
@@ -125,3 +126,5 @@ Use `--launcher-telemetry --priority <priority>` to emit stable `telemetry:*`
 fields for future UI/save consumers.
 Use `--launcher-manifest --priority <priority>` to group launcher telemetry into
 a text-first save boundary.
+Use `--launcher-restore --priority <priority>` to verify the manifest before
+resuming from it.
