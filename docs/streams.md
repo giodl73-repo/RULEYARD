@@ -1,7 +1,7 @@
 # BANISH Simulator Streams
 
-BANISH now has four active simulator streams and one planned stream. Each
-stream owns a different pressure engine from the 50-game rubric.
+BANISH now has five active simulator streams. Each stream owns a different
+pressure engine from the 50-game rubric.
 
 ## Active streams
 
@@ -11,12 +11,7 @@ stream owns a different pressure engine from the 50-game rubric.
 | Household Stability | `--stream household` | Society survival: trust, morale, class bias, labor burden, unrest. | `common-granary` is the strongest first policy because it improves trust, morale, unrest, and productivity together. |
 | Logistics Flow | `--stream logistics` | Deep-fortress flow: storage, paths, carriers, services, spoilage, maintenance debt. | `maintenance-first` is the first strong logistics policy because hidden maintenance debt dominates service delivery. |
 | Storm Cycle | `--stream storm` | Run settlement: repeated settlements, carryover, abandonment, campaign pressure. | `pilgrim-engine` is strongest because it turns abandonment pressure into carryover and reputation instead of a collapse spiral. |
-
-## Planned streams
-
-| Stream | Depends on | Purpose |
-|---|---|---|
-| Story Colony | Household Stability | Add individual/household events once group state exists. |
+| Story Colony | `--stream story` | Character/event colony: relationships, stress, scars, memory, continuity. | `chronicle-keepers` is strongest because it improves story continuity without making harm the main source of drama. |
 
 ## Commands
 
@@ -26,6 +21,7 @@ cargo run --quiet -- --seed first-winter-smoke --compare-profiles --runs 24 --ye
 cargo run --quiet -- --stream household --seed household-smoke --compare-policies --runs 24 --seasons 8
 cargo run --quiet -- --stream logistics --seed logistics-smoke --compare-policies --runs 24 --days 30
 cargo run --quiet -- --stream storm --seed storm-smoke --compare-policies --runs 24 --cycles 5
+cargo run --quiet -- --stream story --seed story-smoke --compare-policies --runs 24 --chapters 8
 ```
 
 ## Current interpretation
@@ -35,9 +31,12 @@ settlement can remain productive while trust collapses. Logistics Flow shows
 that path/storage improvements help, but hidden maintenance debt can dominate
 the whole system. Storm Cycle shows that repeated-settlement design is not just
 "win or lose again"; the interesting question is what survives a run, what gets
-cashed out, and whether abandonment becomes strategic or merely punitive.
+cashed out, and whether abandonment becomes strategic or merely punitive. Story
+Colony shows that memorable incidents are not enough; the stream needs
+continuity, bonds, and recovery so drama does not collapse into harm spam.
 
 The next product decision should be whether **The Common Granary** becomes the
 first Household Stability prototype, **The Last Market Day** becomes the first
 Logistics Flow prototype, or **Pilgrim Engine** becomes the first campaign-loop
-prototype.
+prototype. **Lantern Census** now has a concrete Story Colony path through the
+`chronicle-keepers` policy.

@@ -72,9 +72,9 @@ relationships, wounds, quirks, and external events co-author the run.
 **Dominant axes:** event story pressure, failure texture, population
 individuality.
 
-**BANISH implication:** This should follow Household Stability, not precede it.
-BANISH needs household/group state before it can responsibly model individual
-agent stories.
+**BANISH implication:** This is now the **Story Colony** stream. It follows
+Household Stability and models colonist bonds, stress, scars, memories,
+memorable incidents, and continuity without making harm the only story output.
 
 ### 5. Storm Cycle / Run Settlement
 
@@ -115,7 +115,7 @@ Recommended next implementation order:
    is now active.
 3. **Storm Cycle** because it changes settlement tempo and campaign structure.
    This stream is now active.
-4. **Story Colony** after households/groups exist.
+4. **Story Colony** after households/groups exist. This stream is now active.
 
 See [`streams.md`](streams.md) for active CLI commands and current policy
 signals.

@@ -171,6 +171,49 @@ struct StormSummary {
     average_impatience: f64,
 }
 
+#[derive(Debug, Clone, Copy)]
+struct StoryPolicy {
+    name: &'static str,
+    event_buffer: i32,
+    bond_bonus: i32,
+    scar_recovery: i32,
+    memory_bonus: i32,
+    spotlight_risk: i32,
+}
+
+#[derive(Debug, Clone)]
+struct ColonistState {
+    id: &'static str,
+    role: &'static str,
+    bond: i32,
+    stress: i32,
+    scars: i32,
+    memories: i32,
+}
+
+#[derive(Debug, Clone)]
+struct StoryResult {
+    run: SimulationRun,
+    chapters: u32,
+    colonists: Vec<ColonistState>,
+    memorable_events: u32,
+    harm_events: u32,
+    continuity: i32,
+    trace: ActorTrace,
+    metrics: Vec<SimulationMetric>,
+    report: ValidationReport,
+}
+
+#[derive(Debug, Clone)]
+struct StorySummary {
+    runs: usize,
+    average_memorable_events: f64,
+    harm_rate: f64,
+    average_bond: f64,
+    average_stress: f64,
+    average_continuity: f64,
+}
+
 const BASELINE: SettlementVariant = SettlementVariant {
     name: "baseline",
     food_bonus: 0,
@@ -409,6 +452,51 @@ const STORM_POLICIES: &[StormPolicy] = &[
     },
 ];
 
+const STORY_BASELINE: StoryPolicy = StoryPolicy {
+    name: "baseline",
+    event_buffer: 0,
+    bond_bonus: 0,
+    scar_recovery: 0,
+    memory_bonus: 0,
+    spotlight_risk: 0,
+};
+
+const STORY_POLICIES: &[StoryPolicy] = &[
+    STORY_BASELINE,
+    StoryPolicy {
+        name: "incident-board",
+        event_buffer: 10,
+        bond_bonus: 2,
+        scar_recovery: 3,
+        memory_bonus: 4,
+        spotlight_risk: -3,
+    },
+    StoryPolicy {
+        name: "kinship-council",
+        event_buffer: 4,
+        bond_bonus: 12,
+        scar_recovery: 5,
+        memory_bonus: 2,
+        spotlight_risk: 0,
+    },
+    StoryPolicy {
+        name: "hero-spotlight",
+        event_buffer: -4,
+        bond_bonus: 3,
+        scar_recovery: -2,
+        memory_bonus: 12,
+        spotlight_risk: 10,
+    },
+    StoryPolicy {
+        name: "chronicle-keepers",
+        event_buffer: -8,
+        bond_bonus: 10,
+        scar_recovery: 8,
+        memory_bonus: 10,
+        spotlight_risk: -6,
+    },
+];
+
 fn main() {
     let seed = option_value("--seed").unwrap_or_else(|| "first-winter-smoke".to_string());
     let years = option_value("--years")
@@ -433,6 +521,10 @@ fn main() {
     }
     if stream == "storm" || stream == "storm-cycle" {
         run_storm_cli(&seed, runs);
+        return;
+    }
+    if stream == "story" || stream == "story-colony" {
+        run_story_cli(&seed, runs);
         return;
     }
 
@@ -618,6 +710,13 @@ fn find_logistics_policy(name: &str) -> Option<LogisticsPolicy> {
 
 fn find_storm_policy(name: &str) -> Option<StormPolicy> {
     STORM_POLICIES
+        .iter()
+        .copied()
+        .find(|policy| policy.name == name)
+}
+
+fn find_story_policy(name: &str) -> Option<StoryPolicy> {
+    STORY_POLICIES
         .iter()
         .copied()
         .find(|policy| policy.name == name)
@@ -888,6 +987,102 @@ fn run_storm_cli(seed: &str, runs: usize) {
     println!("reputation: {}", result.reputation);
     println!("impatience: {}", result.impatience);
     println!("planner_actions: {}", result.trace.actions);
+    for metric in &result.metrics {
+        println!("metric:{}={:.2}", metric.name, metric.value);
+    }
+    for finding in &result.report.findings {
+        println!("{}:{}: {}", finding.severity, finding.code, finding.message);
+    }
+}
+
+fn run_story_cli(seed: &str, runs: usize) {
+    let chapters = option_value("--chapters")
+        .and_then(|value| value.parse::<u32>().ok())
+        .unwrap_or(8);
+    if has_flag("--compare-policies") {
+        let runs = runs.max(24);
+        let baseline =
+            summarize_story_batch(&simulate_story_batch(seed, runs, chapters, STORY_BASELINE));
+        println!("BANISH simulator: Story Colony policy comparison");
+        println!("seed: {seed}");
+        println!("chapters: {chapters}");
+        println!("runs_per_policy: {runs}");
+        for policy in STORY_POLICIES {
+            let summary =
+                summarize_story_batch(&simulate_story_batch(seed, runs, chapters, *policy));
+            let comparison = compare_story_to_baseline(&baseline, policy.name, &summary);
+            let status = if policy.name == "baseline" {
+                "baseline".to_string()
+            } else {
+                comparison.status().to_string()
+            };
+            let improved = if policy.name == "baseline" {
+                "-".to_string()
+            } else {
+                format!(
+                    "{}/{}",
+                    comparison.improved_count(),
+                    comparison.deltas.len()
+                )
+            };
+            println!(
+                "policy:{} status={} improved={} avg_memorable_events={:.1} harm_rate={:.1}% avg_bond={:.1} avg_stress={:.1} avg_continuity={:.1}",
+                policy.name,
+                status,
+                improved,
+                summary.average_memorable_events,
+                summary.harm_rate,
+                summary.average_bond,
+                summary.average_stress,
+                summary.average_continuity
+            );
+        }
+        return;
+    }
+
+    let policy = option_value("--policy")
+        .as_deref()
+        .and_then(find_story_policy)
+        .unwrap_or(STORY_BASELINE);
+    if runs > 1 {
+        let summary = summarize_story_batch(&simulate_story_batch(seed, runs, chapters, policy));
+        println!("BANISH simulator: Story Colony batch");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        println!("chapters: {chapters}");
+        println!("runs: {}", summary.runs);
+        println!(
+            "average_memorable_events: {:.1}",
+            summary.average_memorable_events
+        );
+        println!("harm_rate: {:.1}%", summary.harm_rate);
+        println!("average_bond: {:.1}", summary.average_bond);
+        println!("average_stress: {:.1}", summary.average_stress);
+        println!("average_continuity: {:.1}", summary.average_continuity);
+        return;
+    }
+
+    let result = simulate_story(seed, chapters, policy);
+    println!("BANISH simulator: Story Colony");
+    println!("run_id: {}", result.run.run_id);
+    println!("policy: {}", policy.name);
+    println!("status: {}", result.report.status());
+    println!("chapters: {}", result.chapters);
+    println!("memorable_events: {}", result.memorable_events);
+    println!("harm_events: {}", result.harm_events);
+    println!("continuity: {}", result.continuity);
+    println!("planner_actions: {}", result.trace.actions);
+    for colonist in &result.colonists {
+        println!(
+            "{} role={} bond={} stress={} scars={} memories={}",
+            colonist.id,
+            colonist.role,
+            colonist.bond,
+            colonist.stress,
+            colonist.scars,
+            colonist.memories
+        );
+    }
     for metric in &result.metrics {
         println!("metric:{}={:.2}", metric.name, metric.value);
     }
@@ -1702,11 +1897,232 @@ fn compare_storm_to_baseline(
     report
 }
 
+fn simulate_story(seed: &str, chapters: u32, policy: StoryPolicy) -> StoryResult {
+    let run = SimulationRun::new("banish", &format!("story-colony-{}", policy.name), seed);
+    let mut rng = run.rng();
+    let mut trace = ActorTrace::new("chronicler", "story-director");
+    let mut colonists = vec![
+        ColonistState {
+            id: "C1",
+            role: "grower",
+            bond: 52,
+            stress: 34,
+            scars: 0,
+            memories: 1,
+        },
+        ColonistState {
+            id: "C2",
+            role: "builder",
+            bond: 48,
+            stress: 38,
+            scars: 1,
+            memories: 1,
+        },
+        ColonistState {
+            id: "C3",
+            role: "scout",
+            bond: 44,
+            stress: 42,
+            scars: 0,
+            memories: 2,
+        },
+        ColonistState {
+            id: "C4",
+            role: "healer",
+            bond: 58,
+            stress: 32,
+            scars: 0,
+            memories: 1,
+        },
+    ];
+    let mut memorable_events = 0;
+    let mut harm_events = 0;
+    let mut continuity = 34 + policy.memory_bonus;
+
+    for chapter in 1..=chapters {
+        trace.record_action();
+        let incident_pressure =
+            32 + chapter as i32 * 3 + policy.spotlight_risk - policy.event_buffer;
+        let incident = rng.percent_chance(incident_pressure.clamp(5, 90) as u32);
+        let focus = rng.next_bounded(colonists.len() as u32) as usize;
+        let support = ((focus + 1) % colonists.len()).min(colonists.len() - 1);
+
+        if incident {
+            memorable_events += 1;
+            trace.record_blocked_turn();
+            let stress_delta = 12 + rng.next_bounded(14) as i32 + policy.spotlight_risk / 2
+                - policy.event_buffer / 4;
+            colonists[focus].stress = (colonists[focus].stress + stress_delta).clamp(0, 100);
+            colonists[focus].memories =
+                (colonists[focus].memories + 1 + policy.memory_bonus / 6).clamp(0, 100);
+            if colonists[focus].stress > 72 {
+                harm_events += 1;
+                colonists[focus].scars =
+                    (colonists[focus].scars + 1 - policy.scar_recovery / 8).clamp(0, 20);
+                colonists[focus].bond = (colonists[focus].bond - 8).clamp(0, 100);
+            }
+            colonists[support].bond =
+                (colonists[support].bond + 4 + policy.bond_bonus / 3).clamp(0, 100);
+            continuity += 3 + policy.memory_bonus / 3;
+        } else {
+            for colonist in &mut colonists {
+                colonist.bond = (colonist.bond + 2 + policy.bond_bonus / 4).clamp(0, 100);
+                colonist.stress = (colonist.stress - 4 - policy.scar_recovery / 4).clamp(0, 100);
+            }
+            continuity += 1 + policy.memory_bonus / 5;
+        }
+
+        for colonist in &mut colonists {
+            colonist.bond = (colonist.bond + policy.bond_bonus / 4).clamp(0, 100);
+            colonist.stress =
+                (colonist.stress - policy.scar_recovery / 3 + colonist.scars).clamp(0, 100);
+            if colonist.bond > 70 && colonist.stress < 60 {
+                colonist.memories = (colonist.memories + 1).clamp(0, 100);
+                continuity += 1;
+            }
+        }
+        continuity = continuity.clamp(0, 180);
+    }
+
+    let average_bond = average_colonist_value(&colonists, |colonist| colonist.bond);
+    let average_stress = average_colonist_value(&colonists, |colonist| colonist.stress);
+    let harm_rate = percent_of(harm_events, chapters);
+    let mut findings = Vec::new();
+    if memorable_events == 0 {
+        findings.push(ValidationFinding::warning(
+            "flat-colony-story",
+            "docs/evolved-categories.md#4-story-colony",
+            "the colony produced no memorable incident pressure",
+        ));
+    }
+    if harm_rate > 50.0 {
+        findings.push(ValidationFinding::warning(
+            "harm-dominates-story",
+            "docs/evolved-categories.md#4-story-colony",
+            "story pressure was mostly expressed as colonist harm",
+        ));
+    }
+    if average_bond < 45.0 {
+        findings.push(ValidationFinding::warning(
+            "weak-colony-bonds",
+            "docs/world-builder-rubric.md#population-individuality",
+            "colonist relationships did not become a useful story substrate",
+        ));
+    }
+    if continuity < 55 {
+        findings.push(ValidationFinding::warning(
+            "low-continuity",
+            "docs/original-designs.md#design-006---lantern-census",
+            "events did not accumulate enough shared memory for continuity",
+        ));
+    }
+
+    StoryResult {
+        run,
+        chapters,
+        colonists,
+        memorable_events,
+        harm_events,
+        continuity,
+        trace,
+        metrics: vec![
+            SimulationMetric::new("memorable_events", memorable_events as f64),
+            SimulationMetric::new("harm_rate", harm_rate),
+            SimulationMetric::new("average_bond", average_bond),
+            SimulationMetric::new("average_stress", average_stress),
+            SimulationMetric::new("continuity", continuity as f64),
+        ],
+        report: ValidationReport {
+            subject: "story-colony".to_string(),
+            findings,
+        },
+    }
+}
+
+fn simulate_story_batch(
+    seed: &str,
+    runs: usize,
+    chapters: u32,
+    policy: StoryPolicy,
+) -> Vec<StoryResult> {
+    (0..runs)
+        .map(|idx| simulate_story(&format!("{seed}-{idx}"), chapters, policy))
+        .collect()
+}
+
+fn summarize_story_batch(results: &[StoryResult]) -> StorySummary {
+    let memorable_sum = results
+        .iter()
+        .map(|result| result.memorable_events)
+        .sum::<u32>();
+    let harm_sum = results.iter().map(|result| result.harm_events).sum::<u32>();
+    let chapters = results.iter().map(|result| result.chapters).sum::<u32>();
+    let bond_sum = results
+        .iter()
+        .map(|result| metric_value(&result.metrics, "average_bond"))
+        .sum::<f64>();
+    let stress_sum = results
+        .iter()
+        .map(|result| metric_value(&result.metrics, "average_stress"))
+        .sum::<f64>();
+    let continuity_sum = results.iter().map(|result| result.continuity).sum::<i32>();
+
+    StorySummary {
+        runs: results.len(),
+        average_memorable_events: memorable_sum as f64 / results.len().max(1) as f64,
+        harm_rate: percent_of(harm_sum, chapters),
+        average_bond: bond_sum / results.len().max(1) as f64,
+        average_stress: stress_sum / results.len().max(1) as f64,
+        average_continuity: continuity_sum as f64 / results.len().max(1) as f64,
+    }
+}
+
+fn compare_story_to_baseline(
+    baseline: &StorySummary,
+    candidate_id: &str,
+    candidate: &StorySummary,
+) -> ComparisonReport {
+    let mut report = ComparisonReport::new("story-colony", "baseline", candidate_id);
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_memorable_events",
+        baseline.average_memorable_events,
+        candidate.average_memorable_events,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "harm_rate",
+        baseline.harm_rate,
+        candidate.harm_rate,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_bond",
+        baseline.average_bond,
+        candidate.average_bond,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "average_stress",
+        baseline.average_stress,
+        candidate.average_stress,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_continuity",
+        baseline.average_continuity,
+        candidate.average_continuity,
+    ));
+    report
+}
+
 fn average_household_value(
     households: &[HouseholdState],
     value: impl Fn(&HouseholdState) -> i32,
 ) -> f64 {
     households.iter().map(value).sum::<i32>() as f64 / households.len().max(1) as f64
+}
+
+fn average_colonist_value(
+    colonists: &[ColonistState],
+    value: impl Fn(&ColonistState) -> i32,
+) -> f64 {
+    colonists.iter().map(value).sum::<i32>() as f64 / colonists.len().max(1) as f64
 }
 
 fn metric_value(metrics: &[SimulationMetric], name: &str) -> f64 {
@@ -1848,5 +2264,24 @@ mod tests {
 
         assert!(pilgrim.completion_rate >= baseline.completion_rate);
         assert!(pilgrim.average_carryover >= baseline.average_carryover);
+    }
+
+    #[test]
+    fn chronicle_keepers_improve_story_colony_continuity() {
+        let baseline = summarize_story_batch(&simulate_story_batch(
+            "story-variant",
+            24,
+            8,
+            STORY_BASELINE,
+        ));
+        let chronicle = summarize_story_batch(&simulate_story_batch(
+            "story-variant",
+            24,
+            8,
+            find_story_policy("chronicle-keepers").unwrap(),
+        ));
+
+        assert!(chronicle.average_continuity >= baseline.average_continuity);
+        assert!(chronicle.average_bond >= baseline.average_bond);
     }
 }

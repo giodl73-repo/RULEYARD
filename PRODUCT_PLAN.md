@@ -71,8 +71,8 @@ The 50-game rubric evolves BANISH into five streams:
 5. **Storm Cycle** for repeated settlement runs and carryover.
 
 Implementation order: Household Stability first, Logistics Flow second, Storm
-Cycle third. Story Colony waits until household/group state is stable enough for
-individual event pressure.
+Cycle third, Story Colony fourth. All five evolved streams now have an active
+simulator.
 
 ## Active stream status
 
@@ -82,7 +82,7 @@ individual event pressure.
 | Household Stability | Active | `common-granary` improves trust, morale, unrest, and productivity together. |
 | Logistics Flow | Active | `maintenance-first` exposes hidden maintenance debt as the dominant service-delivery bottleneck. |
 | Storm Cycle | Active | `pilgrim-engine` improves completion, abandonment, carryover, reputation, and impatience pressure together. |
-| Story Colony | Planned | Wait for household/group state to stabilize. |
+| Story Colony | Active | `chronicle-keepers` improves continuity, bonds, stress, harm, and memorable incidents together. |
 
 ## Upstream dependencies
 
