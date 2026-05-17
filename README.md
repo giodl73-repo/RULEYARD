@@ -45,7 +45,8 @@ and [`docs/game-analysis.md`](docs/game-analysis.md). The first 50-game matrix
 is in [`docs/corpus-50.md`](docs/corpus-50.md), with structured data in
 [`data/world-builder-corpus.csv`](data/world-builder-corpus.csv). Original
 BANISH design seeds are in
-[`docs/original-designs.md`](docs/original-designs.md). The simulator uses
+[`docs/original-designs.md`](docs/original-designs.md). The evolved category map
+is in [`docs/evolved-categories.md`](docs/evolved-categories.md). The simulator uses
 abstract genre profiles such as `exile-village`, `society-survival`,
 `story-colony`, `deep-fortress`, and `storm-cycle`; these are design-pressure
 models, not clones of reference games.

@@ -59,6 +59,9 @@ games.
 2. Treat `stability` and `event_year_rate` as first-class metrics alongside
    survival, collapse, and shortage years.
 3. Keep analysis docs pattern-level and cite public descriptions only.
+4. Use the evolved category map in
+   [`evolved-categories.md`](evolved-categories.md) to split BANISH into
+   multiple simulator streams instead of one generic world-builder model.
 
 ### Prototype behind a compatibility boundary
 

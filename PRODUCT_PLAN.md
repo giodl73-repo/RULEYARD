@@ -60,6 +60,18 @@ rubric scores, a profile assignment, and one simulator lesson. The first design
 set then turns gaps into original concepts such as Hearthline, The Common
 Granary, Rootwater, and Lantern Census.
 
+## Evolved streams
+
+The 50-game rubric evolves BANISH into five streams:
+
+1. **First Winter** for material survival and resource legibility.
+2. **Logistics Flow** for storage, paths, services, and throughput failure.
+3. **Household Stability** for trust, class, family, morale, and legitimacy.
+4. **Story Colony** for agent/event story pressure after household state exists.
+5. **Storm Cycle** for repeated settlement runs and carryover.
+
+Next implementation priority: Household Stability first, then Logistics Flow.
+
 ## Upstream dependencies
 
 - RALLY is required now for seeded simulation, metrics, validation findings, and

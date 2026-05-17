@@ -73,3 +73,6 @@ failure texture: every simulation loss should explain the next design question.
 3. Add a **Storm Cycle** simulator for run-based settlement decisions and
    campaign carryover.
 4. Keep First Winter as the control model for material survival.
+
+The category interpretation is now captured in
+[`evolved-categories.md`](evolved-categories.md).
