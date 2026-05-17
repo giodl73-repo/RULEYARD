@@ -233,6 +233,7 @@ Legible Loss. It now has a runnable state-model smoke:
 cargo run --quiet -- --stream playable --seed slice-smoke
 cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest
 cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --route sheltered-valley
+cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --route sheltered-valley --anchor memory-stone
 ```
 
 Acceptance gates:
@@ -253,9 +254,13 @@ anchoring, carryover, reputation, memory, and readiness.
 The migrate phase is now selectable with `old-road`, `river-road`, `ridge-pass`,
 `marsh-cut`, and `sheltered-valley`; those choices visibly change route strain,
 visible loss severity, anchoring, carryover, reputation, memory, and readiness.
+The settle phase is now selectable with `hearth-circle`, `storehouse-yard`,
+`memory-stone`, `workshop-row`, and `open-common`; those choices visibly change
+permanence, salvage, abandonment, carryover, reputation, memory, loss severity,
+and readiness.
 
-The next step is adding a settlement anchor choice so the third player-facing
-decision controls what becomes permanent, salvaged, or remembered.
+The next step is adding an explicit loss ledger so each playable run can explain
+what was packed, anchored, salvaged, abandoned, wasted, and remembered.
 
 ## Upstream dependencies
 

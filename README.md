@@ -48,6 +48,7 @@ cargo run --quiet -- --stream pilgrim-loss --seed spine-smoke --compare-policies
 cargo run --quiet -- --stream playable --seed slice-smoke
 cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest
 cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --route sheltered-valley
+cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --route sheltered-valley --anchor memory-stone
 ```
 
 Variants:

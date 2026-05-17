@@ -66,6 +66,7 @@ The contract now has a smallest runnable state model:
 cargo run --quiet -- --stream playable --seed slice-smoke
 cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest
 cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --route sheltered-valley
+cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --route sheltered-valley --anchor memory-stone
 ```
 
 The model runs one complete loop:
@@ -84,10 +85,12 @@ Current smoke result:
 |---|---:|
 | Packed structures | 38 |
 | Anchored structures | 33 |
+| Salvaged structures | 3 |
 | Abandoned structures | 1 |
-| Carryover | 92 |
+| Carryover | 98 |
 | Reputation | 82 |
-| Memory | 138 |
+| Memory | 141 |
+| Visible loss severity | 9.9 |
 | Playable readiness | 95.5 |
 
 ### Selectable prepare choices
@@ -107,10 +110,10 @@ Current choice smoke results:
 
 | Pack choice | Packed | Anchored | Abandoned | Carryover | Reputation | Memory | Readiness |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `light-carts` | 30 | 30 | 1 | 86 | 83 | 130 | 94.5 |
-| `balanced` | 38 | 33 | 1 | 92 | 82 | 138 | 95.5 |
-| `memory-chest` | 36 | 33 | 1 | 90 | 89 | 157 | 97.5 |
-| `heavy-wagons` | 50 | 35 | 1 | 105 | 81 | 142 | 92.5 |
+| `light-carts` | 30 | 30 | 1 | 92 | 83 | 133 | 94.5 |
+| `balanced` | 38 | 33 | 1 | 98 | 82 | 141 | 95.5 |
+| `memory-chest` | 36 | 33 | 1 | 96 | 89 | 160 | 97.5 |
+| `heavy-wagons` | 50 | 35 | 1 | 113 | 81 | 146 | 92.5 |
 
 ### Selectable route choices
 
@@ -129,14 +132,37 @@ Current route smoke results with `--pack balanced`:
 
 | Route choice | Strain | Anchored | Abandoned | Carryover | Reputation | Memory | Loss severity | Readiness |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `river-road` | 12 | 31 | 1 | 97 | 83 | 133 | 8.4 | 96.5 |
-| `old-road` | 20 | 33 | 1 | 92 | 82 | 138 | 14.4 | 95.5 |
-| `ridge-pass` | 30 | 36 | 1 | 89 | 87 | 148 | 22.4 | 94.5 |
-| `marsh-cut` | 34 | 29 | 1 | 102 | 77 | 141 | 28.4 | 91.5 |
-| `sheltered-valley` | 17 | 39 | 1 | 94 | 85 | 148 | 12.4 | 97.5 |
+| `river-road` | 12 | 31 | 1 | 103 | 83 | 136 | 3.9 | 96.5 |
+| `old-road` | 20 | 33 | 1 | 98 | 82 | 141 | 9.9 | 95.5 |
+| `ridge-pass` | 30 | 36 | 1 | 95 | 87 | 151 | 17.9 | 94.5 |
+| `marsh-cut` | 34 | 29 | 1 | 108 | 77 | 144 | 23.9 | 91.5 |
+| `sheltered-valley` | 17 | 39 | 1 | 100 | 85 | 151 | 7.9 | 97.5 |
+
+### Selectable anchor choices
+
+The settle phase is now the third interaction surface. Use `--anchor` after
+packing and route choice:
+
+| Anchor choice | Intent | Tradeoff |
+|---|---|---|
+| `hearth-circle` | Default settlement center. | Keeps the original anchor profile. |
+| `storehouse-yard` | Preserve material continuity. | Highest salvage/carryover, lowest visible loss severity. |
+| `memory-stone` | Preserve meaning. | Highest memory/readiness, less salvage and carryover. |
+| `workshop-row` | Preserve productive permanence. | Highest anchored structures with strong carryover. |
+| `open-common` | Preserve public legitimacy. | Highest reputation, more abandonment and loss severity. |
+
+Current anchor smoke results with `--pack balanced --route old-road`:
+
+| Anchor choice | Anchored | Salvaged | Abandoned | Carryover | Reputation | Memory | Loss severity | Readiness |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `storehouse-yard` | 36 | 7 | 1 | 118 | 83 | 144 | 0.0 | 96.5 |
+| `hearth-circle` | 33 | 3 | 1 | 98 | 82 | 141 | 9.9 | 95.5 |
+| `memory-stone` | 34 | 2 | 1 | 94 | 88 | 159 | 13.4 | 97.5 |
+| `workshop-row` | 38 | 5 | 1 | 109 | 86 | 151 | 6.9 | 96.5 |
+| `open-common` | 31 | 5 | 2 | 102 | 91 | 151 | 20.9 | 94.5 |
 
 ## Next implementation step
 
-The next implementation should add the third decision point: after packing and
-route selection, expose a settlement anchor choice that decides what becomes
-permanent, what is salvaged, and what turns into campaign memory.
+The next implementation should add an explicit end-of-loop loss ledger that
+lists what was packed, anchored, salvaged, abandoned, wasted, and remembered so
+the playable run can explain why carry-forward memory changed.

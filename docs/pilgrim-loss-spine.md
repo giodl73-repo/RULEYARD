@@ -15,6 +15,7 @@ cargo run --quiet -- --stream pilgrim-loss --seed spine-smoke --compare-policies
 cargo run --quiet -- --stream playable --seed slice-smoke
 cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest
 cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --route sheltered-valley
+cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --route sheltered-valley --anchor memory-stone
 ```
 
 ## Spine policies
@@ -59,3 +60,6 @@ The first selectable decision is `--pack`, which currently supports `balanced`,
 `light-carts`, `hearth-kit`, `memory-chest`, and `heavy-wagons`.
 The second selectable decision is `--route`, which currently supports
 `old-road`, `river-road`, `ridge-pass`, `marsh-cut`, and `sheltered-valley`.
+The third selectable decision is `--anchor`, which currently supports
+`hearth-circle`, `storehouse-yard`, `memory-stone`, `workshop-row`, and
+`open-common`.

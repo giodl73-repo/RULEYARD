@@ -77,6 +77,7 @@ that can compare settlement-opening policies without cloning any existing game.
 | [Pulse 23 - Playable state model](pulses/pulse-23.md) | Active | Add the first runnable prepare-to-carry-forward state model. |
 | [Pulse 24 - Selectable pack choices](pulses/pulse-24.md) | Active | Make the prepare phase selectable and outcome-changing. |
 | [Pulse 25 - Selectable route choices](pulses/pulse-25.md) | Active | Make the migrate phase selectable and outcome-changing. |
+| [Pulse 26 - Selectable anchor choices](pulses/pulse-26.md) | Active | Make the settle phase selectable and outcome-changing. |
 
 ## Validation
 
@@ -106,4 +107,5 @@ cargo run --quiet -- --stream pilgrim-loss --seed spine-smoke --compare-policies
 cargo run --quiet -- --stream playable --seed slice-smoke
 cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest
 cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --route sheltered-valley
+cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --route sheltered-valley --anchor memory-stone
 ```

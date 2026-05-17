@@ -433,14 +433,30 @@ struct PlayableRouteChoice {
     readiness_shift: f64,
 }
 
+#[derive(Debug, Clone, Copy)]
+struct PlayableAnchorChoice {
+    name: &'static str,
+    label: &'static str,
+    anchor_shift: i32,
+    salvage_shift: i32,
+    abandon_shift: i32,
+    carryover_shift: i32,
+    reputation_shift: i32,
+    memory_shift: i32,
+    loss_severity_shift: f64,
+    readiness_shift: f64,
+}
+
 #[derive(Debug, Clone)]
 struct PlayableSliceResult {
     run: SimulationRun,
     pack_choice: &'static str,
     route_choice: &'static str,
+    anchor_choice: &'static str,
     decisions: Vec<PlayableSliceDecision>,
     packed_structures: i32,
     anchored_structures: i32,
+    salvaged_structures: i32,
     abandoned_structures: i32,
     carryover: i32,
     reputation: i32,
@@ -1702,6 +1718,71 @@ const PLAYABLE_ROUTE_CHOICES: &[PlayableRouteChoice] = &[
     },
 ];
 
+const HEARTH_CIRCLE_ANCHOR: PlayableAnchorChoice = PlayableAnchorChoice {
+    name: "hearth-circle",
+    label: "Hearth circle",
+    anchor_shift: 0,
+    salvage_shift: 0,
+    abandon_shift: 0,
+    carryover_shift: 0,
+    reputation_shift: 0,
+    memory_shift: 0,
+    loss_severity_shift: 0.0,
+    readiness_shift: 0.0,
+};
+
+const PLAYABLE_ANCHOR_CHOICES: &[PlayableAnchorChoice] = &[
+    HEARTH_CIRCLE_ANCHOR,
+    PlayableAnchorChoice {
+        name: "storehouse-yard",
+        label: "Storehouse yard",
+        anchor_shift: 3,
+        salvage_shift: 4,
+        abandon_shift: -1,
+        carryover_shift: 12,
+        reputation_shift: 1,
+        memory_shift: -3,
+        loss_severity_shift: -4.0,
+        readiness_shift: 1.0,
+    },
+    PlayableAnchorChoice {
+        name: "memory-stone",
+        label: "Memory stone",
+        anchor_shift: 1,
+        salvage_shift: -1,
+        abandon_shift: 0,
+        carryover_shift: -2,
+        reputation_shift: 6,
+        memory_shift: 18,
+        loss_severity_shift: 2.0,
+        readiness_shift: 2.0,
+    },
+    PlayableAnchorChoice {
+        name: "workshop-row",
+        label: "Workshop row",
+        anchor_shift: 5,
+        salvage_shift: 2,
+        abandon_shift: 0,
+        carryover_shift: 7,
+        reputation_shift: 4,
+        memory_shift: 5,
+        loss_severity_shift: 0.0,
+        readiness_shift: 1.0,
+    },
+    PlayableAnchorChoice {
+        name: "open-common",
+        label: "Open common",
+        anchor_shift: -2,
+        salvage_shift: 1,
+        abandon_shift: 1,
+        carryover_shift: 0,
+        reputation_shift: 9,
+        memory_shift: 9,
+        loss_severity_shift: 6.0,
+        readiness_shift: -1.0,
+    },
+];
+
 fn main() {
     let seed = option_value("--seed").unwrap_or_else(|| "first-winter-smoke".to_string());
     let years = option_value("--years")
@@ -2069,6 +2150,13 @@ fn find_playable_pack_choice(name: &str) -> Option<PlayablePackChoice> {
 
 fn find_playable_route_choice(name: &str) -> Option<PlayableRouteChoice> {
     PLAYABLE_ROUTE_CHOICES
+        .iter()
+        .copied()
+        .find(|choice| choice.name == name)
+}
+
+fn find_playable_anchor_choice(name: &str) -> Option<PlayableAnchorChoice> {
+    PLAYABLE_ANCHOR_CHOICES
         .iter()
         .copied()
         .find(|choice| choice.name == name)
@@ -2843,13 +2931,18 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_playable_route_choice)
         .unwrap_or(OLD_ROAD_ROUTE);
-    let result = simulate_playable_slice(seed, policy, pack_choice, route_choice);
+    let anchor_choice = option_value("--anchor")
+        .as_deref()
+        .and_then(find_playable_anchor_choice)
+        .unwrap_or(HEARTH_CIRCLE_ANCHOR);
+    let result = simulate_playable_slice(seed, policy, pack_choice, route_choice, anchor_choice);
 
     println!("BANISH playable vertical slice: Pilgrim Loss");
     println!("seed: {seed}");
     println!("policy: {}", policy.name);
     println!("pack_choice: {}", result.pack_choice);
     println!("route_choice: {}", result.route_choice);
+    println!("anchor_choice: {}", result.anchor_choice);
     println!("status: {}", result.report.status());
     println!("run_id: {}", result.run.run_id);
     println!("planner_actions: {}", result.trace.actions);
@@ -2861,6 +2954,7 @@ fn run_playable_slice_cli(seed: &str) {
     }
     println!("packed_structures: {}", result.packed_structures);
     println!("anchored_structures: {}", result.anchored_structures);
+    println!("salvaged_structures: {}", result.salvaged_structures);
     println!("abandoned_structures: {}", result.abandoned_structures);
     println!("carryover: {}", result.carryover);
     println!("reputation: {}", result.reputation);
@@ -6826,6 +6920,7 @@ fn simulate_playable_slice(
     policy: PilgrimLossPolicy,
     pack_choice: PlayablePackChoice,
     route_choice: PlayableRouteChoice,
+    anchor_choice: PlayableAnchorChoice,
 ) -> PlayableSliceResult {
     let run = SimulationRun::new("banish", &format!("playable-slice-{}", policy.name), seed);
     let mut trace = ActorTrace::new("spine-council", "playable-slice-planner");
@@ -6847,40 +6942,55 @@ fn simulate_playable_slice(
     let forced_abandonment =
         ((strain + storm.impatience) / 55 + pack_choice.abandon_shift + route_choice.abandon_shift)
             .max(1);
-    let abandoned_structures = (pilgrim.abandoned + forced_abandonment).max(1);
+    let abandoned_structures =
+        (pilgrim.abandoned + forced_abandonment + anchor_choice.abandon_shift).max(1);
     let packed_structures = (pilgrim.packed + pack_choice.pack_shift).clamp(0, 180);
     let anchored_structures = (pilgrim.permanent
         + storm.carryover / 8
         + pack_choice.anchor_shift
-        + route_choice.anchor_shift)
+        + route_choice.anchor_shift
+        + anchor_choice.anchor_shift)
+        .max(0);
+    let salvaged_structures = (abandoned_structures / 2
+        + cargo / 24
+        + anchor_choice.salvage_shift
+        + storm.carryover / 40)
         .max(0);
     let carryover = (storm.carryover
         + cargo / 3
+        + salvaged_structures * 2
         + loss.remembered.round() as i32 / 5
         + pack_choice.carryover_shift
-        + route_choice.carryover_shift)
+        + route_choice.carryover_shift
+        + anchor_choice.carryover_shift)
         .clamp(0, 180);
     let reputation = (storm.reputation
         + identity / 4
         + loss.shared.round() as i32 / 6
         + pack_choice.reputation_shift
-        + route_choice.reputation_shift)
+        + route_choice.reputation_shift
+        + anchor_choice.reputation_shift)
         .clamp(0, 180);
     let memory = (loss.remembered.round() as i32
         + identity / 3
         + anchored_structures / 2
+        + salvaged_structures
         + pack_choice.memory_shift
-        + route_choice.memory_shift)
+        + route_choice.memory_shift
+        + anchor_choice.memory_shift)
         .clamp(0, 180);
-    let visible_loss_severity =
-        (loss.wasted + abandoned_structures as f64 * 8.0 + route_choice.loss_severity_shift)
-            .clamp(0.0, 120.0);
+    let visible_loss_severity = (loss.wasted + abandoned_structures as f64 * 8.0
+        - salvaged_structures as f64 * 1.5
+        + route_choice.loss_severity_shift
+        + anchor_choice.loss_severity_shift)
+        .clamp(0.0, 120.0);
     let playable_readiness = ((((spine.spine_score * 0.45)
         + (spine.movement_identity * 0.2)
         + (spine.campaign_continuity * 0.2)
         + (loss.legibility_score * 0.15))
         + pack_choice.readiness_shift)
-        + route_choice.readiness_shift)
+        + route_choice.readiness_shift
+        + anchor_choice.readiness_shift)
         .clamp(0.0, 120.0);
 
     let decisions = vec![
@@ -6908,8 +7018,14 @@ fn simulate_playable_slice(
         PlayableSliceDecision {
             phase: "settle",
             verb: "anchor",
-            decision: format!("anchor {} structures at the new site", anchored_structures),
-            consequence: format!("carryover rises to {}", carryover),
+            decision: format!(
+                "choose {} and anchor {} structures",
+                anchor_choice.label, anchored_structures
+            ),
+            consequence: format!(
+                "salvage {} structure(s), carryover rises to {}",
+                salvaged_structures, carryover
+            ),
         },
         PlayableSliceDecision {
             phase: "lose-visibly",
@@ -6955,9 +7071,11 @@ fn simulate_playable_slice(
         run,
         pack_choice: pack_choice.name,
         route_choice: route_choice.name,
+        anchor_choice: anchor_choice.name,
         decisions,
         packed_structures,
         anchored_structures,
+        salvaged_structures,
         abandoned_structures,
         carryover,
         reputation,
@@ -6968,6 +7086,7 @@ fn simulate_playable_slice(
         metrics: vec![
             SimulationMetric::new("packed_structures", packed_structures as f64),
             SimulationMetric::new("anchored_structures", anchored_structures as f64),
+            SimulationMetric::new("salvaged_structures", salvaged_structures as f64),
             SimulationMetric::new("abandoned_structures", abandoned_structures as f64),
             SimulationMetric::new("carryover", carryover as f64),
             SimulationMetric::new("reputation", reputation as f64),
@@ -7257,10 +7376,12 @@ mod tests {
             find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
             BALANCED_PACK_CHOICE,
             OLD_ROAD_ROUTE,
+            HEARTH_CIRCLE_ANCHOR,
         );
 
         assert_eq!(slice.pack_choice, "balanced");
         assert_eq!(slice.route_choice, "old-road");
+        assert_eq!(slice.anchor_choice, "hearth-circle");
         assert_eq!(slice.decisions.len(), 5);
         assert_eq!(slice.decisions[0].phase, "prepare");
         assert_eq!(slice.decisions[1].phase, "migrate");
@@ -7269,6 +7390,7 @@ mod tests {
         assert_eq!(slice.decisions[4].phase, "carry-forward");
         assert!(slice.packed_structures > 0);
         assert!(slice.anchored_structures > 0);
+        assert!(slice.salvaged_structures > 0);
         assert!(slice.abandoned_structures > 0);
         assert!(slice.carryover > 0);
         assert!(slice.memory > 0);
@@ -7284,18 +7406,21 @@ mod tests {
             policy,
             find_playable_pack_choice("light-carts").unwrap(),
             OLD_ROAD_ROUTE,
+            HEARTH_CIRCLE_ANCHOR,
         );
         let heavy = simulate_playable_slice(
             "slice-smoke",
             policy,
             find_playable_pack_choice("heavy-wagons").unwrap(),
             OLD_ROAD_ROUTE,
+            HEARTH_CIRCLE_ANCHOR,
         );
         let memory = simulate_playable_slice(
             "slice-smoke",
             policy,
             find_playable_pack_choice("memory-chest").unwrap(),
             OLD_ROAD_ROUTE,
+            HEARTH_CIRCLE_ANCHOR,
         );
 
         assert!(light.abandoned_structures <= heavy.abandoned_structures);
@@ -7312,24 +7437,61 @@ mod tests {
             policy,
             BALANCED_PACK_CHOICE,
             find_playable_route_choice("river-road").unwrap(),
+            HEARTH_CIRCLE_ANCHOR,
         );
         let ridge = simulate_playable_slice(
             "slice-smoke",
             policy,
             BALANCED_PACK_CHOICE,
             find_playable_route_choice("ridge-pass").unwrap(),
+            HEARTH_CIRCLE_ANCHOR,
         );
         let valley = simulate_playable_slice(
             "slice-smoke",
             policy,
             BALANCED_PACK_CHOICE,
             find_playable_route_choice("sheltered-valley").unwrap(),
+            HEARTH_CIRCLE_ANCHOR,
         );
 
         assert!(ridge.abandoned_structures >= river.abandoned_structures);
         assert!(ridge.visible_loss_severity > river.visible_loss_severity);
         assert!(valley.anchored_structures > river.anchored_structures);
         assert_ne!(river.decisions[1].decision, ridge.decisions[1].decision);
+    }
+
+    #[test]
+    fn anchor_choices_change_settlement_outcomes() {
+        let policy = find_pilgrim_loss_policy("pilgrim-loss").unwrap();
+        let storehouse = simulate_playable_slice(
+            "slice-smoke",
+            policy,
+            BALANCED_PACK_CHOICE,
+            OLD_ROAD_ROUTE,
+            find_playable_anchor_choice("storehouse-yard").unwrap(),
+        );
+        let memory = simulate_playable_slice(
+            "slice-smoke",
+            policy,
+            BALANCED_PACK_CHOICE,
+            OLD_ROAD_ROUTE,
+            find_playable_anchor_choice("memory-stone").unwrap(),
+        );
+        let workshop = simulate_playable_slice(
+            "slice-smoke",
+            policy,
+            BALANCED_PACK_CHOICE,
+            OLD_ROAD_ROUTE,
+            find_playable_anchor_choice("workshop-row").unwrap(),
+        );
+
+        assert!(storehouse.carryover > memory.carryover);
+        assert!(memory.memory > storehouse.memory);
+        assert!(workshop.anchored_structures > memory.anchored_structures);
+        assert_ne!(
+            storehouse.decisions[2].decision,
+            memory.decisions[2].decision
+        );
     }
 
     #[test]
