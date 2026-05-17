@@ -73,3 +73,5 @@ Use `--compare-plans` to compare named complete strategies. Current plans are
 `public-legacy`.
 Use `--recommend-plan --goal <goal>` to pick a strategy for `memory`, `salvage`,
 `safety`, `reputation`, or `readiness`.
+Recommendations now include a playable prompt plus an exact `try_command` for
+the next run.

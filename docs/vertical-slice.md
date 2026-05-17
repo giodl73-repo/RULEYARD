@@ -228,7 +228,14 @@ Use `--recommend-plan --goal <goal>` to pick a named plan for a player goal:
 | `reputation` | `public-legacy` | Reputation `103`, memory `180`. |
 | `readiness` | `memory-pilgrimage` | Highest readiness at `101.5`. |
 
+Recommendation output now includes a prompt and command:
+
+```text
+prompt:Try Memory pilgrimage for memory: use --pack hearth-kit --route sheltered-valley --anchor memory-stone to reach readiness 101.5, memory 180, carryover 101, reputation 97, and loss severity 11.4.
+try_command:cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --route sheltered-valley --anchor memory-stone
+```
+
 ## Next implementation step
 
-The next implementation should turn recommendations into a playable prompt that
-names the chosen plan, explains the tradeoff, and invites the next run.
+The next implementation should add a repeatable two-run campaign handoff: run
+the recommended plan, then feed its memory/carryover into the next settlement.

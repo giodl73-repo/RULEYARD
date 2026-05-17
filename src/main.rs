@@ -500,6 +500,7 @@ struct PlayablePlanRecommendation {
     result: PlayableSliceResult,
     score: f64,
     reason: String,
+    prompt: String,
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -3010,7 +3011,7 @@ fn run_playable_slice_cli(seed: &str) {
         println!("BANISH playable vertical slice: plan recommendation");
         println!("seed: {seed}");
         println!("policy: {}", policy.name);
-        print_playable_recommendation(&recommendation);
+        print_playable_recommendation(seed, &recommendation);
         return;
     }
 
@@ -3063,7 +3064,7 @@ fn run_playable_slice_cli(seed: &str) {
         );
         let goal = option_value("--goal").unwrap_or_else(|| "readiness".to_string());
         let recommendation = recommend_playable_plan(seed, policy, &goal);
-        print_playable_recommendation(&recommendation);
+        print_playable_recommendation(seed, &recommendation);
         return;
     }
 
@@ -7388,6 +7389,7 @@ fn recommend_playable_plan(
         goal: normalized_goal,
         plan: best_plan,
         reason: playable_goal_reason(normalized_goal, &best_result),
+        prompt: playable_plan_prompt(normalized_goal, best_plan, &best_result),
         result: best_result,
         score: best_score,
     }
@@ -7441,6 +7443,29 @@ fn playable_goal_reason(goal: &str, result: &PlayableSliceResult) -> String {
     }
 }
 
+fn playable_plan_prompt(goal: &str, plan: PlayablePlan, result: &PlayableSliceResult) -> String {
+    format!(
+        "Try {} for {}: use --pack {} --route {} --anchor {} to reach readiness {:.1}, memory {}, carryover {}, reputation {}, and loss severity {:.1}.",
+        plan.label,
+        goal,
+        plan.pack,
+        plan.route,
+        plan.anchor,
+        result.playable_readiness,
+        result.memory,
+        result.carryover,
+        result.reputation,
+        result.visible_loss_severity
+    )
+}
+
+fn playable_plan_command(seed: &str, plan: PlayablePlan) -> String {
+    format!(
+        "cargo run --quiet -- --stream playable --seed {seed} --pack {} --route {} --anchor {}",
+        plan.pack, plan.route, plan.anchor
+    )
+}
+
 fn print_playable_plan_summary(label: &str, plan: PlayablePlan, result: &PlayableSliceResult) {
     println!(
         "plan:{} name={} label=\"{}\" pack={} route={} anchor={} readiness={:.1} memory={} carryover={} reputation={} loss_severity={:.1} abandoned={} salvaged={} anchored={}",
@@ -7461,7 +7486,7 @@ fn print_playable_plan_summary(label: &str, plan: PlayablePlan, result: &Playabl
     );
 }
 
-fn print_playable_recommendation(recommendation: &PlayablePlanRecommendation) {
+fn print_playable_recommendation(seed: &str, recommendation: &PlayablePlanRecommendation) {
     println!(
         "recommendation goal={} plan={} label=\"{}\" pack={} route={} anchor={} score={:.1} readiness={:.1} memory={} carryover={} reputation={} loss_severity={:.1} abandoned={} reason={}",
         recommendation.goal,
@@ -7478,6 +7503,11 @@ fn print_playable_recommendation(recommendation: &PlayablePlanRecommendation) {
         recommendation.result.visible_loss_severity,
         recommendation.result.abandoned_structures,
         recommendation.reason
+    );
+    println!("prompt:{}", recommendation.prompt);
+    println!(
+        "try_command:{}",
+        playable_plan_command(seed, recommendation.plan)
     );
 }
 
@@ -7943,6 +7973,8 @@ mod tests {
         assert_eq!(safety.plan.name, "safe-caravan");
         assert_eq!(salvage.plan.name, "material-salvage");
         assert!(memory.reason.contains("memory"));
+        assert!(memory.prompt.contains("--pack hearth-kit"));
+        assert!(playable_plan_command("slice-smoke", memory.plan).contains("--anchor memory-stone"));
     }
 
     #[test]

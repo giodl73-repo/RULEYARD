@@ -268,9 +268,11 @@ The current named plans are `balanced`, `memory-pilgrimage`, `material-salvage`,
 `safe-caravan`, and `public-legacy`.
 The comparison can also recommend a plan for `memory`, `salvage`, `safety`,
 `reputation`, or `readiness`.
+Recommendations now include a player-facing prompt and exact command for the
+next run.
 
-The next step is turning recommendations into a playable prompt that names the
-chosen plan, explains the tradeoff, and invites the next run.
+The next step is adding a repeatable two-run campaign handoff: run the
+recommended plan, then feed its memory/carryover into the next settlement.
 
 ## Upstream dependencies
 

@@ -81,6 +81,7 @@ that can compare settlement-opening policies without cloning any existing game.
 | [Pulse 27 - Loss ledger](pulses/pulse-27.md) | Active | Explain packed, anchored, salvaged, abandoned, wasted, and remembered outcomes. |
 | [Pulse 28 - Plan comparison](pulses/pulse-28.md) | Active | Compare complete pack-route-anchor playable strategies side by side. |
 | [Pulse 29 - Plan recommendations](pulses/pulse-29.md) | Active | Recommend complete playable strategies by player goal. |
+| [Pulse 30 - Recommendation prompt](pulses/pulse-30.md) | Active | Turn recommended strategies into next-run prompts and commands. |
 
 ## Validation
 
