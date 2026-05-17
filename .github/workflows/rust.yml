@@ -1,0 +1,47 @@
+name: Rust gates
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    name: BANISH
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+
+      - name: Allow GitHub Cargo dependencies
+        run: |
+          git config --global url."https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/".insteadOf "https://github.com/"
+
+      - name: Format check
+        run: cargo fmt -- --check
+
+      - name: Test
+        run: cargo test --quiet
+
+      - name: Release build
+        run: cargo build --quiet --release
+
+      - name: MUDDLE launcher smoke
+        run: |
+          cat > target/banish-smoke.script <<'EOF'
+          choose resume
+          inspect manifest
+          go trail
+          resolve loss
+          quit
+          EOF
+          target/release/banish-muddle --script target/banish-smoke.script --save target/banish-smoke.muddle --transcript target/banish-smoke.txt
+          ! grep -E "Command failed|UnknownCommand|Error:" target/banish-smoke.txt
