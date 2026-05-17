@@ -14,6 +14,7 @@ BANISH has moved from stream discovery into concrete prototype tracks.
 | Blacksoil Compact | `--stream blacksoil` | Can mining prosperity survive when citizens must vote labor into soil repair? | `blacksoil-compact` removes soil and food debt, but trades away peak ore surplus. |
 | Salt Year | `--stream salt` | Can coastal storms be both fertility and field debt? | `salt-year` prevents ruin and builds recovery memory, but gives up peak storm harvest. |
 | Lowland Bell | `--stream lowland` | Can flood warnings save what walls cannot? | `lowland-bell` eliminates stranding and saves goods, while flood cleanup remains visible. |
+| Hearthline | `--stream hearthline` | Can connected warmth prevent winter collapse before starvation? | `hearthline` connects homes, preserves fuel, and eliminates cold breaks; isolated stoves regress. |
 
 ## Commands
 
@@ -26,6 +27,7 @@ cargo run --quiet -- --stream orchard --seed orchard-smoke --compare-policies --
 cargo run --quiet -- --stream blacksoil --seed blacksoil-smoke --compare-policies --runs 24 --years 12
 cargo run --quiet -- --stream salt --seed salt-smoke --compare-policies --runs 24 --years 9
 cargo run --quiet -- --stream lowland --seed lowland-smoke --compare-policies --runs 24 --years 8
+cargo run --quiet -- --stream hearthline --seed hearthline-smoke --compare-policies --runs 24 --winters 7
 cargo run --quiet -- --stream loss --seed loss-smoke --runs 24
 ```
 
@@ -38,26 +40,26 @@ forward.
 | Dimension | Prototype source | Meaning |
 |---|---|---|
 | Packed | Pilgrim Engine + Lowland Bell | What can move forward without losing identity. |
-| Shared | Common Granary + Blacksoil Compact + Salt Year | What the community can trust enough to pool, repair, or reseed. |
+| Shared | Common Granary + Blacksoil Compact + Salt Year + Hearthline | What the community can trust enough to pool, repair, reseed, or warm. |
 | Revealed | Last Market Day + Lantern Census + Lowland Bell | What shortages or flood warnings become visible before collapse. |
-| Wasted | Common Granary + Market + Orchard Law + Blacksoil Compact + Salt Year + Lowland Bell | What abundance, hoarding, living-place failure, industry, storms, or floods destroy. |
-| Remembered | Pilgrim + Granary + Market + Lantern + Orchard Law + Blacksoil Compact + Salt Year + Lowland Bell | What remains as community or campaign memory. |
+| Wasted | Common Granary + Market + Orchard Law + Blacksoil Compact + Salt Year + Lowland Bell + Hearthline | What abundance, hoarding, living-place failure, industry, storms, floods, or cold destroy. |
+| Remembered | Pilgrim + Granary + Market + Lantern + Orchard Law + Blacksoil Compact + Salt Year + Lowland Bell + Hearthline | What remains as community or campaign memory. |
 
 Current smoke signal:
 
 | Metric | Value |
 |---|---:|
 | Packed | 99.0 |
-| Shared | 103.8 |
+| Shared | 107.0 |
 | Revealed | 87.7 |
-| Wasted | 8.8 |
-| Remembered | 98.5 |
-| Legibility score | 96.0 |
+| Wasted | 7.2 |
+| Remembered | 100.6 |
+| Legibility score | 97.4 |
 
 Interpretation: BANISH now has a strong material/social/visibility prototype
-base. Blacksoil Compact, Salt Year, and Lowland Bell show the next pressure
-clearly: prosperity, recovery, and warning are strongest when they become visible
-decisions instead of invisible upkeep taxes.
+base. Blacksoil Compact, Salt Year, Lowland Bell, and Hearthline show the next
+pressure clearly: prosperity, recovery, warning, and warmth are strongest when
+they become visible civic connections instead of invisible upkeep taxes.
 
 ## Pilgrim Engine interpretation
 
@@ -172,3 +174,20 @@ floodplain survives by making loss mobile and early:
 dimensions and keeps flood cleanup visible. `high-walls` regresses because it
 reduces warning practice and mobility, proving the core premise: the point is
 not to deny water, but to make recovery legible before the water arrives.
+
+## Hearthline interpretation
+
+Hearthline should not be a heat-radius upgrade. The prototype signal says winter
+survival is a connected civic network:
+
+- **Connection rate:** whether homes can reach workshops and food stores through
+  warm public rooms.
+- **Fuel buffer:** whether shared heat preserves fuel instead of duplicating
+  private stoves.
+- **Travel exposure:** whether cold breaks stability before starvation becomes
+  the main pressure.
+
+`hearthline` is the first strong policy because it improves all tracked
+dimensions and eliminates cold-break runs. `isolated-stoves` regresses because
+private warmth does not make the town traversable. That makes warmth a spatial
+commitment, not a household stat.

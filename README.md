@@ -41,6 +41,7 @@ cargo run --quiet -- --stream orchard --seed orchard-smoke --compare-policies --
 cargo run --quiet -- --stream blacksoil --seed blacksoil-smoke --compare-policies --runs 24 --years 12
 cargo run --quiet -- --stream salt --seed salt-smoke --compare-policies --runs 24 --years 9
 cargo run --quiet -- --stream lowland --seed lowland-smoke --compare-policies --runs 24 --years 8
+cargo run --quiet -- --stream hearthline --seed hearthline-smoke --compare-policies --runs 24 --winters 7
 cargo run --quiet -- --stream loss --seed loss-smoke --runs 24
 ```
 
@@ -82,7 +83,8 @@ food sources, and **Blacksoil Compact** adds industrial debt where prosperity
 must be traded against future food. **Salt Year** adds coastal storm debt, where
 disaster fertility must be managed before it ruins fields. **Lowland Bell** adds
 flood warning and evacuation pressure where partial recovery matters more than
-perfect walls.
+perfect walls. **Hearthline** adds connected civic warmth where survival depends
+on heated paths, not isolated homes.
 
 ## Relationship to other game-design repos
 

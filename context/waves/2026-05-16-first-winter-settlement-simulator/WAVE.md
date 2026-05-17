@@ -34,6 +34,7 @@ that can compare settlement-opening policies without cloning any existing game.
 - Activate Blacksoil Compact as the industrial-debt prototype stream.
 - Activate Salt Year as the storm-fertility and field-debt prototype stream.
 - Activate Lowland Bell as the flood-warning and partial-recovery prototype stream.
+- Activate Hearthline as the connected-warmth prototype stream.
 - Document BANISH as the world-building/video-game design stream.
 
 ## Non-goals
@@ -64,6 +65,7 @@ that can compare settlement-opening policies without cloning any existing game.
 | [Pulse 15 - Blacksoil Compact prototype](pulses/pulse-15.md) | Active | Add the industrial-debt and remediation prototype stream. |
 | [Pulse 16 - Salt Year prototype](pulses/pulse-16.md) | Active | Add the storm-fertility and field-debt prototype stream. |
 | [Pulse 17 - Lowland Bell prototype](pulses/pulse-17.md) | Active | Add the flood-warning and partial-recovery prototype stream. |
+| [Pulse 18 - Hearthline prototype](pulses/pulse-18.md) | Active | Add the connected-warmth and cold-break prototype stream. |
 
 ## Validation
 
@@ -86,5 +88,6 @@ cargo run --quiet -- --stream orchard --seed orchard-smoke --compare-policies --
 cargo run --quiet -- --stream blacksoil --seed blacksoil-smoke --compare-policies --runs 24 --years 12
 cargo run --quiet -- --stream salt --seed salt-smoke --compare-policies --runs 24 --years 9
 cargo run --quiet -- --stream lowland --seed lowland-smoke --compare-policies --runs 24 --years 8
+cargo run --quiet -- --stream hearthline --seed hearthline-smoke --compare-policies --runs 24 --winters 7
 cargo run --quiet -- --stream loss --seed loss-smoke --runs 24
 ```

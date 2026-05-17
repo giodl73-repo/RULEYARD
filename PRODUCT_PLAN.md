@@ -155,6 +155,14 @@ Current policy signal: `lowland-bell` improves warning lead, evacuation,
 stockpile mobility, goods saved, flood loss, recovery memory, and stranded rate.
 `high-walls` regresses because it reduces mobility and warning practice.
 
+Hearthline is now active as the ninth prototype stream. It tests whether winter
+survival depends on connected heated public rooms between homes, workshops, and
+food stores rather than isolated heat sources.
+
+Current policy signal: `hearthline` improves connection rate, heated rooms, fuel
+buffer, travel exposure, civic warmth, and cold break rate. `isolated-stoves`
+regresses because private heat does not create a traversable civic network.
+
 ## Prototype thesis: Legible Loss
 
 The active prototypes now roll up into one thesis: BANISH should make crisis
@@ -163,11 +171,12 @@ or remembered after pressure hits.
 
 Current synthesis signal: `--stream loss` scores the prototype set strongly
 overall. Lantern Census lifts revelation, Orchard Law strengthens memory, and
-Blacksoil Compact makes delayed industrial debt legible, and Salt Year makes
-disaster fertility legible. Lowland Bell makes disaster warning legible. The
-next design pressure is not more abundance; it is deciding which prosperity or
-warning should be repaired before it becomes food debt, field ruin, flood loss,
-or ecological memory.
+Blacksoil Compact makes delayed industrial debt legible, Salt Year makes
+disaster fertility legible, Lowland Bell makes disaster warning legible, and
+Hearthline makes winter movement legible. The next design pressure is not more
+abundance; it is deciding which prosperity, warning, or connection should be
+maintained before it becomes food debt, field ruin, flood loss, cold exposure, or
+ecological memory.
 
 ## Upstream dependencies
 

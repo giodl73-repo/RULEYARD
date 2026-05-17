@@ -547,6 +547,42 @@ struct LowlandSummary {
     stranded_rate: f64,
 }
 
+#[derive(Debug, Clone, Copy)]
+struct HearthlinePolicy {
+    name: &'static str,
+    connector_bonus: i32,
+    public_room_bonus: i32,
+    fuel_share_bonus: i32,
+    maintenance_bonus: i32,
+    sprawl_risk: i32,
+}
+
+#[derive(Debug, Clone)]
+struct HearthlineResult {
+    run: SimulationRun,
+    winters: u32,
+    connected_homes: i32,
+    heated_rooms: i32,
+    fuel_buffer: i32,
+    travel_exposure: i32,
+    civic_warmth: i32,
+    cold_breaks: u32,
+    trace: ActorTrace,
+    metrics: Vec<SimulationMetric>,
+    report: ValidationReport,
+}
+
+#[derive(Debug, Clone)]
+struct HearthlineSummary {
+    runs: usize,
+    connection_rate: f64,
+    average_heated_rooms: f64,
+    average_fuel_buffer: f64,
+    average_travel_exposure: f64,
+    average_civic_warmth: f64,
+    cold_break_rate: f64,
+}
+
 const BASELINE: SettlementVariant = SettlementVariant {
     name: "baseline",
     food_bonus: 0,
@@ -1271,6 +1307,51 @@ const LOWLAND_POLICIES: &[LowlandPolicy] = &[
     },
 ];
 
+const HEARTHLINE_BASELINE: HearthlinePolicy = HearthlinePolicy {
+    name: "baseline",
+    connector_bonus: 0,
+    public_room_bonus: 0,
+    fuel_share_bonus: 0,
+    maintenance_bonus: 0,
+    sprawl_risk: 0,
+};
+
+const HEARTHLINE_POLICIES: &[HearthlinePolicy] = &[
+    HEARTHLINE_BASELINE,
+    HearthlinePolicy {
+        name: "isolated-stoves",
+        connector_bonus: -6,
+        public_room_bonus: -4,
+        fuel_share_bonus: 5,
+        maintenance_bonus: -2,
+        sprawl_risk: 10,
+    },
+    HearthlinePolicy {
+        name: "heated-halls",
+        connector_bonus: 7,
+        public_room_bonus: 15,
+        fuel_share_bonus: 4,
+        maintenance_bonus: 5,
+        sprawl_risk: 2,
+    },
+    HearthlinePolicy {
+        name: "covered-ways",
+        connector_bonus: 16,
+        public_room_bonus: 6,
+        fuel_share_bonus: 6,
+        maintenance_bonus: 10,
+        sprawl_risk: -5,
+    },
+    HearthlinePolicy {
+        name: "hearthline",
+        connector_bonus: 15,
+        public_room_bonus: 14,
+        fuel_share_bonus: 12,
+        maintenance_bonus: 12,
+        sprawl_risk: -8,
+    },
+];
+
 fn main() {
     let seed = option_value("--seed").unwrap_or_else(|| "first-winter-smoke".to_string());
     let years = option_value("--years")
@@ -1339,6 +1420,10 @@ fn main() {
     }
     if stream == "lowland" || stream == "lowland-bell" {
         run_lowland_cli(&seed, runs);
+        return;
+    }
+    if stream == "hearthline" || stream == "hearth" {
+        run_hearthline_cli(&seed, runs);
         return;
     }
 
@@ -1587,6 +1672,13 @@ fn find_salt_policy(name: &str) -> Option<SaltPolicy> {
 
 fn find_lowland_policy(name: &str) -> Option<LowlandPolicy> {
     LOWLAND_POLICIES
+        .iter()
+        .copied()
+        .find(|policy| policy.name == name)
+}
+
+fn find_hearthline_policy(name: &str) -> Option<HearthlinePolicy> {
+    HEARTHLINE_POLICIES
         .iter()
         .copied()
         .find(|policy| policy.name == name)
@@ -2745,6 +2837,103 @@ fn run_lowland_cli(seed: &str, runs: usize) {
     println!("flood_loss: {}", result.flood_loss);
     println!("recovery_memory: {}", result.recovery_memory);
     println!("stranded_events: {}", result.stranded_events);
+    println!("planner_actions: {}", result.trace.actions);
+    for metric in &result.metrics {
+        println!("metric:{}={:.2}", metric.name, metric.value);
+    }
+    for finding in &result.report.findings {
+        println!("{}:{}: {}", finding.severity, finding.code, finding.message);
+    }
+}
+
+fn run_hearthline_cli(seed: &str, runs: usize) {
+    let winters = option_value("--winters")
+        .or_else(|| option_value("--years"))
+        .and_then(|value| value.parse::<u32>().ok())
+        .unwrap_or(7);
+    if has_flag("--compare-policies") {
+        let runs = runs.max(24);
+        let baseline = summarize_hearthline_batch(&simulate_hearthline_batch(
+            seed,
+            runs,
+            winters,
+            HEARTHLINE_BASELINE,
+        ));
+        println!("BANISH prototype: Hearthline policy comparison");
+        println!("seed: {seed}");
+        println!("winters: {winters}");
+        println!("runs_per_policy: {runs}");
+        for policy in HEARTHLINE_POLICIES {
+            let summary = summarize_hearthline_batch(&simulate_hearthline_batch(
+                seed, runs, winters, *policy,
+            ));
+            let comparison = compare_hearthline_to_baseline(&baseline, policy.name, &summary);
+            let status = if policy.name == "baseline" {
+                "baseline".to_string()
+            } else {
+                comparison.status().to_string()
+            };
+            let improved = if policy.name == "baseline" {
+                "-".to_string()
+            } else {
+                format!(
+                    "{}/{}",
+                    comparison.improved_count(),
+                    comparison.deltas.len()
+                )
+            };
+            println!(
+                "policy:{} status={} improved={} connection_rate={:.1}% avg_rooms={:.1} avg_fuel={:.1} avg_exposure={:.1} avg_warmth={:.1} cold_break_rate={:.1}%",
+                policy.name,
+                status,
+                improved,
+                summary.connection_rate,
+                summary.average_heated_rooms,
+                summary.average_fuel_buffer,
+                summary.average_travel_exposure,
+                summary.average_civic_warmth,
+                summary.cold_break_rate
+            );
+        }
+        return;
+    }
+
+    let policy = option_value("--policy")
+        .as_deref()
+        .and_then(find_hearthline_policy)
+        .unwrap_or(HEARTHLINE_BASELINE);
+    if runs > 1 {
+        let summary =
+            summarize_hearthline_batch(&simulate_hearthline_batch(seed, runs, winters, policy));
+        println!("BANISH prototype: Hearthline batch");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        println!("winters: {winters}");
+        println!("runs: {}", summary.runs);
+        println!("connection_rate: {:.1}%", summary.connection_rate);
+        println!("average_heated_rooms: {:.1}", summary.average_heated_rooms);
+        println!("average_fuel_buffer: {:.1}", summary.average_fuel_buffer);
+        println!(
+            "average_travel_exposure: {:.1}",
+            summary.average_travel_exposure
+        );
+        println!("average_civic_warmth: {:.1}", summary.average_civic_warmth);
+        println!("cold_break_rate: {:.1}%", summary.cold_break_rate);
+        return;
+    }
+
+    let result = simulate_hearthline(seed, winters, policy);
+    println!("BANISH prototype: Hearthline");
+    println!("run_id: {}", result.run.run_id);
+    println!("policy: {}", policy.name);
+    println!("status: {}", result.report.status());
+    println!("winters: {}", result.winters);
+    println!("connected_homes: {}", result.connected_homes);
+    println!("heated_rooms: {}", result.heated_rooms);
+    println!("fuel_buffer: {}", result.fuel_buffer);
+    println!("travel_exposure: {}", result.travel_exposure);
+    println!("civic_warmth: {}", result.civic_warmth);
+    println!("cold_breaks: {}", result.cold_breaks);
     println!("planner_actions: {}", result.trace.actions);
     for metric in &result.metrics {
         println!("metric:{}={:.2}", metric.name, metric.value);
@@ -5311,6 +5500,181 @@ fn compare_lowland_to_baseline(
     report
 }
 
+fn simulate_hearthline(seed: &str, winters: u32, policy: HearthlinePolicy) -> HearthlineResult {
+    let run = SimulationRun::new("banish", &format!("hearthline-{}", policy.name), seed);
+    let mut rng = run.rng();
+    let mut trace = ActorTrace::new("winter-council", "hearth-keeper");
+    let mut connected_homes = 28 + policy.connector_bonus;
+    let mut heated_rooms = 10 + policy.public_room_bonus;
+    let mut fuel_buffer = 24 + policy.fuel_share_bonus;
+    let mut travel_exposure = 42 + policy.sprawl_risk;
+    let mut civic_warmth = 24 + policy.public_room_bonus / 2;
+    let mut cold_breaks = 0;
+
+    for winter in 1..=winters {
+        trace.record_action();
+        let cold_snap = 16 + rng.next_bounded(16) as i32 + if winter % 3 == 0 { 8 } else { 0 };
+        let maintenance = policy.maintenance_bonus + connected_homes / 10 + heated_rooms / 8;
+        let shared_heat = heated_rooms + policy.public_room_bonus / 2 + fuel_buffer / 6;
+        let network_heat = connected_homes + policy.connector_bonus + maintenance;
+
+        connected_homes += policy.connector_bonus / 4 + maintenance / 5 - policy.sprawl_risk / 4;
+        heated_rooms += policy.public_room_bonus / 5 + maintenance / 7;
+        fuel_buffer += policy.fuel_share_bonus / 3 + shared_heat / 12 - cold_snap / 3;
+        travel_exposure += cold_snap + policy.sprawl_risk - network_heat / 4 - shared_heat / 5;
+        civic_warmth += shared_heat / 8 + network_heat / 12 - travel_exposure.max(0) / 18;
+
+        if travel_exposure > 55 || fuel_buffer < 18 || connected_homes < 35 {
+            cold_breaks += 1;
+            civic_warmth -= 8;
+            fuel_buffer -= 5;
+            trace.record_blocked_turn();
+        } else {
+            civic_warmth += 4;
+            travel_exposure -= 6;
+        }
+
+        connected_homes = connected_homes.clamp(0, 140);
+        heated_rooms = heated_rooms.clamp(0, 130);
+        fuel_buffer = fuel_buffer.clamp(0, 150);
+        travel_exposure = travel_exposure.clamp(0, 150);
+        civic_warmth = civic_warmth.clamp(0, 160);
+    }
+
+    let connection_rate = percent_of(connected_homes as u32, 100).min(100.0);
+    let cold_break_rate = percent_of(cold_breaks, winters);
+    let mut findings = Vec::new();
+    if connection_rate < 60.0 {
+        findings.push(ValidationFinding::warning(
+            "hearthline-disconnected",
+            "docs/original-designs.md#design-001---hearthline",
+            "heated public rooms did not connect enough homes into a civic warmth network",
+        ));
+    }
+    if travel_exposure > 45 {
+        findings.push(ValidationFinding::warning(
+            "travel-exposure-high",
+            "docs/prototypes.md#hearthline-interpretation",
+            "winter travel between homes, workshops, and food stores remained too exposed",
+        ));
+    }
+    if cold_break_rate > 35.0 {
+        findings.push(ValidationFinding::warning(
+            "cold-breaks",
+            "PRODUCT_PLAN.md#prototype-thesis-legible-loss",
+            "disconnected housing broke stability before starvation became the main threat",
+        ));
+    }
+
+    HearthlineResult {
+        run,
+        winters,
+        connected_homes,
+        heated_rooms,
+        fuel_buffer,
+        travel_exposure,
+        civic_warmth,
+        cold_breaks,
+        trace,
+        metrics: vec![
+            SimulationMetric::new("connection_rate", connection_rate),
+            SimulationMetric::new("heated_rooms", heated_rooms as f64),
+            SimulationMetric::new("fuel_buffer", fuel_buffer as f64),
+            SimulationMetric::new("travel_exposure", travel_exposure as f64),
+            SimulationMetric::new("civic_warmth", civic_warmth as f64),
+            SimulationMetric::new("cold_break_rate", cold_break_rate),
+        ],
+        report: ValidationReport {
+            subject: "hearthline".to_string(),
+            findings,
+        },
+    }
+}
+
+fn simulate_hearthline_batch(
+    seed: &str,
+    runs: usize,
+    winters: u32,
+    policy: HearthlinePolicy,
+) -> Vec<HearthlineResult> {
+    (0..runs)
+        .map(|idx| simulate_hearthline(&format!("{seed}-{idx}"), winters, policy))
+        .collect()
+}
+
+fn summarize_hearthline_batch(results: &[HearthlineResult]) -> HearthlineSummary {
+    let count = results.len().max(1) as f64;
+    let cold_break_runs = results
+        .iter()
+        .filter(|result| result.cold_breaks > 0)
+        .count() as u32;
+    HearthlineSummary {
+        runs: results.len(),
+        connection_rate: results
+            .iter()
+            .map(|result| percent_of(result.connected_homes as u32, 100).min(100.0))
+            .sum::<f64>()
+            / count,
+        average_heated_rooms: results
+            .iter()
+            .map(|result| result.heated_rooms)
+            .sum::<i32>() as f64
+            / count,
+        average_fuel_buffer: results.iter().map(|result| result.fuel_buffer).sum::<i32>() as f64
+            / count,
+        average_travel_exposure: results
+            .iter()
+            .map(|result| result.travel_exposure)
+            .sum::<i32>() as f64
+            / count,
+        average_civic_warmth: results
+            .iter()
+            .map(|result| result.civic_warmth)
+            .sum::<i32>() as f64
+            / count,
+        cold_break_rate: percent_of(cold_break_runs, results.len() as u32),
+    }
+}
+
+fn compare_hearthline_to_baseline(
+    baseline: &HearthlineSummary,
+    candidate_id: &str,
+    candidate: &HearthlineSummary,
+) -> ComparisonReport {
+    let mut report = ComparisonReport::new("hearthline", "baseline", candidate_id);
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "connection_rate",
+        baseline.connection_rate,
+        candidate.connection_rate,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_heated_rooms",
+        baseline.average_heated_rooms,
+        candidate.average_heated_rooms,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_fuel_buffer",
+        baseline.average_fuel_buffer,
+        candidate.average_fuel_buffer,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "average_travel_exposure",
+        baseline.average_travel_exposure,
+        candidate.average_travel_exposure,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_civic_warmth",
+        baseline.average_civic_warmth,
+        candidate.average_civic_warmth,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "cold_break_rate",
+        baseline.cold_break_rate,
+        candidate.cold_break_rate,
+    ));
+    report
+}
+
 fn simulate_legible_loss(seed: &str) -> LegibleLossResult {
     let run = SimulationRun::new("banish", "legible-loss", seed);
     let mut trace = ActorTrace::new("prototype-council", "loss-reader");
@@ -5370,6 +5734,13 @@ fn simulate_legible_loss(seed: &str) -> LegibleLossResult {
         find_lowland_policy("lowland-bell").unwrap(),
     ));
     trace.record_action();
+    let hearthline = summarize_hearthline_batch(&simulate_hearthline_batch(
+        seed,
+        24,
+        7,
+        find_hearthline_policy("hearthline").unwrap(),
+    ));
+    trace.record_action();
 
     let packed = (pilgrim.average_cargo
         + (100.0 - pilgrim.abandonment_rate)
@@ -5379,8 +5750,9 @@ fn simulate_legible_loss(seed: &str) -> LegibleLossResult {
     let shared = (granary.average_trust
         + granary.contribution_rate.min(120.0)
         + blacksoil.average_compact_trust.min(120.0)
-        + salt.average_seed_reserve.min(120.0))
-        / 4.0;
+        + salt.average_seed_reserve.min(120.0)
+        + hearthline.average_civic_warmth.min(120.0))
+        / 5.0;
     let revealed = (market.service_rate
         + (100.0 - market.hidden_shortage_rate)
         + lantern.visibility_rate
@@ -5395,8 +5767,10 @@ fn simulate_legible_loss(seed: &str) -> LegibleLossResult {
         + salt.average_salt_exposure
         + salt.ruined_field_rate
         + lowland.average_flood_loss
-        + lowland.stranded_rate)
-        / 9.0)
+        + lowland.stranded_rate
+        + hearthline.average_travel_exposure
+        + hearthline.cold_break_rate)
+        / 11.0)
         .min(100.0);
     let remembered = (pilgrim.average_identity
         + granary.average_trust
@@ -5406,8 +5780,9 @@ fn simulate_legible_loss(seed: &str) -> LegibleLossResult {
         + orchard.average_legitimacy
         + blacksoil.average_compact_trust.min(120.0)
         + salt.average_recovery_memory
-        + lowland.average_recovery_memory)
-        / 9.0;
+        + lowland.average_recovery_memory
+        + hearthline.average_civic_warmth.min(120.0))
+        / 10.0;
     let legibility_score = (packed + shared + revealed + remembered + (100.0 - wasted)) / 5.0;
     let mut findings = Vec::new();
 
@@ -5822,5 +6197,25 @@ mod tests {
         assert!(bell.average_warning_lead >= baseline.average_warning_lead);
         assert!(bell.average_flood_loss <= baseline.average_flood_loss);
         assert!(bell.stranded_rate <= baseline.stranded_rate);
+    }
+
+    #[test]
+    fn hearthline_reduces_cold_breaks() {
+        let baseline = summarize_hearthline_batch(&simulate_hearthline_batch(
+            "hearthline-variant",
+            24,
+            7,
+            HEARTHLINE_BASELINE,
+        ));
+        let hearthline = summarize_hearthline_batch(&simulate_hearthline_batch(
+            "hearthline-variant",
+            24,
+            7,
+            find_hearthline_policy("hearthline").unwrap(),
+        ));
+
+        assert!(hearthline.connection_rate >= baseline.connection_rate);
+        assert!(hearthline.average_travel_exposure <= baseline.average_travel_exposure);
+        assert!(hearthline.cold_break_rate <= baseline.cold_break_rate);
     }
 }

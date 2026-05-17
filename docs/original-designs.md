@@ -11,8 +11,9 @@ target.
 
 **Core pressure:** Heat is not a radius; it is a connected civic network.
 
-**Simulator target:** Extend First Winter with path-connected warmth and test
-whether disconnected housing causes stability collapse before starvation.
+**Simulator target:** Active as `--stream hearthline`; tests whether connected
+homes, heated public rooms, fuel buffers, travel exposure, civic warmth, and
+cold breaks make warmth a civic network.
 
 ## Design 002 - Lowland Bell
 
@@ -114,6 +115,7 @@ distribution, hidden shortages, rumors, hoarding, and trust.
 | Gap | Covered by |
 |---|---|
 | Social stability tied to physical infrastructure | Hearthline, Common Granary, Orchard Law |
+| Connected survival infrastructure | Hearthline |
 | Environmental risk as delayed debt | Salt Year, Blacksoil Compact |
 | Prosperity as repair obligation | Blacksoil Compact |
 | Disaster warning as recovery | Lowland Bell |
