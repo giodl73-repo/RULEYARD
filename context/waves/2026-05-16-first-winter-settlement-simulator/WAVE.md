@@ -96,6 +96,7 @@ that can compare settlement-opening policies without cloning any existing game.
 | [Pulse 42 - Launcher confirmation](pulses/pulse-42.md) | Active | Echo selected run and replay commands before starting. |
 | [Pulse 43 - Launcher session](pulses/pulse-43.md) | Active | Record confirmed launcher action as a started session. |
 | [Pulse 44 - Launcher resume](pulses/pulse-44.md) | Active | Resume from the recorded current seed and tracked fields. |
+| [Pulse 45 - Launcher report](pulses/pulse-45.md) | Active | Compare the start command with the resumed command. |
 
 ## Validation
 
@@ -142,4 +143,5 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-action --pr
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-confirm --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-session --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-resume --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-report --priority continuity
 ```

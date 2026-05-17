@@ -637,6 +637,16 @@ struct PlayableCampaignLauncherResume {
     inspect_targets: Vec<&'static str>,
 }
 
+#[derive(Debug, Clone)]
+struct PlayableCampaignLauncherReport {
+    resume: PlayableCampaignLauncherResume,
+    status: &'static str,
+    start_seed: String,
+    resume_seed: String,
+    seed_advanced: bool,
+    unchanged_plan: String,
+}
+
 #[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
@@ -3169,6 +3179,16 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_pilgrim_loss_policy)
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    if has_flag("--launcher-report") || has_flag("--launcher-session-report") {
+        let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
+        let report = report_campaign_launcher_session(seed, policy, &priority);
+        println!("BANISH playable vertical slice: campaign launcher report");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        print_campaign_launcher_report(&report);
+        return;
+    }
+
     if has_flag("--launcher-resume") || has_flag("--launcher-session-resume") {
         let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
         let resume = resume_campaign_launcher_session(seed, policy, &priority);
@@ -8213,6 +8233,34 @@ fn resume_campaign_launcher_session(
     }
 }
 
+fn report_campaign_launcher_session(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+    priority: &str,
+) -> PlayableCampaignLauncherReport {
+    let resume = resume_campaign_launcher_session(seed, policy, priority);
+    let first_plan = resume
+        .session
+        .confirmation
+        .action
+        .export
+        .checklist
+        .preview
+        .first_plan;
+
+    PlayableCampaignLauncherReport {
+        start_seed: resume.session.started_seed.clone(),
+        resume_seed: resume.resume_seed.clone(),
+        seed_advanced: resume.session.started_seed != resume.resume_seed,
+        unchanged_plan: format!(
+            "pack={} route={} anchor={}",
+            first_plan.pack, first_plan.route, first_plan.anchor
+        ),
+        resume,
+        status: "compared",
+    }
+}
+
 fn normalize_playable_goal(goal: &str) -> &'static str {
     match goal {
         "memory" | "remembered" => "memory",
@@ -8676,6 +8724,34 @@ fn print_campaign_launcher_resume(resume: &PlayableCampaignLauncherResume) {
     println!("resume_run={}", resume.resume_command);
     println!("source_run={}", confirmation.action.run_command);
     println!("replay_contract={}", confirmation.replay_command);
+    println!(
+        "continuity total_gain={} average_continuity_score={:.1}",
+        preview.contract.log.total_continuity_gain, preview.contract.log.average_continuity_score
+    );
+    println!("inspect={}", resume.inspect_targets.join(","));
+}
+
+fn print_campaign_launcher_report(report: &PlayableCampaignLauncherReport) {
+    let resume = &report.resume;
+    let session = &resume.session;
+    let confirmation = &session.confirmation;
+    let preview = &confirmation.action.export.checklist.preview;
+    println!(
+        "launcher_report id={} status={} resume_status={}",
+        session.session_id, report.status, resume.status
+    );
+    println!(
+        "compare preset={} priority={} seed_advanced={} start_seed={} resume_seed={}",
+        preview.recommendation.preset.name,
+        preview.recommendation.priority,
+        report.seed_advanced,
+        report.start_seed,
+        report.resume_seed
+    );
+    println!("start_run={}", confirmation.action.run_command);
+    println!("resume_run={}", resume.resume_command);
+    println!("unchanged_plan={}", report.unchanged_plan);
+    println!("changed_seed={}=>{}", report.start_seed, report.resume_seed);
     println!(
         "continuity total_gain={} average_continuity_score={:.1}",
         preview.contract.log.total_continuity_gain, preview.contract.log.average_continuity_score
@@ -9493,6 +9569,45 @@ mod tests {
             .confirmation
             .replay_command
             .contains("--campaign-preset public-chronicle"));
+    }
+
+    #[test]
+    fn campaign_launcher_report_compares_start_and_resume() {
+        let report = report_campaign_launcher_session(
+            "slice-smoke",
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+            "continuity",
+        );
+
+        assert_eq!(report.status, "compared");
+        assert!(report.seed_advanced);
+        assert_eq!(report.start_seed, "slice-smoke");
+        assert_eq!(report.resume_seed, "slice-smoke-next-next-next");
+        assert!(report
+            .resume
+            .session
+            .confirmation
+            .action
+            .run_command
+            .contains("--seed slice-smoke "));
+        assert!(report
+            .resume
+            .resume_command
+            .contains("--seed slice-smoke-next-next-next"));
+        assert_eq!(
+            report.unchanged_plan,
+            "pack=memory-chest route=ridge-pass anchor=open-common"
+        );
+        assert_eq!(
+            report.resume.inspect_targets,
+            vec![
+                "memory",
+                "carryover",
+                "reputation",
+                "loss_ledger",
+                "continuity_score"
+            ]
+        );
     }
 
     #[test]

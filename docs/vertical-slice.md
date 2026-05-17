@@ -525,7 +525,29 @@ continuity total_gain=228 average_continuity_score=153.6
 inspect=memory,carryover,reputation,loss_ledger,continuity_score
 ```
 
+### Campaign launcher report
+
+Use `--launcher-report --priority <priority>` to compare the original start
+command with the resumed command after the current seed advances:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-report --priority continuity
+```
+
+Current continuity report:
+
+```text
+launcher_report id=pilgrim-loss-public-chronicle-continuity-slice-smoke status=compared resume_status=ready
+compare preset=public-chronicle priority=continuity seed_advanced=true start_seed=slice-smoke resume_seed=slice-smoke-next-next-next
+start_run=cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest --route ridge-pass --anchor open-common
+resume_run=cargo run --quiet -- --stream playable --seed slice-smoke-next-next-next --pack memory-chest --route ridge-pass --anchor open-common
+unchanged_plan=pack=memory-chest route=ridge-pass anchor=open-common
+changed_seed=slice-smoke=>slice-smoke-next-next-next
+continuity total_gain=228 average_continuity_score=153.6
+inspect=memory,carryover,reputation,loss_ledger,continuity_score
+```
+
 ## Next implementation step
 
-The next implementation should add a launcher session report that compares the
-original start command with the resumed command after the current seed advances.
+The next implementation should add launcher session telemetry fields that future
+UI/save surfaces can consume without parsing prose.
