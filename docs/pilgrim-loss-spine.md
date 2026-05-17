@@ -18,6 +18,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --ro
 cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --route sheltered-valley --anchor memory-stone
 cargo run --quiet -- --stream playable --seed slice-smoke --compare-plans
 cargo run --quiet -- --stream playable --seed slice-smoke --recommend-plan --goal memory
+cargo run --quiet -- --stream playable --seed slice-smoke --campaign-handoff --goal memory
 ```
 
 ## Spine policies
@@ -75,3 +76,5 @@ Use `--recommend-plan --goal <goal>` to pick a strategy for `memory`, `salvage`,
 `safety`, `reputation`, or `readiness`.
 Recommendations now include a playable prompt plus an exact `try_command` for
 the next run.
+Use `--campaign-handoff --goal <goal>` to run the recommended plan and carry its
+memory, carryover, and reputation into the next settlement seed.

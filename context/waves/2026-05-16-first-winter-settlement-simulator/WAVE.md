@@ -82,6 +82,7 @@ that can compare settlement-opening policies without cloning any existing game.
 | [Pulse 28 - Plan comparison](pulses/pulse-28.md) | Active | Compare complete pack-route-anchor playable strategies side by side. |
 | [Pulse 29 - Plan recommendations](pulses/pulse-29.md) | Active | Recommend complete playable strategies by player goal. |
 | [Pulse 30 - Recommendation prompt](pulses/pulse-30.md) | Active | Turn recommended strategies into next-run prompts and commands. |
+| [Pulse 31 - Campaign handoff](pulses/pulse-31.md) | Active | Feed recommended-plan memory and carryover into the next settlement. |
 
 ## Validation
 
@@ -114,4 +115,5 @@ cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --ro
 cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --route sheltered-valley --anchor memory-stone
 cargo run --quiet -- --stream playable --seed slice-smoke --compare-plans
 cargo run --quiet -- --stream playable --seed slice-smoke --recommend-plan --goal memory
+cargo run --quiet -- --stream playable --seed slice-smoke --campaign-handoff --goal memory
 ```

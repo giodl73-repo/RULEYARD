@@ -236,6 +236,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --ro
 cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --route sheltered-valley --anchor memory-stone
 cargo run --quiet -- --stream playable --seed slice-smoke --compare-plans
 cargo run --quiet -- --stream playable --seed slice-smoke --recommend-plan --goal memory
+cargo run --quiet -- --stream playable --seed slice-smoke --campaign-handoff --goal memory
 ```
 
 Acceptance gates:
@@ -270,9 +271,12 @@ The comparison can also recommend a plan for `memory`, `salvage`, `safety`,
 `reputation`, or `readiness`.
 Recommendations now include a player-facing prompt and exact command for the
 next run.
+Campaign handoff can now run the recommended plan and carry memory, carryover,
+and reputation into the next settlement seed.
 
-The next step is adding a repeatable two-run campaign handoff: run the
-recommended plan, then feed its memory/carryover into the next settlement.
+The next step is turning the handoff into a campaign summary that compares first
+settlement, inherited values, and second settlement outcomes as one readable
+arc.
 
 ## Upstream dependencies
 

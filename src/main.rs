@@ -503,6 +503,21 @@ struct PlayablePlanRecommendation {
     prompt: String,
 }
 
+#[derive(Debug, Clone)]
+struct PlayableCampaignHandoff {
+    goal: &'static str,
+    plan: PlayablePlan,
+    first_run: PlayableSliceResult,
+    next_run: PlayableSliceResult,
+    inherited_memory: i32,
+    inherited_carryover: i32,
+    inherited_reputation: i32,
+    next_memory: i32,
+    next_carryover: i32,
+    next_reputation: i32,
+    continuity_score: f64,
+}
+
 #[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
@@ -3005,6 +3020,16 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_pilgrim_loss_policy)
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    if has_flag("--campaign-handoff") {
+        let goal = option_value("--goal").unwrap_or_else(|| "readiness".to_string());
+        let handoff = simulate_campaign_handoff(seed, policy, &goal);
+        println!("BANISH playable vertical slice: campaign handoff");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        print_campaign_handoff(seed, &handoff);
+        return;
+    }
+
     if has_flag("--recommend-plan") {
         let goal = option_value("--goal").unwrap_or_else(|| "readiness".to_string());
         let recommendation = recommend_playable_plan(seed, policy, &goal);
@@ -7395,6 +7420,41 @@ fn recommend_playable_plan(
     }
 }
 
+fn simulate_campaign_handoff(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+    goal: &str,
+) -> PlayableCampaignHandoff {
+    let recommendation = recommend_playable_plan(seed, policy, goal);
+    let next_seed = format!("{seed}-next");
+    let next_run = simulate_playable_plan(&next_seed, policy, recommendation.plan);
+    let inherited_memory = (recommendation.result.memory / 4).max(1);
+    let inherited_carryover = (recommendation.result.carryover / 5).max(1);
+    let inherited_reputation = (recommendation.result.reputation / 6).max(1);
+    let next_memory = (next_run.memory + inherited_memory).clamp(0, 220);
+    let next_carryover = (next_run.carryover + inherited_carryover).clamp(0, 220);
+    let next_reputation = (next_run.reputation + inherited_reputation).clamp(0, 220);
+    let continuity_score = ((next_memory as f64 * 0.35)
+        + (next_carryover as f64 * 0.35)
+        + (next_reputation as f64 * 0.2)
+        + (next_run.playable_readiness * 0.1))
+        .clamp(0.0, 220.0);
+
+    PlayableCampaignHandoff {
+        goal: recommendation.goal,
+        plan: recommendation.plan,
+        first_run: recommendation.result,
+        next_run,
+        inherited_memory,
+        inherited_carryover,
+        inherited_reputation,
+        next_memory,
+        next_carryover,
+        next_reputation,
+        continuity_score,
+    }
+}
+
 fn normalize_playable_goal(goal: &str) -> &'static str {
     match goal {
         "memory" | "remembered" => "memory",
@@ -7508,6 +7568,50 @@ fn print_playable_recommendation(seed: &str, recommendation: &PlayablePlanRecomm
     println!(
         "try_command:{}",
         playable_plan_command(seed, recommendation.plan)
+    );
+}
+
+fn print_campaign_handoff(seed: &str, handoff: &PlayableCampaignHandoff) {
+    let next_seed = format!("{seed}-next");
+    println!(
+        "handoff goal={} plan={} label=\"{}\" pack={} route={} anchor={}",
+        handoff.goal,
+        handoff.plan.name,
+        handoff.plan.label,
+        handoff.plan.pack,
+        handoff.plan.route,
+        handoff.plan.anchor
+    );
+    println!(
+        "first_run memory={} carryover={} reputation={} readiness={:.1} loss_severity={:.1}",
+        handoff.first_run.memory,
+        handoff.first_run.carryover,
+        handoff.first_run.reputation,
+        handoff.first_run.playable_readiness,
+        handoff.first_run.visible_loss_severity
+    );
+    println!(
+        "inherited memory={} carryover={} reputation={}",
+        handoff.inherited_memory, handoff.inherited_carryover, handoff.inherited_reputation
+    );
+    println!(
+        "next_run seed={} base_memory={} base_carryover={} base_reputation={} inherited_memory={} inherited_carryover={} inherited_reputation={} continuity_score={:.1}",
+        next_seed,
+        handoff.next_run.memory,
+        handoff.next_run.carryover,
+        handoff.next_run.reputation,
+        handoff.next_memory,
+        handoff.next_carryover,
+        handoff.next_reputation,
+        handoff.continuity_score
+    );
+    println!(
+        "next_prompt:Run {} again with inherited memory {} and carryover {}.",
+        handoff.plan.label, handoff.next_memory, handoff.next_carryover
+    );
+    println!(
+        "next_command:{}",
+        playable_plan_command(&next_seed, handoff.plan)
     );
 }
 
@@ -7975,6 +8079,22 @@ mod tests {
         assert!(memory.reason.contains("memory"));
         assert!(memory.prompt.contains("--pack hearth-kit"));
         assert!(playable_plan_command("slice-smoke", memory.plan).contains("--anchor memory-stone"));
+    }
+
+    #[test]
+    fn campaign_handoff_feeds_next_settlement() {
+        let handoff = simulate_campaign_handoff(
+            "slice-smoke",
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+            "memory",
+        );
+
+        assert_eq!(handoff.plan.name, "memory-pilgrimage");
+        assert!(handoff.inherited_memory > 0);
+        assert!(handoff.inherited_carryover > 0);
+        assert!(handoff.next_memory > handoff.next_run.memory);
+        assert!(handoff.next_carryover > handoff.next_run.carryover);
+        assert!(handoff.continuity_score > handoff.next_run.playable_readiness);
     }
 
     #[test]

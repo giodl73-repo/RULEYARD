@@ -235,7 +235,32 @@ prompt:Try Memory pilgrimage for memory: use --pack hearth-kit --route sheltered
 try_command:cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --route sheltered-valley --anchor memory-stone
 ```
 
+### Campaign handoff
+
+Use `--campaign-handoff --goal <goal>` to run the recommended plan and carry its
+memory, carryover, and reputation into a second settlement seed:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --campaign-handoff --goal memory
+```
+
+Current memory-goal handoff:
+
+| Stage | Memory | Carryover | Reputation | Readiness/continuity |
+|---|---:|---:|---:|---:|
+| First run | 180 | 101 | 97 | 101.5 |
+| Inherited | 45 | 20 | 16 | - |
+| Next run base | 180 | 116 | 81 | - |
+| Next run inherited | 220 | 136 | 97 | 154.1 |
+
+The generated next command is:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke-next --pack hearth-kit --route sheltered-valley --anchor memory-stone
+```
+
 ## Next implementation step
 
-The next implementation should add a repeatable two-run campaign handoff: run
-the recommended plan, then feed its memory/carryover into the next settlement.
+The next implementation should turn the handoff into a campaign summary that
+compares first settlement, inherited values, and second settlement outcomes as
+one readable arc.
