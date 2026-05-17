@@ -109,6 +109,15 @@ hoarding, and trust collapse.
 Current policy signal: `market-commons` improves service rate, hidden shortage
 rate, rumors, hoarding, and trust together.
 
+The Common Granary is now active as the third prototype stream. It tests whether
+shared storage can remain legitimate when hamlets choose how much to contribute,
+withdraw, audit, and withhold.
+
+Current policy signal: `common-covenant` maximizes store, trust, contribution,
+withdrawal control, and free-riding control, but creates a spoilage tradeoff.
+`open-ledger` is the lower-risk alternative when avoiding waste matters more
+than maximum reserves.
+
 ## Upstream dependencies
 
 - RALLY is required now for seeded simulation, metrics, validation findings, and

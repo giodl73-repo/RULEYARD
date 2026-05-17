@@ -301,6 +301,42 @@ struct MarketSummary {
     average_trust: f64,
 }
 
+#[derive(Debug, Clone, Copy)]
+struct GranaryPolicy {
+    name: &'static str,
+    share_bonus: i32,
+    audit_bonus: i32,
+    reserve_bonus: i32,
+    council_bonus: i32,
+    free_ride_pressure: i32,
+}
+
+#[derive(Debug, Clone)]
+struct GranaryResult {
+    run: SimulationRun,
+    seasons: u32,
+    shared_store: i32,
+    hamlet_trust: i32,
+    contribution_rate: f64,
+    withdrawal_pressure: i32,
+    free_riding: i32,
+    spoilage: i32,
+    trace: ActorTrace,
+    metrics: Vec<SimulationMetric>,
+    report: ValidationReport,
+}
+
+#[derive(Debug, Clone)]
+struct GranarySummary {
+    runs: usize,
+    average_shared_store: f64,
+    average_trust: f64,
+    contribution_rate: f64,
+    average_withdrawal_pressure: f64,
+    average_free_riding: f64,
+    average_spoilage: f64,
+}
+
 const BASELINE: SettlementVariant = SettlementVariant {
     name: "baseline",
     food_bonus: 0,
@@ -755,6 +791,51 @@ const MARKET_POLICIES: &[MarketPolicy] = &[
     },
 ];
 
+const GRANARY_BASELINE: GranaryPolicy = GranaryPolicy {
+    name: "baseline",
+    share_bonus: 0,
+    audit_bonus: 0,
+    reserve_bonus: 0,
+    council_bonus: 0,
+    free_ride_pressure: 0,
+};
+
+const GRANARY_POLICIES: &[GranaryPolicy] = &[
+    GRANARY_BASELINE,
+    GranaryPolicy {
+        name: "local-bins",
+        share_bonus: -4,
+        audit_bonus: 2,
+        reserve_bonus: 10,
+        council_bonus: 0,
+        free_ride_pressure: -4,
+    },
+    GranaryPolicy {
+        name: "open-ledger",
+        share_bonus: 4,
+        audit_bonus: 16,
+        reserve_bonus: 2,
+        council_bonus: 6,
+        free_ride_pressure: -8,
+    },
+    GranaryPolicy {
+        name: "labor-tithe",
+        share_bonus: 12,
+        audit_bonus: 4,
+        reserve_bonus: 4,
+        council_bonus: -2,
+        free_ride_pressure: 6,
+    },
+    GranaryPolicy {
+        name: "common-covenant",
+        share_bonus: 12,
+        audit_bonus: 12,
+        reserve_bonus: 10,
+        council_bonus: 12,
+        free_ride_pressure: -10,
+    },
+];
+
 fn main() {
     let seed = option_value("--seed").unwrap_or_else(|| "first-winter-smoke".to_string());
     let years = option_value("--years")
@@ -795,6 +876,10 @@ fn main() {
     }
     if stream == "market" || stream == "last-market-day" {
         run_market_cli(&seed, runs);
+        return;
+    }
+    if stream == "granary" || stream == "common-granary" {
+        run_granary_cli(&seed, runs);
         return;
     }
 
@@ -1001,6 +1086,13 @@ fn find_pilgrim_policy(name: &str) -> Option<PilgrimPolicy> {
 
 fn find_market_policy(name: &str) -> Option<MarketPolicy> {
     MARKET_POLICIES
+        .iter()
+        .copied()
+        .find(|policy| policy.name == name)
+}
+
+fn find_granary_policy(name: &str) -> Option<GranaryPolicy> {
+    GRANARY_POLICIES
         .iter()
         .copied()
         .find(|policy| policy.name == name)
@@ -1559,6 +1651,100 @@ fn run_market_cli(seed: &str, runs: usize) {
     println!("rumors: {}", result.rumors);
     println!("hoarding: {}", result.hoarding);
     println!("trust: {}", result.trust);
+    println!("planner_actions: {}", result.trace.actions);
+    for metric in &result.metrics {
+        println!("metric:{}={:.2}", metric.name, metric.value);
+    }
+    for finding in &result.report.findings {
+        println!("{}:{}: {}", finding.severity, finding.code, finding.message);
+    }
+}
+
+fn run_granary_cli(seed: &str, runs: usize) {
+    let seasons = option_value("--seasons")
+        .and_then(|value| value.parse::<u32>().ok())
+        .unwrap_or(8);
+    if has_flag("--compare-policies") {
+        let runs = runs.max(24);
+        let baseline = summarize_granary_batch(&simulate_granary_batch(
+            seed,
+            runs,
+            seasons,
+            GRANARY_BASELINE,
+        ));
+        println!("BANISH prototype: The Common Granary policy comparison");
+        println!("seed: {seed}");
+        println!("seasons: {seasons}");
+        println!("runs_per_policy: {runs}");
+        for policy in GRANARY_POLICIES {
+            let summary =
+                summarize_granary_batch(&simulate_granary_batch(seed, runs, seasons, *policy));
+            let comparison = compare_granary_to_baseline(&baseline, policy.name, &summary);
+            let status = if policy.name == "baseline" {
+                "baseline".to_string()
+            } else {
+                comparison.status().to_string()
+            };
+            let improved = if policy.name == "baseline" {
+                "-".to_string()
+            } else {
+                format!(
+                    "{}/{}",
+                    comparison.improved_count(),
+                    comparison.deltas.len()
+                )
+            };
+            println!(
+                "policy:{} status={} improved={} avg_store={:.1} avg_trust={:.1} contribution_rate={:.1}% avg_withdrawal={:.1} avg_free_riding={:.1} avg_spoilage={:.1}",
+                policy.name,
+                status,
+                improved,
+                summary.average_shared_store,
+                summary.average_trust,
+                summary.contribution_rate,
+                summary.average_withdrawal_pressure,
+                summary.average_free_riding,
+                summary.average_spoilage
+            );
+        }
+        return;
+    }
+
+    let policy = option_value("--policy")
+        .as_deref()
+        .and_then(find_granary_policy)
+        .unwrap_or(GRANARY_BASELINE);
+    if runs > 1 {
+        let summary = summarize_granary_batch(&simulate_granary_batch(seed, runs, seasons, policy));
+        println!("BANISH prototype: The Common Granary batch");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        println!("seasons: {seasons}");
+        println!("runs: {}", summary.runs);
+        println!("average_shared_store: {:.1}", summary.average_shared_store);
+        println!("average_trust: {:.1}", summary.average_trust);
+        println!("contribution_rate: {:.1}%", summary.contribution_rate);
+        println!(
+            "average_withdrawal_pressure: {:.1}",
+            summary.average_withdrawal_pressure
+        );
+        println!("average_free_riding: {:.1}", summary.average_free_riding);
+        println!("average_spoilage: {:.1}", summary.average_spoilage);
+        return;
+    }
+
+    let result = simulate_granary(seed, seasons, policy);
+    println!("BANISH prototype: The Common Granary");
+    println!("run_id: {}", result.run.run_id);
+    println!("policy: {}", policy.name);
+    println!("status: {}", result.report.status());
+    println!("seasons: {}", result.seasons);
+    println!("shared_store: {}", result.shared_store);
+    println!("hamlet_trust: {}", result.hamlet_trust);
+    println!("contribution_rate: {:.1}%", result.contribution_rate);
+    println!("withdrawal_pressure: {}", result.withdrawal_pressure);
+    println!("free_riding: {}", result.free_riding);
+    println!("spoilage: {}", result.spoilage);
     println!("planner_actions: {}", result.trace.actions);
     for metric in &result.metrics {
         println!("metric:{}={:.2}", metric.name, metric.value);
@@ -3037,6 +3223,190 @@ fn compare_market_to_baseline(
     report
 }
 
+fn simulate_granary(seed: &str, seasons: u32, policy: GranaryPolicy) -> GranaryResult {
+    let run = SimulationRun::new("banish", &format!("common-granary-{}", policy.name), seed);
+    let mut rng = run.rng();
+    let mut trace = ActorTrace::new("granary-council", "hamlet-steward");
+    let hamlets = 5;
+    let mut shared_store = 70 + policy.reserve_bonus;
+    let mut hamlet_trust = 52 + policy.council_bonus;
+    let mut contributed = 0;
+    let mut expected = 0;
+    let mut withdrawal_pressure = 8;
+    let mut free_riding = 5 + policy.free_ride_pressure.max(0);
+    let mut spoilage = 0;
+
+    for season in 1..=seasons {
+        trace.record_action();
+        let harvest = 36 + rng.next_bounded(24) as i32 + policy.share_bonus;
+        let target_contribution = hamlets * (9 + season as i32 / 2);
+        let actual_contribution =
+            (harvest + policy.share_bonus + hamlet_trust / 6 - free_riding / 2).max(0);
+        expected += target_contribution;
+        contributed += actual_contribution.min(target_contribution + policy.share_bonus.max(0));
+        shared_store += actual_contribution;
+
+        let demand = hamlets * (12 + rng.next_bounded(5) as i32);
+        let withdrawals = demand + withdrawal_pressure / 3 - policy.reserve_bonus / 4;
+        shared_store -= withdrawals;
+        if shared_store < 0 {
+            withdrawal_pressure += shared_store.abs() / 2 + 6;
+            hamlet_trust -= 8;
+            free_riding += 4 + policy.free_ride_pressure.max(0);
+            shared_store = 0;
+            trace.record_blocked_turn();
+        } else {
+            hamlet_trust += 4 + policy.council_bonus / 4;
+            withdrawal_pressure = (withdrawal_pressure - 3 - policy.audit_bonus / 5).max(0);
+            free_riding += policy.free_ride_pressure - policy.audit_bonus / 4;
+        }
+
+        if shared_store > 150 + policy.reserve_bonus {
+            let loss = shared_store - (150 + policy.reserve_bonus);
+            spoilage += loss;
+            shared_store -= loss;
+        }
+        if rng.percent_chance(18) {
+            withdrawal_pressure += 5;
+            hamlet_trust -= 3 - policy.council_bonus / 6;
+            trace.record_blocked_turn();
+        }
+        shared_store = shared_store.clamp(0, 220);
+        hamlet_trust = hamlet_trust.clamp(0, 160);
+        withdrawal_pressure = withdrawal_pressure.clamp(0, 160);
+        free_riding = free_riding.clamp(0, 160);
+    }
+
+    let contribution_rate = contributed as f64 * 100.0 / expected.max(1) as f64;
+    let mut findings = Vec::new();
+    if contribution_rate < 75.0 {
+        findings.push(ValidationFinding::warning(
+            "low-granary-contribution",
+            "docs/original-designs.md#design-003---the-common-granary",
+            "hamlets did not contribute enough to keep shared storage legitimate",
+        ));
+    }
+    if hamlet_trust < 45 {
+        findings.push(ValidationFinding::warning(
+            "granary-trust-collapse",
+            "docs/prototypes.md#active-prototypes",
+            "shared storage survived only with weak hamlet trust",
+        ));
+    }
+    if free_riding > 35 {
+        findings.push(ValidationFinding::warning(
+            "free-riding-pressure",
+            "PRODUCT_PLAN.md#active-prototypes",
+            "free-riding became a major threat to the common store",
+        ));
+    }
+
+    GranaryResult {
+        run,
+        seasons,
+        shared_store,
+        hamlet_trust,
+        contribution_rate,
+        withdrawal_pressure,
+        free_riding,
+        spoilage,
+        trace,
+        metrics: vec![
+            SimulationMetric::new("shared_store", shared_store as f64),
+            SimulationMetric::new("hamlet_trust", hamlet_trust as f64),
+            SimulationMetric::new("contribution_rate", contribution_rate),
+            SimulationMetric::new("withdrawal_pressure", withdrawal_pressure as f64),
+            SimulationMetric::new("free_riding", free_riding as f64),
+            SimulationMetric::new("spoilage", spoilage as f64),
+        ],
+        report: ValidationReport {
+            subject: "common-granary".to_string(),
+            findings,
+        },
+    }
+}
+
+fn simulate_granary_batch(
+    seed: &str,
+    runs: usize,
+    seasons: u32,
+    policy: GranaryPolicy,
+) -> Vec<GranaryResult> {
+    (0..runs)
+        .map(|idx| simulate_granary(&format!("{seed}-{idx}"), seasons, policy))
+        .collect()
+}
+
+fn summarize_granary_batch(results: &[GranaryResult]) -> GranarySummary {
+    let store_sum = results
+        .iter()
+        .map(|result| result.shared_store)
+        .sum::<i32>();
+    let trust_sum = results
+        .iter()
+        .map(|result| result.hamlet_trust)
+        .sum::<i32>();
+    let contribution_sum = results
+        .iter()
+        .map(|result| result.contribution_rate)
+        .sum::<f64>();
+    let withdrawal_sum = results
+        .iter()
+        .map(|result| result.withdrawal_pressure)
+        .sum::<i32>();
+    let free_riding_sum = results.iter().map(|result| result.free_riding).sum::<i32>();
+    let spoilage_sum = results.iter().map(|result| result.spoilage).sum::<i32>();
+
+    GranarySummary {
+        runs: results.len(),
+        average_shared_store: store_sum as f64 / results.len().max(1) as f64,
+        average_trust: trust_sum as f64 / results.len().max(1) as f64,
+        contribution_rate: contribution_sum / results.len().max(1) as f64,
+        average_withdrawal_pressure: withdrawal_sum as f64 / results.len().max(1) as f64,
+        average_free_riding: free_riding_sum as f64 / results.len().max(1) as f64,
+        average_spoilage: spoilage_sum as f64 / results.len().max(1) as f64,
+    }
+}
+
+fn compare_granary_to_baseline(
+    baseline: &GranarySummary,
+    candidate_id: &str,
+    candidate: &GranarySummary,
+) -> ComparisonReport {
+    let mut report = ComparisonReport::new("common-granary", "baseline", candidate_id);
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_shared_store",
+        baseline.average_shared_store,
+        candidate.average_shared_store,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_trust",
+        baseline.average_trust,
+        candidate.average_trust,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "contribution_rate",
+        baseline.contribution_rate,
+        candidate.contribution_rate,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "average_withdrawal_pressure",
+        baseline.average_withdrawal_pressure,
+        candidate.average_withdrawal_pressure,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "average_free_riding",
+        baseline.average_free_riding,
+        candidate.average_free_riding,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "average_spoilage",
+        baseline.average_spoilage,
+        candidate.average_spoilage,
+    ));
+    report
+}
+
 fn average_household_value(
     households: &[HouseholdState],
     value: impl Fn(&HouseholdState) -> i32,
@@ -3256,5 +3626,24 @@ mod tests {
 
         assert!(commons.service_rate >= baseline.service_rate);
         assert!(commons.average_trust >= baseline.average_trust);
+    }
+
+    #[test]
+    fn common_covenant_improves_granary_legitimacy() {
+        let baseline = summarize_granary_batch(&simulate_granary_batch(
+            "granary-variant",
+            24,
+            8,
+            GRANARY_BASELINE,
+        ));
+        let covenant = summarize_granary_batch(&simulate_granary_batch(
+            "granary-variant",
+            24,
+            8,
+            find_granary_policy("common-covenant").unwrap(),
+        ));
+
+        assert!(covenant.average_trust >= baseline.average_trust);
+        assert!(covenant.average_free_riding <= baseline.average_free_riding);
     }
 }

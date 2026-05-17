@@ -32,8 +32,8 @@ withhold labor or food if trust falls.
 
 **Core pressure:** Food logistics and political legitimacy are the same system.
 
-**Simulator target:** Household Stability; compare shared storage against local
-storage under trust shocks.
+**Simulator target:** Active Common Granary prototype with shared storage,
+hamlet contribution, withdrawal pressure, free-riding, spoilage, and trust.
 
 ## Design 004 - Rootwater
 
@@ -172,3 +172,22 @@ Current policy signal:
 Prototype conclusion: **The Last Market Day** should become a distribution game
 where missed market cadence creates invisible household state before visible
 collapse.
+
+## Active prototype: The Common Granary
+
+```powershell
+cargo run --quiet -- --stream granary --seed granary-smoke --compare-policies --runs 24 --seasons 8
+```
+
+Current policy signal:
+
+| Policy | Signal |
+|---|---|
+| `common-covenant` | Maximizes shared store, trust, contribution, withdrawal control, and free-riding control, but creates spoilage. |
+| `open-ledger` | Strong trust and free-riding control without the spoilage tradeoff. |
+| `labor-tithe` | Produces strong contribution but creates free-riding pressure. |
+| `local-bins` | Reduces free-riding slightly, but fails the shared legitimacy loop. |
+
+Prototype conclusion: **The Common Granary** should become a political logistics
+game where the strongest food policy may still be wrong if it creates invisible
+waste or makes abundance too easy.
