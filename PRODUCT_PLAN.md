@@ -258,6 +258,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-receipt --p
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-closeout --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-handoff --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-ui --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-start --priority continuity
 ```
 
 Acceptance gates:
@@ -340,9 +341,11 @@ summary, and remaining inspect targets for a future UI.
 Campaign launcher UI summary now turns that handoff packet into a player-facing
 ready card with title, subtitle, CTA, resume command, progress, and inspect
 targets.
+Campaign launcher start card now presents the initial confirmed run as a
+player-facing start card before the save/restore path.
 
-The next step is adding a launcher start card that presents the initial confirmed
-run before the save/restore path.
+The next step is adding a launcher card comparison that shows start and resume
+cards side by side.
 
 ## Upstream dependencies
 

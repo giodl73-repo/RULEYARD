@@ -708,6 +708,17 @@ struct PlayableCampaignLauncherUiSummary {
     cta: &'static str,
 }
 
+#[derive(Debug, Clone)]
+struct PlayableCampaignLauncherStartCard {
+    version: &'static str,
+    confirmation: PlayableCampaignLauncherConfirmation,
+    card_id: String,
+    title: String,
+    subtitle: String,
+    cta: &'static str,
+    target: &'static str,
+}
+
 #[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
@@ -3240,6 +3251,16 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_pilgrim_loss_policy)
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    if has_flag("--launcher-start") || has_flag("--launcher-start-card") {
+        let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
+        let card = build_campaign_launcher_start_card(seed, policy, &priority);
+        println!("BANISH playable vertical slice: campaign launcher start card");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        print_campaign_launcher_start_card(&card);
+        return;
+    }
+
     if has_flag("--launcher-ui") || has_flag("--launcher-ui-summary") {
         let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
         let summary = build_campaign_launcher_ui_summary(seed, policy, &priority);
@@ -8551,6 +8572,34 @@ fn build_campaign_launcher_ui_summary(
     }
 }
 
+fn build_campaign_launcher_start_card(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+    priority: &str,
+) -> PlayableCampaignLauncherStartCard {
+    let confirmation = confirm_campaign_launcher_action(seed, policy, priority);
+    let preview = &confirmation.action.export.checklist.preview;
+
+    PlayableCampaignLauncherStartCard {
+        card_id: format!(
+            "start-card-{}-{}-{seed}",
+            preview.recommendation.preset.name, preview.recommendation.priority
+        ),
+        title: format!(
+            "Start {} / {}",
+            preview.recommendation.preset.label, preview.first_plan.label
+        ),
+        subtitle: format!(
+            "Begin at {seed}; next save seed {}",
+            confirmation.action.next_seed
+        ),
+        confirmation,
+        cta: "Start pilgrimage",
+        target: "future-ui",
+        version: "pilgrim-loss-launcher-start-card-v1",
+    }
+}
+
 fn normalize_playable_goal(goal: &str) -> &'static str {
     match goal {
         "memory" | "remembered" => "memory",
@@ -9266,6 +9315,36 @@ fn print_campaign_launcher_ui_summary(summary: &PlayableCampaignLauncherUiSummar
         preview.contract.log.total_continuity_gain, preview.contract.log.average_continuity_score
     );
     println!("ui_inspect={}", closeout.remaining_inspect.join(","));
+}
+
+fn print_campaign_launcher_start_card(card: &PlayableCampaignLauncherStartCard) {
+    let confirmation = &card.confirmation;
+    let preview = &confirmation.action.export.checklist.preview;
+    println!(
+        "launcher_start_card version={} card={} confirmed={} target={}",
+        card.version, card.card_id, confirmation.confirmed, card.target
+    );
+    println!("start_title={}", card.title);
+    println!("start_subtitle={}", card.subtitle);
+    println!(
+        "start_meta preset={} priority={} plan={}",
+        preview.recommendation.preset.name,
+        preview.recommendation.priority,
+        preview.first_plan.name
+    );
+    println!("start_cta={}", card.cta);
+    println!("start_run={}", confirmation.action.run_command);
+    println!("start_replay={}", confirmation.replay_command);
+    println!(
+        "start_progress next_seed={} total_gain={} average_continuity_score={:.1}",
+        confirmation.action.next_seed,
+        preview.contract.log.total_continuity_gain,
+        preview.contract.log.average_continuity_score
+    );
+    println!(
+        "start_inspect={}",
+        confirmation.action.after_targets.join(",")
+    );
 }
 
 fn print_plan_delta(metric: &str, baseline: f64, candidate: f64) {
@@ -10364,6 +10443,46 @@ mod tests {
             .contains("--seed slice-smoke-next-next-next"));
         assert_eq!(
             summary.packet.closeout.remaining_inspect,
+            vec![
+                "memory",
+                "carryover",
+                "reputation",
+                "loss_ledger",
+                "continuity_score"
+            ]
+        );
+    }
+
+    #[test]
+    fn campaign_launcher_start_card_presents_confirmed_run() {
+        let card = build_campaign_launcher_start_card(
+            "slice-smoke",
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+            "continuity",
+        );
+
+        assert_eq!(card.version, "pilgrim-loss-launcher-start-card-v1");
+        assert_eq!(
+            card.card_id,
+            "start-card-public-chronicle-continuity-slice-smoke"
+        );
+        assert_eq!(card.target, "future-ui");
+        assert_eq!(card.cta, "Start pilgrimage");
+        assert!(card.confirmation.confirmed);
+        assert!(card.title.contains("Public chronicle"));
+        assert!(card.title.contains("Public legacy"));
+        assert!(card.subtitle.contains("slice-smoke-next-next-next"));
+        assert!(card
+            .confirmation
+            .action
+            .run_command
+            .contains("--seed slice-smoke "));
+        assert!(card
+            .confirmation
+            .replay_command
+            .contains("--campaign-preset public-chronicle"));
+        assert_eq!(
+            card.confirmation.action.after_targets,
             vec![
                 "memory",
                 "carryover",

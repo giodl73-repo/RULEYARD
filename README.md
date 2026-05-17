@@ -73,6 +73,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-receipt --p
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-closeout --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-handoff --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-ui --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-start --priority continuity
 ```
 
 Variants:

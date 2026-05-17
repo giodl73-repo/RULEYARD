@@ -719,7 +719,30 @@ ui_progress total_gain=228 average_continuity_score=153.6
 ui_inspect=memory,carryover,reputation,loss_ledger,continuity_score
 ```
 
+### Campaign launcher start card
+
+Use `--launcher-start --priority <priority>` to present the initial confirmed run
+as a player-facing start card before the save/restore path:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-start --priority continuity
+```
+
+Current continuity start card:
+
+```text
+launcher_start_card version=pilgrim-loss-launcher-start-card-v1 card=start-card-public-chronicle-continuity-slice-smoke confirmed=true target=future-ui
+start_title=Start Public chronicle / Public legacy
+start_subtitle=Begin at slice-smoke; next save seed slice-smoke-next-next-next
+start_meta preset=public-chronicle priority=continuity plan=public-legacy
+start_cta=Start pilgrimage
+start_run=cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest --route ridge-pass --anchor open-common
+start_replay=cargo run --quiet -- --stream playable --seed slice-smoke --policy pilgrim-loss --campaign-replay --campaign-preset public-chronicle
+start_progress next_seed=slice-smoke-next-next-next total_gain=228 average_continuity_score=153.6
+start_inspect=memory,carryover,reputation,loss_ledger,continuity_score
+```
+
 ## Next implementation step
 
-The next implementation should add a launcher start card that presents the
-initial confirmed run before the save/restore path.
+The next implementation should add a launcher card comparison that shows start
+and resume cards side by side.
