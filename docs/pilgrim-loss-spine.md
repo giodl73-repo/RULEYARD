@@ -1,0 +1,48 @@
+# Pilgrim Loss Spine
+
+Pilgrim Loss is the first focused playable BANISH spine. It combines only three
+core streams:
+
+- **Pilgrim Engine:** what the settlement packs, anchors, salvages, or abandons.
+- **Storm Cycle:** what survives across repeated settlement attempts.
+- **Legible Loss:** whether loss becomes packed, shared, revealed, wasted, or
+  remembered.
+
+## Command
+
+```powershell
+cargo run --quiet -- --stream pilgrim-loss --seed spine-smoke --compare-policies --runs 12
+```
+
+## Spine policies
+
+| Policy | Pilgrim Engine | Storm Cycle | Purpose |
+|---|---|---|---|
+| `baseline` | `baseline` | `baseline` | Control: neither migration nor campaign continuity is tuned. |
+| `migration-only` | `balanced-pilgrim` | `baseline` | Tests whether better packing is enough without campaign carryover. |
+| `campaign-only` | `baseline` | `pilgrim-engine` | Tests whether campaign continuity works without better migration identity. |
+| `pilgrim-loss` | `balanced-pilgrim` | `pilgrim-engine` | Focused playable spine: movement identity plus campaign continuity plus legible loss. |
+
+## Current signal
+
+| Policy | Movement identity | Campaign continuity | Loss legibility | Abandonment pressure | Spine score |
+|---|---:|---:|---:|---:|---:|
+| `baseline` | 74.3 | 13.7 | 98.4 | 59.4 | 56.7 |
+| `migration-only` | 93.3 | 13.7 | 98.4 | 52.4 | 67.2 |
+| `campaign-only` | 74.3 | 96.9 | 98.4 | 18.7 | 88.8 |
+| `pilgrim-loss` | 93.3 | 96.9 | 98.4 | 11.7 | 94.4 |
+
+## Interpretation
+
+The spine needs both halves:
+
+- `migration-only` proves that better packing improves identity but does not
+  create campaign continuity.
+- `campaign-only` proves that repeated-settlement carryover is powerful, but it
+  lacks the player-facing migration identity.
+- `pilgrim-loss` combines both, reducing abandonment pressure while preserving
+  the legible-loss thesis.
+
+The first playable BANISH loop should therefore start with **prepare -> migrate
+-> settle -> lose visibly -> carry forward**. Other streams should stay outside
+the first vertical slice unless they directly support one of those verbs.

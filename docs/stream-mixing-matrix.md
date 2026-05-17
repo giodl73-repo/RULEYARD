@@ -38,7 +38,7 @@ Legend:
 
 | Candidate | Core promise | Core streams | Why it is strong now |
 |---|---|---|---|
-| Pilgrim Loss | A moving settlement survives by deciding what can be packed, anchored, salvaged, or abandoned. | Pilgrim Engine, Storm Cycle, Legible Loss | The strongest early selector signal and clearest campaign identity. |
+| Pilgrim Loss | A moving settlement survives by deciding what can be packed, anchored, salvaged, or abandoned. | Pilgrim Engine, Storm Cycle, Legible Loss | Now runnable as `--stream pilgrim-loss`; current spine score is 94.4. |
 | Civic Scarcity | A town survives by making distribution, trust, and repair obligations public. | Common Granary, Last Market Day, Blacksoil Compact | Turns resources into social commitments instead of inventory math. |
 | Disaster Commons | A settlement prepares for floods, storms, and invisibility before disaster arrives. | Lowland Bell, Salt Year, Lantern Census | Makes warning, recovery, and observability the main verbs. |
 | Living Infrastructure | The map grows with the settlement, and every route or law changes future terrain. | Rootwater, Orchard Law, Hearthline | Strongest place-based fantasy, but likely needs the most UI invention. |
@@ -60,6 +60,7 @@ Legend:
 
 ## Current recommendation
 
-The next BANISH convergence pass should prototype **Pilgrim Loss** as the
-flagship spine, then keep **Civic Scarcity**, **Disaster Commons**, and **Living
-Infrastructure** as separate candidate products or expansions.
+The current BANISH convergence pass has prototyped **Pilgrim Loss** as the
+flagship spine. Keep **Civic Scarcity**, **Disaster Commons**, and **Living
+Infrastructure** as separate candidate products or expansions unless they support
+the first playable loop: prepare, migrate, settle, lose visibly, carry forward.

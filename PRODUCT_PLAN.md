@@ -205,6 +205,24 @@ Current recommended spines:
 The first playable BANISH convergence pass should start with **Pilgrim Loss**,
 then treat the other spines as separate candidate products or expansion tracks.
 
+## First playable spine: Pilgrim Loss
+
+Pilgrim Loss is now runnable as `--stream pilgrim-loss`. It compares the control
+case against `migration-only`, `campaign-only`, and the combined `pilgrim-loss`
+spine.
+
+Current signal:
+
+| Policy | Movement | Continuity | Legibility | Abandonment pressure | Spine score |
+|---|---:|---:|---:|---:|---:|
+| `baseline` | 74.3 | 13.7 | 98.4 | 59.4 | 56.7 |
+| `migration-only` | 93.3 | 13.7 | 98.4 | 52.4 | 67.2 |
+| `campaign-only` | 74.3 | 96.9 | 98.4 | 18.7 | 88.8 |
+| `pilgrim-loss` | 93.3 | 96.9 | 98.4 | 11.7 | 94.4 |
+
+Decision: the first playable loop should start with **prepare -> migrate ->
+settle -> lose visibly -> carry forward**.
+
 ## Upstream dependencies
 
 - RALLY is required now for seeded simulation, metrics, validation findings, and

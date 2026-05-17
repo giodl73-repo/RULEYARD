@@ -363,6 +363,39 @@ struct LegibleLossSummary {
 }
 
 #[derive(Debug, Clone, Copy)]
+struct PilgrimLossPolicy {
+    name: &'static str,
+    pilgrim_policy: &'static str,
+    storm_policy: &'static str,
+    movement_weight: f64,
+    continuity_weight: f64,
+    legibility_weight: f64,
+}
+
+#[derive(Debug, Clone)]
+struct PilgrimLossResult {
+    run: SimulationRun,
+    movement_identity: f64,
+    campaign_continuity: f64,
+    loss_legibility: f64,
+    abandonment_pressure: f64,
+    spine_score: f64,
+    trace: ActorTrace,
+    metrics: Vec<SimulationMetric>,
+    report: ValidationReport,
+}
+
+#[derive(Debug, Clone)]
+struct PilgrimLossSummary {
+    runs: usize,
+    movement_identity: f64,
+    campaign_continuity: f64,
+    loss_legibility: f64,
+    abandonment_pressure: f64,
+    spine_score: f64,
+}
+
+#[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
     oil_bonus: i32,
@@ -1435,6 +1468,43 @@ const ROOTWATER_POLICIES: &[RootwaterPolicy] = &[
     },
 ];
 
+const PILGRIM_LOSS_BASELINE: PilgrimLossPolicy = PilgrimLossPolicy {
+    name: "baseline",
+    pilgrim_policy: "baseline",
+    storm_policy: "baseline",
+    movement_weight: 1.0,
+    continuity_weight: 1.0,
+    legibility_weight: 1.0,
+};
+
+const PILGRIM_LOSS_POLICIES: &[PilgrimLossPolicy] = &[
+    PILGRIM_LOSS_BASELINE,
+    PilgrimLossPolicy {
+        name: "migration-only",
+        pilgrim_policy: "balanced-pilgrim",
+        storm_policy: "baseline",
+        movement_weight: 1.2,
+        continuity_weight: 0.8,
+        legibility_weight: 1.0,
+    },
+    PilgrimLossPolicy {
+        name: "campaign-only",
+        pilgrim_policy: "baseline",
+        storm_policy: "pilgrim-engine",
+        movement_weight: 0.8,
+        continuity_weight: 1.2,
+        legibility_weight: 1.0,
+    },
+    PilgrimLossPolicy {
+        name: "pilgrim-loss",
+        pilgrim_policy: "balanced-pilgrim",
+        storm_policy: "pilgrim-engine",
+        movement_weight: 1.1,
+        continuity_weight: 1.1,
+        legibility_weight: 1.2,
+    },
+];
+
 fn main() {
     let seed = option_value("--seed").unwrap_or_else(|| "first-winter-smoke".to_string());
     let years = option_value("--years")
@@ -1483,6 +1553,10 @@ fn main() {
     }
     if stream == "loss" || stream == "legible-loss" {
         run_legible_loss_cli(&seed, runs);
+        return;
+    }
+    if stream == "pilgrim-loss" || stream == "spine" {
+        run_pilgrim_loss_cli(&seed, runs);
         return;
     }
     if stream == "lantern" || stream == "lantern-census" {
@@ -1773,6 +1847,13 @@ fn find_hearthline_policy(name: &str) -> Option<HearthlinePolicy> {
 
 fn find_rootwater_policy(name: &str) -> Option<RootwaterPolicy> {
     ROOTWATER_POLICIES
+        .iter()
+        .copied()
+        .find(|policy| policy.name == name)
+}
+
+fn find_pilgrim_loss_policy(name: &str) -> Option<PilgrimLossPolicy> {
+    PILGRIM_LOSS_POLICIES
         .iter()
         .copied()
         .find(|policy| policy.name == name)
@@ -2449,6 +2530,79 @@ fn run_legible_loss_cli(seed: &str, runs: usize) {
 
     if runs == 1 {
         let result = simulate_legible_loss(seed);
+        println!("status: {}", result.report.status());
+        println!("run_id: {}", result.run.run_id);
+        println!("planner_actions: {}", result.trace.actions);
+        for metric in &result.metrics {
+            println!("metric:{}={:.2}", metric.name, metric.value);
+        }
+        for finding in &result.report.findings {
+            println!("{}:{}: {}", finding.severity, finding.code, finding.message);
+        }
+    }
+}
+
+fn run_pilgrim_loss_cli(seed: &str, runs: usize) {
+    let runs = runs.max(12);
+    if has_flag("--compare-policies") {
+        let baseline = summarize_pilgrim_loss_batch(&simulate_pilgrim_loss_batch(
+            seed,
+            runs,
+            PILGRIM_LOSS_BASELINE,
+        ));
+        println!("BANISH playable spine: Pilgrim Loss policy comparison");
+        println!("seed: {seed}");
+        println!("runs_per_policy: {runs}");
+        for policy in PILGRIM_LOSS_POLICIES {
+            let summary =
+                summarize_pilgrim_loss_batch(&simulate_pilgrim_loss_batch(seed, runs, *policy));
+            let comparison = compare_pilgrim_loss_to_baseline(&baseline, policy.name, &summary);
+            let status = if policy.name == "baseline" {
+                "baseline".to_string()
+            } else {
+                comparison.status().to_string()
+            };
+            let improved = if policy.name == "baseline" {
+                "-".to_string()
+            } else {
+                format!(
+                    "{}/{}",
+                    comparison.improved_count(),
+                    comparison.deltas.len()
+                )
+            };
+            println!(
+                "policy:{} status={} improved={} movement={:.1} continuity={:.1} legibility={:.1} abandonment_pressure={:.1} spine_score={:.1}",
+                policy.name,
+                status,
+                improved,
+                summary.movement_identity,
+                summary.campaign_continuity,
+                summary.loss_legibility,
+                summary.abandonment_pressure,
+                summary.spine_score
+            );
+        }
+        return;
+    }
+
+    let policy = option_value("--policy")
+        .as_deref()
+        .and_then(find_pilgrim_loss_policy)
+        .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    let summary = summarize_pilgrim_loss_batch(&simulate_pilgrim_loss_batch(seed, runs, policy));
+    println!("BANISH playable spine: Pilgrim Loss");
+    println!("seed: {seed}");
+    println!("policy: {}", policy.name);
+    println!("runs: {}", summary.runs);
+    println!("movement_identity: {:.1}", summary.movement_identity);
+    println!("campaign_continuity: {:.1}", summary.campaign_continuity);
+    println!("loss_legibility: {:.1}", summary.loss_legibility);
+    println!("abandonment_pressure: {:.1}", summary.abandonment_pressure);
+    println!("spine_score: {:.1}", summary.spine_score);
+
+    if runs == 1 {
+        let result = simulate_pilgrim_loss(seed, policy);
         println!("status: {}", result.report.status());
         println!("run_id: {}", result.run.run_id);
         println!("planner_actions: {}", result.trace.actions);
@@ -6252,6 +6406,161 @@ fn summarize_legible_loss_batch(results: &[LegibleLossResult]) -> LegibleLossSum
     }
 }
 
+fn simulate_pilgrim_loss(seed: &str, policy: PilgrimLossPolicy) -> PilgrimLossResult {
+    let run = SimulationRun::new("banish", &format!("pilgrim-loss-{}", policy.name), seed);
+    let mut trace = ActorTrace::new("spine-council", "pilgrim-loss-reader");
+    let pilgrim_policy = find_pilgrim_policy(policy.pilgrim_policy).unwrap();
+    let storm_policy = find_storm_policy(policy.storm_policy).unwrap();
+    let pilgrim = summarize_pilgrim_batch(&simulate_pilgrim_batch(seed, 12, 6, pilgrim_policy));
+    trace.record_action();
+    let storm = summarize_storm_batch(&simulate_storm_batch(seed, 12, 5, storm_policy));
+    trace.record_action();
+    let loss = simulate_legible_loss(seed);
+    trace.record_action();
+
+    let movement_identity = ((pilgrim.average_identity.min(120.0))
+        + pilgrim.average_cargo.min(120.0)
+        + (100.0 - pilgrim.average_strain).max(0.0)
+        + (100.0 - pilgrim.abandonment_rate).max(0.0))
+        / 4.0;
+    let campaign_continuity = (storm.completion_rate
+        + storm.average_carryover.min(120.0)
+        + storm.average_reputation.min(120.0)
+        + (100.0 - storm.average_impatience).max(0.0)
+        + (100.0 - storm.abandonment_rate).max(0.0))
+        / 5.0;
+    let loss_legibility = loss.legibility_score.min(120.0);
+    let abandonment_pressure = ((pilgrim.abandonment_rate
+        + storm.abandonment_rate
+        + pilgrim.average_strain
+        + storm.average_impatience)
+        / 4.0)
+        .clamp(0.0, 100.0);
+    let weight_total =
+        policy.movement_weight + policy.continuity_weight + policy.legibility_weight + 1.0;
+    let spine_score = ((movement_identity * policy.movement_weight)
+        + (campaign_continuity * policy.continuity_weight)
+        + (loss_legibility * policy.legibility_weight)
+        + ((100.0 - abandonment_pressure) * 1.0))
+        / weight_total;
+    let mut findings = Vec::new();
+
+    if movement_identity < 65.0 {
+        findings.push(ValidationFinding::warning(
+            "weak-movement-identity",
+            "docs/stream-mixing-matrix.md#recommended-first-playable-spines",
+            "moving settlement identity is not strong enough to anchor the playable spine",
+        ));
+    }
+    if campaign_continuity < 65.0 {
+        findings.push(ValidationFinding::warning(
+            "weak-campaign-continuity",
+            "docs/stream-mixing-matrix.md#current-recommendation",
+            "settlements do not carry enough forward between runs",
+        ));
+    }
+    if abandonment_pressure > 40.0 {
+        findings.push(ValidationFinding::warning(
+            "abandonment-too-punitive",
+            "docs/prototypes.md#pilgrim-engine-interpretation",
+            "abandonment pressure is too high for loss to feel strategic",
+        ));
+    }
+
+    PilgrimLossResult {
+        run,
+        movement_identity,
+        campaign_continuity,
+        loss_legibility,
+        abandonment_pressure,
+        spine_score,
+        trace,
+        metrics: vec![
+            SimulationMetric::new("movement_identity", movement_identity),
+            SimulationMetric::new("campaign_continuity", campaign_continuity),
+            SimulationMetric::new("loss_legibility", loss_legibility),
+            SimulationMetric::new("abandonment_pressure", abandonment_pressure),
+            SimulationMetric::new("spine_score", spine_score),
+        ],
+        report: ValidationReport {
+            subject: "pilgrim-loss".to_string(),
+            findings,
+        },
+    }
+}
+
+fn simulate_pilgrim_loss_batch(
+    seed: &str,
+    runs: usize,
+    policy: PilgrimLossPolicy,
+) -> Vec<PilgrimLossResult> {
+    (0..runs)
+        .map(|idx| simulate_pilgrim_loss(&format!("{seed}-{idx}"), policy))
+        .collect()
+}
+
+fn summarize_pilgrim_loss_batch(results: &[PilgrimLossResult]) -> PilgrimLossSummary {
+    let count = results.len().max(1) as f64;
+    PilgrimLossSummary {
+        runs: results.len(),
+        movement_identity: results
+            .iter()
+            .map(|result| result.movement_identity)
+            .sum::<f64>()
+            / count,
+        campaign_continuity: results
+            .iter()
+            .map(|result| result.campaign_continuity)
+            .sum::<f64>()
+            / count,
+        loss_legibility: results
+            .iter()
+            .map(|result| result.loss_legibility)
+            .sum::<f64>()
+            / count,
+        abandonment_pressure: results
+            .iter()
+            .map(|result| result.abandonment_pressure)
+            .sum::<f64>()
+            / count,
+        spine_score: results.iter().map(|result| result.spine_score).sum::<f64>() / count,
+    }
+}
+
+fn compare_pilgrim_loss_to_baseline(
+    baseline: &PilgrimLossSummary,
+    candidate_id: &str,
+    candidate: &PilgrimLossSummary,
+) -> ComparisonReport {
+    let mut report = ComparisonReport::new("pilgrim-loss", "baseline", candidate_id);
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "movement_identity",
+        baseline.movement_identity,
+        candidate.movement_identity,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "campaign_continuity",
+        baseline.campaign_continuity,
+        candidate.campaign_continuity,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "loss_legibility",
+        baseline.loss_legibility,
+        candidate.loss_legibility,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "abandonment_pressure",
+        baseline.abandonment_pressure,
+        candidate.abandonment_pressure,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "spine_score",
+        baseline.spine_score,
+        candidate.spine_score,
+    ));
+    report
+}
+
 fn average_household_value(
     households: &[HouseholdState],
     value: impl Fn(&HouseholdState) -> i32,
@@ -6500,6 +6809,24 @@ mod tests {
         assert!(summary.packed > 0.0);
         assert!(summary.shared > 0.0);
         assert!(summary.legibility_score > 0.0);
+    }
+
+    #[test]
+    fn pilgrim_loss_improves_playable_spine() {
+        let baseline = summarize_pilgrim_loss_batch(&simulate_pilgrim_loss_batch(
+            "spine-variant",
+            4,
+            PILGRIM_LOSS_BASELINE,
+        ));
+        let spine = summarize_pilgrim_loss_batch(&simulate_pilgrim_loss_batch(
+            "spine-variant",
+            4,
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+        ));
+
+        assert!(spine.movement_identity >= baseline.movement_identity);
+        assert!(spine.campaign_continuity >= baseline.campaign_continuity);
+        assert!(spine.spine_score >= baseline.spine_score);
     }
 
     #[test]
