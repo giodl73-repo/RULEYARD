@@ -41,6 +41,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-closeout --
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-handoff --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-ui --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-start --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-compare --priority continuity
 ```
 
 ## Spine policies
@@ -143,3 +144,5 @@ Use `--launcher-ui --priority <priority>` to turn the handoff packet into a
 player-facing ready card.
 Use `--launcher-start --priority <priority>` to present the initial confirmed run
 as a player-facing start card.
+Use `--launcher-card-compare --priority <priority>` to show start and resume
+cards side by side.

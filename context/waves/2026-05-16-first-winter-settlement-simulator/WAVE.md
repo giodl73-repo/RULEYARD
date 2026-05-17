@@ -105,6 +105,7 @@ that can compare settlement-opening policies without cloning any existing game.
 | [Pulse 51 - Launcher handoff](pulses/pulse-51.md) | Active | Bundle closeout, resumed command, and inspect targets for UI. |
 | [Pulse 52 - Launcher UI summary](pulses/pulse-52.md) | Active | Turn the handoff packet into a player-facing ready card. |
 | [Pulse 53 - Launcher start card](pulses/pulse-53.md) | Active | Present the initial confirmed run as a start card. |
+| [Pulse 54 - Launcher card comparison](pulses/pulse-54.md) | Active | Show start and resume cards side by side. |
 
 ## Validation
 
@@ -160,4 +161,5 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-closeout --
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-handoff --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-ui --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-start --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-compare --priority continuity
 ```

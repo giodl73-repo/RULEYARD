@@ -742,7 +742,32 @@ start_progress next_seed=slice-smoke-next-next-next total_gain=228 average_conti
 start_inspect=memory,carryover,reputation,loss_ledger,continuity_score
 ```
 
+### Campaign launcher card comparison
+
+Use `--launcher-card-compare --priority <priority>` to show start and resume
+cards side by side:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-compare --priority continuity
+```
+
+Current continuity card comparison:
+
+```text
+launcher_card_compare version=pilgrim-loss-launcher-card-comparison-v1 id=compare-start-card-public-chronicle-continuity-slice-smoke-card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke target=future-ui
+card_pair start=start-card-public-chronicle-continuity-slice-smoke resume=card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
+start_title=Start Public chronicle / Public legacy
+resume_title=Resume Public chronicle / Public legacy
+start_cta=Start pilgrimage
+resume_cta=Resume pilgrimage
+start_run=cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest --route ridge-pass --anchor open-common
+resume_run=cargo run --quiet -- --stream playable --seed slice-smoke-next-next-next --pack memory-chest --route ridge-pass --anchor open-common
+seed_change=slice-smoke=>slice-smoke-next-next-next
+continuity total_gain=228 average_continuity_score=153.6
+inspect_targets=memory,carryover,reputation,loss_ledger,continuity_score
+```
+
 ## Next implementation step
 
-The next implementation should add a launcher card comparison that shows start
-and resume cards side by side.
+The next implementation should add a launcher card export with stable fields for
+start and resume UI cards.

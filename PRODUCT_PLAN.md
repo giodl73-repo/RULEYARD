@@ -259,6 +259,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-closeout --
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-handoff --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-ui --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-start --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-compare --priority continuity
 ```
 
 Acceptance gates:
@@ -343,9 +344,11 @@ ready card with title, subtitle, CTA, resume command, progress, and inspect
 targets.
 Campaign launcher start card now presents the initial confirmed run as a
 player-facing start card before the save/restore path.
+Campaign launcher card comparison now shows the start and resume cards side by
+side with commands, CTAs, seed change, continuity, and inspect targets.
 
-The next step is adding a launcher card comparison that shows start and resume
-cards side by side.
+The next step is adding a launcher card export with stable fields for start and
+resume UI cards.
 
 ## Upstream dependencies
 
