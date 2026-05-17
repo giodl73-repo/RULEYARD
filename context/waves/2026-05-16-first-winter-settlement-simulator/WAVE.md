@@ -111,6 +111,7 @@ that can compare settlement-opening policies without cloning any existing game.
 | [Pulse 56 - Launcher card export](pulses/pulse-56.md) | Active | Emit stable fields for start and resume cards. |
 | [Pulse 57 - Launcher card export receipt](pulses/pulse-57.md) | Active | Confirm exported card fields are ready for UI adoption. |
 | [Pulse 58 - Launcher adoption packet](pulses/pulse-58.md) | Active | Bundle the accepted card export receipt with the UI handoff target. |
+| [Pulse 59 - Launcher UI render packet](pulses/pulse-59.md) | Active | Turn the accepted adoption packet into render-ready card slots. |
 
 ## Validation
 
@@ -170,4 +171,5 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-compar
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-export --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-export-receipt --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-adoption-packet --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-ui-render-packet --priority continuity
 ```

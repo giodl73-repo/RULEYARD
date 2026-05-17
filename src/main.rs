@@ -758,6 +758,26 @@ struct PlayableCampaignLauncherAdoptionPacket {
     ui_cards: Vec<String>,
 }
 
+#[derive(Debug, Clone)]
+struct PlayableCampaignLauncherRenderCardSlot {
+    slot: &'static str,
+    card_id: String,
+    title: String,
+    cta: String,
+    command: String,
+}
+
+#[derive(Debug, Clone)]
+struct PlayableCampaignLauncherUiRenderPacket {
+    version: &'static str,
+    adoption: PlayableCampaignLauncherAdoptionPacket,
+    packet_id: String,
+    target: &'static str,
+    layout: &'static str,
+    render_ready: bool,
+    slots: Vec<PlayableCampaignLauncherRenderCardSlot>,
+}
+
 #[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
@@ -3290,6 +3310,16 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_pilgrim_loss_policy)
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    if has_flag("--launcher-ui-render-packet") || has_flag("--launcher-render-packet") {
+        let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
+        let packet = build_campaign_launcher_ui_render_packet(seed, policy, &priority);
+        println!("BANISH playable vertical slice: campaign launcher UI render packet");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        print_campaign_launcher_ui_render_packet(&packet);
+        return;
+    }
+
     if has_flag("--launcher-adoption-packet") || has_flag("--launcher-card-adoption") {
         let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
         let packet = build_campaign_launcher_adoption_packet(seed, policy, &priority);
@@ -8829,6 +8859,54 @@ fn build_campaign_launcher_adoption_packet(
     }
 }
 
+fn required_launcher_card_export_field(
+    export: &PlayableCampaignLauncherCardExport,
+    name: &str,
+) -> String {
+    export
+        .fields
+        .iter()
+        .find(|(field, _)| field == name)
+        .map(|(_, value)| value.clone())
+        .expect("launcher card export missing required field")
+}
+
+fn build_campaign_launcher_ui_render_packet(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+    priority: &str,
+) -> PlayableCampaignLauncherUiRenderPacket {
+    let adoption = build_campaign_launcher_adoption_packet(seed, policy, priority);
+    let export = &adoption.receipt.export;
+    let slots = vec![
+        PlayableCampaignLauncherRenderCardSlot {
+            slot: "start",
+            card_id: required_launcher_card_export_field(export, "start_card_id"),
+            title: required_launcher_card_export_field(export, "start_title"),
+            cta: required_launcher_card_export_field(export, "start_cta"),
+            command: required_launcher_card_export_field(export, "start_run"),
+        },
+        PlayableCampaignLauncherRenderCardSlot {
+            slot: "resume",
+            card_id: required_launcher_card_export_field(export, "resume_card_id"),
+            title: required_launcher_card_export_field(export, "resume_title"),
+            cta: required_launcher_card_export_field(export, "resume_cta"),
+            command: required_launcher_card_export_field(export, "resume_run"),
+        },
+    ];
+    let render_ready = adoption.adoption_ready && slots.len() == 2;
+
+    PlayableCampaignLauncherUiRenderPacket {
+        packet_id: format!("render-{}", adoption.packet_id),
+        adoption,
+        target: "launcher-ui-render",
+        layout: "start-resume",
+        render_ready,
+        slots,
+        version: "pilgrim-loss-launcher-ui-render-packet-v1",
+    }
+}
+
 fn normalize_playable_goal(goal: &str) -> &'static str {
     match goal {
         "memory" | "remembered" => "memory",
@@ -9668,6 +9746,23 @@ fn print_campaign_launcher_adoption_packet(packet: &PlayableCampaignLauncherAdop
         packet.receipt.required_fields.join(",")
     );
     println!("adoption:next_boundary=launcher-ui-render");
+}
+
+fn print_campaign_launcher_ui_render_packet(packet: &PlayableCampaignLauncherUiRenderPacket) {
+    println!("render:version={}", packet.version);
+    println!("render:id={}", packet.packet_id);
+    println!("render:ready={}", packet.render_ready);
+    println!("render:target={}", packet.target);
+    println!("render:layout={}", packet.layout);
+    println!("render:adoption_id={}", packet.adoption.packet_id);
+    println!("render:handoff_target={}", packet.adoption.handoff_target);
+    for slot in &packet.slots {
+        println!(
+            "render_slot:{} card={} title={} cta={} command={}",
+            slot.slot, slot.card_id, slot.title, slot.cta, slot.command
+        );
+    }
+    println!("render:next_boundary=launcher-ui-screen");
 }
 
 fn print_plan_delta(metric: &str, baseline: f64, candidate: f64) {
@@ -10993,6 +11088,40 @@ mod tests {
         );
         assert_eq!(packet.receipt.export.fields.len(), 12);
         assert_eq!(packet.receipt.required_fields.len(), 12);
+    }
+
+    #[test]
+    fn campaign_launcher_ui_render_packet_creates_start_and_resume_slots() {
+        let packet = build_campaign_launcher_ui_render_packet(
+            "slice-smoke",
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+            "continuity",
+        );
+
+        assert_eq!(packet.version, "pilgrim-loss-launcher-ui-render-packet-v1");
+        assert!(packet.packet_id.contains(
+            "adopt-receipt-export-compare-start-card-public-chronicle-continuity-slice-smoke"
+        ));
+        assert!(packet.render_ready);
+        assert_eq!(packet.target, "launcher-ui-render");
+        assert_eq!(packet.layout, "start-resume");
+        assert_eq!(packet.adoption.handoff_target, "future-ui");
+        assert_eq!(packet.slots.len(), 2);
+        assert_eq!(packet.slots[0].slot, "start");
+        assert_eq!(
+            packet.slots[0].card_id,
+            "start-card-public-chronicle-continuity-slice-smoke"
+        );
+        assert_eq!(packet.slots[0].cta, "Start pilgrimage");
+        assert!(packet.slots[0].command.contains("--seed slice-smoke "));
+        assert_eq!(packet.slots[1].slot, "resume");
+        assert!(packet.slots[1]
+            .card_id
+            .contains("card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle"));
+        assert_eq!(packet.slots[1].cta, "Resume pilgrimage");
+        assert!(packet.slots[1]
+            .command
+            .contains("--seed slice-smoke-next-next-next"));
     }
 
     #[test]

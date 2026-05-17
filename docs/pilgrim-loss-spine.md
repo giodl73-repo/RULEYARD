@@ -45,6 +45,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-compar
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-export --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-export-receipt --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-adoption-packet --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-ui-render-packet --priority continuity
 ```
 
 ## Spine policies
@@ -155,3 +156,5 @@ Use `--launcher-card-export-receipt --priority <priority>` to confirm those
 fields are ready for launcher UI adoption.
 Use `--launcher-adoption-packet --priority <priority>` to bundle the accepted
 receipt with the first launcher UI handoff target.
+Use `--launcher-ui-render-packet --priority <priority>` to turn that adoption
+packet into render-ready start and resume card slots.

@@ -846,7 +846,31 @@ adoption:required_fields=start_card_id,resume_card_id,start_title,resume_title,s
 adoption:next_boundary=launcher-ui-render
 ```
 
+### Campaign launcher UI render packet
+
+Use `--launcher-ui-render-packet --priority <priority>` to turn the accepted
+adoption packet into render-ready start and resume card slots:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-ui-render-packet --priority continuity
+```
+
+Current continuity UI render packet:
+
+```text
+render:version=pilgrim-loss-launcher-ui-render-packet-v1
+render:id=render-adopt-receipt-export-compare-start-card-public-chronicle-continuity-slice-smoke-card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
+render:ready=true
+render:target=launcher-ui-render
+render:layout=start-resume
+render:adoption_id=adopt-receipt-export-compare-start-card-public-chronicle-continuity-slice-smoke-card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
+render:handoff_target=future-ui
+render_slot:start card=start-card-public-chronicle-continuity-slice-smoke title=Start Public chronicle / Public legacy cta=Start pilgrimage command=cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest --route ridge-pass --anchor open-common
+render_slot:resume card=card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke title=Resume Public chronicle / Public legacy cta=Resume pilgrimage command=cargo run --quiet -- --stream playable --seed slice-smoke-next-next-next --pack memory-chest --route ridge-pass --anchor open-common
+render:next_boundary=launcher-ui-screen
+```
+
 ## Next implementation step
 
-The next implementation should add a launcher UI render packet that turns the
-accepted adoption packet into render-ready card slots.
+The next implementation should add a launcher UI screen summary that frames the
+render packet as a player-facing launch screen.

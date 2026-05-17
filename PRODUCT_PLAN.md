@@ -264,6 +264,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-compar
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-export --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-export-receipt --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-adoption-packet --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-ui-render-packet --priority continuity
 ```
 
 Acceptance gates:
@@ -358,9 +359,12 @@ present, accepted, and ready for launcher UI adoption.
 Campaign launcher adoption packet now bundles that accepted receipt with the
 future UI handoff target, exported card ids, required fields, and next render
 boundary.
+Campaign launcher UI render packet now turns the accepted adoption packet into
+render-ready start and resume card slots with ids, titles, CTAs, commands,
+layout, and next screen boundary.
 
-The next step is adding a launcher UI render packet that turns the accepted
-adoption packet into render-ready card slots.
+The next step is adding a launcher UI screen summary that frames the render
+packet as a player-facing launch screen.
 
 ## Upstream dependencies
 
