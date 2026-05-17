@@ -89,8 +89,9 @@ Variants:
 
 Analysis starts in [`docs/world-builder-rubric.md`](docs/world-builder-rubric.md)
 and [`docs/game-analysis.md`](docs/game-analysis.md). The first 50-game matrix
-is in [`docs/corpus-50.md`](docs/corpus-50.md), with structured data in
-[`data/world-builder-corpus.csv`](data/world-builder-corpus.csv). Original
+is in [`docs/corpus-50.md`](docs/corpus-50.md), and the targeted 60-game
+calibration is in [`docs/corpus-60.md`](docs/corpus-60.md), with structured data
+in [`data/world-builder-corpus.csv`](data/world-builder-corpus.csv). Original
 BANISH design seeds are in
 [`docs/original-designs.md`](docs/original-designs.md). The evolved category map
 is in [`docs/evolved-categories.md`](docs/evolved-categories.md), and active

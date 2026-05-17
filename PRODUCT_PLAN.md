@@ -54,15 +54,16 @@ The first implementation uses abstract profiles rather than exact game rules:
 
 ## Corpus target
 
-The first BANISH corpus milestone is 50 reviewed video games plus original
-design seeds. The review matrix is a pressure map: each game gets source-backed
-rubric scores, a profile assignment, and one simulator lesson. The first design
-set then turns gaps into original concepts such as Hearthline, The Common
-Granary, Rootwater, and Lantern Census.
+The first BANISH corpus milestone was 50 reviewed video games plus original
+design seeds. The current calibration expands that to 60 targeted reviews rather
+than a broad 100-game sweep. The review matrix is a pressure map: each game gets
+source-backed rubric scores, a profile assignment, and one simulator lesson. The
+first design set then turns gaps into original concepts such as Hearthline, The
+Common Granary, Rootwater, and Lantern Census.
 
 ## Evolved streams
 
-The 50-game rubric evolves BANISH into five streams:
+The 60-game calibration keeps BANISH in five streams:
 
 1. **First Winter** for material survival and resource legibility.
 2. **Logistics Flow** for storage, paths, services, and throughput failure.
