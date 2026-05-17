@@ -262,6 +262,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-ui --priori
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-start --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-compare --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-export --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-export-receipt --priority continuity
 ```
 
 Acceptance gates:
@@ -351,9 +352,11 @@ side with commands, CTAs, seed change, continuity, and inspect targets.
 Campaign launcher card export now emits stable `export:*` fields for both cards
 so future UI/save consumers can read ids, titles, CTAs, commands, seed change,
 continuity, and inspect targets without parsing comparison prose.
+Campaign launcher card export receipt now confirms those stable fields are
+present, accepted, and ready for launcher UI adoption.
 
-The next step is adding a launcher card export receipt that confirms the stable
-fields are ready for UI adoption.
+The next step is adding a launcher adoption packet that bundles the accepted card
+export receipt with the first UI handoff target.
 
 ## Upstream dependencies
 

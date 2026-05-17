@@ -43,6 +43,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-ui --priori
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-start --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-compare --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-export --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-export-receipt --priority continuity
 ```
 
 ## Spine policies
@@ -149,3 +150,5 @@ Use `--launcher-card-compare --priority <priority>` to show start and resume
 cards side by side.
 Use `--launcher-card-export --priority <priority>` to emit stable fields for the
 start and resume cards.
+Use `--launcher-card-export-receipt --priority <priority>` to confirm those
+fields are ready for launcher UI adoption.

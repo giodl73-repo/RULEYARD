@@ -109,6 +109,7 @@ that can compare settlement-opening policies without cloning any existing game.
 | [Pulse 54 - Launcher card comparison](pulses/pulse-54.md) | Active | Show start and resume cards side by side. |
 | [Pulse 55 - Corpus 60 calibration](pulses/pulse-55.md) | Active | Add 10 targeted reviews to test whether the rubric should expand to 100. |
 | [Pulse 56 - Launcher card export](pulses/pulse-56.md) | Active | Emit stable fields for start and resume cards. |
+| [Pulse 57 - Launcher card export receipt](pulses/pulse-57.md) | Active | Confirm exported card fields are ready for UI adoption. |
 
 ## Validation
 
@@ -166,4 +167,5 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-ui --priori
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-start --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-compare --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-export --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-export-receipt --priority continuity
 ```

@@ -797,7 +797,31 @@ export:average_continuity_score=153.6
 export:inspect_targets=memory,carryover,reputation,loss_ledger,continuity_score
 ```
 
+### Campaign launcher card export receipt
+
+Use `--launcher-card-export-receipt --priority <priority>` to confirm that the
+stable card export fields are ready for launcher UI adoption:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-export-receipt --priority continuity
+```
+
+Current continuity card export receipt:
+
+```text
+receipt:version=pilgrim-loss-launcher-card-export-receipt-v1
+receipt:id=receipt-export-compare-start-card-public-chronicle-continuity-slice-smoke-card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
+receipt:accepted=true
+receipt:adoption_target=launcher-ui
+receipt:export_id=export-compare-start-card-public-chronicle-continuity-slice-smoke-card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
+receipt:export_target=future-ui-save
+receipt:comparison_id=compare-start-card-public-chronicle-continuity-slice-smoke-card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
+receipt:field_count=12
+receipt:required_fields=start_card_id,resume_card_id,start_title,resume_title,start_cta,resume_cta,start_run,resume_run,seed_change,total_gain,average_continuity_score,inspect_targets
+receipt:ready_boundary=ui-adoption
+```
+
 ## Next implementation step
 
-The next implementation should add a launcher card export receipt that confirms
-the stable fields are ready for UI adoption.
+The next implementation should add a launcher adoption packet that bundles the
+accepted card export receipt with the first UI handoff target.
