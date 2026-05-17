@@ -295,7 +295,31 @@ log_best goal=reputation plan=public-legacy label="Public legacy"
 log_prompt:Continue from slice-smoke-next-next-next with 221 remembered continuity gained across 3 handoffs.
 ```
 
+### Campaign replay contract
+
+Use `--campaign-replay` when the log needs stable text inputs and outputs for
+future UI or save-file work:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --campaign-replay --goals memory,safety,reputation
+```
+
+Current replay contract:
+
+```text
+contract_version:pilgrim-loss-replay-v1
+input:seed=slice-smoke
+input:policy=pilgrim-loss
+input:goals=memory,safety,reputation
+output:entries=3 final_seed=slice-smoke-next-next-next total_gain=221 average_continuity_score=148.0
+entry:1 goal=memory plan=memory-pilgrimage next_memory=220 next_carryover=136 next_reputation=97 total_gain=76 continuity_score=154.1
+entry:2 goal=safety plan=safe-caravan next_memory=162 next_carryover=143 next_reputation=96 total_gain=69 continuity_score=135.6
+entry:3 goal=reputation plan=public-legacy next_memory=220 next_carryover=134 next_reputation=104 total_gain=76 continuity_score=154.2
+output:best_goal=reputation best_plan=public-legacy
+replay_command:cargo run --quiet -- --stream playable --seed slice-smoke --policy pilgrim-loss --campaign-replay --goals memory,safety,reputation
+```
+
 ## Next implementation step
 
-The next implementation should turn the campaign log into a replay contract with
-stable inputs and outputs for future UI or save-file work.
+The next implementation should add selectable campaign presets so replay
+contracts can be generated from named arcs instead of only comma-separated goals.

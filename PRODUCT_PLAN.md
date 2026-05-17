@@ -239,6 +239,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --recommend-plan --goa
 cargo run --quiet -- --stream playable --seed slice-smoke --campaign-handoff --goal memory
 cargo run --quiet -- --stream playable --seed slice-smoke --campaign-summary --goal memory
 cargo run --quiet -- --stream playable --seed slice-smoke --campaign-log --goals memory,safety,reputation
+cargo run --quiet -- --stream playable --seed slice-smoke --campaign-replay --goals memory,safety,reputation
 ```
 
 Acceptance gates:
@@ -279,9 +280,11 @@ Campaign summary now turns that two-run handoff into a readable arc that names
 the first settlement, inheritance, second settlement, and continuity gain.
 Campaign log now chains multiple campaign summaries into one compact run history
 with per-entry continuity gain, final seed, and best-performing plan.
+Campaign replay now emits a versioned text contract with explicit input seed,
+policy, goals, output totals, per-entry outcomes, best plan, and replay command.
 
-The next step is turning the campaign log into a replay contract with stable
-inputs and outputs for future UI or save-file work.
+The next step is adding selectable campaign presets so replay contracts can be
+generated from named arcs instead of only comma-separated goals.
 
 ## Upstream dependencies
 

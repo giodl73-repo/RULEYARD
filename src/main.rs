@@ -539,6 +539,16 @@ struct PlayableCampaignLog {
     best_plan: PlayablePlan,
 }
 
+#[derive(Debug, Clone)]
+struct PlayableCampaignReplayContract {
+    version: &'static str,
+    input_seed: String,
+    input_goals: Vec<&'static str>,
+    policy_name: &'static str,
+    log: PlayableCampaignLog,
+    replay_command: String,
+}
+
 #[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
@@ -3041,6 +3051,16 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_pilgrim_loss_policy)
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    if has_flag("--campaign-replay") {
+        let goals = option_value("--goals");
+        let contract = simulate_campaign_replay_contract(seed, policy, goals.as_deref());
+        println!("BANISH playable vertical slice: campaign replay contract");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        print_campaign_replay_contract(&contract);
+        return;
+    }
+
     if has_flag("--campaign-log") {
         let goals = option_value("--goals");
         let log = simulate_campaign_log(seed, policy, goals.as_deref());
@@ -7620,6 +7640,31 @@ fn summarize_campaign_log(
     }
 }
 
+fn simulate_campaign_replay_contract(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+    goals_arg: Option<&str>,
+) -> PlayableCampaignReplayContract {
+    let log = simulate_campaign_log(seed, policy, goals_arg);
+    let replay_command = campaign_replay_command(seed, policy.name, &log.goals);
+
+    PlayableCampaignReplayContract {
+        version: "pilgrim-loss-replay-v1",
+        input_seed: seed.to_string(),
+        input_goals: log.goals.clone(),
+        policy_name: policy.name,
+        log,
+        replay_command,
+    }
+}
+
+fn campaign_replay_command(seed: &str, policy_name: &str, goals: &[&str]) -> String {
+    format!(
+        "cargo run --quiet -- --stream playable --seed {seed} --policy {policy_name} --campaign-replay --goals {}",
+        goals.join(",")
+    )
+}
+
 fn normalize_playable_goal(goal: &str) -> &'static str {
     match goal {
         "memory" | "remembered" => "memory",
@@ -7834,6 +7879,38 @@ fn print_campaign_log(seed: &str, log: &PlayableCampaignLog) {
         log.total_continuity_gain,
         log.entries.len()
     );
+}
+
+fn print_campaign_replay_contract(contract: &PlayableCampaignReplayContract) {
+    println!("contract_version:{}", contract.version);
+    println!("input:seed={}", contract.input_seed);
+    println!("input:policy={}", contract.policy_name);
+    println!("input:goals={}", contract.input_goals.join(","));
+    println!(
+        "output:entries={} final_seed={} total_gain={} average_continuity_score={:.1}",
+        contract.log.entries.len(),
+        contract.log.final_seed,
+        contract.log.total_continuity_gain,
+        contract.log.average_continuity_score
+    );
+    for (index, entry) in contract.log.entries.iter().enumerate() {
+        println!(
+            "entry:{} goal={} plan={} next_memory={} next_carryover={} next_reputation={} total_gain={} continuity_score={:.1}",
+            index + 1,
+            entry.handoff.goal,
+            entry.handoff.plan.name,
+            entry.handoff.next_memory,
+            entry.handoff.next_carryover,
+            entry.handoff.next_reputation,
+            entry.total_gain,
+            entry.handoff.continuity_score
+        );
+    }
+    println!(
+        "output:best_goal={} best_plan={}",
+        contract.log.best_goal, contract.log.best_plan.name
+    );
+    println!("replay_command:{}", contract.replay_command);
 }
 
 fn print_plan_delta(metric: &str, baseline: f64, candidate: f64) {
@@ -8366,6 +8443,27 @@ mod tests {
             .entries
             .iter()
             .any(|entry| entry.handoff.goal == log.best_goal));
+    }
+
+    #[test]
+    fn campaign_replay_contract_has_stable_inputs_and_outputs() {
+        let contract = simulate_campaign_replay_contract(
+            "slice-smoke",
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+            Some("memory,safety,reputation"),
+        );
+
+        assert_eq!(contract.version, "pilgrim-loss-replay-v1");
+        assert_eq!(contract.input_seed, "slice-smoke");
+        assert_eq!(contract.input_goals, vec!["memory", "safety", "reputation"]);
+        assert_eq!(contract.policy_name, "pilgrim-loss");
+        assert_eq!(contract.log.entries.len(), 3);
+        assert_eq!(contract.log.final_seed, "slice-smoke-next-next-next");
+        assert!(contract.log.total_continuity_gain > 0);
+        assert!(contract.replay_command.contains("--campaign-replay"));
+        assert!(contract
+            .replay_command
+            .contains("--goals memory,safety,reputation"));
     }
 
     #[test]

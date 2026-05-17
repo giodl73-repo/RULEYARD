@@ -21,6 +21,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --recommend-plan --goa
 cargo run --quiet -- --stream playable --seed slice-smoke --campaign-handoff --goal memory
 cargo run --quiet -- --stream playable --seed slice-smoke --campaign-summary --goal memory
 cargo run --quiet -- --stream playable --seed slice-smoke --campaign-log --goals memory,safety,reputation
+cargo run --quiet -- --stream playable --seed slice-smoke --campaign-replay --goals memory,safety,reputation
 ```
 
 ## Spine policies
@@ -84,3 +85,5 @@ Use `--campaign-summary --goal <goal>` to print that two-settlement handoff as a
 readable campaign arc with inherited totals and continuity gain.
 Use `--campaign-log --goals memory,safety,reputation` to chain multiple
 summaries into a compact run history with a final seed and best plan.
+Use `--campaign-replay --goals memory,safety,reputation` to emit a stable replay
+contract with inputs, outputs, entry rows, best plan, and exact replay command.
