@@ -41,10 +41,14 @@ Variants:
 | `hard-winter` | Stress case for harsh-weather tuning. |
 
 Analysis starts in [`docs/world-builder-rubric.md`](docs/world-builder-rubric.md)
-and [`docs/game-analysis.md`](docs/game-analysis.md). The simulator uses abstract
-genre profiles such as `exile-village`, `society-survival`, `story-colony`,
-`deep-fortress`, and `storm-cycle`; these are design-pressure models, not
-clones of reference games.
+and [`docs/game-analysis.md`](docs/game-analysis.md). The first 50-game matrix
+is in [`docs/corpus-50.md`](docs/corpus-50.md), with structured data in
+[`data/world-builder-corpus.csv`](data/world-builder-corpus.csv). Original
+BANISH design seeds are in
+[`docs/original-designs.md`](docs/original-designs.md). The simulator uses
+abstract genre profiles such as `exile-village`, `society-survival`,
+`story-colony`, `deep-fortress`, and `storm-cycle`; these are design-pressure
+models, not clones of reference games.
 
 ## Relationship to other game-design repos
 

@@ -1,0 +1,51 @@
+id,title,source_url,primary_profile,survival_pressure,resource_legibility,logistics_friction,environmental_hostility,population_individuality,social_stability,event_story_pressure,settlement_tempo,failure_texture,meta_progression_fit,banish_lesson
+BANISH-001,Banished,https://www.shiningrocksoftware.com/game/,exile-village,8,8,5,6,3,3,4,4,7,1,Material loops are strongest when food fuel housing and labor stay readable.
+BANISH-002,Frostpunk,https://www.frostpunkgame.com/,society-survival,9,7,6,9,5,9,7,5,8,2,Infrastructure pressure becomes richer when social legitimacy is also a survival resource.
+BANISH-003,RimWorld,https://store.steampowered.com/app/294100/RimWorld/,story-colony,7,6,6,7,9,8,9,5,9,4,Event pacing and individual agent state can turn optimization into story.
+BANISH-004,Dwarf Fortress,https://store.steampowered.com/app/975370/Dwarf_Fortress/,deep-fortress,8,5,9,7,8,8,8,3,10,2,Failure texture can be the main reward if the simulation explains what broke.
+BANISH-005,Against the Storm,https://store.steampowered.com/app/1336490/Against_the_Storm/,storm-cycle,7,7,7,9,6,8,8,9,8,9,Repeated settlements make tempo and campaign carryover first-class design pressures.
+BANISH-006,Timberborn,https://store.steampowered.com/app/1062090/Timberborn/,exile-village,7,8,7,8,4,3,5,5,7,3,Water rhythm can replace winter as the main environmental clock.
+BANISH-007,Foundation,https://store.steampowered.com/app/690830/Foundation/,exile-village,3,6,5,3,4,4,3,4,4,2,Organic layout pressure can be valuable even when survival pressure is low.
+BANISH-008,Manor Lords,https://store.steampowered.com/app/1363080/Manor_Lords/,exile-village,6,7,6,5,4,5,5,4,6,2,Regional economy and household plots can make town growth feel grounded.
+BANISH-009,Anno 1800,https://store.steampowered.com/app/916440/Anno_1800/,deep-fortress,4,8,9,3,3,5,4,6,6,5,Production chains become the world when logistics are legible.
+BANISH-010,Cities Skylines,https://store.steampowered.com/app/255710/Cities_Skylines/,deep-fortress,2,6,8,3,3,4,3,3,5,2,Infrastructure networks can be the simulation even without survival stakes.
+BANISH-011,SimCity 4,https://store.steampowered.com/app/24780/SimCity_4_Deluxe_Edition/,deep-fortress,2,6,8,4,2,5,4,3,5,2,Zoning and services create readable macro feedback loops.
+BANISH-012,Tropico 6,https://store.steampowered.com/app/492720/Tropico_6/,society-survival,3,6,6,4,5,8,6,4,6,4,Political legitimacy can be modeled as a settlement resource.
+BANISH-013,Surviving Mars,https://store.steampowered.com/app/464920/Surviving_Mars/,exile-village,8,8,7,8,5,5,5,5,7,5,Life-support constraints make resource legibility non-negotiable.
+BANISH-014,Oxygen Not Included,https://store.steampowered.com/app/457140/Oxygen_Not_Included/,deep-fortress,9,6,9,8,7,7,6,4,9,3,Invisible materials become playable when systems expose flow and pressure.
+BANISH-015,Factorio,https://store.steampowered.com/app/427520/Factorio/,deep-fortress,4,9,10,4,1,2,5,5,8,4,Throughput debugging is a powerful form of failure texture.
+BANISH-016,Satisfactory,https://store.steampowered.com/app/526870/Satisfactory/,deep-fortress,2,8,9,3,1,2,3,4,5,4,Spatial factory layout can turn optimization into exploration.
+BANISH-017,Dyson Sphere Program,https://store.steampowered.com/app/1366540/Dyson_Sphere_Program/,deep-fortress,2,8,10,3,1,2,3,6,5,5,Scale escalation can be the meta-progression layer.
+BANISH-018,Captain of Industry,https://store.steampowered.com/app/1594320/Captain_of_Industry/,deep-fortress,6,8,10,5,2,4,4,5,8,4,Industrial chains need visible waste and maintenance pressure.
+BANISH-019,Workers and Resources Soviet Republic,https://store.steampowered.com/app/784150/Workers__Resources_Soviet_Republic/,deep-fortress,5,7,10,5,4,6,4,3,8,3,Realistic logistics create design depth but demand strong diagnostics.
+BANISH-020,Prison Architect,https://store.steampowered.com/app/233450/Prison_Architect/,society-survival,3,6,7,3,7,8,7,4,7,3,Institution simulators need social stability and flow-control metrics.
+BANISH-021,Two Point Hospital,https://store.steampowered.com/app/535930/Two_Point_Hospital/,deep-fortress,2,7,7,2,4,5,5,6,4,7,Scenario goals can make service layout replayable.
+BANISH-022,Planet Zoo,https://store.steampowered.com/app/703080/Planet_Zoo/,deep-fortress,2,6,7,3,6,5,4,4,5,4,Habitat requirements can create world-building without collapse pressure.
+BANISH-023,Jurassic World Evolution 2,https://store.steampowered.com/app/1244460/Jurassic_World_Evolution_2/,story-colony,5,5,6,5,6,5,7,5,6,5,Contained-danger systems create event pressure from the player's own build.
+BANISH-024,Pharaoh A New Era,https://store.steampowered.com/app/1351080/Pharaoh_A_New_Era/,deep-fortress,5,7,8,4,3,5,5,6,6,5,Monument goals can tie economy logistics and prestige together.
+BANISH-025,Caesar 3,https://store.steampowered.com/app/517790/Caesar_3/,deep-fortress,4,7,8,4,3,5,5,6,6,4,Service walkers show how pathing policy can dominate city shape.
+BANISH-026,Zeus and Poseidon,https://store.steampowered.com/app/566050/Zeus__Poseidon/,story-colony,3,6,7,4,3,5,7,6,5,5,Mythic incidents can be event pressure without full survival simulation.
+BANISH-027,Dawn of Man,https://store.steampowered.com/app/858810/Dawn_of_Man/,exile-village,8,7,6,7,4,4,5,5,7,4,Tech eras can express survival as changing bottlenecks.
+BANISH-028,Kingdoms Reborn,https://store.steampowered.com/app/1307890/Kingdoms_Reborn/,exile-village,5,7,7,5,3,4,5,6,5,5,Card-driven build availability can vary settlement starts cleanly.
+BANISH-029,Farthest Frontier,https://store.steampowered.com/app/1044720/Farthest_Frontier/,exile-village,8,8,7,7,4,5,6,4,8,3,Frontier survival works when spoilage disease defense and food are coupled but readable.
+BANISH-030,Going Medieval,https://store.steampowered.com/app/1029780/Going_Medieval/,story-colony,7,7,6,6,7,6,6,4,7,3,Vertical construction plus settlers suggests a household-trait simulator.
+BANISH-031,Clanfolk,https://store.steampowered.com/app/1700870/Clanfolk/,story-colony,7,7,6,7,8,7,5,4,7,3,Family and season pressure make population continuity more important than raw headcount.
+BANISH-032,Norland,https://store.steampowered.com/app/1857090/Norland/,society-survival,5,6,6,4,8,9,8,4,7,4,Noble relationships and class pressure belong in the social-stability stream.
+BANISH-033,Songs of Syx,https://store.steampowered.com/app/1162750/Songs_of_Syx/,deep-fortress,6,7,9,5,6,8,7,3,8,3,Scale changes the meaning of an individual and needs macro social metrics.
+BANISH-034,Kenshi,https://store.steampowered.com/app/233860/Kenshi/,story-colony,7,5,5,7,8,6,9,3,9,2,Open-world settlement design needs migration and external faction pressure.
+BANISH-035,The Universim,https://store.steampowered.com/app/352720/The_Universim/,story-colony,5,6,6,5,5,6,6,6,5,6,God-game framing can make intervention cadence a design axis.
+BANISH-036,Endzone A World Apart,https://store.steampowered.com/app/933820/Endzone__A_World_Apart/,exile-village,8,7,7,8,4,6,6,5,7,4,Post-disaster settlement pressure needs contamination or environmental debt metrics.
+BANISH-037,Surviving the Aftermath,https://store.steampowered.com/app/684450/Surviving_the_Aftermath/,exile-village,7,7,6,7,5,6,6,5,6,5,World-map expeditions can connect settlement survival to outside acquisition.
+BANISH-038,IXION,https://store.steampowered.com/app/1113120/IXION/,society-survival,8,7,8,8,5,8,8,6,8,5,Ship-city survival makes trust and hull/infrastructure a coupled pressure.
+BANISH-039,Airborne Kingdom,https://store.steampowered.com/app/982290/Airborne_Kingdom/,exile-village,4,7,7,5,3,5,4,5,5,4,Mobile settlement constraints can turn balance and travel into resource loops.
+BANISH-040,Kingdoms and Castles,https://store.steampowered.com/app/569480/Kingdoms_and_Castles/,exile-village,5,7,6,5,3,5,5,5,5,3,Readable attacks and seasons are enough for light world-builder pressure.
+BANISH-041,ISLANDERS,https://store.steampowered.com/app/1046030/ISLANDERS/,storm-cycle,1,8,5,2,1,1,2,9,4,5,Scoring pressure can replace survival when placement consequences stay readable.
+BANISH-042,Dorfromantik,https://store.steampowered.com/app/1455840/Dorfromantik/,storm-cycle,1,8,4,1,1,1,2,8,3,5,Peaceful tile growth still teaches settlement tempo through constraints.
+BANISH-043,Terra Nil,https://store.steampowered.com/app/1593030/Terra_Nil/,storm-cycle,2,8,6,6,1,1,3,8,5,5,Restoration design inverts extraction while keeping logistics and sequencing.
+BANISH-044,Reus,https://store.steampowered.com/app/222730/Reus/,story-colony,3,6,5,4,4,6,5,7,5,6,Indirect god-game influence can model settlement appetite instead of direct control.
+BANISH-045,Northgard,https://store.steampowered.com/app/466560/Northgard/,society-survival,7,7,6,7,4,6,6,6,6,5,Territory expansion plus winter pressure creates a clear strategic clock.
+BANISH-046,They Are Billions,https://store.steampowered.com/app/644930/They_Are_Billions/,society-survival,8,7,8,6,2,5,8,6,8,4,External swarm pressure makes perimeter design part of the economy.
+BANISH-047,Settlement Survival,https://store.steampowered.com/app/1509510/Settlement_Survival/,exile-village,8,8,7,7,4,5,5,5,7,4,Classic town-survival pressure is a useful control case for BANISH variants.
+BANISH-048,Pioneers of Pagonia,https://store.steampowered.com/app/2155180/Pioneers_of_Pagonia/,exile-village,4,8,8,4,3,4,4,5,5,4,Transport readability can make low-conflict settlement building satisfying.
+BANISH-049,SteamWorld Build,https://store.steampowered.com/app/2134770/SteamWorld_Build/,deep-fortress,3,7,7,4,3,4,5,7,5,6,Layered town and mine loops suggest vertical dependency simulation.
+BANISH-050,Ratopia,https://store.steampowered.com/app/2244130/Ratopia/,society-survival,6,7,7,5,5,8,6,6,6,5,Taxation and class economy can turn prosperity into social risk.

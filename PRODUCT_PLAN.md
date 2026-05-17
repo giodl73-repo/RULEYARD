@@ -52,6 +52,14 @@ The first implementation uses abstract profiles rather than exact game rules:
 - `deep-fortress`
 - `storm-cycle`
 
+## Corpus target
+
+The first BANISH corpus milestone is 50 reviewed video games plus original
+design seeds. The review matrix is a pressure map: each game gets source-backed
+rubric scores, a profile assignment, and one simulator lesson. The first design
+set then turns gaps into original concepts such as Hearthline, The Common
+Granary, Rootwater, and Lantern Census.
+
 ## Upstream dependencies
 
 - RALLY is required now for seeded simulation, metrics, validation findings, and

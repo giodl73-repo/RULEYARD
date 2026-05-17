@@ -1,0 +1,113 @@
+# BANISH Original Design Seeds
+
+These are original BANISH concepts derived from the 50-game corpus gaps. They
+are not implementations yet; each is a simulator hypothesis with a validation
+target.
+
+## Design 001 - Hearthline
+
+**Premise:** A cold-climate settlement survives by maintaining a continuous
+"hearth line" of heated public rooms between homes, workshops, and food stores.
+
+**Core pressure:** Heat is not a radius; it is a connected civic network.
+
+**Simulator target:** Extend First Winter with path-connected warmth and test
+whether disconnected housing causes stability collapse before starvation.
+
+## Design 002 - Lowland Bell
+
+**Premise:** A floodplain town grows around bells that warn districts to move
+goods, livestock, and people before seasonal water rises.
+
+**Core pressure:** Warning time and evacuation capacity matter more than walling
+off the environment.
+
+**Simulator target:** Add event lead time, mobile stockpiles, and partial-loss
+recovery.
+
+## Design 003 - The Common Granary
+
+**Premise:** Several hamlets share one central granary, but each hamlet can
+withhold labor or food if trust falls.
+
+**Core pressure:** Food logistics and political legitimacy are the same system.
+
+**Simulator target:** Household Stability; compare shared storage against local
+storage under trust shocks.
+
+## Design 004 - Rootwater
+
+**Premise:** A tree-root city survives drought by choosing which roots become
+housing, water conduits, farms, or roads.
+
+**Core pressure:** The map is alive; infrastructure choices change future
+terrain.
+
+**Simulator target:** Logistics Flow with growing/shrinking route capacity.
+
+## Design 005 - Salt Year
+
+**Premise:** Coastal fields become more productive after storms but also become
+salted and unusable if overexposed.
+
+**Core pressure:** The same disaster is both resource and debt.
+
+**Simulator target:** Add environmental debt and delayed fertility.
+
+## Design 006 - Lantern Census
+
+**Premise:** Citizens are only counted if their household lanterns stay lit
+through winter; unlit households become invisible to planners and services.
+
+**Core pressure:** Information failure precedes material failure.
+
+**Simulator target:** Add observability as a metric separate from survival.
+
+## Design 007 - Pilgrim Engine
+
+**Premise:** A moving settlement must decide which buildings are permanent,
+which are packed, and which are abandoned before each migration.
+
+**Core pressure:** Settlement identity persists while the map changes.
+
+**Simulator target:** Storm Cycle with carryover constraints and abandonment
+cost.
+
+## Design 008 - Orchard Law
+
+**Premise:** Every law is attached to a public orchard. A law becomes stronger
+as the orchard matures, but cutting it down removes both food and legitimacy.
+
+**Core pressure:** Governance is spatial and ecological.
+
+**Simulator target:** Couple social stability to long-lived productive assets.
+
+## Design 009 - Blacksoil Compact
+
+**Premise:** Mining enriches the town but slowly poisons farmland unless
+citizens vote to rotate labor into remediation work.
+
+**Core pressure:** Prosperity creates a future food crisis unless social
+coordination succeeds.
+
+**Simulator target:** Add industrial debt to Household Stability.
+
+## Design 010 - The Last Market Day
+
+**Premise:** The settlement has one market day per season; missed trades create
+rumors, hoarding, and hidden household shortages.
+
+**Core pressure:** Distribution cadence is more important than total stock.
+
+**Simulator target:** Logistics Flow with periodic distribution and hidden
+household state.
+
+## Design gaps these cover
+
+| Gap | Covered by |
+|---|---|
+| Social stability tied to physical infrastructure | Hearthline, Common Granary, Orchard Law |
+| Environmental risk as delayed debt | Salt Year, Blacksoil Compact |
+| Information/observability as a survival pressure | Lantern Census, Last Market Day |
+| Moving or repeated settlements | Pilgrim Engine |
+| Living terrain / infrastructure co-evolution | Rootwater |
