@@ -478,6 +478,22 @@ struct PlayableSliceResult {
 }
 
 #[derive(Debug, Clone, Copy)]
+struct PlayablePlan {
+    name: &'static str,
+    label: &'static str,
+    pack: &'static str,
+    route: &'static str,
+    anchor: &'static str,
+}
+
+#[derive(Debug, Clone)]
+struct PlayablePlanComparison {
+    baseline: PlayableSliceResult,
+    candidate: PlayableSliceResult,
+    report: ComparisonReport,
+}
+
+#[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
     oil_bonus: i32,
@@ -1792,6 +1808,46 @@ const PLAYABLE_ANCHOR_CHOICES: &[PlayableAnchorChoice] = &[
     },
 ];
 
+const BALANCED_PLAYABLE_PLAN: PlayablePlan = PlayablePlan {
+    name: "balanced",
+    label: "Balanced pilgrimage",
+    pack: "balanced",
+    route: "old-road",
+    anchor: "hearth-circle",
+};
+
+const PLAYABLE_PLANS: &[PlayablePlan] = &[
+    BALANCED_PLAYABLE_PLAN,
+    PlayablePlan {
+        name: "memory-pilgrimage",
+        label: "Memory pilgrimage",
+        pack: "hearth-kit",
+        route: "sheltered-valley",
+        anchor: "memory-stone",
+    },
+    PlayablePlan {
+        name: "material-salvage",
+        label: "Material salvage",
+        pack: "heavy-wagons",
+        route: "marsh-cut",
+        anchor: "storehouse-yard",
+    },
+    PlayablePlan {
+        name: "safe-caravan",
+        label: "Safe caravan",
+        pack: "light-carts",
+        route: "river-road",
+        anchor: "storehouse-yard",
+    },
+    PlayablePlan {
+        name: "public-legacy",
+        label: "Public legacy",
+        pack: "memory-chest",
+        route: "ridge-pass",
+        anchor: "open-common",
+    },
+];
+
 fn main() {
     let seed = option_value("--seed").unwrap_or_else(|| "first-winter-smoke".to_string());
     let years = option_value("--years")
@@ -2169,6 +2225,13 @@ fn find_playable_anchor_choice(name: &str) -> Option<PlayableAnchorChoice> {
         .iter()
         .copied()
         .find(|choice| choice.name == name)
+}
+
+fn find_playable_plan(name: &str) -> Option<PlayablePlan> {
+    PLAYABLE_PLANS
+        .iter()
+        .copied()
+        .find(|plan| plan.name == name)
 }
 
 fn run_household_cli(seed: &str, runs: usize) {
@@ -2932,6 +2995,56 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_pilgrim_loss_policy)
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    if has_flag("--compare-plans") {
+        let baseline_plan = option_value("--baseline-plan")
+            .as_deref()
+            .and_then(find_playable_plan)
+            .unwrap_or(BALANCED_PLAYABLE_PLAN);
+        let candidate_plan = option_value("--candidate-plan")
+            .as_deref()
+            .and_then(find_playable_plan)
+            .unwrap_or_else(|| find_playable_plan("memory-pilgrimage").unwrap());
+        let comparison = compare_playable_plans(seed, policy, baseline_plan, candidate_plan);
+
+        println!("BANISH playable vertical slice: plan comparison");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        print_playable_plan_summary("baseline", baseline_plan, &comparison.baseline);
+        print_playable_plan_summary("candidate", candidate_plan, &comparison.candidate);
+        println!("status: {}", comparison.report.status());
+        println!(
+            "improved: {}/{}",
+            comparison.report.improved_count(),
+            comparison.report.deltas.len()
+        );
+        print_plan_delta(
+            "playable_readiness",
+            comparison.baseline.playable_readiness,
+            comparison.candidate.playable_readiness,
+        );
+        print_plan_delta(
+            "memory",
+            comparison.baseline.memory as f64,
+            comparison.candidate.memory as f64,
+        );
+        print_plan_delta(
+            "carryover",
+            comparison.baseline.carryover as f64,
+            comparison.candidate.carryover as f64,
+        );
+        print_plan_delta(
+            "visible_loss_severity",
+            comparison.baseline.visible_loss_severity,
+            comparison.candidate.visible_loss_severity,
+        );
+        print_plan_delta(
+            "abandoned_structures",
+            comparison.baseline.abandoned_structures as f64,
+            comparison.candidate.abandoned_structures as f64,
+        );
+        return;
+    }
+
     let pack_choice = option_value("--pack")
         .as_deref()
         .and_then(find_playable_pack_choice)
@@ -7172,6 +7285,90 @@ fn simulate_playable_slice(
     }
 }
 
+fn simulate_playable_plan(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+    plan: PlayablePlan,
+) -> PlayableSliceResult {
+    simulate_playable_slice(
+        seed,
+        policy,
+        find_playable_pack_choice(plan.pack).unwrap(),
+        find_playable_route_choice(plan.route).unwrap(),
+        find_playable_anchor_choice(plan.anchor).unwrap(),
+    )
+}
+
+fn compare_playable_plans(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+    baseline_plan: PlayablePlan,
+    candidate_plan: PlayablePlan,
+) -> PlayablePlanComparison {
+    let baseline = simulate_playable_plan(seed, policy, baseline_plan);
+    let candidate = simulate_playable_plan(seed, policy, candidate_plan);
+    let mut report =
+        ComparisonReport::new("playable-plan", baseline_plan.name, candidate_plan.name);
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "playable_readiness",
+        baseline.playable_readiness,
+        candidate.playable_readiness,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "memory",
+        baseline.memory as f64,
+        candidate.memory as f64,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "carryover",
+        baseline.carryover as f64,
+        candidate.carryover as f64,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "visible_loss_severity",
+        baseline.visible_loss_severity,
+        candidate.visible_loss_severity,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "abandoned_structures",
+        baseline.abandoned_structures as f64,
+        candidate.abandoned_structures as f64,
+    ));
+
+    PlayablePlanComparison {
+        baseline,
+        candidate,
+        report,
+    }
+}
+
+fn print_playable_plan_summary(label: &str, plan: PlayablePlan, result: &PlayableSliceResult) {
+    println!(
+        "plan:{} name={} label=\"{}\" pack={} route={} anchor={} readiness={:.1} memory={} carryover={} reputation={} loss_severity={:.1} abandoned={} salvaged={} anchored={}",
+        label,
+        plan.name,
+        plan.label,
+        result.pack_choice,
+        result.route_choice,
+        result.anchor_choice,
+        result.playable_readiness,
+        result.memory,
+        result.carryover,
+        result.reputation,
+        result.visible_loss_severity,
+        result.abandoned_structures,
+        result.salvaged_structures,
+        result.anchored_structures
+    );
+}
+
+fn print_plan_delta(metric: &str, baseline: f64, candidate: f64) {
+    println!(
+        "delta:{metric} baseline={baseline:.1} candidate={candidate:.1} change={:.1}",
+        candidate - baseline
+    );
+}
+
 fn average_household_value(
     households: &[HouseholdState],
     value: impl Fn(&HouseholdState) -> i32,
@@ -7598,6 +7795,22 @@ mod tests {
         assert_eq!(abandoned.value, slice.abandoned_structures as f64);
         assert!(remembered.explanation.contains("reputation"));
         assert!(slice.decisions[3].decision.contains("salvaged"));
+    }
+
+    #[test]
+    fn playable_plan_comparison_scores_complete_choices() {
+        let comparison = compare_playable_plans(
+            "slice-smoke",
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+            BALANCED_PLAYABLE_PLAN,
+            find_playable_plan("memory-pilgrimage").unwrap(),
+        );
+
+        assert_eq!(comparison.baseline.pack_choice, "balanced");
+        assert_eq!(comparison.candidate.pack_choice, "hearth-kit");
+        assert!(comparison.candidate.memory > comparison.baseline.memory);
+        assert!(comparison.candidate.playable_readiness > comparison.baseline.playable_readiness);
+        assert_eq!(comparison.report.deltas.len(), 5);
     }
 
     #[test]

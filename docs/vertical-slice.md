@@ -186,8 +186,37 @@ Ledger categories:
 | `wasted` | What could not become cargo, salvage, or memory. |
 | `remembered` | What remains as campaign memory and reputation context. |
 
+## Plan comparison
+
+Complete strategies can now be compared directly:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --compare-plans
+cargo run --quiet -- --stream playable --seed slice-smoke --compare-plans --baseline-plan safe-caravan --candidate-plan material-salvage
+```
+
+Named plans:
+
+| Plan | Pack | Route | Anchor | Intent |
+|---|---|---|---|---|
+| `balanced` | `balanced` | `old-road` | `hearth-circle` | Control plan. |
+| `memory-pilgrimage` | `hearth-kit` | `sheltered-valley` | `memory-stone` | Maximize memory/readiness. |
+| `material-salvage` | `heavy-wagons` | `marsh-cut` | `storehouse-yard` | Maximize carryover/salvage. |
+| `safe-caravan` | `light-carts` | `river-road` | `storehouse-yard` | Minimize loss severity. |
+| `public-legacy` | `memory-chest` | `ridge-pass` | `open-common` | Raise public reputation through harder loss. |
+
+Default comparison:
+
+| Plan | Readiness | Memory | Carryover | Reputation | Loss severity | Abandoned | Salvaged | Anchored |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `balanced` | 95.5 | 141 | 98 | 82 | 9.9 | 1 | 3 | 33 |
+| `memory-pilgrimage` | 101.5 | 180 | 101 | 97 | 11.4 | 1 | 2 | 45 |
+
+Default deltas: readiness `+6.0`, memory `+39`, carryover `+3`, loss severity
+`+1.5`, abandoned structures `0`.
+
 ## Next implementation step
 
-The next implementation should compare two complete playable plans side by side
-so pack, route, and anchor choices can be evaluated as player-facing strategy
-rather than isolated smoke outputs.
+The next implementation should make the plan comparison recommend which
+tradeoff a player should try next based on their goal: memory, salvage, safety,
+reputation, or readiness.

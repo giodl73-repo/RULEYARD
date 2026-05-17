@@ -16,6 +16,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke
 cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest
 cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --route sheltered-valley
 cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --route sheltered-valley --anchor memory-stone
+cargo run --quiet -- --stream playable --seed slice-smoke --compare-plans
 ```
 
 ## Spine policies
@@ -66,3 +67,6 @@ The third selectable decision is `--anchor`, which currently supports
 The lose-visibly phase now emits a ledger for `packed`, `anchored`, `salvaged`,
 `abandoned`, `wasted`, and `remembered` outcomes so carry-forward memory is
 explainable.
+Use `--compare-plans` to compare named complete strategies. Current plans are
+`balanced`, `memory-pilgrimage`, `material-salvage`, `safe-caravan`, and
+`public-legacy`.

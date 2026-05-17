@@ -234,6 +234,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke
 cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest
 cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --route sheltered-valley
 cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --route sheltered-valley --anchor memory-stone
+cargo run --quiet -- --stream playable --seed slice-smoke --compare-plans
 ```
 
 Acceptance gates:
@@ -261,9 +262,13 @@ and readiness.
 The lose-visibly phase now emits an explicit ledger for what was packed,
 anchored, salvaged, abandoned, wasted, and remembered, so carry-forward memory
 is explainable instead of just numeric.
+Complete named plans can now be compared side by side with `--compare-plans`.
+The current named plans are `balanced`, `memory-pilgrimage`, `material-salvage`,
+`safe-caravan`, and `public-legacy`.
 
-The next step is comparing complete playable plans side by side so the three
-decision points can be evaluated as strategy.
+The next step is making the plan comparison recommend which tradeoff a player
+should try next based on their goal: memory, salvage, safety, reputation, or
+readiness.
 
 ## Upstream dependencies
 

@@ -79,6 +79,7 @@ that can compare settlement-opening policies without cloning any existing game.
 | [Pulse 25 - Selectable route choices](pulses/pulse-25.md) | Active | Make the migrate phase selectable and outcome-changing. |
 | [Pulse 26 - Selectable anchor choices](pulses/pulse-26.md) | Active | Make the settle phase selectable and outcome-changing. |
 | [Pulse 27 - Loss ledger](pulses/pulse-27.md) | Active | Explain packed, anchored, salvaged, abandoned, wasted, and remembered outcomes. |
+| [Pulse 28 - Plan comparison](pulses/pulse-28.md) | Active | Compare complete pack-route-anchor playable strategies side by side. |
 
 ## Validation
 
@@ -109,4 +110,5 @@ cargo run --quiet -- --stream playable --seed slice-smoke
 cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest
 cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --route sheltered-valley
 cargo run --quiet -- --stream playable --seed slice-smoke --pack hearth-kit --route sheltered-valley --anchor memory-stone
+cargo run --quiet -- --stream playable --seed slice-smoke --compare-plans
 ```
