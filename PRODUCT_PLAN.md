@@ -139,6 +139,14 @@ unless citizens vote labor into remediation.
 Current policy signal: `blacksoil-compact` improves toxicity, farm yield,
 remediation labor, trust, food debt, and crisis rate, but sacrifices ore surplus.
 
+Salt Year is now active as the seventh prototype stream. It tests whether storms
+can be both fertility and debt when coastal fields become richer but risk salt
+ruin if overexposed.
+
+Current policy signal: `salt-year` eliminates salt exposure and ruined fields
+while improving fertility, drainage labor, seed reserve, and recovery memory,
+but gives up peak storm yield.
+
 ## Prototype thesis: Legible Loss
 
 The active prototypes now roll up into one thesis: BANISH should make crisis
@@ -147,9 +155,10 @@ or remembered after pressure hits.
 
 Current synthesis signal: `--stream loss` scores the prototype set strongly
 overall. Lantern Census lifts revelation, Orchard Law strengthens memory, and
-Blacksoil Compact makes delayed industrial debt legible. The next design
-pressure is not more abundance; it is deciding which prosperity should be
-repaired before it becomes food debt.
+Blacksoil Compact makes delayed industrial debt legible, and Salt Year makes
+disaster fertility legible. The next design pressure is not more abundance; it
+is deciding which prosperity should be repaired before it becomes food debt,
+field ruin, or ecological memory.
 
 ## Upstream dependencies
 

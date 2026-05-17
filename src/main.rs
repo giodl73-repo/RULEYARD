@@ -471,6 +471,44 @@ struct BlacksoilSummary {
     crisis_rate: f64,
 }
 
+#[derive(Debug, Clone, Copy)]
+struct SaltPolicy {
+    name: &'static str,
+    storm_harvest_bonus: i32,
+    drainage_bonus: i32,
+    rotation_bonus: i32,
+    seed_reserve_bonus: i32,
+    exposure_risk: i32,
+}
+
+#[derive(Debug, Clone)]
+struct SaltResult {
+    run: SimulationRun,
+    years: u32,
+    storm_yield: i32,
+    salt_exposure: i32,
+    field_fertility: i32,
+    drainage_labor: i32,
+    seed_reserve: i32,
+    recovery_memory: i32,
+    ruined_fields: u32,
+    trace: ActorTrace,
+    metrics: Vec<SimulationMetric>,
+    report: ValidationReport,
+}
+
+#[derive(Debug, Clone)]
+struct SaltSummary {
+    runs: usize,
+    average_storm_yield: f64,
+    average_salt_exposure: f64,
+    average_field_fertility: f64,
+    average_drainage_labor: f64,
+    average_seed_reserve: f64,
+    average_recovery_memory: f64,
+    ruined_field_rate: f64,
+}
+
 const BASELINE: SettlementVariant = SettlementVariant {
     name: "baseline",
     food_bonus: 0,
@@ -1105,6 +1143,51 @@ const BLACKSOIL_POLICIES: &[BlacksoilPolicy] = &[
     },
 ];
 
+const SALT_BASELINE: SaltPolicy = SaltPolicy {
+    name: "baseline",
+    storm_harvest_bonus: 0,
+    drainage_bonus: 0,
+    rotation_bonus: 0,
+    seed_reserve_bonus: 0,
+    exposure_risk: 0,
+};
+
+const SALT_POLICIES: &[SaltPolicy] = &[
+    SALT_BASELINE,
+    SaltPolicy {
+        name: "storm-harvest",
+        storm_harvest_bonus: 18,
+        drainage_bonus: -2,
+        rotation_bonus: -2,
+        seed_reserve_bonus: 0,
+        exposure_risk: 9,
+    },
+    SaltPolicy {
+        name: "dike-wall",
+        storm_harvest_bonus: -5,
+        drainage_bonus: 14,
+        rotation_bonus: 2,
+        seed_reserve_bonus: 3,
+        exposure_risk: -9,
+    },
+    SaltPolicy {
+        name: "marsh-rotation",
+        storm_harvest_bonus: 7,
+        drainage_bonus: 8,
+        rotation_bonus: 15,
+        seed_reserve_bonus: 7,
+        exposure_risk: -6,
+    },
+    SaltPolicy {
+        name: "salt-year",
+        storm_harvest_bonus: 11,
+        drainage_bonus: 12,
+        rotation_bonus: 13,
+        seed_reserve_bonus: 12,
+        exposure_risk: -8,
+    },
+];
+
 fn main() {
     let seed = option_value("--seed").unwrap_or_else(|| "first-winter-smoke".to_string());
     let years = option_value("--years")
@@ -1165,6 +1248,10 @@ fn main() {
     }
     if stream == "blacksoil" || stream == "blacksoil-compact" {
         run_blacksoil_cli(&seed, runs);
+        return;
+    }
+    if stream == "salt" || stream == "salt-year" {
+        run_salt_cli(&seed, runs);
         return;
     }
 
@@ -1399,6 +1486,13 @@ fn find_orchard_policy(name: &str) -> Option<OrchardPolicy> {
 
 fn find_blacksoil_policy(name: &str) -> Option<BlacksoilPolicy> {
     BLACKSOIL_POLICIES
+        .iter()
+        .copied()
+        .find(|policy| policy.name == name)
+}
+
+fn find_salt_policy(name: &str) -> Option<SaltPolicy> {
+    SALT_POLICIES
         .iter()
         .copied()
         .find(|policy| policy.name == name)
@@ -2358,6 +2452,106 @@ fn run_blacksoil_cli(seed: &str, runs: usize) {
     println!("compact_trust: {}", result.compact_trust);
     println!("food_debt: {}", result.food_debt);
     println!("crisis_years: {}", result.crisis_years);
+    println!("planner_actions: {}", result.trace.actions);
+    for metric in &result.metrics {
+        println!("metric:{}={:.2}", metric.name, metric.value);
+    }
+    for finding in &result.report.findings {
+        println!("{}:{}: {}", finding.severity, finding.code, finding.message);
+    }
+}
+
+fn run_salt_cli(seed: &str, runs: usize) {
+    let years = option_value("--years")
+        .and_then(|value| value.parse::<u32>().ok())
+        .unwrap_or(9);
+    if has_flag("--compare-policies") {
+        let runs = runs.max(24);
+        let baseline = summarize_salt_batch(&simulate_salt_batch(seed, runs, years, SALT_BASELINE));
+        println!("BANISH prototype: Salt Year policy comparison");
+        println!("seed: {seed}");
+        println!("years: {years}");
+        println!("runs_per_policy: {runs}");
+        for policy in SALT_POLICIES {
+            let summary = summarize_salt_batch(&simulate_salt_batch(seed, runs, years, *policy));
+            let comparison = compare_salt_to_baseline(&baseline, policy.name, &summary);
+            let status = if policy.name == "baseline" {
+                "baseline".to_string()
+            } else {
+                comparison.status().to_string()
+            };
+            let improved = if policy.name == "baseline" {
+                "-".to_string()
+            } else {
+                format!(
+                    "{}/{}",
+                    comparison.improved_count(),
+                    comparison.deltas.len()
+                )
+            };
+            println!(
+                "policy:{} status={} improved={} avg_storm_yield={:.1} avg_salt_exposure={:.1} avg_fertility={:.1} avg_drainage={:.1} avg_seed={:.1} avg_recovery={:.1} ruined_field_rate={:.1}%",
+                policy.name,
+                status,
+                improved,
+                summary.average_storm_yield,
+                summary.average_salt_exposure,
+                summary.average_field_fertility,
+                summary.average_drainage_labor,
+                summary.average_seed_reserve,
+                summary.average_recovery_memory,
+                summary.ruined_field_rate
+            );
+        }
+        return;
+    }
+
+    let policy = option_value("--policy")
+        .as_deref()
+        .and_then(find_salt_policy)
+        .unwrap_or(SALT_BASELINE);
+    if runs > 1 {
+        let summary = summarize_salt_batch(&simulate_salt_batch(seed, runs, years, policy));
+        println!("BANISH prototype: Salt Year batch");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        println!("years: {years}");
+        println!("runs: {}", summary.runs);
+        println!("average_storm_yield: {:.1}", summary.average_storm_yield);
+        println!(
+            "average_salt_exposure: {:.1}",
+            summary.average_salt_exposure
+        );
+        println!(
+            "average_field_fertility: {:.1}",
+            summary.average_field_fertility
+        );
+        println!(
+            "average_drainage_labor: {:.1}",
+            summary.average_drainage_labor
+        );
+        println!("average_seed_reserve: {:.1}", summary.average_seed_reserve);
+        println!(
+            "average_recovery_memory: {:.1}",
+            summary.average_recovery_memory
+        );
+        println!("ruined_field_rate: {:.1}%", summary.ruined_field_rate);
+        return;
+    }
+
+    let result = simulate_salt(seed, years, policy);
+    println!("BANISH prototype: Salt Year");
+    println!("run_id: {}", result.run.run_id);
+    println!("policy: {}", policy.name);
+    println!("status: {}", result.report.status());
+    println!("years: {}", result.years);
+    println!("storm_yield: {}", result.storm_yield);
+    println!("salt_exposure: {}", result.salt_exposure);
+    println!("field_fertility: {}", result.field_fertility);
+    println!("drainage_labor: {}", result.drainage_labor);
+    println!("seed_reserve: {}", result.seed_reserve);
+    println!("recovery_memory: {}", result.recovery_memory);
+    println!("ruined_fields: {}", result.ruined_fields);
     println!("planner_actions: {}", result.trace.actions);
     for metric in &result.metrics {
         println!("metric:{}={:.2}", metric.name, metric.value);
@@ -4550,6 +4744,193 @@ fn compare_blacksoil_to_baseline(
     report
 }
 
+fn simulate_salt(seed: &str, years: u32, policy: SaltPolicy) -> SaltResult {
+    let run = SimulationRun::new("banish", &format!("salt-year-{}", policy.name), seed);
+    let mut rng = run.rng();
+    let mut trace = ActorTrace::new("coast-council", "salt-reader");
+    let mut storm_yield = 24 + policy.storm_harvest_bonus;
+    let mut salt_exposure = 22 + policy.exposure_risk.max(0);
+    let mut field_fertility = 62;
+    let mut drainage_labor = 10 + policy.drainage_bonus;
+    let mut seed_reserve = 18 + policy.seed_reserve_bonus;
+    let mut recovery_memory = 20 + policy.rotation_bonus;
+    let mut ruined_fields = 0;
+
+    for year in 1..=years {
+        trace.record_action();
+        let storm_force =
+            8 + policy.storm_harvest_bonus / 4 + policy.exposure_risk + rng.next_bounded(10) as i32;
+        let drainage = drainage_labor + policy.drainage_bonus / 2 + recovery_memory / 10;
+        let rotation = policy.rotation_bonus + seed_reserve / 12;
+
+        storm_yield += storm_force.max(0) + field_fertility / 16;
+        salt_exposure += storm_force + policy.exposure_risk - drainage / 3 - rotation / 3;
+        field_fertility += storm_force / 4 + rotation / 3 - salt_exposure / 12;
+        seed_reserve +=
+            field_fertility / 18 + policy.seed_reserve_bonus / 4 - storm_force.max(0) / 6;
+        drainage_labor += policy.drainage_bonus / 5 + rotation / 6;
+
+        if year % 3 == 0 {
+            recovery_memory += policy.rotation_bonus / 3 + seed_reserve / 20;
+        }
+        if salt_exposure > 72 || field_fertility < 45 {
+            ruined_fields += 1;
+            field_fertility -= 12;
+            seed_reserve -= 8;
+            recovery_memory += 2;
+            trace.record_blocked_turn();
+        } else {
+            recovery_memory += 3;
+        }
+
+        storm_yield = storm_yield.clamp(0, 190);
+        salt_exposure = salt_exposure.clamp(0, 160);
+        field_fertility = field_fertility.clamp(0, 170);
+        drainage_labor = drainage_labor.clamp(0, 150);
+        seed_reserve = seed_reserve.clamp(0, 150);
+        recovery_memory = recovery_memory.clamp(0, 160);
+    }
+
+    let ruined_field_rate = percent_of(ruined_fields, years);
+    let mut findings = Vec::new();
+    if salt_exposure > 55 {
+        findings.push(ValidationFinding::warning(
+            "salt-exposure-high",
+            "docs/original-designs.md#design-005---salt-year",
+            "storm fertility became salt debt faster than fields could recover",
+        ));
+    }
+    if seed_reserve < 35 {
+        findings.push(ValidationFinding::warning(
+            "seed-reserve-low",
+            "docs/prototypes.md#salt-year-interpretation",
+            "coastal fields lack enough seed reserve to make recovery strategic",
+        ));
+    }
+    if ruined_field_rate > 35.0 {
+        findings.push(ValidationFinding::warning(
+            "fields-ruined",
+            "PRODUCT_PLAN.md#prototype-thesis-legible-loss",
+            "too many storm years turned productive disaster into unrecoverable field loss",
+        ));
+    }
+
+    SaltResult {
+        run,
+        years,
+        storm_yield,
+        salt_exposure,
+        field_fertility,
+        drainage_labor,
+        seed_reserve,
+        recovery_memory,
+        ruined_fields,
+        trace,
+        metrics: vec![
+            SimulationMetric::new("storm_yield", storm_yield as f64),
+            SimulationMetric::new("salt_exposure", salt_exposure as f64),
+            SimulationMetric::new("field_fertility", field_fertility as f64),
+            SimulationMetric::new("drainage_labor", drainage_labor as f64),
+            SimulationMetric::new("seed_reserve", seed_reserve as f64),
+            SimulationMetric::new("recovery_memory", recovery_memory as f64),
+            SimulationMetric::new("ruined_field_rate", ruined_field_rate),
+        ],
+        report: ValidationReport {
+            subject: "salt-year".to_string(),
+            findings,
+        },
+    }
+}
+
+fn simulate_salt_batch(seed: &str, runs: usize, years: u32, policy: SaltPolicy) -> Vec<SaltResult> {
+    (0..runs)
+        .map(|idx| simulate_salt(&format!("{seed}-{idx}"), years, policy))
+        .collect()
+}
+
+fn summarize_salt_batch(results: &[SaltResult]) -> SaltSummary {
+    let count = results.len().max(1) as f64;
+    let ruined = results
+        .iter()
+        .filter(|result| result.ruined_fields > 0)
+        .count() as u32;
+    SaltSummary {
+        runs: results.len(),
+        average_storm_yield: results.iter().map(|result| result.storm_yield).sum::<i32>() as f64
+            / count,
+        average_salt_exposure: results
+            .iter()
+            .map(|result| result.salt_exposure)
+            .sum::<i32>() as f64
+            / count,
+        average_field_fertility: results
+            .iter()
+            .map(|result| result.field_fertility)
+            .sum::<i32>() as f64
+            / count,
+        average_drainage_labor: results
+            .iter()
+            .map(|result| result.drainage_labor)
+            .sum::<i32>() as f64
+            / count,
+        average_seed_reserve: results
+            .iter()
+            .map(|result| result.seed_reserve)
+            .sum::<i32>() as f64
+            / count,
+        average_recovery_memory: results
+            .iter()
+            .map(|result| result.recovery_memory)
+            .sum::<i32>() as f64
+            / count,
+        ruined_field_rate: percent_of(ruined, results.len() as u32),
+    }
+}
+
+fn compare_salt_to_baseline(
+    baseline: &SaltSummary,
+    candidate_id: &str,
+    candidate: &SaltSummary,
+) -> ComparisonReport {
+    let mut report = ComparisonReport::new("salt-year", "baseline", candidate_id);
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_storm_yield",
+        baseline.average_storm_yield,
+        candidate.average_storm_yield,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "average_salt_exposure",
+        baseline.average_salt_exposure,
+        candidate.average_salt_exposure,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_field_fertility",
+        baseline.average_field_fertility,
+        candidate.average_field_fertility,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_drainage_labor",
+        baseline.average_drainage_labor,
+        candidate.average_drainage_labor,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_seed_reserve",
+        baseline.average_seed_reserve,
+        candidate.average_seed_reserve,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_recovery_memory",
+        baseline.average_recovery_memory,
+        candidate.average_recovery_memory,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "ruined_field_rate",
+        baseline.ruined_field_rate,
+        candidate.ruined_field_rate,
+    ));
+    report
+}
+
 fn simulate_legible_loss(seed: &str) -> LegibleLossResult {
     let run = SimulationRun::new("banish", "legible-loss", seed);
     let mut trace = ActorTrace::new("prototype-council", "loss-reader");
@@ -4595,12 +4976,20 @@ fn simulate_legible_loss(seed: &str) -> LegibleLossResult {
         find_blacksoil_policy("blacksoil-compact").unwrap(),
     ));
     trace.record_action();
+    let salt = summarize_salt_batch(&simulate_salt_batch(
+        seed,
+        24,
+        9,
+        find_salt_policy("salt-year").unwrap(),
+    ));
+    trace.record_action();
 
     let packed = (pilgrim.average_cargo + (100.0 - pilgrim.abandonment_rate)) / 2.0;
     let shared = (granary.average_trust
         + granary.contribution_rate.min(120.0)
-        + blacksoil.average_compact_trust.min(120.0))
-        / 3.0;
+        + blacksoil.average_compact_trust.min(120.0)
+        + salt.average_seed_reserve.min(120.0))
+        / 4.0;
     let revealed = (market.service_rate
         + (100.0 - market.hidden_shortage_rate)
         + lantern.visibility_rate
@@ -4610,8 +4999,10 @@ fn simulate_legible_loss(seed: &str) -> LegibleLossResult {
         + market.average_hoarding
         + orchard.blight_rate
         + blacksoil.average_soil_toxicity
-        + blacksoil.average_food_debt)
-        / 5.0)
+        + blacksoil.average_food_debt
+        + salt.average_salt_exposure
+        + salt.ruined_field_rate)
+        / 7.0)
         .min(100.0);
     let remembered = (pilgrim.average_identity
         + granary.average_trust
@@ -4619,8 +5010,9 @@ fn simulate_legible_loss(seed: &str) -> LegibleLossResult {
         + lantern.average_trust
         + orchard.average_memory
         + orchard.average_legitimacy
-        + blacksoil.average_compact_trust.min(120.0))
-        / 7.0;
+        + blacksoil.average_compact_trust.min(120.0)
+        + salt.average_recovery_memory)
+        / 8.0;
     let legibility_score = (packed + shared + revealed + remembered + (100.0 - wasted)) / 5.0;
     let mut findings = Vec::new();
 
@@ -4999,5 +5391,21 @@ mod tests {
         assert!(compact.average_soil_toxicity <= baseline.average_soil_toxicity);
         assert!(compact.average_food_debt <= baseline.average_food_debt);
         assert!(compact.average_compact_trust >= baseline.average_compact_trust);
+    }
+
+    #[test]
+    fn salt_year_reduces_field_ruin() {
+        let baseline =
+            summarize_salt_batch(&simulate_salt_batch("salt-variant", 24, 9, SALT_BASELINE));
+        let salt_year = summarize_salt_batch(&simulate_salt_batch(
+            "salt-variant",
+            24,
+            9,
+            find_salt_policy("salt-year").unwrap(),
+        ));
+
+        assert!(salt_year.average_salt_exposure <= baseline.average_salt_exposure);
+        assert!(salt_year.ruined_field_rate <= baseline.ruined_field_rate);
+        assert!(salt_year.average_recovery_memory >= baseline.average_recovery_memory);
     }
 }

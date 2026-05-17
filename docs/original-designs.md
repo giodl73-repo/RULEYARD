@@ -52,7 +52,9 @@ salted and unusable if overexposed.
 
 **Core pressure:** The same disaster is both resource and debt.
 
-**Simulator target:** Add environmental debt and delayed fertility.
+**Simulator target:** Active as `--stream salt`; tests whether storm yield, salt
+exposure, field fertility, drainage labor, seed reserve, and recovery memory can
+make disaster both resource and debt.
 
 ## Design 006 - Lantern Census
 
