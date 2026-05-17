@@ -64,6 +64,8 @@ BANISH design seeds are in
 [`docs/original-designs.md`](docs/original-designs.md). The evolved category map
 is in [`docs/evolved-categories.md`](docs/evolved-categories.md), and active
 simulator streams are summarized in [`docs/streams.md`](docs/streams.md). The
+stream mixing matrix is in
+[`docs/stream-mixing-matrix.md`](docs/stream-mixing-matrix.md). The
 simulator uses abstract genre profiles such as `exile-village`,
 `society-survival`, `story-colony`, `deep-fortress`, and `storm-cycle`; these
 are design-pressure models, not clones of reference games.
@@ -87,6 +89,10 @@ flood warning and evacuation pressure where partial recovery matters more than
 perfect walls. **Hearthline** adds connected civic warmth where survival depends
 on heated paths, not isolated homes. **Rootwater** adds living infrastructure
 where water, farms, roads, and housing reshape future terrain together.
+
+The streams should now be mixed into focused game spines rather than combined
+all at once. The current recommendation is **Pilgrim Loss** as the first playable
+spine: Pilgrim Engine + Storm Cycle + Legible Loss.
 
 ## Relationship to other game-design repos
 

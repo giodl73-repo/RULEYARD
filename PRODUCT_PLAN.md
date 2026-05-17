@@ -188,6 +188,23 @@ warning, connection, or terrain growth should be maintained before it becomes
 food debt, field ruin, flood loss, cold exposure, overgrowth, or ecological
 memory.
 
+## Stream mixing strategy
+
+The active streams are now a design palette. Future games should select focused
+stream clusters instead of inheriting every prototype at once.
+
+Current recommended spines:
+
+| Candidate | Core streams | Purpose |
+|---|---|---|
+| Pilgrim Loss | Pilgrim Engine, Storm Cycle, Legible Loss | Moving-settlement campaign identity. |
+| Civic Scarcity | Common Granary, Last Market Day, Blacksoil Compact | Resource legitimacy and repair politics. |
+| Disaster Commons | Lowland Bell, Salt Year, Lantern Census | Warning, visibility, and recovery before collapse. |
+| Living Infrastructure | Rootwater, Orchard Law, Hearthline | Place-based systems where infrastructure changes terrain and memory. |
+
+The first playable BANISH convergence pass should start with **Pilgrim Loss**,
+then treat the other spines as separate candidate products or expansion tracks.
+
 ## Upstream dependencies
 
 - RALLY is required now for seeded simulation, metrics, validation findings, and

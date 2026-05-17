@@ -36,6 +36,7 @@ that can compare settlement-opening policies without cloning any existing game.
 - Activate Lowland Bell as the flood-warning and partial-recovery prototype stream.
 - Activate Hearthline as the connected-warmth prototype stream.
 - Activate Rootwater as the living-terrain prototype stream.
+- Add a stream mixing matrix for choosing focused game spines.
 - Document BANISH as the world-building/video-game design stream.
 
 ## Non-goals
@@ -68,6 +69,7 @@ that can compare settlement-opening policies without cloning any existing game.
 | [Pulse 17 - Lowland Bell prototype](pulses/pulse-17.md) | Active | Add the flood-warning and partial-recovery prototype stream. |
 | [Pulse 18 - Hearthline prototype](pulses/pulse-18.md) | Active | Add the connected-warmth and cold-break prototype stream. |
 | [Pulse 19 - Rootwater prototype](pulses/pulse-19.md) | Active | Add the living-terrain and root-infrastructure prototype stream. |
+| [Pulse 20 - Stream mixing matrix](pulses/pulse-20.md) | Active | Define reusable stream mixes for focused game spines. |
 
 ## Validation
 

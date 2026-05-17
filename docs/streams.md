@@ -1,7 +1,8 @@
 # BANISH Simulator Streams
 
-BANISH now has five active simulator streams. Each stream owns a different
-pressure engine from the 50-game rubric.
+BANISH has five base simulator streams and ten prototype streams. The base
+streams own pressure engines from the 50-game rubric; the prototype streams are
+reusable design modules that can be mixed into different game spines.
 
 ## Active streams
 
@@ -36,13 +37,10 @@ cashed out, and whether abandonment becomes strategic or merely punitive. Story
 Colony shows that memorable incidents are not enough; the stream needs
 continuity, bonds, and recovery so drama does not collapse into harm spam.
 
-The next product decision should be whether **The Common Granary** becomes the
-first Household Stability prototype, **The Last Market Day** becomes the first
-Logistics Flow prototype, or **Pilgrim Engine** becomes the first campaign-loop
-prototype. **Lantern Census** now has a concrete Story Colony path through the
-`chronicle-keepers` policy.
+The prototype layer has now promoted all 10 original seeds into active streams.
+The next product decision is not which seed to implement; it is which streams to
+mix into a focused playable spine.
 
-The prototype selector currently ranks **Pilgrim Engine** first, followed by
-**The Last Market Day**, **The Common Granary**, and **Lantern Census**. That
-means the next implementation wave should prototype a moving settlement loop
-before expanding the market, granary, or observability concepts.
+See [`stream-mixing-matrix.md`](stream-mixing-matrix.md) for the current
+core/support/avoid matrix. The recommended first playable spine is **Pilgrim
+Loss**: Pilgrim Engine + Storm Cycle + Legible Loss.
