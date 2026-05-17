@@ -27,6 +27,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --compare-campaign-pre
 cargo run --quiet -- --stream playable --seed slice-smoke --recommend-campaign-preset --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --preview-campaign-replay --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --preview-checklist --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --preview-checklist-export --priority continuity
 ```
 
 ## Spine policies
@@ -101,3 +102,5 @@ Use `--preview-campaign-replay --priority <priority>` to print the recommended
 preset, replay contract summary, and first playable command together.
 Use `--preview-checklist --priority <priority>` to turn that preview into
 prototype handoff steps.
+Use `--preview-checklist-export --priority <priority>` to emit stable checklist
+fields for future UI/save work.

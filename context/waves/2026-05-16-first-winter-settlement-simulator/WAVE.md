@@ -91,6 +91,7 @@ that can compare settlement-opening policies without cloning any existing game.
 | [Pulse 37 - Preset recommendation](pulses/pulse-37.md) | Active | Recommend a named campaign arc for a selected priority. |
 | [Pulse 38 - Replay preview](pulses/pulse-38.md) | Active | Show recommendation, replay contract, and first playable command together. |
 | [Pulse 39 - Preview checklist](pulses/pulse-39.md) | Active | Turn replay preview into prototype handoff steps. |
+| [Pulse 40 - Checklist export](pulses/pulse-40.md) | Active | Emit stable checklist fields for future UI/save surfaces. |
 
 ## Validation
 
@@ -132,4 +133,5 @@ cargo run --quiet -- --stream playable --seed slice-smoke --compare-campaign-pre
 cargo run --quiet -- --stream playable --seed slice-smoke --recommend-campaign-preset --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --preview-campaign-replay --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --preview-checklist --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --preview-checklist-export --priority continuity
 ```

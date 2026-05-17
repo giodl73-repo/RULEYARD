@@ -245,6 +245,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --compare-campaign-pre
 cargo run --quiet -- --stream playable --seed slice-smoke --recommend-campaign-preset --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --preview-campaign-replay --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --preview-checklist --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --preview-checklist-export --priority continuity
 ```
 
 Acceptance gates:
@@ -298,9 +299,11 @@ summary, and first playable command together.
 Campaign preview checklist now turns that preview into prototype handoff steps:
 priority, preset, first command, replay contract, inspection targets, and next
 seed.
+Campaign checklist export now emits stable UI/save-friendly fields for the
+preview checklist.
 
-The next step is adding a compact export shape for moving the checklist into a
-future UI/save surface.
+The next step is adding a tiny launcher-facing command that can consume the
+export fields and choose the first playable action.
 
 ## Upstream dependencies
 

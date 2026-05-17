@@ -420,7 +420,34 @@ checklist_step:5 inspect_after_run=memory,carryover,reputation,loss_ledger,conti
 checklist_step:6 continue_from=slice-smoke-next-next-next total_gain=228 average_continuity_score=153.6
 ```
 
+### Campaign checklist export
+
+Use `--preview-checklist-export --priority <priority>` to emit stable checklist
+fields for a future UI, save file, or launcher:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --preview-checklist-export --priority continuity
+```
+
+Current continuity export:
+
+```text
+export:version=pilgrim-loss-checklist-export-v1
+export:priority=continuity
+export:preset=public-chronicle
+export:preset_label="Public chronicle"
+export:goals=reputation,memory,readiness
+export:first_goal=reputation
+export:first_plan=public-legacy
+export:first_playable_command=cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest --route ridge-pass --anchor open-common
+export:replay_command=cargo run --quiet -- --stream playable --seed slice-smoke --policy pilgrim-loss --campaign-replay --campaign-preset public-chronicle
+export:inspect_targets=memory,carryover,reputation,loss_ledger,continuity_score
+export:final_seed=slice-smoke-next-next-next
+export:total_gain=228
+export:average_continuity_score=153.6
+```
+
 ## Next implementation step
 
-The next implementation should add a compact export shape for moving the
-checklist into a future UI/save surface.
+The next implementation should add a tiny launcher-facing command that can
+consume the export fields and choose the first playable action.

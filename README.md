@@ -60,6 +60,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --compare-campaign-pre
 cargo run --quiet -- --stream playable --seed slice-smoke --recommend-campaign-preset --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --preview-campaign-replay --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --preview-checklist --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --preview-checklist-export --priority continuity
 ```
 
 Variants:

@@ -597,6 +597,13 @@ struct PlayableCampaignPreviewChecklist {
     steps: Vec<String>,
 }
 
+#[derive(Debug, Clone)]
+struct PlayableCampaignChecklistExport {
+    version: &'static str,
+    checklist: PlayableCampaignPreviewChecklist,
+    inspect_targets: Vec<&'static str>,
+}
+
 #[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
@@ -3129,6 +3136,16 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_pilgrim_loss_policy)
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    if has_flag("--preview-checklist-export") || has_flag("--checklist-export") {
+        let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
+        let export = export_campaign_preview_checklist(seed, policy, &priority);
+        println!("BANISH playable vertical slice: campaign checklist export");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        print_campaign_checklist_export(&export);
+        return;
+    }
+
     if has_flag("--preview-checklist") || has_flag("--campaign-checklist") {
         let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
         let checklist = build_campaign_preview_checklist(seed, policy, &priority);
@@ -8015,6 +8032,24 @@ fn build_campaign_preview_checklist(
     PlayableCampaignPreviewChecklist { preview, steps }
 }
 
+fn export_campaign_preview_checklist(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+    priority: &str,
+) -> PlayableCampaignChecklistExport {
+    PlayableCampaignChecklistExport {
+        version: "pilgrim-loss-checklist-export-v1",
+        checklist: build_campaign_preview_checklist(seed, policy, priority),
+        inspect_targets: vec![
+            "memory",
+            "carryover",
+            "reputation",
+            "loss_ledger",
+            "continuity_score",
+        ],
+    }
+}
+
 fn normalize_playable_goal(goal: &str) -> &'static str {
     match goal {
         "memory" | "remembered" => "memory",
@@ -8356,6 +8391,41 @@ fn print_campaign_preview_checklist(checklist: &PlayableCampaignPreviewChecklist
     for (index, step) in checklist.steps.iter().enumerate() {
         println!("checklist_step:{} {}", index + 1, step);
     }
+}
+
+fn print_campaign_checklist_export(export: &PlayableCampaignChecklistExport) {
+    let preview = &export.checklist.preview;
+    println!("export:version={}", export.version);
+    println!("export:priority={}", preview.recommendation.priority);
+    println!("export:preset={}", preview.recommendation.preset.name);
+    println!(
+        "export:preset_label=\"{}\"",
+        preview.recommendation.preset.label
+    );
+    println!("export:goals={}", preview.contract.input_goals.join(","));
+    println!("export:first_goal={}", preview.first_goal);
+    println!("export:first_plan={}", preview.first_plan.name);
+    println!(
+        "export:first_playable_command={}",
+        preview.first_playable_command
+    );
+    println!(
+        "export:replay_command={}",
+        preview.recommendation.replay_command
+    );
+    println!(
+        "export:inspect_targets={}",
+        export.inspect_targets.join(",")
+    );
+    println!("export:final_seed={}", preview.contract.log.final_seed);
+    println!(
+        "export:total_gain={}",
+        preview.contract.log.total_continuity_gain
+    );
+    println!(
+        "export:average_continuity_score={:.1}",
+        preview.contract.log.average_continuity_score
+    );
 }
 
 fn print_plan_delta(metric: &str, baseline: f64, candidate: f64) {
@@ -9009,6 +9079,43 @@ mod tests {
         assert!(checklist.steps[3].contains("--campaign-replay"));
         assert!(checklist.steps[4].contains("loss_ledger"));
         assert!(checklist.steps[5].contains("slice-smoke-next-next-next"));
+    }
+
+    #[test]
+    fn campaign_checklist_export_has_stable_fields() {
+        let export = export_campaign_preview_checklist(
+            "slice-smoke",
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+            "continuity",
+        );
+
+        assert_eq!(export.version, "pilgrim-loss-checklist-export-v1");
+        assert_eq!(
+            export.checklist.preview.recommendation.preset.name,
+            "public-chronicle"
+        );
+        assert_eq!(export.checklist.preview.first_goal, "reputation");
+        assert!(export
+            .checklist
+            .preview
+            .first_playable_command
+            .contains("--route ridge-pass"));
+        assert!(export
+            .checklist
+            .preview
+            .recommendation
+            .replay_command
+            .contains("--campaign-preset public-chronicle"));
+        assert_eq!(
+            export.inspect_targets,
+            vec![
+                "memory",
+                "carryover",
+                "reputation",
+                "loss_ledger",
+                "continuity_score"
+            ]
+        );
     }
 
     #[test]
