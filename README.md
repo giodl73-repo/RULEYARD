@@ -101,6 +101,8 @@ Run the product-owned MUDDLE launcher with:
 
 ```powershell
 cargo run --quiet --bin banish-muddle
+cargo run --quiet --bin banish-muddle -- --save pilgrim-loss.muddle
+cargo run --quiet --bin banish-muddle -- --load pilgrim-loss.muddle --save pilgrim-loss.muddle
 ```
 
 Variants:
