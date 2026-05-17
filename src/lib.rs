@@ -1,3 +1,10 @@
+use std::collections::HashMap;
+
+use muddle_core::{
+    MuddleCommand, MuddleCommandHint, MuddleCommandOutcome, MuddleError, MuddleExit, MuddleHost,
+    MuddleResource, MuddleRoom,
+};
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct BanishMuddleSurface {
     pub host_name: &'static str,
@@ -41,6 +48,19 @@ pub struct BanishMuddleCommand {
     pub room_id: &'static str,
     pub command: &'static str,
     pub description: &'static str,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct BanishPilgrimLossMuddleHost {
+    rooms: HashMap<String, MuddleRoom>,
+    state: BanishPilgrimLossMuddleState,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct BanishPilgrimLossMuddleState {
+    pub selected_choice: Option<String>,
+    pub manifest_ready: bool,
+    pub session_started: bool,
 }
 
 pub fn pilgrim_loss_muddle_surface() -> BanishMuddleSurface {
@@ -135,9 +155,222 @@ pub fn pilgrim_loss_muddle_surface() -> BanishMuddleSurface {
     }
 }
 
+pub fn pilgrim_loss_muddle_host() -> BanishPilgrimLossMuddleHost {
+    BanishPilgrimLossMuddleHost::new(pilgrim_loss_muddle_surface())
+}
+
+impl BanishPilgrimLossMuddleHost {
+    pub fn new(surface: BanishMuddleSurface) -> Self {
+        let rooms = surface
+            .rooms
+            .into_iter()
+            .map(|room| {
+                (
+                    room.id.to_string(),
+                    MuddleRoom {
+                        id: room.id.to_string(),
+                        title: room.title.to_string(),
+                        description: room.description.to_string(),
+                        exits: room
+                            .exits
+                            .into_iter()
+                            .map(|exit| MuddleExit {
+                                command: exit.command.to_string(),
+                                target_room: exit.target_room.to_string(),
+                                label: exit.label.to_string(),
+                            })
+                            .collect(),
+                    },
+                )
+            })
+            .collect();
+
+        Self {
+            rooms,
+            state: BanishPilgrimLossMuddleState {
+                selected_choice: None,
+                manifest_ready: false,
+                session_started: false,
+            },
+        }
+    }
+
+    pub fn state(&self) -> &BanishPilgrimLossMuddleState {
+        &self.state
+    }
+
+    fn look(&self, room_id: &str) -> Result<MuddleCommandOutcome, MuddleError> {
+        let room = self
+            .room(room_id)
+            .ok_or_else(|| MuddleError::RoomNotFound {
+                room_id: room_id.to_string(),
+            })?;
+        Ok(MuddleCommandOutcome::stay(format!(
+            "{}\n| banish: choice={} manifest_ready={} session_started={}",
+            room.ascii_card(),
+            self.state.selected_choice.as_deref().unwrap_or("none"),
+            self.state.manifest_ready,
+            self.state.session_started
+        )))
+    }
+}
+
+impl MuddleHost for BanishPilgrimLossMuddleHost {
+    fn start_room(&self) -> &str {
+        "pilgrim-launcher"
+    }
+
+    fn room(&self, room_id: &str) -> Option<&MuddleRoom> {
+        self.rooms.get(room_id)
+    }
+
+    fn resource_panel(&self) -> Vec<MuddleResource> {
+        vec![
+            MuddleResource {
+                label: "seed".to_string(),
+                value: "slice-smoke".to_string(),
+            },
+            MuddleResource {
+                label: "choice".to_string(),
+                value: self
+                    .state
+                    .selected_choice
+                    .clone()
+                    .unwrap_or_else(|| "none".to_string()),
+            },
+            MuddleResource {
+                label: "manifest".to_string(),
+                value: if self.state.manifest_ready {
+                    "ready".to_string()
+                } else {
+                    "pending".to_string()
+                },
+            },
+        ]
+    }
+
+    fn map_panel(&self, current_room: &str) -> Option<String> {
+        Some(format!(
+            "{} Launcher -- {} Brief -- {} Trail",
+            marker(current_room, "pilgrim-launcher"),
+            marker(current_room, "campaign-brief"),
+            marker(current_room, "migration-trail")
+        ))
+    }
+
+    fn objective_panel(&self, current_room: &str) -> Vec<String> {
+        match current_room {
+            "pilgrim-launcher" if !self.state.session_started => {
+                vec!["Choose resume to start the Pilgrim Loss launcher session.".to_string()]
+            }
+            "campaign-brief" if !self.state.manifest_ready => {
+                vec!["Inspect the manifest before entering the trail.".to_string()]
+            }
+            "campaign-brief" => vec!["Enter the migration trail.".to_string()],
+            "migration-trail" => {
+                vec!["Resolve the visible loss beat and preserve continuity.".to_string()]
+            }
+            _ => Vec::new(),
+        }
+    }
+
+    fn command_panel(&self, current_room: &str) -> Vec<MuddleCommandHint> {
+        match current_room {
+            "pilgrim-launcher" => hints(&[
+                ("look", "Show the launcher room."),
+                ("choose resume", "Select the launcher resume action."),
+                ("go brief", "Open the campaign brief."),
+            ]),
+            "campaign-brief" => hints(&[
+                ("look", "Show the campaign brief."),
+                ("inspect manifest", "Prepare the save/replay manifest."),
+                ("go trail", "Enter the playable migration slice."),
+                ("go launcher", "Return to the launcher."),
+            ]),
+            "migration-trail" => hints(&[
+                ("look", "Show the trail room."),
+                ("resolve loss", "Resolve the legible loss beat."),
+                ("go brief", "Return to the campaign brief."),
+            ]),
+            _ => Vec::new(),
+        }
+    }
+
+    fn handle_command(
+        &mut self,
+        room_id: &str,
+        command: &MuddleCommand,
+    ) -> Result<MuddleCommandOutcome, MuddleError> {
+        match (room_id, command.normalized().as_str()) {
+            (_, "look") | (_, "status") => self.look(room_id),
+            ("pilgrim-launcher", "choose resume") | ("pilgrim-launcher", "start") => {
+                self.state.selected_choice = Some("resume".to_string());
+                self.state.session_started = true;
+                Ok(MuddleCommandOutcome::move_to(
+                    "You select resume and open the Pilgrim Loss campaign brief.",
+                    "campaign-brief",
+                ))
+            }
+            ("pilgrim-launcher", "go brief") => Ok(MuddleCommandOutcome::move_to(
+                "You open the Pilgrim Loss campaign brief.",
+                "campaign-brief",
+            )),
+            ("campaign-brief", "go launcher") => Ok(MuddleCommandOutcome::move_to(
+                "You return to the launcher.",
+                "pilgrim-launcher",
+            )),
+            ("campaign-brief", "inspect manifest") => {
+                self.state.manifest_ready = true;
+                Ok(MuddleCommandOutcome::stay(
+                    "Manifest ready: start_run, resume_run, replay_contract, inspect_targets.",
+                ))
+            }
+            ("campaign-brief", "go trail") if self.state.session_started => {
+                Ok(MuddleCommandOutcome::move_to(
+                    "You enter the first migration trail slice.",
+                    "migration-trail",
+                ))
+            }
+            ("campaign-brief", "go trail") => Ok(MuddleCommandOutcome::stay(
+                "Choose resume before entering the migration trail.",
+            )),
+            ("migration-trail", "resolve loss") => Ok(MuddleCommandOutcome::stay(
+                "Visible loss resolved: packed structures survive, abandoned structures become memory.",
+            )),
+            ("migration-trail", "go brief") => Ok(MuddleCommandOutcome::move_to(
+                "You return to the campaign brief.",
+                "campaign-brief",
+            )),
+            _ => Err(MuddleError::UnknownCommand {
+                room_id: room_id.to_string(),
+                command: command.clone(),
+            }),
+        }
+    }
+}
+
+fn marker(current_room: &str, room_id: &str) -> &'static str {
+    if current_room == room_id {
+        "@"
+    } else {
+        "o"
+    }
+}
+
+fn hints(items: &[(&str, &str)]) -> Vec<MuddleCommandHint> {
+    items
+        .iter()
+        .map(|(command, description)| MuddleCommandHint {
+            command: (*command).to_string(),
+            description: (*description).to_string(),
+        })
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    use muddle_core::{MuddleCommand, MuddleSession};
 
     #[test]
     fn exposes_pilgrim_loss_muddle_surface() {
@@ -153,5 +386,28 @@ mod tests {
             .commands
             .iter()
             .any(|command| command.command == "resolve loss"));
+    }
+
+    #[test]
+    fn product_owned_muddle_host_plays_pilgrim_loss_path() {
+        let mut host = pilgrim_loss_muddle_host();
+        let mut session = MuddleSession::for_host(&host).expect("host has start room");
+
+        session
+            .play_turn(&mut host, MuddleCommand::parse("choose resume"))
+            .expect("resume starts session");
+        session
+            .play_turn(&mut host, MuddleCommand::parse("inspect manifest"))
+            .expect("manifest can be inspected");
+        session
+            .play_turn(&mut host, MuddleCommand::parse("go trail"))
+            .expect("started session enters trail");
+        session
+            .play_turn(&mut host, MuddleCommand::parse("resolve loss"))
+            .expect("trail resolves loss");
+
+        assert_eq!(session.current_room, "migration-trail");
+        assert!(host.state().manifest_ready);
+        assert_eq!(host.resource_panel()[2].value, "ready");
     }
 }

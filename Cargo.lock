@@ -6,8 +6,14 @@ version = 4
 name = "banish"
 version = "0.1.0"
 dependencies = [
+ "muddle-core",
  "rally-core",
 ]
+
+[[package]]
+name = "muddle-core"
+version = "0.1.0"
+source = "git+https://github.com/giodl73-repo/MUDDLE.git#c520cc58b062647abd6733898947a4e94301ee09"
 
 [[package]]
 name = "rally-core"

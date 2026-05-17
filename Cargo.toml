@@ -10,4 +10,5 @@ name = "banish"
 path = "src/main.rs"
 
 [dependencies]
+muddle-core = { git = "https://github.com/giodl73-repo/MUDDLE.git" }
 rally-core = { git = "https://github.com/giodl73-repo/RALLY.git" }
