@@ -530,6 +530,7 @@ struct PlayableCampaignSummary {
 
 #[derive(Debug, Clone)]
 struct PlayableCampaignLog {
+    preset: Option<PlayableCampaignPreset>,
     goals: Vec<&'static str>,
     entries: Vec<PlayableCampaignSummary>,
     total_continuity_gain: i32,
@@ -539,10 +540,18 @@ struct PlayableCampaignLog {
     best_plan: PlayablePlan,
 }
 
+#[derive(Debug, Clone, Copy)]
+struct PlayableCampaignPreset {
+    name: &'static str,
+    label: &'static str,
+    goals: &'static [&'static str],
+}
+
 #[derive(Debug, Clone)]
 struct PlayableCampaignReplayContract {
     version: &'static str,
     input_seed: String,
+    input_preset: Option<PlayableCampaignPreset>,
     input_goals: Vec<&'static str>,
     policy_name: &'static str,
     log: PlayableCampaignLog,
@@ -1904,6 +1913,29 @@ const PLAYABLE_PLANS: &[PlayablePlan] = &[
     },
 ];
 
+const PLAYABLE_CAMPAIGN_PRESETS: &[PlayableCampaignPreset] = &[
+    PlayableCampaignPreset {
+        name: "memory-road",
+        label: "Memory road",
+        goals: &["memory", "salvage", "safety"],
+    },
+    PlayableCampaignPreset {
+        name: "safe-legacy",
+        label: "Safe legacy",
+        goals: &["safety", "memory", "reputation"],
+    },
+    PlayableCampaignPreset {
+        name: "public-chronicle",
+        label: "Public chronicle",
+        goals: &["reputation", "memory", "readiness"],
+    },
+    PlayableCampaignPreset {
+        name: "hard-salvage",
+        label: "Hard salvage",
+        goals: &["salvage", "safety", "readiness"],
+    },
+];
+
 fn main() {
     let seed = option_value("--seed").unwrap_or_else(|| "first-winter-smoke".to_string());
     let years = option_value("--years")
@@ -2288,6 +2320,13 @@ fn find_playable_plan(name: &str) -> Option<PlayablePlan> {
         .iter()
         .copied()
         .find(|plan| plan.name == name)
+}
+
+fn find_playable_campaign_preset(name: &str) -> Option<PlayableCampaignPreset> {
+    PLAYABLE_CAMPAIGN_PRESETS
+        .iter()
+        .copied()
+        .find(|preset| preset.name == name)
 }
 
 fn run_household_cli(seed: &str, runs: usize) {
@@ -3053,7 +3092,9 @@ fn run_playable_slice_cli(seed: &str) {
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
     if has_flag("--campaign-replay") {
         let goals = option_value("--goals");
-        let contract = simulate_campaign_replay_contract(seed, policy, goals.as_deref());
+        let preset = option_value("--campaign-preset").or_else(|| option_value("--preset"));
+        let contract =
+            simulate_campaign_replay_contract(seed, policy, goals.as_deref(), preset.as_deref());
         println!("BANISH playable vertical slice: campaign replay contract");
         println!("seed: {seed}");
         println!("policy: {}", policy.name);
@@ -3063,7 +3104,8 @@ fn run_playable_slice_cli(seed: &str) {
 
     if has_flag("--campaign-log") {
         let goals = option_value("--goals");
-        let log = simulate_campaign_log(seed, policy, goals.as_deref());
+        let preset = option_value("--campaign-preset").or_else(|| option_value("--preset"));
+        let log = simulate_campaign_log(seed, policy, goals.as_deref(), preset.as_deref());
         println!("BANISH playable vertical slice: campaign log");
         println!("seed: {seed}");
         println!("policy: {}", policy.name);
@@ -7575,8 +7617,9 @@ fn simulate_campaign_log(
     seed: &str,
     policy: PilgrimLossPolicy,
     goals_arg: Option<&str>,
+    preset_arg: Option<&str>,
 ) -> PlayableCampaignLog {
-    let goals = parse_campaign_log_goals(goals_arg);
+    let (goals, preset) = resolve_campaign_log_goals(goals_arg, preset_arg);
     let mut current_seed = seed.to_string();
     let mut entries = Vec::new();
 
@@ -7586,11 +7629,23 @@ fn simulate_campaign_log(
         entries.push(summary);
     }
 
-    summarize_campaign_log(goals, entries, current_seed)
+    summarize_campaign_log(preset, goals, entries, current_seed)
 }
 
-fn parse_campaign_log_goals(goals_arg: Option<&str>) -> Vec<&'static str> {
-    let goals = goals_arg.unwrap_or("memory,salvage,safety");
+fn resolve_campaign_log_goals(
+    goals_arg: Option<&str>,
+    preset_arg: Option<&str>,
+) -> (Vec<&'static str>, Option<PlayableCampaignPreset>) {
+    if let Some(goals) = goals_arg {
+        return (parse_campaign_log_goals(goals), None);
+    }
+    if let Some(preset) = preset_arg.and_then(find_playable_campaign_preset) {
+        return (preset.goals.to_vec(), Some(preset));
+    }
+    (parse_campaign_log_goals("memory,salvage,safety"), None)
+}
+
+fn parse_campaign_log_goals(goals: &str) -> Vec<&'static str> {
     let mut normalized = goals
         .split(',')
         .map(str::trim)
@@ -7604,6 +7659,7 @@ fn parse_campaign_log_goals(goals_arg: Option<&str>) -> Vec<&'static str> {
 }
 
 fn summarize_campaign_log(
+    preset: Option<PlayableCampaignPreset>,
     goals: Vec<&'static str>,
     entries: Vec<PlayableCampaignSummary>,
     final_seed: String,
@@ -7630,6 +7686,7 @@ fn summarize_campaign_log(
     let best_plan = best_entry.handoff.plan;
 
     PlayableCampaignLog {
+        preset,
         goals,
         entries,
         total_continuity_gain,
@@ -7644,13 +7701,15 @@ fn simulate_campaign_replay_contract(
     seed: &str,
     policy: PilgrimLossPolicy,
     goals_arg: Option<&str>,
+    preset_arg: Option<&str>,
 ) -> PlayableCampaignReplayContract {
-    let log = simulate_campaign_log(seed, policy, goals_arg);
-    let replay_command = campaign_replay_command(seed, policy.name, &log.goals);
+    let log = simulate_campaign_log(seed, policy, goals_arg, preset_arg);
+    let replay_command = campaign_replay_command(seed, policy.name, &log.goals, log.preset);
 
     PlayableCampaignReplayContract {
         version: "pilgrim-loss-replay-v1",
         input_seed: seed.to_string(),
+        input_preset: log.preset,
         input_goals: log.goals.clone(),
         policy_name: policy.name,
         log,
@@ -7658,11 +7717,23 @@ fn simulate_campaign_replay_contract(
     }
 }
 
-fn campaign_replay_command(seed: &str, policy_name: &str, goals: &[&str]) -> String {
-    format!(
-        "cargo run --quiet -- --stream playable --seed {seed} --policy {policy_name} --campaign-replay --goals {}",
-        goals.join(",")
-    )
+fn campaign_replay_command(
+    seed: &str,
+    policy_name: &str,
+    goals: &[&str],
+    preset: Option<PlayableCampaignPreset>,
+) -> String {
+    if let Some(preset) = preset {
+        format!(
+            "cargo run --quiet -- --stream playable --seed {seed} --policy {policy_name} --campaign-replay --campaign-preset {}",
+            preset.name
+        )
+    } else {
+        format!(
+            "cargo run --quiet -- --stream playable --seed {seed} --policy {policy_name} --campaign-replay --goals {}",
+            goals.join(",")
+        )
+    }
 }
 
 fn normalize_playable_goal(goal: &str) -> &'static str {
@@ -7845,6 +7916,14 @@ fn print_campaign_summary(seed: &str, summary: &PlayableCampaignSummary) {
 }
 
 fn print_campaign_log(seed: &str, log: &PlayableCampaignLog) {
+    if let Some(preset) = log.preset {
+        println!(
+            "preset name={} label=\"{}\" goals={}",
+            preset.name,
+            preset.label,
+            preset.goals.join(",")
+        );
+    }
     println!(
         "log entries={} goals={} total_gain={} average_continuity_score={:.1} final_seed={}",
         log.entries.len(),
@@ -7885,6 +7964,9 @@ fn print_campaign_replay_contract(contract: &PlayableCampaignReplayContract) {
     println!("contract_version:{}", contract.version);
     println!("input:seed={}", contract.input_seed);
     println!("input:policy={}", contract.policy_name);
+    if let Some(preset) = contract.input_preset {
+        println!("input:preset={}", preset.name);
+    }
     println!("input:goals={}", contract.input_goals.join(","));
     println!(
         "output:entries={} final_seed={} total_gain={} average_continuity_score={:.1}",
@@ -8428,6 +8510,7 @@ mod tests {
             "slice-smoke",
             find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
             Some("memory,safety,reputation"),
+            None,
         );
 
         assert_eq!(log.goals, vec!["memory", "safety", "reputation"]);
@@ -8451,6 +8534,7 @@ mod tests {
             "slice-smoke",
             find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
             Some("memory,safety,reputation"),
+            None,
         );
 
         assert_eq!(contract.version, "pilgrim-loss-replay-v1");
@@ -8464,6 +8548,22 @@ mod tests {
         assert!(contract
             .replay_command
             .contains("--goals memory,safety,reputation"));
+    }
+
+    #[test]
+    fn campaign_presets_drive_log_and_replay_goals() {
+        let policy = find_pilgrim_loss_policy("pilgrim-loss").unwrap();
+        let log = simulate_campaign_log("slice-smoke", policy, None, Some("safe-legacy"));
+        let contract =
+            simulate_campaign_replay_contract("slice-smoke", policy, None, Some("safe-legacy"));
+
+        assert_eq!(log.preset.unwrap().name, "safe-legacy");
+        assert_eq!(log.goals, vec!["safety", "memory", "reputation"]);
+        assert_eq!(contract.input_preset.unwrap().name, "safe-legacy");
+        assert_eq!(contract.input_goals, log.goals);
+        assert!(contract
+            .replay_command
+            .contains("--campaign-preset safe-legacy"));
     }
 
     #[test]

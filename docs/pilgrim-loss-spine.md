@@ -22,6 +22,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --campaign-handoff --g
 cargo run --quiet -- --stream playable --seed slice-smoke --campaign-summary --goal memory
 cargo run --quiet -- --stream playable --seed slice-smoke --campaign-log --goals memory,safety,reputation
 cargo run --quiet -- --stream playable --seed slice-smoke --campaign-replay --goals memory,safety,reputation
+cargo run --quiet -- --stream playable --seed slice-smoke --campaign-replay --campaign-preset safe-legacy
 ```
 
 ## Spine policies
@@ -87,3 +88,5 @@ Use `--campaign-log --goals memory,safety,reputation` to chain multiple
 summaries into a compact run history with a final seed and best plan.
 Use `--campaign-replay --goals memory,safety,reputation` to emit a stable replay
 contract with inputs, outputs, entry rows, best plan, and exact replay command.
+Use `--campaign-preset <name>` with log or replay commands to pick a named arc:
+`memory-road`, `safe-legacy`, `public-chronicle`, or `hard-salvage`.

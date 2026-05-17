@@ -319,7 +319,32 @@ output:best_goal=reputation best_plan=public-legacy
 replay_command:cargo run --quiet -- --stream playable --seed slice-smoke --policy pilgrim-loss --campaign-replay --goals memory,safety,reputation
 ```
 
+### Campaign presets
+
+Use `--campaign-preset <name>` with `--campaign-log` or `--campaign-replay` to
+select a named arc instead of typing a comma-separated goal sequence:
+
+| Preset | Goals | Intent |
+|---|---|---|
+| `memory-road` | `memory,salvage,safety` | Default remembered-continuity path. |
+| `safe-legacy` | `safety,memory,reputation` | Start safely, then build memory and public trust. |
+| `public-chronicle` | `reputation,memory,readiness` | Lead with public legacy and end on readiness. |
+| `hard-salvage` | `salvage,safety,readiness` | Preserve materials, stabilize risk, then prepare. |
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --campaign-replay --campaign-preset safe-legacy
+```
+
+Preset replay output includes `input:preset` and preserves the preset in the
+exact replay command:
+
+```text
+input:preset=safe-legacy
+input:goals=safety,memory,reputation
+replay_command:cargo run --quiet -- --stream playable --seed slice-smoke --policy pilgrim-loss --campaign-replay --campaign-preset safe-legacy
+```
+
 ## Next implementation step
 
-The next implementation should add selectable campaign presets so replay
-contracts can be generated from named arcs instead of only comma-separated goals.
+The next implementation should add a preset comparison command so named arcs can
+be ranked before choosing one for replay.

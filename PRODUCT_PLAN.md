@@ -240,6 +240,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --campaign-handoff --g
 cargo run --quiet -- --stream playable --seed slice-smoke --campaign-summary --goal memory
 cargo run --quiet -- --stream playable --seed slice-smoke --campaign-log --goals memory,safety,reputation
 cargo run --quiet -- --stream playable --seed slice-smoke --campaign-replay --goals memory,safety,reputation
+cargo run --quiet -- --stream playable --seed slice-smoke --campaign-replay --campaign-preset safe-legacy
 ```
 
 Acceptance gates:
@@ -282,9 +283,11 @@ Campaign log now chains multiple campaign summaries into one compact run history
 with per-entry continuity gain, final seed, and best-performing plan.
 Campaign replay now emits a versioned text contract with explicit input seed,
 policy, goals, output totals, per-entry outcomes, best plan, and replay command.
+Campaign presets now provide named arcs (`memory-road`, `safe-legacy`,
+`public-chronicle`, and `hard-salvage`) for log and replay commands.
 
-The next step is adding selectable campaign presets so replay contracts can be
-generated from named arcs instead of only comma-separated goals.
+The next step is adding a preset comparison command so named arcs can be ranked
+before choosing one for replay.
 
 ## Upstream dependencies
 
