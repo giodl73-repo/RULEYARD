@@ -61,6 +61,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --recommend-campaign-p
 cargo run --quiet -- --stream playable --seed slice-smoke --preview-campaign-replay --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --preview-checklist --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --preview-checklist-export --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-action --priority continuity
 ```
 
 Variants:

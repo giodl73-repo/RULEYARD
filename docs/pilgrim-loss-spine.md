@@ -28,6 +28,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --recommend-campaign-p
 cargo run --quiet -- --stream playable --seed slice-smoke --preview-campaign-replay --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --preview-checklist --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --preview-checklist-export --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-action --priority continuity
 ```
 
 ## Spine policies
@@ -104,3 +105,5 @@ Use `--preview-checklist --priority <priority>` to turn that preview into
 prototype handoff steps.
 Use `--preview-checklist-export --priority <priority>` to emit stable checklist
 fields for future UI/save work.
+Use `--launcher-action --priority <priority>` to print the first playable command
+and follow-up inspection targets for a future launcher.

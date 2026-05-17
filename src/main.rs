@@ -604,6 +604,14 @@ struct PlayableCampaignChecklistExport {
     inspect_targets: Vec<&'static str>,
 }
 
+#[derive(Debug, Clone)]
+struct PlayableCampaignLauncherAction {
+    export: PlayableCampaignChecklistExport,
+    run_command: String,
+    after_targets: Vec<&'static str>,
+    next_seed: String,
+}
+
 #[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
@@ -3136,6 +3144,16 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_pilgrim_loss_policy)
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    if has_flag("--launcher-action") || has_flag("--first-action") {
+        let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
+        let action = build_campaign_launcher_action(seed, policy, &priority);
+        println!("BANISH playable vertical slice: campaign launcher action");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        print_campaign_launcher_action(&action);
+        return;
+    }
+
     if has_flag("--preview-checklist-export") || has_flag("--checklist-export") {
         let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
         let export = export_campaign_preview_checklist(seed, policy, &priority);
@@ -8050,6 +8068,20 @@ fn export_campaign_preview_checklist(
     }
 }
 
+fn build_campaign_launcher_action(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+    priority: &str,
+) -> PlayableCampaignLauncherAction {
+    let export = export_campaign_preview_checklist(seed, policy, priority);
+    PlayableCampaignLauncherAction {
+        run_command: export.checklist.preview.first_playable_command.clone(),
+        after_targets: export.inspect_targets.clone(),
+        next_seed: export.checklist.preview.contract.log.final_seed.clone(),
+        export,
+    }
+}
+
 fn normalize_playable_goal(goal: &str) -> &'static str {
     match goal {
         "memory" | "remembered" => "memory",
@@ -8424,6 +8456,25 @@ fn print_campaign_checklist_export(export: &PlayableCampaignChecklistExport) {
     );
     println!(
         "export:average_continuity_score={:.1}",
+        preview.contract.log.average_continuity_score
+    );
+}
+
+fn print_campaign_launcher_action(action: &PlayableCampaignLauncherAction) {
+    let preview = &action.export.checklist.preview;
+    println!(
+        "launcher_action preset={} priority={} first_goal={} first_plan={}",
+        preview.recommendation.preset.name,
+        preview.recommendation.priority,
+        preview.first_goal,
+        preview.first_plan.name
+    );
+    println!("run={}", action.run_command);
+    println!("after=inspect {}", action.after_targets.join(","));
+    println!(
+        "next={} total_gain={} average_continuity_score={:.1}",
+        action.next_seed,
+        preview.contract.log.total_continuity_gain,
         preview.contract.log.average_continuity_score
     );
 }
@@ -9116,6 +9167,31 @@ mod tests {
                 "continuity_score"
             ]
         );
+    }
+
+    #[test]
+    fn campaign_launcher_action_uses_export_first_command() {
+        let action = build_campaign_launcher_action(
+            "slice-smoke",
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+            "continuity",
+        );
+
+        assert_eq!(
+            action.export.checklist.preview.recommendation.preset.name,
+            "public-chronicle"
+        );
+        assert_eq!(
+            action.export.checklist.preview.first_plan.name,
+            "public-legacy"
+        );
+        assert_eq!(
+            action.run_command,
+            action.export.checklist.preview.first_playable_command
+        );
+        assert!(action.run_command.contains("--anchor open-common"));
+        assert_eq!(action.after_targets, action.export.inspect_targets);
+        assert_eq!(action.next_seed, "slice-smoke-next-next-next");
     }
 
     #[test]

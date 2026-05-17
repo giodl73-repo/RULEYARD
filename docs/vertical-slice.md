@@ -447,7 +447,25 @@ export:total_gain=228
 export:average_continuity_score=153.6
 ```
 
+### Campaign launcher action
+
+Use `--launcher-action --priority <priority>` to emit the first action a future
+prototype launcher should run:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-action --priority continuity
+```
+
+Current continuity launcher action:
+
+```text
+launcher_action preset=public-chronicle priority=continuity first_goal=reputation first_plan=public-legacy
+run=cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest --route ridge-pass --anchor open-common
+after=inspect memory,carryover,reputation,loss_ledger,continuity_score
+next=slice-smoke-next-next-next total_gain=228 average_continuity_score=153.6
+```
+
 ## Next implementation step
 
-The next implementation should add a tiny launcher-facing command that can
-consume the export fields and choose the first playable action.
+The next implementation should add a launcher confirmation surface that echoes
+the chosen action and replay contract before starting a run.
