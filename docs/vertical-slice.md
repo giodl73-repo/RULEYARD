@@ -582,7 +582,36 @@ telemetry:average_continuity_score=153.6
 telemetry:inspect_targets=memory,carryover,reputation,loss_ledger,continuity_score
 ```
 
+### Campaign launcher manifest
+
+Use `--launcher-manifest --priority <priority>` to group launcher telemetry into
+a text-first save boundary:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-manifest --priority continuity
+```
+
+Current continuity manifest:
+
+```text
+manifest:version=pilgrim-loss-launcher-manifest-v1
+manifest:id=save-pilgrim-loss-public-chronicle-continuity-slice-smoke
+manifest:save_status=ready
+manifest:telemetry_version=pilgrim-loss-launcher-telemetry-v1
+manifest:session_id=pilgrim-loss-public-chronicle-continuity-slice-smoke
+manifest:statuses=session:started resume:ready report:compared
+manifest:preset=public-chronicle priority=continuity first_goal=reputation first_plan=public-legacy
+manifest:plan=pack:memory-chest route:ridge-pass anchor:open-common
+manifest:seeds=start:slice-smoke resume:slice-smoke-next-next-next advanced:true
+manifest:start_run=cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest --route ridge-pass --anchor open-common
+manifest:resume_run=cargo run --quiet -- --stream playable --seed slice-smoke-next-next-next --pack memory-chest --route ridge-pass --anchor open-common
+manifest:replay_contract=cargo run --quiet -- --stream playable --seed slice-smoke --policy pilgrim-loss --campaign-replay --campaign-preset public-chronicle
+manifest:continuity=total_gain:228 average_score:153.6
+manifest:inspect_targets=memory,carryover,reputation,loss_ledger,continuity_score
+manifest:boundary=save-ready
+```
+
 ## Next implementation step
 
-The next implementation should add a launcher save manifest that groups those
-telemetry fields into a single text-first save boundary.
+The next implementation should add a launcher restore checklist that verifies
+the manifest before resuming from it.

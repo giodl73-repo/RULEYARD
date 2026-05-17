@@ -252,6 +252,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-session --p
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-resume --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-report --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-telemetry --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-manifest --priority continuity
 ```
 
 Acceptance gates:
@@ -320,9 +321,12 @@ Campaign launcher report now compares the original start command with the
 resumed command after the current seed advances.
 Campaign launcher telemetry now emits stable `telemetry:*` fields for the
 session, preset, plan, seeds, commands, continuity scores, and inspect targets.
+Campaign launcher manifest now groups that telemetry into a text-first save
+boundary with a version, manifest id, save status, commands, continuity state,
+and inspect targets.
 
-The next step is adding a launcher save manifest that groups those telemetry
-fields into a single text-first save boundary.
+The next step is adding a launcher restore checklist that verifies the manifest
+before resuming from it.
 
 ## Upstream dependencies
 

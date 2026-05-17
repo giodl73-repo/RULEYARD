@@ -34,6 +34,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-session --p
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-resume --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-report --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-telemetry --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-manifest --priority continuity
 ```
 
 ## Spine policies
@@ -122,3 +123,5 @@ Use `--launcher-report --priority <priority>` to compare the original start
 command with the resumed command after the seed advances.
 Use `--launcher-telemetry --priority <priority>` to emit stable `telemetry:*`
 fields for future UI/save consumers.
+Use `--launcher-manifest --priority <priority>` to group launcher telemetry into
+a text-first save boundary.

@@ -653,6 +653,14 @@ struct PlayableCampaignLauncherTelemetry {
     report: PlayableCampaignLauncherReport,
 }
 
+#[derive(Debug, Clone)]
+struct PlayableCampaignLauncherManifest {
+    version: &'static str,
+    telemetry: PlayableCampaignLauncherTelemetry,
+    manifest_id: String,
+    save_status: &'static str,
+}
+
 #[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
@@ -3185,6 +3193,16 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_pilgrim_loss_policy)
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    if has_flag("--launcher-manifest") || has_flag("--launcher-save-manifest") {
+        let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
+        let manifest = build_campaign_launcher_manifest(seed, policy, &priority);
+        println!("BANISH playable vertical slice: campaign launcher manifest");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        print_campaign_launcher_manifest(&manifest);
+        return;
+    }
+
     if has_flag("--launcher-telemetry") || has_flag("--launcher-session-telemetry") {
         let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
         let telemetry = export_campaign_launcher_telemetry(seed, policy, &priority);
@@ -8288,6 +8306,22 @@ fn export_campaign_launcher_telemetry(
     }
 }
 
+fn build_campaign_launcher_manifest(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+    priority: &str,
+) -> PlayableCampaignLauncherManifest {
+    let telemetry = export_campaign_launcher_telemetry(seed, policy, priority);
+    let session_id = telemetry.report.resume.session.session_id.clone();
+
+    PlayableCampaignLauncherManifest {
+        manifest_id: format!("save-{session_id}"),
+        telemetry,
+        version: "pilgrim-loss-launcher-manifest-v1",
+        save_status: "ready",
+    }
+}
+
 fn normalize_playable_goal(goal: &str) -> &'static str {
     match goal {
         "memory" | "remembered" => "memory",
@@ -8823,6 +8857,52 @@ fn print_campaign_launcher_telemetry(telemetry: &PlayableCampaignLauncherTelemet
         "telemetry:inspect_targets={}",
         resume.inspect_targets.join(",")
     );
+}
+
+fn print_campaign_launcher_manifest(manifest: &PlayableCampaignLauncherManifest) {
+    let telemetry = &manifest.telemetry;
+    let report = &telemetry.report;
+    let resume = &report.resume;
+    let session = &resume.session;
+    let confirmation = &session.confirmation;
+    let preview = &confirmation.action.export.checklist.preview;
+    let plan = preview.first_plan;
+    println!("manifest:version={}", manifest.version);
+    println!("manifest:id={}", manifest.manifest_id);
+    println!("manifest:save_status={}", manifest.save_status);
+    println!("manifest:telemetry_version={}", telemetry.version);
+    println!("manifest:session_id={}", session.session_id);
+    println!(
+        "manifest:statuses=session:{} resume:{} report:{}",
+        session.status, resume.status, report.status
+    );
+    println!(
+        "manifest:preset={} priority={} first_goal={} first_plan={}",
+        preview.recommendation.preset.name,
+        preview.recommendation.priority,
+        preview.first_goal,
+        plan.name
+    );
+    println!(
+        "manifest:plan=pack:{} route:{} anchor:{}",
+        plan.pack, plan.route, plan.anchor
+    );
+    println!(
+        "manifest:seeds=start:{} resume:{} advanced:{}",
+        report.start_seed, report.resume_seed, report.seed_advanced
+    );
+    println!("manifest:start_run={}", confirmation.action.run_command);
+    println!("manifest:resume_run={}", resume.resume_command);
+    println!("manifest:replay_contract={}", confirmation.replay_command);
+    println!(
+        "manifest:continuity=total_gain:{} average_score:{:.1}",
+        preview.contract.log.total_continuity_gain, preview.contract.log.average_continuity_score
+    );
+    println!(
+        "manifest:inspect_targets={}",
+        resume.inspect_targets.join(",")
+    );
+    println!("manifest:boundary=save-ready");
 }
 
 fn print_plan_delta(metric: &str, baseline: f64, candidate: f64) {
@@ -9720,6 +9800,45 @@ mod tests {
                 "continuity_score"
             ]
         );
+    }
+
+    #[test]
+    fn campaign_launcher_manifest_groups_telemetry_boundary() {
+        let manifest = build_campaign_launcher_manifest(
+            "slice-smoke",
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+            "continuity",
+        );
+        let telemetry = &manifest.telemetry;
+        let report = &telemetry.report;
+
+        assert_eq!(manifest.version, "pilgrim-loss-launcher-manifest-v1");
+        assert_eq!(
+            manifest.manifest_id,
+            "save-pilgrim-loss-public-chronicle-continuity-slice-smoke"
+        );
+        assert_eq!(manifest.save_status, "ready");
+        assert_eq!(telemetry.version, "pilgrim-loss-launcher-telemetry-v1");
+        assert_eq!(
+            report.resume.session.session_id,
+            "pilgrim-loss-public-chronicle-continuity-slice-smoke"
+        );
+        assert_eq!(report.resume.session.status, "started");
+        assert_eq!(report.resume.status, "ready");
+        assert_eq!(report.status, "compared");
+        assert_eq!(report.start_seed, "slice-smoke");
+        assert_eq!(report.resume_seed, "slice-smoke-next-next-next");
+        assert!(report.seed_advanced);
+        assert!(report
+            .resume
+            .resume_command
+            .contains("--seed slice-smoke-next-next-next"));
+        assert!(report
+            .resume
+            .session
+            .confirmation
+            .replay_command
+            .contains("--campaign-preset public-chronicle"));
     }
 
     #[test]
