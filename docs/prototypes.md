@@ -11,6 +11,7 @@ BANISH has moved from stream discovery into concrete prototype tracks.
 | The Common Granary | `--stream granary` | Can shared food storage stay legitimate when hamlets can contribute, withdraw, or free-ride? | `common-covenant` is strongest overall, while `open-ledger` is the low-waste alternative. |
 | Lantern Census | `--stream lantern` | Can the settlement see invisible households before service failure becomes collapse? | `night-watch` improves visibility, service, uptime, census accuracy, and trust together. |
 | Orchard Law | `--stream orchard` | Can laws become remembered places by attaching legitimacy to living food sources? | `living-law` improves memory, legitimacy, maturity, and food yield, but keeps blight as a cost. |
+| Blacksoil Compact | `--stream blacksoil` | Can mining prosperity survive when citizens must vote labor into soil repair? | `blacksoil-compact` removes soil and food debt, but trades away peak ore surplus. |
 
 ## Commands
 
@@ -20,6 +21,7 @@ cargo run --quiet -- --stream market --seed market-smoke --compare-policies --ru
 cargo run --quiet -- --stream granary --seed granary-smoke --compare-policies --runs 24 --seasons 8
 cargo run --quiet -- --stream lantern --seed lantern-smoke --compare-policies --runs 24 --nights 12
 cargo run --quiet -- --stream orchard --seed orchard-smoke --compare-policies --runs 24 --years 10
+cargo run --quiet -- --stream blacksoil --seed blacksoil-smoke --compare-policies --runs 24 --years 12
 cargo run --quiet -- --stream loss --seed loss-smoke --runs 24
 ```
 
@@ -32,26 +34,25 @@ forward.
 | Dimension | Prototype source | Meaning |
 |---|---|---|
 | Packed | Pilgrim Engine | What can move forward without losing identity. |
-| Shared | Common Granary | What the community can trust enough to pool. |
+| Shared | Common Granary + Blacksoil Compact | What the community can trust enough to pool or repair. |
 | Revealed | Last Market Day + Lantern Census | What shortages become visible before collapse. |
-| Wasted | Common Granary + Market + Orchard Law | What abundance, hoarding, or living-place failure destroys. |
-| Remembered | Pilgrim + Granary + Market + Lantern + Orchard Law | What remains as community or campaign memory. |
+| Wasted | Common Granary + Market + Orchard Law + Blacksoil Compact | What abundance, hoarding, living-place failure, or industry destroys. |
+| Remembered | Pilgrim + Granary + Market + Lantern + Orchard Law + Blacksoil Compact | What remains as community or campaign memory. |
 
 Current smoke signal:
 
 | Metric | Value |
 |---|---:|
 | Packed | 103.0 |
-| Shared | 99.4 |
+| Shared | 106.2 |
 | Revealed | 92.4 |
-| Wasted | 26.3 |
-| Remembered | 88.1 |
-| Legibility score | 91.3 |
+| Wasted | 15.8 |
+| Remembered | 92.7 |
+| Legibility score | 95.7 |
 
 Interpretation: BANISH now has a strong material/social/visibility prototype
-base. Orchard Law adds remembered places, but it also raises the waste axis
-through blight. The next design pressure should make that ecological debt a
-deliberate choice rather than a hidden penalty.
+base. Blacksoil Compact shows the next pressure clearly: prosperity is strongest
+when repair is a civic decision, not an invisible upkeep tax.
 
 ## Pilgrim Engine interpretation
 
@@ -121,3 +122,17 @@ says law is stronger when it is spatial, productive, and costly to repeal:
 `living-law` is the first strong policy because it turns law into memory while
 also keeping ecological failure visible. That makes it a better BANISH fit than
 a pure bonus system: the place remembers, feeds, legitimizes, and can still rot.
+
+## Blacksoil Compact interpretation
+
+Blacksoil Compact should not be a mining bonus with pollution flavor. The
+prototype signal says prosperity must create a visible repair obligation:
+
+- **Ore surplus:** whether industry creates short-term civic capacity.
+- **Soil toxicity:** whether extraction becomes delayed food loss.
+- **Compact trust:** whether citizens believe remediation votes are real.
+
+`blacksoil-compact` is the first strong policy because it eliminates crisis
+runs, food debt, and toxicity while raising trust and farm yield. Its weakness is
+also the point: it gives up peak ore surplus, making prosperity a negotiated
+future cost instead of a one-way upgrade.

@@ -433,6 +433,44 @@ struct OrchardSummary {
     blight_rate: f64,
 }
 
+#[derive(Debug, Clone, Copy)]
+struct BlacksoilPolicy {
+    name: &'static str,
+    extraction_bonus: i32,
+    remediation_bonus: i32,
+    vote_bonus: i32,
+    ledger_bonus: i32,
+    delay_risk: i32,
+}
+
+#[derive(Debug, Clone)]
+struct BlacksoilResult {
+    run: SimulationRun,
+    years: u32,
+    ore_surplus: i32,
+    soil_toxicity: i32,
+    farm_yield: i32,
+    remediation_labor: i32,
+    compact_trust: i32,
+    food_debt: i32,
+    crisis_years: u32,
+    trace: ActorTrace,
+    metrics: Vec<SimulationMetric>,
+    report: ValidationReport,
+}
+
+#[derive(Debug, Clone)]
+struct BlacksoilSummary {
+    runs: usize,
+    average_ore_surplus: f64,
+    average_soil_toxicity: f64,
+    average_farm_yield: f64,
+    average_remediation_labor: f64,
+    average_compact_trust: f64,
+    average_food_debt: f64,
+    crisis_rate: f64,
+}
+
 const BASELINE: SettlementVariant = SettlementVariant {
     name: "baseline",
     food_bonus: 0,
@@ -1022,6 +1060,51 @@ const ORCHARD_POLICIES: &[OrchardPolicy] = &[
     },
 ];
 
+const BLACKSOIL_BASELINE: BlacksoilPolicy = BlacksoilPolicy {
+    name: "baseline",
+    extraction_bonus: 0,
+    remediation_bonus: 0,
+    vote_bonus: 0,
+    ledger_bonus: 0,
+    delay_risk: 0,
+};
+
+const BLACKSOIL_POLICIES: &[BlacksoilPolicy] = &[
+    BLACKSOIL_BASELINE,
+    BlacksoilPolicy {
+        name: "deep-shafts",
+        extraction_bonus: 18,
+        remediation_bonus: -4,
+        vote_bonus: -3,
+        ledger_bonus: 0,
+        delay_risk: 8,
+    },
+    BlacksoilPolicy {
+        name: "rotation-vote",
+        extraction_bonus: 4,
+        remediation_bonus: 12,
+        vote_bonus: 12,
+        ledger_bonus: 2,
+        delay_risk: -3,
+    },
+    BlacksoilPolicy {
+        name: "slag-ledger",
+        extraction_bonus: 8,
+        remediation_bonus: 6,
+        vote_bonus: 4,
+        ledger_bonus: 14,
+        delay_risk: -5,
+    },
+    BlacksoilPolicy {
+        name: "blacksoil-compact",
+        extraction_bonus: 10,
+        remediation_bonus: 14,
+        vote_bonus: 12,
+        ledger_bonus: 12,
+        delay_risk: -8,
+    },
+];
+
 fn main() {
     let seed = option_value("--seed").unwrap_or_else(|| "first-winter-smoke".to_string());
     let years = option_value("--years")
@@ -1078,6 +1161,10 @@ fn main() {
     }
     if stream == "orchard" || stream == "orchard-law" {
         run_orchard_cli(&seed, runs);
+        return;
+    }
+    if stream == "blacksoil" || stream == "blacksoil-compact" {
+        run_blacksoil_cli(&seed, runs);
         return;
     }
 
@@ -1305,6 +1392,13 @@ fn find_lantern_policy(name: &str) -> Option<LanternPolicy> {
 
 fn find_orchard_policy(name: &str) -> Option<OrchardPolicy> {
     ORCHARD_POLICIES
+        .iter()
+        .copied()
+        .find(|policy| policy.name == name)
+}
+
+fn find_blacksoil_policy(name: &str) -> Option<BlacksoilPolicy> {
+    BLACKSOIL_POLICIES
         .iter()
         .copied()
         .find(|policy| policy.name == name)
@@ -2160,6 +2254,110 @@ fn run_orchard_cli(seed: &str, runs: usize) {
     println!("repeal_cost: {}", result.repeal_cost);
     println!("civic_memory: {}", result.civic_memory);
     println!("blight_events: {}", result.blight_events);
+    println!("planner_actions: {}", result.trace.actions);
+    for metric in &result.metrics {
+        println!("metric:{}={:.2}", metric.name, metric.value);
+    }
+    for finding in &result.report.findings {
+        println!("{}:{}: {}", finding.severity, finding.code, finding.message);
+    }
+}
+
+fn run_blacksoil_cli(seed: &str, runs: usize) {
+    let years = option_value("--years")
+        .and_then(|value| value.parse::<u32>().ok())
+        .unwrap_or(12);
+    if has_flag("--compare-policies") {
+        let runs = runs.max(24);
+        let baseline = summarize_blacksoil_batch(&simulate_blacksoil_batch(
+            seed,
+            runs,
+            years,
+            BLACKSOIL_BASELINE,
+        ));
+        println!("BANISH prototype: Blacksoil Compact policy comparison");
+        println!("seed: {seed}");
+        println!("years: {years}");
+        println!("runs_per_policy: {runs}");
+        for policy in BLACKSOIL_POLICIES {
+            let summary =
+                summarize_blacksoil_batch(&simulate_blacksoil_batch(seed, runs, years, *policy));
+            let comparison = compare_blacksoil_to_baseline(&baseline, policy.name, &summary);
+            let status = if policy.name == "baseline" {
+                "baseline".to_string()
+            } else {
+                comparison.status().to_string()
+            };
+            let improved = if policy.name == "baseline" {
+                "-".to_string()
+            } else {
+                format!(
+                    "{}/{}",
+                    comparison.improved_count(),
+                    comparison.deltas.len()
+                )
+            };
+            println!(
+                "policy:{} status={} improved={} avg_ore={:.1} avg_toxicity={:.1} avg_farm_yield={:.1} avg_remediation={:.1} avg_trust={:.1} avg_food_debt={:.1} crisis_rate={:.1}%",
+                policy.name,
+                status,
+                improved,
+                summary.average_ore_surplus,
+                summary.average_soil_toxicity,
+                summary.average_farm_yield,
+                summary.average_remediation_labor,
+                summary.average_compact_trust,
+                summary.average_food_debt,
+                summary.crisis_rate
+            );
+        }
+        return;
+    }
+
+    let policy = option_value("--policy")
+        .as_deref()
+        .and_then(find_blacksoil_policy)
+        .unwrap_or(BLACKSOIL_BASELINE);
+    if runs > 1 {
+        let summary =
+            summarize_blacksoil_batch(&simulate_blacksoil_batch(seed, runs, years, policy));
+        println!("BANISH prototype: Blacksoil Compact batch");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        println!("years: {years}");
+        println!("runs: {}", summary.runs);
+        println!("average_ore_surplus: {:.1}", summary.average_ore_surplus);
+        println!(
+            "average_soil_toxicity: {:.1}",
+            summary.average_soil_toxicity
+        );
+        println!("average_farm_yield: {:.1}", summary.average_farm_yield);
+        println!(
+            "average_remediation_labor: {:.1}",
+            summary.average_remediation_labor
+        );
+        println!(
+            "average_compact_trust: {:.1}",
+            summary.average_compact_trust
+        );
+        println!("average_food_debt: {:.1}", summary.average_food_debt);
+        println!("crisis_rate: {:.1}%", summary.crisis_rate);
+        return;
+    }
+
+    let result = simulate_blacksoil(seed, years, policy);
+    println!("BANISH prototype: Blacksoil Compact");
+    println!("run_id: {}", result.run.run_id);
+    println!("policy: {}", policy.name);
+    println!("status: {}", result.report.status());
+    println!("years: {}", result.years);
+    println!("ore_surplus: {}", result.ore_surplus);
+    println!("soil_toxicity: {}", result.soil_toxicity);
+    println!("farm_yield: {}", result.farm_yield);
+    println!("remediation_labor: {}", result.remediation_labor);
+    println!("compact_trust: {}", result.compact_trust);
+    println!("food_debt: {}", result.food_debt);
+    println!("crisis_years: {}", result.crisis_years);
     println!("planner_actions: {}", result.trace.actions);
     for metric in &result.metrics {
         println!("metric:{}={:.2}", metric.name, metric.value);
@@ -4164,6 +4362,194 @@ fn compare_orchard_to_baseline(
     report
 }
 
+fn simulate_blacksoil(seed: &str, years: u32, policy: BlacksoilPolicy) -> BlacksoilResult {
+    let run = SimulationRun::new(
+        "banish",
+        &format!("blacksoil-compact-{}", policy.name),
+        seed,
+    );
+    let mut rng = run.rng();
+    let mut trace = ActorTrace::new("mine-council", "compact-steward");
+    let mut ore_surplus = 28 + policy.extraction_bonus;
+    let mut soil_toxicity = 18 + policy.delay_risk.max(0);
+    let mut farm_yield = 70;
+    let mut remediation_labor = 12 + policy.remediation_bonus;
+    let mut compact_trust = 38 + policy.vote_bonus + policy.ledger_bonus / 2;
+    let mut food_debt = 8;
+    let mut crisis_years = 0;
+
+    for year in 1..=years {
+        trace.record_action();
+        let ore_push = 9 + policy.extraction_bonus / 3 + rng.next_bounded(6) as i32;
+        let voted_labor = 4 + policy.vote_bonus / 4 + policy.ledger_bonus / 5;
+        let remediation = remediation_labor + voted_labor + policy.remediation_bonus / 3;
+        ore_surplus += ore_push - remediation / 5;
+        soil_toxicity += (ore_push + policy.delay_risk - remediation / 4).max(-12);
+        farm_yield += remediation / 4 - soil_toxicity / 12;
+        compact_trust += policy.vote_bonus / 4 + policy.ledger_bonus / 4 - soil_toxicity / 18;
+        remediation_labor += policy.vote_bonus / 5 + policy.remediation_bonus / 6;
+
+        if year % 4 == 0 {
+            compact_trust += policy.ledger_bonus / 3;
+            ore_surplus -= 4;
+        }
+        if farm_yield < 52 || soil_toxicity > 78 {
+            crisis_years += 1;
+            food_debt += (58 - farm_yield).max(4) + soil_toxicity / 16;
+            compact_trust -= 8;
+            trace.record_blocked_turn();
+        } else {
+            food_debt -= 5 + remediation / 12;
+            compact_trust += 3;
+        }
+
+        ore_surplus = ore_surplus.clamp(0, 190);
+        soil_toxicity = soil_toxicity.clamp(0, 160);
+        farm_yield = farm_yield.clamp(0, 160);
+        remediation_labor = remediation_labor.clamp(0, 150);
+        compact_trust = compact_trust.clamp(0, 170);
+        food_debt = food_debt.clamp(0, 180);
+    }
+
+    let crisis_rate = percent_of(crisis_years, years);
+    let mut findings = Vec::new();
+    if soil_toxicity > 70 {
+        findings.push(ValidationFinding::warning(
+            "soil-debt-high",
+            "docs/original-designs.md#design-009---blacksoil-compact",
+            "mining prosperity accumulated more soil debt than the compact could repair",
+        ));
+    }
+    if compact_trust < 60 {
+        findings.push(ValidationFinding::warning(
+            "compact-trust-low",
+            "docs/prototypes.md#blacksoil-compact-interpretation",
+            "citizens did not trust remediation votes enough to sustain the compact",
+        ));
+    }
+    if food_debt > 55 {
+        findings.push(ValidationFinding::warning(
+            "food-debt-high",
+            "PRODUCT_PLAN.md#prototype-thesis-legible-loss",
+            "industrial surplus turned into future food debt",
+        ));
+    }
+
+    BlacksoilResult {
+        run,
+        years,
+        ore_surplus,
+        soil_toxicity,
+        farm_yield,
+        remediation_labor,
+        compact_trust,
+        food_debt,
+        crisis_years,
+        trace,
+        metrics: vec![
+            SimulationMetric::new("ore_surplus", ore_surplus as f64),
+            SimulationMetric::new("soil_toxicity", soil_toxicity as f64),
+            SimulationMetric::new("farm_yield", farm_yield as f64),
+            SimulationMetric::new("remediation_labor", remediation_labor as f64),
+            SimulationMetric::new("compact_trust", compact_trust as f64),
+            SimulationMetric::new("food_debt", food_debt as f64),
+            SimulationMetric::new("crisis_rate", crisis_rate),
+        ],
+        report: ValidationReport {
+            subject: "blacksoil-compact".to_string(),
+            findings,
+        },
+    }
+}
+
+fn simulate_blacksoil_batch(
+    seed: &str,
+    runs: usize,
+    years: u32,
+    policy: BlacksoilPolicy,
+) -> Vec<BlacksoilResult> {
+    (0..runs)
+        .map(|idx| simulate_blacksoil(&format!("{seed}-{idx}"), years, policy))
+        .collect()
+}
+
+fn summarize_blacksoil_batch(results: &[BlacksoilResult]) -> BlacksoilSummary {
+    let count = results.len().max(1) as f64;
+    let crisis_runs = results
+        .iter()
+        .filter(|result| result.crisis_years > 0)
+        .count() as u32;
+    BlacksoilSummary {
+        runs: results.len(),
+        average_ore_surplus: results.iter().map(|result| result.ore_surplus).sum::<i32>() as f64
+            / count,
+        average_soil_toxicity: results
+            .iter()
+            .map(|result| result.soil_toxicity)
+            .sum::<i32>() as f64
+            / count,
+        average_farm_yield: results.iter().map(|result| result.farm_yield).sum::<i32>() as f64
+            / count,
+        average_remediation_labor: results
+            .iter()
+            .map(|result| result.remediation_labor)
+            .sum::<i32>() as f64
+            / count,
+        average_compact_trust: results
+            .iter()
+            .map(|result| result.compact_trust)
+            .sum::<i32>() as f64
+            / count,
+        average_food_debt: results.iter().map(|result| result.food_debt).sum::<i32>() as f64
+            / count,
+        crisis_rate: percent_of(crisis_runs, results.len() as u32),
+    }
+}
+
+fn compare_blacksoil_to_baseline(
+    baseline: &BlacksoilSummary,
+    candidate_id: &str,
+    candidate: &BlacksoilSummary,
+) -> ComparisonReport {
+    let mut report = ComparisonReport::new("blacksoil-compact", "baseline", candidate_id);
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_ore_surplus",
+        baseline.average_ore_surplus,
+        candidate.average_ore_surplus,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "average_soil_toxicity",
+        baseline.average_soil_toxicity,
+        candidate.average_soil_toxicity,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_farm_yield",
+        baseline.average_farm_yield,
+        candidate.average_farm_yield,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_remediation_labor",
+        baseline.average_remediation_labor,
+        candidate.average_remediation_labor,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_compact_trust",
+        baseline.average_compact_trust,
+        candidate.average_compact_trust,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "average_food_debt",
+        baseline.average_food_debt,
+        candidate.average_food_debt,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "crisis_rate",
+        baseline.crisis_rate,
+        candidate.crisis_rate,
+    ));
+    report
+}
+
 fn simulate_legible_loss(seed: &str) -> LegibleLossResult {
     let run = SimulationRun::new("banish", "legible-loss", seed);
     let mut trace = ActorTrace::new("prototype-council", "loss-reader");
@@ -4202,23 +4588,39 @@ fn simulate_legible_loss(seed: &str) -> LegibleLossResult {
         find_orchard_policy("living-law").unwrap(),
     ));
     trace.record_action();
+    let blacksoil = summarize_blacksoil_batch(&simulate_blacksoil_batch(
+        seed,
+        24,
+        12,
+        find_blacksoil_policy("blacksoil-compact").unwrap(),
+    ));
+    trace.record_action();
 
     let packed = (pilgrim.average_cargo + (100.0 - pilgrim.abandonment_rate)) / 2.0;
-    let shared = (granary.average_trust + granary.contribution_rate.min(120.0)) / 2.0;
+    let shared = (granary.average_trust
+        + granary.contribution_rate.min(120.0)
+        + blacksoil.average_compact_trust.min(120.0))
+        / 3.0;
     let revealed = (market.service_rate
         + (100.0 - market.hidden_shortage_rate)
         + lantern.visibility_rate
         + lantern.census_accuracy)
         / 4.0;
-    let wasted = ((granary.average_spoilage + market.average_hoarding + orchard.blight_rate) / 3.0)
+    let wasted = ((granary.average_spoilage
+        + market.average_hoarding
+        + orchard.blight_rate
+        + blacksoil.average_soil_toxicity
+        + blacksoil.average_food_debt)
+        / 5.0)
         .min(100.0);
     let remembered = (pilgrim.average_identity
         + granary.average_trust
         + market.average_trust
         + lantern.average_trust
         + orchard.average_memory
-        + orchard.average_legitimacy)
-        / 6.0;
+        + orchard.average_legitimacy
+        + blacksoil.average_compact_trust.min(120.0))
+        / 7.0;
     let legibility_score = (packed + shared + revealed + remembered + (100.0 - wasted)) / 5.0;
     let mut findings = Vec::new();
 
@@ -4577,5 +4979,25 @@ mod tests {
 
         assert!(living.average_memory >= baseline.average_memory);
         assert!(living.average_legitimacy >= baseline.average_legitimacy);
+    }
+
+    #[test]
+    fn blacksoil_compact_reduces_industrial_debt() {
+        let baseline = summarize_blacksoil_batch(&simulate_blacksoil_batch(
+            "blacksoil-variant",
+            24,
+            12,
+            BLACKSOIL_BASELINE,
+        ));
+        let compact = summarize_blacksoil_batch(&simulate_blacksoil_batch(
+            "blacksoil-variant",
+            24,
+            12,
+            find_blacksoil_policy("blacksoil-compact").unwrap(),
+        ));
+
+        assert!(compact.average_soil_toxicity <= baseline.average_soil_toxicity);
+        assert!(compact.average_food_debt <= baseline.average_food_debt);
+        assert!(compact.average_compact_trust >= baseline.average_compact_trust);
     }
 }

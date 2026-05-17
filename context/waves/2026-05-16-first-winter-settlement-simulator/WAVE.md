@@ -31,6 +31,7 @@ that can compare settlement-opening policies without cloning any existing game.
 - Add Legible Loss as the cross-prototype thesis layer.
 - Activate Lantern Census as the observability prototype stream.
 - Activate Orchard Law as the civic-memory prototype stream.
+- Activate Blacksoil Compact as the industrial-debt prototype stream.
 - Document BANISH as the world-building/video-game design stream.
 
 ## Non-goals
@@ -58,6 +59,7 @@ that can compare settlement-opening policies without cloning any existing game.
 | [Pulse 12 - Legible Loss thesis](pulses/pulse-12.md) | Active | Synthesize prototypes into a cross-prototype thesis. |
 | [Pulse 13 - Lantern Census prototype](pulses/pulse-13.md) | Active | Add the household-visibility prototype stream. |
 | [Pulse 14 - Orchard Law prototype](pulses/pulse-14.md) | Active | Add the civic-memory and living-law prototype stream. |
+| [Pulse 15 - Blacksoil Compact prototype](pulses/pulse-15.md) | Active | Add the industrial-debt and remediation prototype stream. |
 
 ## Validation
 
@@ -77,5 +79,6 @@ cargo run --quiet -- --stream market --seed market-smoke --compare-policies --ru
 cargo run --quiet -- --stream granary --seed granary-smoke --compare-policies --runs 24 --seasons 8
 cargo run --quiet -- --stream lantern --seed lantern-smoke --compare-policies --runs 24 --nights 12
 cargo run --quiet -- --stream orchard --seed orchard-smoke --compare-policies --runs 24 --years 10
+cargo run --quiet -- --stream blacksoil --seed blacksoil-smoke --compare-policies --runs 24 --years 12
 cargo run --quiet -- --stream loss --seed loss-smoke --runs 24
 ```

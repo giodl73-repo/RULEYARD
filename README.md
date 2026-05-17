@@ -38,6 +38,7 @@ cargo run --quiet -- --stream market --seed market-smoke --compare-policies --ru
 cargo run --quiet -- --stream granary --seed granary-smoke --compare-policies --runs 24 --seasons 8
 cargo run --quiet -- --stream lantern --seed lantern-smoke --compare-policies --runs 24 --nights 12
 cargo run --quiet -- --stream orchard --seed orchard-smoke --compare-policies --runs 24 --years 10
+cargo run --quiet -- --stream blacksoil --seed blacksoil-smoke --compare-policies --runs 24 --years 12
 cargo run --quiet -- --stream loss --seed loss-smoke --runs 24
 ```
 
@@ -75,7 +76,8 @@ thesis is **legible loss**: crises should teach what was packed, shared,
 revealed, wasted, or remembered. **Lantern Census** strengthens the revealed
 axis by making invisible households measurable before collapse, while
 **Orchard Law** adds remembered-place pressure through laws attached to living
-food sources.
+food sources, and **Blacksoil Compact** adds industrial debt where prosperity
+must be traded against future food.
 
 ## Relationship to other game-design repos
 

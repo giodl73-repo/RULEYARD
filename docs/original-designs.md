@@ -92,7 +92,9 @@ citizens vote to rotate labor into remediation work.
 **Core pressure:** Prosperity creates a future food crisis unless social
 coordination succeeds.
 
-**Simulator target:** Add industrial debt to Household Stability.
+**Simulator target:** Active as `--stream blacksoil`; tests whether mining
+surplus, soil toxicity, remediation votes, compact trust, and food debt can stay
+legible together.
 
 ## Design 010 - The Last Market Day
 
@@ -110,6 +112,7 @@ distribution, hidden shortages, rumors, hoarding, and trust.
 |---|---|
 | Social stability tied to physical infrastructure | Hearthline, Common Granary, Orchard Law |
 | Environmental risk as delayed debt | Salt Year, Blacksoil Compact |
+| Prosperity as repair obligation | Blacksoil Compact |
 | Information/observability as a survival pressure | Lantern Census, Last Market Day |
 | Moving or repeated settlements | Pilgrim Engine |
 | Living terrain / infrastructure co-evolution | Rootwater |

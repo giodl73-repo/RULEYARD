@@ -132,6 +132,13 @@ memory to public orchards.
 Current policy signal: `living-law` strongly improves civic memory, legitimacy,
 food yield, and maturity, while leaving blight as an explicit ecological cost.
 
+Blacksoil Compact is now active as the sixth prototype stream. It tests whether
+industrial prosperity can stay legitimate when mining slowly poisons farmland
+unless citizens vote labor into remediation.
+
+Current policy signal: `blacksoil-compact` improves toxicity, farm yield,
+remediation labor, trust, food debt, and crisis rate, but sacrifices ore surplus.
+
 ## Prototype thesis: Legible Loss
 
 The active prototypes now roll up into one thesis: BANISH should make crisis
@@ -139,9 +146,10 @@ loss legible. A good run should teach what was packed, shared, revealed, wasted,
 or remembered after pressure hits.
 
 Current synthesis signal: `--stream loss` scores the prototype set strongly
-overall. Lantern Census lifts revelation and Orchard Law strengthens memory, but
-orchard blight increases the waste axis. That is useful: remembered loss should
-carry ecological debt, not just permanent bonuses.
+overall. Lantern Census lifts revelation, Orchard Law strengthens memory, and
+Blacksoil Compact makes delayed industrial debt legible. The next design
+pressure is not more abundance; it is deciding which prosperity should be
+repaired before it becomes food debt.
 
 ## Upstream dependencies
 
