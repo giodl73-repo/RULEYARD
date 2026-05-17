@@ -28,6 +28,8 @@ cargo run --quiet -- --seed first-winter-smoke
 cargo run --quiet -- --seed first-winter-smoke --runs 24 --years 5
 cargo run --quiet -- --seed first-winter-smoke --compare-variants --runs 24 --years 5
 cargo run --quiet -- --seed first-winter-smoke --compare-profiles --runs 24 --years 5
+cargo run --quiet -- --stream household --seed household-smoke --compare-policies --runs 24 --seasons 8
+cargo run --quiet -- --stream logistics --seed logistics-smoke --compare-policies --runs 24 --days 30
 ```
 
 Variants:
@@ -46,10 +48,11 @@ is in [`docs/corpus-50.md`](docs/corpus-50.md), with structured data in
 [`data/world-builder-corpus.csv`](data/world-builder-corpus.csv). Original
 BANISH design seeds are in
 [`docs/original-designs.md`](docs/original-designs.md). The evolved category map
-is in [`docs/evolved-categories.md`](docs/evolved-categories.md). The simulator uses
-abstract genre profiles such as `exile-village`, `society-survival`,
-`story-colony`, `deep-fortress`, and `storm-cycle`; these are design-pressure
-models, not clones of reference games.
+is in [`docs/evolved-categories.md`](docs/evolved-categories.md), and active
+simulator streams are summarized in [`docs/streams.md`](docs/streams.md). The
+simulator uses abstract genre profiles such as `exile-village`,
+`society-survival`, `story-colony`, `deep-fortress`, and `storm-cycle`; these
+are design-pressure models, not clones of reference games.
 
 ## Relationship to other game-design repos
 

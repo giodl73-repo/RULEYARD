@@ -72,6 +72,16 @@ The 50-game rubric evolves BANISH into five streams:
 
 Next implementation priority: Household Stability first, then Logistics Flow.
 
+## Active stream status
+
+| Stream | Status | Current signal |
+|---|---|---|
+| First Winter | Active | Material survival control model. |
+| Household Stability | Active | `common-granary` improves trust, morale, unrest, and productivity together. |
+| Logistics Flow | Active | `maintenance-first` exposes hidden maintenance debt as the dominant service-delivery bottleneck. |
+| Story Colony | Planned | Wait for household/group state to stabilize. |
+| Storm Cycle | Planned | Wait for material and logistics streams to produce carryover candidates. |
+
 ## Upstream dependencies
 
 - RALLY is required now for seeded simulation, metrics, validation findings, and

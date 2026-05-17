@@ -60,6 +60,83 @@ struct BatchSummary {
     event_year_rate: f64,
 }
 
+#[derive(Debug, Clone, Copy)]
+struct HouseholdPolicy {
+    name: &'static str,
+    food_share: i32,
+    labor_burden: i32,
+    trust_bonus: i32,
+    class_bias: i32,
+    festival_cadence: u32,
+}
+
+#[derive(Debug, Clone)]
+struct HouseholdResult {
+    run: SimulationRun,
+    households: Vec<HouseholdState>,
+    seasons: u32,
+    unrest_events: u32,
+    productivity: i32,
+    trace: ActorTrace,
+    metrics: Vec<SimulationMetric>,
+    report: ValidationReport,
+}
+
+#[derive(Debug, Clone)]
+struct HouseholdState {
+    id: &'static str,
+    class: &'static str,
+    trust: i32,
+    morale: i32,
+    food_security: i32,
+    labor: i32,
+}
+
+#[derive(Debug, Clone)]
+struct HouseholdSummary {
+    runs: usize,
+    average_trust: f64,
+    average_morale: f64,
+    unrest_rate: f64,
+    fracture_rate: f64,
+    average_productivity: f64,
+}
+
+#[derive(Debug, Clone, Copy)]
+struct LogisticsPolicy {
+    name: &'static str,
+    storage_bonus: i32,
+    path_bonus: i32,
+    carrier_bonus: i32,
+    maintenance_bonus: i32,
+    service_bonus: i32,
+}
+
+#[derive(Debug, Clone)]
+struct LogisticsResult {
+    run: SimulationRun,
+    days: u32,
+    delivered: i32,
+    demand: i32,
+    spoilage: i32,
+    bottlenecks: u32,
+    service_failures: u32,
+    maintenance_debt: i32,
+    trace: ActorTrace,
+    metrics: Vec<SimulationMetric>,
+    report: ValidationReport,
+}
+
+#[derive(Debug, Clone)]
+struct LogisticsSummary {
+    runs: usize,
+    delivery_rate: f64,
+    bottleneck_rate: f64,
+    average_spoilage: f64,
+    service_failure_rate: f64,
+    average_maintenance_debt: f64,
+}
+
 const BASELINE: SettlementVariant = SettlementVariant {
     name: "baseline",
     food_bonus: 0,
@@ -155,6 +232,104 @@ const PROFILES: &[DesignProfile] = &[
     },
 ];
 
+const HOUSEHOLD_BASELINE: HouseholdPolicy = HouseholdPolicy {
+    name: "baseline",
+    food_share: 0,
+    labor_burden: 0,
+    trust_bonus: 0,
+    class_bias: 0,
+    festival_cadence: 0,
+};
+
+const HOUSEHOLD_POLICIES: &[HouseholdPolicy] = &[
+    HOUSEHOLD_BASELINE,
+    HouseholdPolicy {
+        name: "equal-rations",
+        food_share: 8,
+        labor_burden: 1,
+        trust_bonus: 8,
+        class_bias: -8,
+        festival_cadence: 0,
+    },
+    HouseholdPolicy {
+        name: "work-crews",
+        food_share: 0,
+        labor_burden: 4,
+        trust_bonus: -4,
+        class_bias: 2,
+        festival_cadence: 0,
+    },
+    HouseholdPolicy {
+        name: "winter-festival",
+        food_share: -3,
+        labor_burden: -1,
+        trust_bonus: 5,
+        class_bias: 0,
+        festival_cadence: 2,
+    },
+    HouseholdPolicy {
+        name: "strict-law",
+        food_share: -2,
+        labor_burden: 5,
+        trust_bonus: -10,
+        class_bias: 8,
+        festival_cadence: 0,
+    },
+    HouseholdPolicy {
+        name: "common-granary",
+        food_share: 10,
+        labor_burden: 2,
+        trust_bonus: 12,
+        class_bias: -4,
+        festival_cadence: 3,
+    },
+];
+
+const LOGISTICS_BASELINE: LogisticsPolicy = LogisticsPolicy {
+    name: "baseline",
+    storage_bonus: 0,
+    path_bonus: 0,
+    carrier_bonus: 0,
+    maintenance_bonus: 0,
+    service_bonus: 0,
+};
+
+const LOGISTICS_POLICIES: &[LogisticsPolicy] = &[
+    LOGISTICS_BASELINE,
+    LogisticsPolicy {
+        name: "granary-grid",
+        storage_bonus: 24,
+        path_bonus: 4,
+        carrier_bonus: 0,
+        maintenance_bonus: 0,
+        service_bonus: 3,
+    },
+    LogisticsPolicy {
+        name: "road-crews",
+        storage_bonus: 0,
+        path_bonus: 16,
+        carrier_bonus: 8,
+        maintenance_bonus: 2,
+        service_bonus: 0,
+    },
+    LogisticsPolicy {
+        name: "warehouse-first",
+        storage_bonus: 36,
+        path_bonus: -2,
+        carrier_bonus: 4,
+        maintenance_bonus: -1,
+        service_bonus: 2,
+    },
+    LogisticsPolicy {
+        name: "maintenance-first",
+        storage_bonus: 8,
+        path_bonus: 8,
+        carrier_bonus: 2,
+        maintenance_bonus: 14,
+        service_bonus: 5,
+    },
+];
+
 fn main() {
     let seed = option_value("--seed").unwrap_or_else(|| "first-winter-smoke".to_string());
     let years = option_value("--years")
@@ -167,6 +342,16 @@ fn main() {
         .as_deref()
         .and_then(find_profile)
         .unwrap_or(EXILE_VILLAGE);
+    let stream = option_value("--stream").unwrap_or_else(|| "first-winter".to_string());
+
+    if stream == "household" {
+        run_household_cli(&seed, runs);
+        return;
+    }
+    if stream == "logistics" {
+        run_logistics_cli(&seed, runs);
+        return;
+    }
 
     if has_flag("--compare-profiles") {
         let runs = runs.max(24);
@@ -332,6 +517,210 @@ fn find_profile(name: &str) -> Option<DesignProfile> {
         .iter()
         .copied()
         .find(|profile| profile.name == name)
+}
+
+fn find_household_policy(name: &str) -> Option<HouseholdPolicy> {
+    HOUSEHOLD_POLICIES
+        .iter()
+        .copied()
+        .find(|policy| policy.name == name)
+}
+
+fn find_logistics_policy(name: &str) -> Option<LogisticsPolicy> {
+    LOGISTICS_POLICIES
+        .iter()
+        .copied()
+        .find(|policy| policy.name == name)
+}
+
+fn run_household_cli(seed: &str, runs: usize) {
+    let seasons = option_value("--seasons")
+        .and_then(|value| value.parse::<u32>().ok())
+        .unwrap_or(8);
+    if has_flag("--compare-policies") {
+        let runs = runs.max(24);
+        let baseline = summarize_household_batch(&simulate_household_batch(
+            seed,
+            runs,
+            seasons,
+            HOUSEHOLD_BASELINE,
+        ));
+        println!("BANISH simulator: Household Stability policy comparison");
+        println!("seed: {seed}");
+        println!("seasons: {seasons}");
+        println!("runs_per_policy: {runs}");
+        for policy in HOUSEHOLD_POLICIES {
+            let summary =
+                summarize_household_batch(&simulate_household_batch(seed, runs, seasons, *policy));
+            let comparison = compare_household_to_baseline(&baseline, policy.name, &summary);
+            let status = if policy.name == "baseline" {
+                "baseline".to_string()
+            } else {
+                comparison.status().to_string()
+            };
+            let improved = if policy.name == "baseline" {
+                "-".to_string()
+            } else {
+                format!(
+                    "{}/{}",
+                    comparison.improved_count(),
+                    comparison.deltas.len()
+                )
+            };
+            println!(
+                "policy:{} status={} improved={} avg_trust={:.1} avg_morale={:.1} unrest_rate={:.1}% fracture_rate={:.1}% avg_productivity={:.1}",
+                policy.name,
+                status,
+                improved,
+                summary.average_trust,
+                summary.average_morale,
+                summary.unrest_rate,
+                summary.fracture_rate,
+                summary.average_productivity
+            );
+        }
+        return;
+    }
+
+    let policy = option_value("--policy")
+        .as_deref()
+        .and_then(find_household_policy)
+        .unwrap_or(HOUSEHOLD_BASELINE);
+    if runs > 1 {
+        let summary =
+            summarize_household_batch(&simulate_household_batch(seed, runs, seasons, policy));
+        println!("BANISH simulator: Household Stability batch");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        println!("seasons: {seasons}");
+        println!("runs: {}", summary.runs);
+        println!("average_trust: {:.1}", summary.average_trust);
+        println!("average_morale: {:.1}", summary.average_morale);
+        println!("unrest_rate: {:.1}%", summary.unrest_rate);
+        println!("fracture_rate: {:.1}%", summary.fracture_rate);
+        println!("average_productivity: {:.1}", summary.average_productivity);
+        return;
+    }
+
+    let result = simulate_household(seed, seasons, policy);
+    println!("BANISH simulator: Household Stability");
+    println!("run_id: {}", result.run.run_id);
+    println!("policy: {}", policy.name);
+    println!("status: {}", result.report.status());
+    println!("seasons: {}", result.seasons);
+    println!("unrest_events: {}", result.unrest_events);
+    println!("productivity: {}", result.productivity);
+    println!("planner_actions: {}", result.trace.actions);
+    for household in &result.households {
+        println!(
+            "{} class={} trust={} morale={} food_security={} labor={}",
+            household.id,
+            household.class,
+            household.trust,
+            household.morale,
+            household.food_security,
+            household.labor
+        );
+    }
+    for metric in &result.metrics {
+        println!("metric:{}={:.2}", metric.name, metric.value);
+    }
+    for finding in &result.report.findings {
+        println!("{}:{}: {}", finding.severity, finding.code, finding.message);
+    }
+}
+
+fn run_logistics_cli(seed: &str, runs: usize) {
+    let days = option_value("--days")
+        .and_then(|value| value.parse::<u32>().ok())
+        .unwrap_or(30);
+    if has_flag("--compare-policies") {
+        let runs = runs.max(24);
+        let baseline = summarize_logistics_batch(&simulate_logistics_batch(
+            seed,
+            runs,
+            days,
+            LOGISTICS_BASELINE,
+        ));
+        println!("BANISH simulator: Logistics Flow policy comparison");
+        println!("seed: {seed}");
+        println!("days: {days}");
+        println!("runs_per_policy: {runs}");
+        for policy in LOGISTICS_POLICIES {
+            let summary =
+                summarize_logistics_batch(&simulate_logistics_batch(seed, runs, days, *policy));
+            let comparison = compare_logistics_to_baseline(&baseline, policy.name, &summary);
+            let status = if policy.name == "baseline" {
+                "baseline".to_string()
+            } else {
+                comparison.status().to_string()
+            };
+            let improved = if policy.name == "baseline" {
+                "-".to_string()
+            } else {
+                format!(
+                    "{}/{}",
+                    comparison.improved_count(),
+                    comparison.deltas.len()
+                )
+            };
+            println!(
+                "policy:{} status={} improved={} delivery_rate={:.1}% bottleneck_rate={:.1}% avg_spoilage={:.1} service_failure_rate={:.1}% avg_maintenance_debt={:.1}",
+                policy.name,
+                status,
+                improved,
+                summary.delivery_rate,
+                summary.bottleneck_rate,
+                summary.average_spoilage,
+                summary.service_failure_rate,
+                summary.average_maintenance_debt
+            );
+        }
+        return;
+    }
+
+    let policy = option_value("--policy")
+        .as_deref()
+        .and_then(find_logistics_policy)
+        .unwrap_or(LOGISTICS_BASELINE);
+    if runs > 1 {
+        let summary =
+            summarize_logistics_batch(&simulate_logistics_batch(seed, runs, days, policy));
+        println!("BANISH simulator: Logistics Flow batch");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        println!("days: {days}");
+        println!("runs: {}", summary.runs);
+        println!("delivery_rate: {:.1}%", summary.delivery_rate);
+        println!("bottleneck_rate: {:.1}%", summary.bottleneck_rate);
+        println!("average_spoilage: {:.1}", summary.average_spoilage);
+        println!("service_failure_rate: {:.1}%", summary.service_failure_rate);
+        println!(
+            "average_maintenance_debt: {:.1}",
+            summary.average_maintenance_debt
+        );
+        return;
+    }
+
+    let result = simulate_logistics(seed, days, policy);
+    println!("BANISH simulator: Logistics Flow");
+    println!("run_id: {}", result.run.run_id);
+    println!("policy: {}", policy.name);
+    println!("status: {}", result.report.status());
+    println!("days: {}", result.days);
+    println!("delivered: {}", result.delivered);
+    println!("demand: {}", result.demand);
+    println!("spoilage: {}", result.spoilage);
+    println!("bottlenecks: {}", result.bottlenecks);
+    println!("service_failures: {}", result.service_failures);
+    println!("maintenance_debt: {}", result.maintenance_debt);
+    println!("planner_actions: {}", result.trace.actions);
+    for metric in &result.metrics {
+        println!("metric:{}={:.2}", metric.name, metric.value);
+    }
+    for finding in &result.report.findings {
+        println!("{}:{}: {}", finding.severity, finding.code, finding.message);
+    }
 }
 
 fn simulate_batch(
@@ -611,6 +1000,394 @@ fn simulate_settlement(
     }
 }
 
+fn simulate_household(seed: &str, seasons: u32, policy: HouseholdPolicy) -> HouseholdResult {
+    let run = SimulationRun::new("banish", &format!("household-{}", policy.name), seed);
+    let mut rng = run.rng();
+    let mut trace = ActorTrace::new("council", "household-council");
+    let mut households = vec![
+        HouseholdState {
+            id: "H1",
+            class: "farm",
+            trust: 62,
+            morale: 58,
+            food_security: 54,
+            labor: 54,
+        },
+        HouseholdState {
+            id: "H2",
+            class: "craft",
+            trust: 56,
+            morale: 55,
+            food_security: 50,
+            labor: 60,
+        },
+        HouseholdState {
+            id: "H3",
+            class: "labor",
+            trust: 48,
+            morale: 52,
+            food_security: 44,
+            labor: 68,
+        },
+        HouseholdState {
+            id: "H4",
+            class: "elder",
+            trust: 68,
+            morale: 60,
+            food_security: 58,
+            labor: 36,
+        },
+    ];
+    let mut unrest_events = 0;
+    let mut productivity = 0;
+
+    for season in 1..=seasons {
+        trace.record_action();
+        let shock = rng.percent_chance(22);
+        for household in &mut households {
+            let class_adjustment = if household.class == "labor" {
+                -policy.class_bias
+            } else if household.class == "elder" {
+                policy.class_bias / 2
+            } else {
+                policy.class_bias / 3
+            };
+            let food_delta = policy.food_share + class_adjustment - rng.next_bounded(11) as i32;
+            let labor_delta = policy.labor_burden + rng.next_bounded(7) as i32;
+            household.food_security = (household.food_security + food_delta).clamp(0, 100);
+            household.labor = (household.labor + labor_delta).clamp(0, 100);
+            household.trust =
+                (household.trust + policy.trust_bonus + class_adjustment / 2).clamp(0, 100);
+            household.morale =
+                (household.morale + policy.trust_bonus / 2 - labor_delta / 2).clamp(0, 100);
+            if shock {
+                household.food_security = (household.food_security - 10).clamp(0, 100);
+                household.trust = (household.trust - 6).clamp(0, 100);
+                trace.record_blocked_turn();
+            }
+            if policy.festival_cadence > 0 && season % policy.festival_cadence == 0 {
+                household.morale = (household.morale + 12).clamp(0, 100);
+                household.trust = (household.trust + 5).clamp(0, 100);
+            }
+            if household.trust < 30 || household.food_security < 25 {
+                unrest_events += 1;
+                household.labor = (household.labor - 8).clamp(0, 100);
+                trace.record_blocked_turn();
+            }
+            productivity += (household.labor + household.morale + household.food_security) / 12;
+        }
+    }
+
+    let average_trust = average_household_value(&households, |household| household.trust);
+    let average_morale = average_household_value(&households, |household| household.morale);
+    let fractured = households
+        .iter()
+        .filter(|household| household.trust < 25 || household.morale < 25)
+        .count() as u32;
+    let mut findings = Vec::new();
+    if fractured > 0 {
+        findings.push(ValidationFinding::warning(
+            "household-fracture",
+            "docs/evolved-categories.md#3-society-survival",
+            "one or more households fell below trust or morale viability",
+        ));
+    }
+    if unrest_events > seasons {
+        findings.push(ValidationFinding::warning(
+            "recurring-unrest",
+            "docs/evolved-categories.md#household-stability",
+            "policy generated repeated unrest across the seasonal run",
+        ));
+    }
+    if average_trust < 40.0 {
+        findings.push(ValidationFinding::warning(
+            "low-trust",
+            "docs/original-designs.md#design-003---the-common-granary",
+            "the settlement stayed governable only at low trust",
+        ));
+    }
+
+    HouseholdResult {
+        run,
+        households,
+        seasons,
+        unrest_events,
+        productivity,
+        trace,
+        metrics: vec![
+            SimulationMetric::new("average_trust", average_trust),
+            SimulationMetric::new("average_morale", average_morale),
+            SimulationMetric::new("unrest_events", unrest_events as f64),
+            SimulationMetric::new("fractured_households", fractured as f64),
+            SimulationMetric::new("productivity", productivity as f64),
+        ],
+        report: ValidationReport {
+            subject: "household-stability".to_string(),
+            findings,
+        },
+    }
+}
+
+fn simulate_household_batch(
+    seed: &str,
+    runs: usize,
+    seasons: u32,
+    policy: HouseholdPolicy,
+) -> Vec<HouseholdResult> {
+    (0..runs)
+        .map(|idx| simulate_household(&format!("{seed}-{idx}"), seasons, policy))
+        .collect()
+}
+
+fn summarize_household_batch(results: &[HouseholdResult]) -> HouseholdSummary {
+    let trust_sum = results
+        .iter()
+        .map(|result| metric_value(&result.metrics, "average_trust"))
+        .sum::<f64>();
+    let morale_sum = results
+        .iter()
+        .map(|result| metric_value(&result.metrics, "average_morale"))
+        .sum::<f64>();
+    let unrest_runs = results
+        .iter()
+        .filter(|result| result.unrest_events > 0)
+        .count();
+    let fracture_runs = results
+        .iter()
+        .filter(|result| metric_value(&result.metrics, "fractured_households") > 0.0)
+        .count();
+    let productivity_sum = results
+        .iter()
+        .map(|result| result.productivity)
+        .sum::<i32>();
+
+    HouseholdSummary {
+        runs: results.len(),
+        average_trust: trust_sum / results.len().max(1) as f64,
+        average_morale: morale_sum / results.len().max(1) as f64,
+        unrest_rate: percent_of(unrest_runs as u32, results.len() as u32),
+        fracture_rate: percent_of(fracture_runs as u32, results.len() as u32),
+        average_productivity: productivity_sum as f64 / results.len().max(1) as f64,
+    }
+}
+
+fn compare_household_to_baseline(
+    baseline: &HouseholdSummary,
+    candidate_id: &str,
+    candidate: &HouseholdSummary,
+) -> ComparisonReport {
+    let mut report = ComparisonReport::new("household-stability", "baseline", candidate_id);
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_trust",
+        baseline.average_trust,
+        candidate.average_trust,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_morale",
+        baseline.average_morale,
+        candidate.average_morale,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "unrest_rate",
+        baseline.unrest_rate,
+        candidate.unrest_rate,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "fracture_rate",
+        baseline.fracture_rate,
+        candidate.fracture_rate,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_productivity",
+        baseline.average_productivity,
+        candidate.average_productivity,
+    ));
+    report
+}
+
+fn simulate_logistics(seed: &str, days: u32, policy: LogisticsPolicy) -> LogisticsResult {
+    let run = SimulationRun::new("banish", &format!("logistics-{}", policy.name), seed);
+    let mut rng = run.rng();
+    let mut trace = ActorTrace::new("quartermaster", "logistics-planner");
+    let mut delivered = 0;
+    let mut demand = 0;
+    let mut spoilage = 0;
+    let mut bottlenecks = 0;
+    let mut service_failures = 0;
+    let mut maintenance_debt = 18 - policy.maintenance_bonus;
+    let storage_capacity = 90 + policy.storage_bonus;
+    let path_capacity = 28 + policy.path_bonus;
+    let carrier_capacity = 24 + policy.carrier_bonus;
+    let service_capacity = 20 + policy.service_bonus;
+    let mut stored = 42;
+
+    for _day in 1..=days {
+        trace.record_action();
+        let production = 22 + rng.next_bounded(14) as i32;
+        let daily_demand = 24 + rng.next_bounded(10) as i32;
+        demand += daily_demand;
+        stored += production;
+        if stored > storage_capacity {
+            spoilage += stored - storage_capacity;
+            stored = storage_capacity;
+        }
+
+        let flow_capacity = path_capacity
+            .min(carrier_capacity)
+            .min((service_capacity - maintenance_debt / 5).max(4));
+        let moved = stored.min(flow_capacity).min(daily_demand);
+        delivered += moved;
+        stored -= moved;
+        if moved < daily_demand {
+            bottlenecks += 1;
+            trace.record_blocked_turn();
+        }
+        if moved < daily_demand / 2 {
+            service_failures += 1;
+        }
+        maintenance_debt += 2 + rng.next_bounded(4) as i32 - policy.maintenance_bonus / 3;
+        maintenance_debt = maintenance_debt.clamp(0, 80);
+    }
+
+    let delivery_rate = percent_of(delivered.max(0) as u32, demand.max(1) as u32);
+    let bottleneck_rate = percent_of(bottlenecks, days);
+    let service_failure_rate = percent_of(service_failures, days);
+    let mut findings = Vec::new();
+    if delivery_rate < 75.0 {
+        findings.push(ValidationFinding::warning(
+            "low-delivery-rate",
+            "docs/evolved-categories.md#1-deep-fortress--logistics-machine",
+            "logistics flow delivered less than three quarters of settlement demand",
+        ));
+    }
+    if bottleneck_rate > 50.0 {
+        findings.push(ValidationFinding::warning(
+            "recurring-bottleneck",
+            "docs/evolved-categories.md#logistics-flow",
+            "path, carrier, storage, or service capacity bottlenecked most days",
+        ));
+    }
+    if maintenance_debt > 55 {
+        findings.push(ValidationFinding::warning(
+            "maintenance-debt",
+            "docs/original-designs.md#design-010---the-last-market-day",
+            "deferred maintenance became a hidden drag on service delivery",
+        ));
+    }
+
+    LogisticsResult {
+        run,
+        days,
+        delivered,
+        demand,
+        spoilage,
+        bottlenecks,
+        service_failures,
+        maintenance_debt,
+        trace,
+        metrics: vec![
+            SimulationMetric::new("delivery_rate", delivery_rate),
+            SimulationMetric::new("bottleneck_rate", bottleneck_rate),
+            SimulationMetric::new("spoilage", spoilage as f64),
+            SimulationMetric::new("service_failure_rate", service_failure_rate),
+            SimulationMetric::new("maintenance_debt", maintenance_debt as f64),
+        ],
+        report: ValidationReport {
+            subject: "logistics-flow".to_string(),
+            findings,
+        },
+    }
+}
+
+fn simulate_logistics_batch(
+    seed: &str,
+    runs: usize,
+    days: u32,
+    policy: LogisticsPolicy,
+) -> Vec<LogisticsResult> {
+    (0..runs)
+        .map(|idx| simulate_logistics(&format!("{seed}-{idx}"), days, policy))
+        .collect()
+}
+
+fn summarize_logistics_batch(results: &[LogisticsResult]) -> LogisticsSummary {
+    let delivery_sum = results
+        .iter()
+        .map(|result| metric_value(&result.metrics, "delivery_rate"))
+        .sum::<f64>();
+    let bottleneck_sum = results
+        .iter()
+        .map(|result| metric_value(&result.metrics, "bottleneck_rate"))
+        .sum::<f64>();
+    let spoilage_sum = results.iter().map(|result| result.spoilage).sum::<i32>();
+    let service_failure_sum = results
+        .iter()
+        .map(|result| metric_value(&result.metrics, "service_failure_rate"))
+        .sum::<f64>();
+    let maintenance_debt_sum = results
+        .iter()
+        .map(|result| result.maintenance_debt)
+        .sum::<i32>();
+
+    LogisticsSummary {
+        runs: results.len(),
+        delivery_rate: delivery_sum / results.len().max(1) as f64,
+        bottleneck_rate: bottleneck_sum / results.len().max(1) as f64,
+        average_spoilage: spoilage_sum as f64 / results.len().max(1) as f64,
+        service_failure_rate: service_failure_sum / results.len().max(1) as f64,
+        average_maintenance_debt: maintenance_debt_sum as f64 / results.len().max(1) as f64,
+    }
+}
+
+fn compare_logistics_to_baseline(
+    baseline: &LogisticsSummary,
+    candidate_id: &str,
+    candidate: &LogisticsSummary,
+) -> ComparisonReport {
+    let mut report = ComparisonReport::new("logistics-flow", "baseline", candidate_id);
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "delivery_rate",
+        baseline.delivery_rate,
+        candidate.delivery_rate,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "bottleneck_rate",
+        baseline.bottleneck_rate,
+        candidate.bottleneck_rate,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "average_spoilage",
+        baseline.average_spoilage,
+        candidate.average_spoilage,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "service_failure_rate",
+        baseline.service_failure_rate,
+        candidate.service_failure_rate,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "average_maintenance_debt",
+        baseline.average_maintenance_debt,
+        candidate.average_maintenance_debt,
+    ));
+    report
+}
+
+fn average_household_value(
+    households: &[HouseholdState],
+    value: impl Fn(&HouseholdState) -> i32,
+) -> f64 {
+    households.iter().map(value).sum::<i32>() as f64 / households.len().max(1) as f64
+}
+
+fn metric_value(metrics: &[SimulationMetric], name: &str) -> f64 {
+    metrics
+        .iter()
+        .find(|metric| metric.name == name)
+        .map(|metric| metric.value)
+        .unwrap_or(0.0)
+}
+
 fn seasonal_penalty(rng: &mut RunSeed, variant: SettlementVariant, profile: DesignProfile) -> i32 {
     let base = 12 + variant.winter_penalty + profile.fuel_volatility / 3;
     if rng.percent_chance(25) {
@@ -685,5 +1462,43 @@ mod tests {
 
         assert_eq!(report.deltas.len(), 4);
         assert!(storm.event_year_rate >= baseline.event_year_rate);
+    }
+
+    #[test]
+    fn common_granary_improves_household_stability() {
+        let baseline = summarize_household_batch(&simulate_household_batch(
+            "household-variant",
+            24,
+            8,
+            HOUSEHOLD_BASELINE,
+        ));
+        let common = summarize_household_batch(&simulate_household_batch(
+            "household-variant",
+            24,
+            8,
+            find_household_policy("common-granary").unwrap(),
+        ));
+
+        assert!(common.average_trust >= baseline.average_trust);
+        assert!(common.fracture_rate <= baseline.fracture_rate);
+    }
+
+    #[test]
+    fn maintenance_first_improves_logistics_flow() {
+        let baseline = summarize_logistics_batch(&simulate_logistics_batch(
+            "logistics-variant",
+            24,
+            30,
+            LOGISTICS_BASELINE,
+        ));
+        let maintenance = summarize_logistics_batch(&simulate_logistics_batch(
+            "logistics-variant",
+            24,
+            30,
+            find_logistics_policy("maintenance-first").unwrap(),
+        ));
+
+        assert!(maintenance.delivery_rate >= baseline.delivery_rate);
+        assert!(maintenance.service_failure_rate <= baseline.service_failure_rate);
     }
 }

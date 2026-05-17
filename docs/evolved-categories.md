@@ -109,7 +109,11 @@ social failure or logistics failure.
 Recommended next implementation order:
 
 1. **Household Stability** because social stability is the largest gap between
-   First Winter and the corpus.
-2. **Logistics Flow** because it is the strongest corpus-wide axis.
+   First Winter and the corpus. This stream is now active.
+2. **Logistics Flow** because it is the strongest corpus-wide axis. This stream
+   is now active.
 3. **Storm Cycle** because it changes settlement tempo and campaign structure.
 4. **Story Colony** after households/groups exist.
+
+See [`streams.md`](streams.md) for active CLI commands and current policy
+signals.
