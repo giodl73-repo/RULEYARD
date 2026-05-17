@@ -247,6 +247,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --preview-campaign-rep
 cargo run --quiet -- --stream playable --seed slice-smoke --preview-checklist --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --preview-checklist-export --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-action --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-confirm --priority continuity
 ```
 
 Acceptance gates:
@@ -304,9 +305,11 @@ Campaign checklist export now emits stable UI/save-friendly fields for the
 preview checklist.
 Campaign launcher action now distills the export into the first playable command,
 inspection targets, and next seed for a future launcher.
+Campaign launcher confirmation now echoes the chosen run command, replay
+contract command, contract summary, and inspection targets before a run.
 
-The next step is adding a launcher confirmation surface that echoes the chosen
-action and replay contract before starting a run.
+The next step is adding a launcher session summary that records the confirmed
+action as the start of a playable session.
 
 ## Upstream dependencies
 

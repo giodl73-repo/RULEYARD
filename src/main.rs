@@ -612,6 +612,13 @@ struct PlayableCampaignLauncherAction {
     next_seed: String,
 }
 
+#[derive(Debug, Clone)]
+struct PlayableCampaignLauncherConfirmation {
+    action: PlayableCampaignLauncherAction,
+    replay_command: String,
+    confirmed: bool,
+}
+
 #[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
@@ -3144,6 +3151,16 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_pilgrim_loss_policy)
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    if has_flag("--launcher-confirm") || has_flag("--confirm-launcher-action") {
+        let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
+        let confirmation = confirm_campaign_launcher_action(seed, policy, &priority);
+        println!("BANISH playable vertical slice: campaign launcher confirmation");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        print_campaign_launcher_confirmation(&confirmation);
+        return;
+    }
+
     if has_flag("--launcher-action") || has_flag("--first-action") {
         let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
         let action = build_campaign_launcher_action(seed, policy, &priority);
@@ -8082,6 +8099,27 @@ fn build_campaign_launcher_action(
     }
 }
 
+fn confirm_campaign_launcher_action(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+    priority: &str,
+) -> PlayableCampaignLauncherConfirmation {
+    let action = build_campaign_launcher_action(seed, policy, priority);
+    let replay_command = action
+        .export
+        .checklist
+        .preview
+        .recommendation
+        .replay_command
+        .clone();
+
+    PlayableCampaignLauncherConfirmation {
+        action,
+        replay_command,
+        confirmed: true,
+    }
+}
+
 fn normalize_playable_goal(goal: &str) -> &'static str {
     match goal {
         "memory" | "remembered" => "memory",
@@ -8476,6 +8514,27 @@ fn print_campaign_launcher_action(action: &PlayableCampaignLauncherAction) {
         action.next_seed,
         preview.contract.log.total_continuity_gain,
         preview.contract.log.average_continuity_score
+    );
+}
+
+fn print_campaign_launcher_confirmation(confirmation: &PlayableCampaignLauncherConfirmation) {
+    let preview = &confirmation.action.export.checklist.preview;
+    println!(
+        "launcher_confirm preset={} priority={} confirmed={}",
+        preview.recommendation.preset.name, preview.recommendation.priority, confirmation.confirmed
+    );
+    println!("selected_run={}", confirmation.action.run_command);
+    println!("selected_replay={}", confirmation.replay_command);
+    println!(
+        "contract version={} final_seed={} total_gain={} average_continuity_score={:.1}",
+        confirmation.action.export.version,
+        confirmation.action.next_seed,
+        preview.contract.log.total_continuity_gain,
+        preview.contract.log.average_continuity_score
+    );
+    println!(
+        "after=inspect {}",
+        confirmation.action.after_targets.join(",")
     );
 }
 
@@ -9192,6 +9251,36 @@ mod tests {
         assert!(action.run_command.contains("--anchor open-common"));
         assert_eq!(action.after_targets, action.export.inspect_targets);
         assert_eq!(action.next_seed, "slice-smoke-next-next-next");
+    }
+
+    #[test]
+    fn campaign_launcher_confirmation_echoes_action_and_replay() {
+        let confirmation = confirm_campaign_launcher_action(
+            "slice-smoke",
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+            "continuity",
+        );
+
+        assert!(confirmation.confirmed);
+        assert!(confirmation
+            .action
+            .run_command
+            .contains("--stream playable"));
+        assert!(confirmation
+            .replay_command
+            .contains("--campaign-replay --campaign-preset public-chronicle"));
+        assert_eq!(
+            confirmation
+                .action
+                .export
+                .checklist
+                .preview
+                .recommendation
+                .preset
+                .name,
+            "public-chronicle"
+        );
+        assert_eq!(confirmation.action.next_seed, "slice-smoke-next-next-next");
     }
 
     #[test]

@@ -93,6 +93,7 @@ that can compare settlement-opening policies without cloning any existing game.
 | [Pulse 39 - Preview checklist](pulses/pulse-39.md) | Active | Turn replay preview into prototype handoff steps. |
 | [Pulse 40 - Checklist export](pulses/pulse-40.md) | Active | Emit stable checklist fields for future UI/save surfaces. |
 | [Pulse 41 - Launcher action](pulses/pulse-41.md) | Active | Distill checklist export into the first playable launcher action. |
+| [Pulse 42 - Launcher confirmation](pulses/pulse-42.md) | Active | Echo selected run and replay commands before starting. |
 
 ## Validation
 
@@ -136,4 +137,5 @@ cargo run --quiet -- --stream playable --seed slice-smoke --preview-campaign-rep
 cargo run --quiet -- --stream playable --seed slice-smoke --preview-checklist --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --preview-checklist-export --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-action --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-confirm --priority continuity
 ```

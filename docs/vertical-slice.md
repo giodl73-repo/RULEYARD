@@ -465,7 +465,26 @@ after=inspect memory,carryover,reputation,loss_ledger,continuity_score
 next=slice-smoke-next-next-next total_gain=228 average_continuity_score=153.6
 ```
 
+### Campaign launcher confirmation
+
+Use `--launcher-confirm --priority <priority>` to echo the selected run command
+and replay contract before starting:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-confirm --priority continuity
+```
+
+Current continuity confirmation:
+
+```text
+launcher_confirm preset=public-chronicle priority=continuity confirmed=true
+selected_run=cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest --route ridge-pass --anchor open-common
+selected_replay=cargo run --quiet -- --stream playable --seed slice-smoke --policy pilgrim-loss --campaign-replay --campaign-preset public-chronicle
+contract version=pilgrim-loss-checklist-export-v1 final_seed=slice-smoke-next-next-next total_gain=228 average_continuity_score=153.6
+after=inspect memory,carryover,reputation,loss_ledger,continuity_score
+```
+
 ## Next implementation step
 
-The next implementation should add a launcher confirmation surface that echoes
-the chosen action and replay contract before starting a run.
+The next implementation should add a launcher session summary that records the
+confirmed action as the start of a playable session.

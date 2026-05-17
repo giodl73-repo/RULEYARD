@@ -29,6 +29,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --preview-campaign-rep
 cargo run --quiet -- --stream playable --seed slice-smoke --preview-checklist --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --preview-checklist-export --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-action --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-confirm --priority continuity
 ```
 
 ## Spine policies
@@ -107,3 +108,5 @@ Use `--preview-checklist-export --priority <priority>` to emit stable checklist
 fields for future UI/save work.
 Use `--launcher-action --priority <priority>` to print the first playable command
 and follow-up inspection targets for a future launcher.
+Use `--launcher-confirm --priority <priority>` to echo the selected run command
+and replay contract before starting.
