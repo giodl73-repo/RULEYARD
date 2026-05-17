@@ -103,6 +103,7 @@ Run the product-owned MUDDLE launcher with:
 cargo run --quiet --bin banish-muddle
 cargo run --quiet --bin banish-muddle -- --save pilgrim-loss.muddle
 cargo run --quiet --bin banish-muddle -- --load pilgrim-loss.muddle --save pilgrim-loss.muddle
+cargo run --quiet --bin banish-muddle -- --transcript pilgrim-loss-transcript.txt
 ```
 
 Variants:
