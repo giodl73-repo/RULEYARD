@@ -147,6 +147,14 @@ Current policy signal: `salt-year` eliminates salt exposure and ruined fields
 while improving fertility, drainage labor, seed reserve, and recovery memory,
 but gives up peak storm yield.
 
+Lowland Bell is now active as the eighth prototype stream. It tests whether
+floodplain survival is driven by warning lead time, evacuation capacity, mobile
+stockpiles, and partial recovery rather than walls.
+
+Current policy signal: `lowland-bell` improves warning lead, evacuation,
+stockpile mobility, goods saved, flood loss, recovery memory, and stranded rate.
+`high-walls` regresses because it reduces mobility and warning practice.
+
 ## Prototype thesis: Legible Loss
 
 The active prototypes now roll up into one thesis: BANISH should make crisis
@@ -156,9 +164,10 @@ or remembered after pressure hits.
 Current synthesis signal: `--stream loss` scores the prototype set strongly
 overall. Lantern Census lifts revelation, Orchard Law strengthens memory, and
 Blacksoil Compact makes delayed industrial debt legible, and Salt Year makes
-disaster fertility legible. The next design pressure is not more abundance; it
-is deciding which prosperity should be repaired before it becomes food debt,
-field ruin, or ecological memory.
+disaster fertility legible. Lowland Bell makes disaster warning legible. The
+next design pressure is not more abundance; it is deciding which prosperity or
+warning should be repaired before it becomes food debt, field ruin, flood loss,
+or ecological memory.
 
 ## Upstream dependencies
 

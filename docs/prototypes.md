@@ -13,6 +13,7 @@ BANISH has moved from stream discovery into concrete prototype tracks.
 | Orchard Law | `--stream orchard` | Can laws become remembered places by attaching legitimacy to living food sources? | `living-law` improves memory, legitimacy, maturity, and food yield, but keeps blight as a cost. |
 | Blacksoil Compact | `--stream blacksoil` | Can mining prosperity survive when citizens must vote labor into soil repair? | `blacksoil-compact` removes soil and food debt, but trades away peak ore surplus. |
 | Salt Year | `--stream salt` | Can coastal storms be both fertility and field debt? | `salt-year` prevents ruin and builds recovery memory, but gives up peak storm harvest. |
+| Lowland Bell | `--stream lowland` | Can flood warnings save what walls cannot? | `lowland-bell` eliminates stranding and saves goods, while flood cleanup remains visible. |
 
 ## Commands
 
@@ -24,6 +25,7 @@ cargo run --quiet -- --stream lantern --seed lantern-smoke --compare-policies --
 cargo run --quiet -- --stream orchard --seed orchard-smoke --compare-policies --runs 24 --years 10
 cargo run --quiet -- --stream blacksoil --seed blacksoil-smoke --compare-policies --runs 24 --years 12
 cargo run --quiet -- --stream salt --seed salt-smoke --compare-policies --runs 24 --years 9
+cargo run --quiet -- --stream lowland --seed lowland-smoke --compare-policies --runs 24 --years 8
 cargo run --quiet -- --stream loss --seed loss-smoke --runs 24
 ```
 
@@ -35,27 +37,27 @@ forward.
 
 | Dimension | Prototype source | Meaning |
 |---|---|---|
-| Packed | Pilgrim Engine | What can move forward without losing identity. |
+| Packed | Pilgrim Engine + Lowland Bell | What can move forward without losing identity. |
 | Shared | Common Granary + Blacksoil Compact + Salt Year | What the community can trust enough to pool, repair, or reseed. |
-| Revealed | Last Market Day + Lantern Census | What shortages become visible before collapse. |
-| Wasted | Common Granary + Market + Orchard Law + Blacksoil Compact + Salt Year | What abundance, hoarding, living-place failure, industry, or storms destroy. |
-| Remembered | Pilgrim + Granary + Market + Lantern + Orchard Law + Blacksoil Compact + Salt Year | What remains as community or campaign memory. |
+| Revealed | Last Market Day + Lantern Census + Lowland Bell | What shortages or flood warnings become visible before collapse. |
+| Wasted | Common Granary + Market + Orchard Law + Blacksoil Compact + Salt Year + Lowland Bell | What abundance, hoarding, living-place failure, industry, storms, or floods destroy. |
+| Remembered | Pilgrim + Granary + Market + Lantern + Orchard Law + Blacksoil Compact + Salt Year + Lowland Bell | What remains as community or campaign memory. |
 
 Current smoke signal:
 
 | Metric | Value |
 |---|---:|
-| Packed | 103.0 |
+| Packed | 99.0 |
 | Shared | 103.8 |
-| Revealed | 92.4 |
-| Wasted | 11.3 |
-| Remembered | 91.2 |
-| Legibility score | 95.8 |
+| Revealed | 87.7 |
+| Wasted | 8.8 |
+| Remembered | 98.5 |
+| Legibility score | 96.0 |
 
 Interpretation: BANISH now has a strong material/social/visibility prototype
-base. Blacksoil Compact and Salt Year show the next pressure clearly: prosperity
-is strongest when repair and recovery are visible decisions, not invisible upkeep
-taxes.
+base. Blacksoil Compact, Salt Year, and Lowland Bell show the next pressure
+clearly: prosperity, recovery, and warning are strongest when they become visible
+decisions instead of invisible upkeep taxes.
 
 ## Pilgrim Engine interpretation
 
@@ -154,3 +156,19 @@ disaster is interesting when it is both resource and debt:
 and salt exposure while improving fertility, drainage, seed reserve, and recovery
 memory. It does not maximize storm yield, which is exactly the BANISH tradeoff:
 disaster abundance becomes playable only when recovery has a cost.
+
+## Lowland Bell interpretation
+
+Lowland Bell should not be a wall-building problem. The prototype signal says a
+floodplain survives by making loss mobile and early:
+
+- **Warning lead:** whether bells create enough time to act.
+- **Evacuation capacity:** whether districts can move people, livestock, and
+  goods before water rises.
+- **Partial recovery:** whether flooded districts become salvageable instead of
+  erased.
+
+`lowland-bell` is the first strong policy because it improves all tracked
+dimensions and keeps flood cleanup visible. `high-walls` regresses because it
+reduces warning practice and mobility, proving the core premise: the point is
+not to deny water, but to make recovery legible before the water arrives.

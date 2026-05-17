@@ -40,6 +40,7 @@ cargo run --quiet -- --stream lantern --seed lantern-smoke --compare-policies --
 cargo run --quiet -- --stream orchard --seed orchard-smoke --compare-policies --runs 24 --years 10
 cargo run --quiet -- --stream blacksoil --seed blacksoil-smoke --compare-policies --runs 24 --years 12
 cargo run --quiet -- --stream salt --seed salt-smoke --compare-policies --runs 24 --years 9
+cargo run --quiet -- --stream lowland --seed lowland-smoke --compare-policies --runs 24 --years 8
 cargo run --quiet -- --stream loss --seed loss-smoke --runs 24
 ```
 
@@ -79,7 +80,9 @@ axis by making invisible households measurable before collapse, while
 **Orchard Law** adds remembered-place pressure through laws attached to living
 food sources, and **Blacksoil Compact** adds industrial debt where prosperity
 must be traded against future food. **Salt Year** adds coastal storm debt, where
-disaster fertility must be managed before it ruins fields.
+disaster fertility must be managed before it ruins fields. **Lowland Bell** adds
+flood warning and evacuation pressure where partial recovery matters more than
+perfect walls.
 
 ## Relationship to other game-design repos
 

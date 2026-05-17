@@ -22,8 +22,9 @@ goods, livestock, and people before seasonal water rises.
 **Core pressure:** Warning time and evacuation capacity matter more than walling
 off the environment.
 
-**Simulator target:** Add event lead time, mobile stockpiles, and partial-loss
-recovery.
+**Simulator target:** Active as `--stream lowland`; tests whether warning lead,
+evacuation capacity, mobile stockpiles, goods saved, flood loss, and recovery
+memory can make floodplain loss partially recoverable.
 
 ## Design 003 - The Common Granary
 
@@ -115,6 +116,7 @@ distribution, hidden shortages, rumors, hoarding, and trust.
 | Social stability tied to physical infrastructure | Hearthline, Common Granary, Orchard Law |
 | Environmental risk as delayed debt | Salt Year, Blacksoil Compact |
 | Prosperity as repair obligation | Blacksoil Compact |
+| Disaster warning as recovery | Lowland Bell |
 | Information/observability as a survival pressure | Lantern Census, Last Market Day |
 | Moving or repeated settlements | Pilgrim Engine |
 | Living terrain / infrastructure co-evolution | Rootwater |

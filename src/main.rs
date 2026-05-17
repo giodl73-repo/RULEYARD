@@ -509,6 +509,44 @@ struct SaltSummary {
     ruined_field_rate: f64,
 }
 
+#[derive(Debug, Clone, Copy)]
+struct LowlandPolicy {
+    name: &'static str,
+    bell_lead_bonus: i32,
+    evacuation_bonus: i32,
+    stockpile_bonus: i32,
+    recovery_bonus: i32,
+    wall_bias: i32,
+}
+
+#[derive(Debug, Clone)]
+struct LowlandResult {
+    run: SimulationRun,
+    years: u32,
+    warning_lead: i32,
+    evacuation_capacity: i32,
+    mobile_stockpiles: i32,
+    goods_saved: i32,
+    flood_loss: i32,
+    recovery_memory: i32,
+    stranded_events: u32,
+    trace: ActorTrace,
+    metrics: Vec<SimulationMetric>,
+    report: ValidationReport,
+}
+
+#[derive(Debug, Clone)]
+struct LowlandSummary {
+    runs: usize,
+    average_warning_lead: f64,
+    average_evacuation_capacity: f64,
+    average_mobile_stockpiles: f64,
+    average_goods_saved: f64,
+    average_flood_loss: f64,
+    average_recovery_memory: f64,
+    stranded_rate: f64,
+}
+
 const BASELINE: SettlementVariant = SettlementVariant {
     name: "baseline",
     food_bonus: 0,
@@ -1188,6 +1226,51 @@ const SALT_POLICIES: &[SaltPolicy] = &[
     },
 ];
 
+const LOWLAND_BASELINE: LowlandPolicy = LowlandPolicy {
+    name: "baseline",
+    bell_lead_bonus: 0,
+    evacuation_bonus: 0,
+    stockpile_bonus: 0,
+    recovery_bonus: 0,
+    wall_bias: 0,
+};
+
+const LOWLAND_POLICIES: &[LowlandPolicy] = &[
+    LOWLAND_BASELINE,
+    LowlandPolicy {
+        name: "high-walls",
+        bell_lead_bonus: -3,
+        evacuation_bonus: -2,
+        stockpile_bonus: -2,
+        recovery_bonus: 1,
+        wall_bias: 16,
+    },
+    LowlandPolicy {
+        name: "early-bells",
+        bell_lead_bonus: 16,
+        evacuation_bonus: 5,
+        stockpile_bonus: 3,
+        recovery_bonus: 5,
+        wall_bias: -2,
+    },
+    LowlandPolicy {
+        name: "raft-muster",
+        bell_lead_bonus: 6,
+        evacuation_bonus: 15,
+        stockpile_bonus: 10,
+        recovery_bonus: 7,
+        wall_bias: -5,
+    },
+    LowlandPolicy {
+        name: "lowland-bell",
+        bell_lead_bonus: 14,
+        evacuation_bonus: 14,
+        stockpile_bonus: 12,
+        recovery_bonus: 12,
+        wall_bias: -8,
+    },
+];
+
 fn main() {
     let seed = option_value("--seed").unwrap_or_else(|| "first-winter-smoke".to_string());
     let years = option_value("--years")
@@ -1252,6 +1335,10 @@ fn main() {
     }
     if stream == "salt" || stream == "salt-year" {
         run_salt_cli(&seed, runs);
+        return;
+    }
+    if stream == "lowland" || stream == "lowland-bell" {
+        run_lowland_cli(&seed, runs);
         return;
     }
 
@@ -1493,6 +1580,13 @@ fn find_blacksoil_policy(name: &str) -> Option<BlacksoilPolicy> {
 
 fn find_salt_policy(name: &str) -> Option<SaltPolicy> {
     SALT_POLICIES
+        .iter()
+        .copied()
+        .find(|policy| policy.name == name)
+}
+
+fn find_lowland_policy(name: &str) -> Option<LowlandPolicy> {
+    LOWLAND_POLICIES
         .iter()
         .copied()
         .find(|policy| policy.name == name)
@@ -2552,6 +2646,105 @@ fn run_salt_cli(seed: &str, runs: usize) {
     println!("seed_reserve: {}", result.seed_reserve);
     println!("recovery_memory: {}", result.recovery_memory);
     println!("ruined_fields: {}", result.ruined_fields);
+    println!("planner_actions: {}", result.trace.actions);
+    for metric in &result.metrics {
+        println!("metric:{}={:.2}", metric.name, metric.value);
+    }
+    for finding in &result.report.findings {
+        println!("{}:{}: {}", finding.severity, finding.code, finding.message);
+    }
+}
+
+fn run_lowland_cli(seed: &str, runs: usize) {
+    let years = option_value("--years")
+        .and_then(|value| value.parse::<u32>().ok())
+        .unwrap_or(8);
+    if has_flag("--compare-policies") {
+        let runs = runs.max(24);
+        let baseline =
+            summarize_lowland_batch(&simulate_lowland_batch(seed, runs, years, LOWLAND_BASELINE));
+        println!("BANISH prototype: Lowland Bell policy comparison");
+        println!("seed: {seed}");
+        println!("years: {years}");
+        println!("runs_per_policy: {runs}");
+        for policy in LOWLAND_POLICIES {
+            let summary =
+                summarize_lowland_batch(&simulate_lowland_batch(seed, runs, years, *policy));
+            let comparison = compare_lowland_to_baseline(&baseline, policy.name, &summary);
+            let status = if policy.name == "baseline" {
+                "baseline".to_string()
+            } else {
+                comparison.status().to_string()
+            };
+            let improved = if policy.name == "baseline" {
+                "-".to_string()
+            } else {
+                format!(
+                    "{}/{}",
+                    comparison.improved_count(),
+                    comparison.deltas.len()
+                )
+            };
+            println!(
+                "policy:{} status={} improved={} avg_warning={:.1} avg_evacuation={:.1} avg_stockpiles={:.1} avg_goods_saved={:.1} avg_flood_loss={:.1} avg_recovery={:.1} stranded_rate={:.1}%",
+                policy.name,
+                status,
+                improved,
+                summary.average_warning_lead,
+                summary.average_evacuation_capacity,
+                summary.average_mobile_stockpiles,
+                summary.average_goods_saved,
+                summary.average_flood_loss,
+                summary.average_recovery_memory,
+                summary.stranded_rate
+            );
+        }
+        return;
+    }
+
+    let policy = option_value("--policy")
+        .as_deref()
+        .and_then(find_lowland_policy)
+        .unwrap_or(LOWLAND_BASELINE);
+    if runs > 1 {
+        let summary = summarize_lowland_batch(&simulate_lowland_batch(seed, runs, years, policy));
+        println!("BANISH prototype: Lowland Bell batch");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        println!("years: {years}");
+        println!("runs: {}", summary.runs);
+        println!("average_warning_lead: {:.1}", summary.average_warning_lead);
+        println!(
+            "average_evacuation_capacity: {:.1}",
+            summary.average_evacuation_capacity
+        );
+        println!(
+            "average_mobile_stockpiles: {:.1}",
+            summary.average_mobile_stockpiles
+        );
+        println!("average_goods_saved: {:.1}", summary.average_goods_saved);
+        println!("average_flood_loss: {:.1}", summary.average_flood_loss);
+        println!(
+            "average_recovery_memory: {:.1}",
+            summary.average_recovery_memory
+        );
+        println!("stranded_rate: {:.1}%", summary.stranded_rate);
+        return;
+    }
+
+    let result = simulate_lowland(seed, years, policy);
+    println!("BANISH prototype: Lowland Bell");
+    println!("run_id: {}", result.run.run_id);
+    println!("policy: {}", policy.name);
+    println!("status: {}", result.report.status());
+    println!("years: {}", result.years);
+    println!("warning_lead: {}", result.warning_lead);
+    println!("evacuation_capacity: {}", result.evacuation_capacity);
+    println!("mobile_stockpiles: {}", result.mobile_stockpiles);
+    println!("goods_saved: {}", result.goods_saved);
+    println!("flood_loss: {}", result.flood_loss);
+    println!("recovery_memory: {}", result.recovery_memory);
+    println!("stranded_events: {}", result.stranded_events);
     println!("planner_actions: {}", result.trace.actions);
     for metric in &result.metrics {
         println!("metric:{}={:.2}", metric.name, metric.value);
@@ -4931,6 +5124,193 @@ fn compare_salt_to_baseline(
     report
 }
 
+fn simulate_lowland(seed: &str, years: u32, policy: LowlandPolicy) -> LowlandResult {
+    let run = SimulationRun::new("banish", &format!("lowland-bell-{}", policy.name), seed);
+    let mut rng = run.rng();
+    let mut trace = ActorTrace::new("flood-council", "bell-warden");
+    let mut warning_lead = 12 + policy.bell_lead_bonus;
+    let mut evacuation_capacity = 18 + policy.evacuation_bonus;
+    let mut mobile_stockpiles = 20 + policy.stockpile_bonus;
+    let mut goods_saved = 18;
+    let mut flood_loss = 34 - policy.wall_bias / 3;
+    let mut recovery_memory = 18 + policy.recovery_bonus;
+    let mut stranded_events = 0;
+
+    for year in 1..=years {
+        trace.record_action();
+        let spring_surge = if year % 4 == 0 { 8 } else { 0 };
+        let flood_force = 18 + spring_surge + rng.next_bounded(16) as i32 - policy.wall_bias / 4;
+        let warning = warning_lead + policy.bell_lead_bonus / 3 + recovery_memory / 12;
+        let evacuation = evacuation_capacity + policy.evacuation_bonus / 3 + warning / 4;
+        let movable_goods = mobile_stockpiles + policy.stockpile_bonus / 2 + warning / 5;
+        let saved = (evacuation + movable_goods + warning - flood_force).max(0);
+
+        goods_saved += saved / 4;
+        flood_loss += flood_force + policy.wall_bias / 5 + 6 - saved / 4;
+        recovery_memory += policy.recovery_bonus / 3 + saved / 12;
+        warning_lead += policy.bell_lead_bonus / 5 + recovery_memory / 24;
+        evacuation_capacity += policy.evacuation_bonus / 5 + recovery_memory / 26;
+        mobile_stockpiles += policy.stockpile_bonus / 5 + recovery_memory / 28;
+
+        if saved + warning / 2 < flood_force || warning < 22 {
+            stranded_events += 1;
+            recovery_memory += 2;
+            goods_saved -= 4;
+            trace.record_blocked_turn();
+        } else {
+            flood_loss -= 6;
+        }
+
+        warning_lead = warning_lead.clamp(0, 150);
+        evacuation_capacity = evacuation_capacity.clamp(0, 170);
+        mobile_stockpiles = mobile_stockpiles.clamp(0, 170);
+        goods_saved = goods_saved.clamp(0, 190);
+        flood_loss = flood_loss.clamp(0, 190);
+        recovery_memory = recovery_memory.clamp(0, 160);
+    }
+
+    let stranded_rate = percent_of(stranded_events, years);
+    let mut findings = Vec::new();
+    if warning_lead < 35 {
+        findings.push(ValidationFinding::warning(
+            "warning-lead-low",
+            "docs/original-designs.md#design-002---lowland-bell",
+            "bells did not create enough lead time before flood losses arrived",
+        ));
+    }
+    if flood_loss > 65 {
+        findings.push(ValidationFinding::warning(
+            "flood-loss-high",
+            "docs/prototypes.md#lowland-bell-interpretation",
+            "flood response saved too little mobile stock before water rose",
+        ));
+    }
+    if stranded_rate > 35.0 {
+        findings.push(ValidationFinding::warning(
+            "stranded-districts",
+            "PRODUCT_PLAN.md#prototype-thesis-legible-loss",
+            "too many districts were stranded instead of partially recoverable",
+        ));
+    }
+
+    LowlandResult {
+        run,
+        years,
+        warning_lead,
+        evacuation_capacity,
+        mobile_stockpiles,
+        goods_saved,
+        flood_loss,
+        recovery_memory,
+        stranded_events,
+        trace,
+        metrics: vec![
+            SimulationMetric::new("warning_lead", warning_lead as f64),
+            SimulationMetric::new("evacuation_capacity", evacuation_capacity as f64),
+            SimulationMetric::new("mobile_stockpiles", mobile_stockpiles as f64),
+            SimulationMetric::new("goods_saved", goods_saved as f64),
+            SimulationMetric::new("flood_loss", flood_loss as f64),
+            SimulationMetric::new("recovery_memory", recovery_memory as f64),
+            SimulationMetric::new("stranded_rate", stranded_rate),
+        ],
+        report: ValidationReport {
+            subject: "lowland-bell".to_string(),
+            findings,
+        },
+    }
+}
+
+fn simulate_lowland_batch(
+    seed: &str,
+    runs: usize,
+    years: u32,
+    policy: LowlandPolicy,
+) -> Vec<LowlandResult> {
+    (0..runs)
+        .map(|idx| simulate_lowland(&format!("{seed}-{idx}"), years, policy))
+        .collect()
+}
+
+fn summarize_lowland_batch(results: &[LowlandResult]) -> LowlandSummary {
+    let count = results.len().max(1) as f64;
+    let stranded = results
+        .iter()
+        .filter(|result| result.stranded_events > 0)
+        .count() as u32;
+    LowlandSummary {
+        runs: results.len(),
+        average_warning_lead: results
+            .iter()
+            .map(|result| result.warning_lead)
+            .sum::<i32>() as f64
+            / count,
+        average_evacuation_capacity: results
+            .iter()
+            .map(|result| result.evacuation_capacity)
+            .sum::<i32>() as f64
+            / count,
+        average_mobile_stockpiles: results
+            .iter()
+            .map(|result| result.mobile_stockpiles)
+            .sum::<i32>() as f64
+            / count,
+        average_goods_saved: results.iter().map(|result| result.goods_saved).sum::<i32>() as f64
+            / count,
+        average_flood_loss: results.iter().map(|result| result.flood_loss).sum::<i32>() as f64
+            / count,
+        average_recovery_memory: results
+            .iter()
+            .map(|result| result.recovery_memory)
+            .sum::<i32>() as f64
+            / count,
+        stranded_rate: percent_of(stranded, results.len() as u32),
+    }
+}
+
+fn compare_lowland_to_baseline(
+    baseline: &LowlandSummary,
+    candidate_id: &str,
+    candidate: &LowlandSummary,
+) -> ComparisonReport {
+    let mut report = ComparisonReport::new("lowland-bell", "baseline", candidate_id);
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_warning_lead",
+        baseline.average_warning_lead,
+        candidate.average_warning_lead,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_evacuation_capacity",
+        baseline.average_evacuation_capacity,
+        candidate.average_evacuation_capacity,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_mobile_stockpiles",
+        baseline.average_mobile_stockpiles,
+        candidate.average_mobile_stockpiles,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_goods_saved",
+        baseline.average_goods_saved,
+        candidate.average_goods_saved,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "average_flood_loss",
+        baseline.average_flood_loss,
+        candidate.average_flood_loss,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_recovery_memory",
+        baseline.average_recovery_memory,
+        candidate.average_recovery_memory,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "stranded_rate",
+        baseline.stranded_rate,
+        candidate.stranded_rate,
+    ));
+    report
+}
+
 fn simulate_legible_loss(seed: &str) -> LegibleLossResult {
     let run = SimulationRun::new("banish", "legible-loss", seed);
     let mut trace = ActorTrace::new("prototype-council", "loss-reader");
@@ -4983,8 +5363,19 @@ fn simulate_legible_loss(seed: &str) -> LegibleLossResult {
         find_salt_policy("salt-year").unwrap(),
     ));
     trace.record_action();
+    let lowland = summarize_lowland_batch(&simulate_lowland_batch(
+        seed,
+        24,
+        8,
+        find_lowland_policy("lowland-bell").unwrap(),
+    ));
+    trace.record_action();
 
-    let packed = (pilgrim.average_cargo + (100.0 - pilgrim.abandonment_rate)) / 2.0;
+    let packed = (pilgrim.average_cargo
+        + (100.0 - pilgrim.abandonment_rate)
+        + lowland.average_mobile_stockpiles.min(120.0)
+        + lowland.average_goods_saved.min(120.0))
+        / 4.0;
     let shared = (granary.average_trust
         + granary.contribution_rate.min(120.0)
         + blacksoil.average_compact_trust.min(120.0)
@@ -4993,16 +5384,19 @@ fn simulate_legible_loss(seed: &str) -> LegibleLossResult {
     let revealed = (market.service_rate
         + (100.0 - market.hidden_shortage_rate)
         + lantern.visibility_rate
-        + lantern.census_accuracy)
-        / 4.0;
+        + lantern.census_accuracy
+        + lowland.average_warning_lead.min(120.0))
+        / 5.0;
     let wasted = ((granary.average_spoilage
         + market.average_hoarding
         + orchard.blight_rate
         + blacksoil.average_soil_toxicity
         + blacksoil.average_food_debt
         + salt.average_salt_exposure
-        + salt.ruined_field_rate)
-        / 7.0)
+        + salt.ruined_field_rate
+        + lowland.average_flood_loss
+        + lowland.stranded_rate)
+        / 9.0)
         .min(100.0);
     let remembered = (pilgrim.average_identity
         + granary.average_trust
@@ -5011,8 +5405,9 @@ fn simulate_legible_loss(seed: &str) -> LegibleLossResult {
         + orchard.average_memory
         + orchard.average_legitimacy
         + blacksoil.average_compact_trust.min(120.0)
-        + salt.average_recovery_memory)
-        / 8.0;
+        + salt.average_recovery_memory
+        + lowland.average_recovery_memory)
+        / 9.0;
     let legibility_score = (packed + shared + revealed + remembered + (100.0 - wasted)) / 5.0;
     let mut findings = Vec::new();
 
@@ -5407,5 +5802,25 @@ mod tests {
         assert!(salt_year.average_salt_exposure <= baseline.average_salt_exposure);
         assert!(salt_year.ruined_field_rate <= baseline.ruined_field_rate);
         assert!(salt_year.average_recovery_memory >= baseline.average_recovery_memory);
+    }
+
+    #[test]
+    fn lowland_bell_reduces_stranded_districts() {
+        let baseline = summarize_lowland_batch(&simulate_lowland_batch(
+            "lowland-variant",
+            24,
+            8,
+            LOWLAND_BASELINE,
+        ));
+        let bell = summarize_lowland_batch(&simulate_lowland_batch(
+            "lowland-variant",
+            24,
+            8,
+            find_lowland_policy("lowland-bell").unwrap(),
+        ));
+
+        assert!(bell.average_warning_lead >= baseline.average_warning_lead);
+        assert!(bell.average_flood_loss <= baseline.average_flood_loss);
+        assert!(bell.stranded_rate <= baseline.stranded_rate);
     }
 }
