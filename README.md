@@ -90,10 +90,18 @@ BANISH exposes a product-owned Pilgrim Loss play surface for MUDDLE adapter work
 
 ```rust
 let surface = banish::pilgrim_loss_muddle_surface();
+let host = banish::pilgrim_loss_muddle_host();
 ```
 
 The surface provides room ids, exits, resource/status defaults, objectives, and
-command hints without moving MUDDLE renderer code into BANISH.
+command hints without moving MUDDLE renderer code into BANISH. The host implements
+MUDDLE's `MuddleHost` contract for stateful Pilgrim Loss play.
+
+Run the product-owned MUDDLE launcher with:
+
+```powershell
+cargo run --quiet --bin banish-muddle
+```
 
 Variants:
 
