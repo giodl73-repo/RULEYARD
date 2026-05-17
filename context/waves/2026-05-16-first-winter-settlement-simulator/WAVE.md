@@ -78,6 +78,7 @@ that can compare settlement-opening policies without cloning any existing game.
 | [Pulse 24 - Selectable pack choices](pulses/pulse-24.md) | Active | Make the prepare phase selectable and outcome-changing. |
 | [Pulse 25 - Selectable route choices](pulses/pulse-25.md) | Active | Make the migrate phase selectable and outcome-changing. |
 | [Pulse 26 - Selectable anchor choices](pulses/pulse-26.md) | Active | Make the settle phase selectable and outcome-changing. |
+| [Pulse 27 - Loss ledger](pulses/pulse-27.md) | Active | Explain packed, anchored, salvaged, abandoned, wasted, and remembered outcomes. |
 
 ## Validation
 

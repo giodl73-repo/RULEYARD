@@ -258,9 +258,12 @@ The settle phase is now selectable with `hearth-circle`, `storehouse-yard`,
 `memory-stone`, `workshop-row`, and `open-common`; those choices visibly change
 permanence, salvage, abandonment, carryover, reputation, memory, loss severity,
 and readiness.
+The lose-visibly phase now emits an explicit ledger for what was packed,
+anchored, salvaged, abandoned, wasted, and remembered, so carry-forward memory
+is explainable instead of just numeric.
 
-The next step is adding an explicit loss ledger so each playable run can explain
-what was packed, anchored, salvaged, abandoned, wasted, and remembered.
+The next step is comparing complete playable plans side by side so the three
+decision points can be evaluated as strategy.
 
 ## Upstream dependencies
 

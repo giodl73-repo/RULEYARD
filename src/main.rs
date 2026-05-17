@@ -403,6 +403,14 @@ struct PlayableSliceDecision {
     consequence: String,
 }
 
+#[derive(Debug, Clone)]
+struct PlayableLossLedgerEntry {
+    category: &'static str,
+    label: &'static str,
+    value: f64,
+    explanation: String,
+}
+
 #[derive(Debug, Clone, Copy)]
 struct PlayablePackChoice {
     name: &'static str,
@@ -454,6 +462,7 @@ struct PlayableSliceResult {
     route_choice: &'static str,
     anchor_choice: &'static str,
     decisions: Vec<PlayableSliceDecision>,
+    loss_ledger: Vec<PlayableLossLedgerEntry>,
     packed_structures: i32,
     anchored_structures: i32,
     salvaged_structures: i32,
@@ -2950,6 +2959,12 @@ fn run_playable_slice_cli(seed: &str) {
         println!(
             "phase:{} verb={} decision={} consequence={}",
             decision.phase, decision.verb, decision.decision, decision.consequence
+        );
+    }
+    for entry in &result.loss_ledger {
+        println!(
+            "ledger:{} label={} value={:.1} explanation={}",
+            entry.category, entry.label, entry.value, entry.explanation
         );
     }
     println!("packed_structures: {}", result.packed_structures);
@@ -6992,6 +7007,56 @@ fn simulate_playable_slice(
         + route_choice.readiness_shift
         + anchor_choice.readiness_shift)
         .clamp(0.0, 120.0);
+    let loss_ledger = vec![
+        PlayableLossLedgerEntry {
+            category: "packed",
+            label: "Mobile structures",
+            value: packed_structures as f64,
+            explanation: format!(
+                "{} preserved {} cargo and {} identity",
+                pack_choice.label, cargo, identity
+            ),
+        },
+        PlayableLossLedgerEntry {
+            category: "anchored",
+            label: "Permanent settlement",
+            value: anchored_structures as f64,
+            explanation: format!("{} made the new site permanent", anchor_choice.label),
+        },
+        PlayableLossLedgerEntry {
+            category: "salvaged",
+            label: "Recovered material",
+            value: salvaged_structures as f64,
+            explanation: format!(
+                "{} recovered material from {} abandoned structure(s)",
+                anchor_choice.label, abandoned_structures
+            ),
+        },
+        PlayableLossLedgerEntry {
+            category: "abandoned",
+            label: "Visible loss",
+            value: abandoned_structures as f64,
+            explanation: format!(
+                "{} left visible loss at severity {:.1}",
+                route_choice.label, visible_loss_severity
+            ),
+        },
+        PlayableLossLedgerEntry {
+            category: "wasted",
+            label: "Unrecoverable waste",
+            value: loss.wasted,
+            explanation: "resources that could not become cargo, salvage, or memory".to_string(),
+        },
+        PlayableLossLedgerEntry {
+            category: "remembered",
+            label: "Campaign memory",
+            value: memory as f64,
+            explanation: format!(
+                "carry-forward memory now explains reputation {}",
+                reputation
+            ),
+        },
+    ];
 
     let decisions = vec![
         PlayableSliceDecision {
@@ -7031,8 +7096,13 @@ fn simulate_playable_slice(
             phase: "lose-visibly",
             verb: "read-loss",
             decision: format!(
-                "read packed {:.0}, shared {:.0}, wasted {:.0}, remembered {:.0}, severity {:.1}",
-                loss.packed, loss.shared, loss.wasted, loss.remembered, visible_loss_severity
+                "read packed {}, anchored {}, salvaged {}, abandoned {}, wasted {:.0}, remembered {}",
+                packed_structures,
+                anchored_structures,
+                salvaged_structures,
+                abandoned_structures,
+                loss.wasted,
+                memory
             ),
             consequence: format!("loss legibility is {:.1}", loss.legibility_score),
         },
@@ -7073,6 +7143,7 @@ fn simulate_playable_slice(
         route_choice: route_choice.name,
         anchor_choice: anchor_choice.name,
         decisions,
+        loss_ledger,
         packed_structures,
         anchored_structures,
         salvaged_structures,
@@ -7388,6 +7459,15 @@ mod tests {
         assert_eq!(slice.decisions[2].phase, "settle");
         assert_eq!(slice.decisions[3].phase, "lose-visibly");
         assert_eq!(slice.decisions[4].phase, "carry-forward");
+        assert_eq!(slice.loss_ledger.len(), 6);
+        assert!(slice
+            .loss_ledger
+            .iter()
+            .any(|entry| entry.category == "packed"));
+        assert!(slice
+            .loss_ledger
+            .iter()
+            .any(|entry| entry.category == "remembered"));
         assert!(slice.packed_structures > 0);
         assert!(slice.anchored_structures > 0);
         assert!(slice.salvaged_structures > 0);
@@ -7492,6 +7572,32 @@ mod tests {
             storehouse.decisions[2].decision,
             memory.decisions[2].decision
         );
+    }
+
+    #[test]
+    fn loss_ledger_explains_carry_forward_memory() {
+        let slice = simulate_playable_slice(
+            "slice-smoke",
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+            find_playable_pack_choice("hearth-kit").unwrap(),
+            find_playable_route_choice("sheltered-valley").unwrap(),
+            find_playable_anchor_choice("memory-stone").unwrap(),
+        );
+        let remembered = slice
+            .loss_ledger
+            .iter()
+            .find(|entry| entry.category == "remembered")
+            .unwrap();
+        let abandoned = slice
+            .loss_ledger
+            .iter()
+            .find(|entry| entry.category == "abandoned")
+            .unwrap();
+
+        assert_eq!(remembered.value, slice.memory as f64);
+        assert_eq!(abandoned.value, slice.abandoned_structures as f64);
+        assert!(remembered.explanation.contains("reputation"));
+        assert!(slice.decisions[3].decision.contains("salvaged"));
     }
 
     #[test]

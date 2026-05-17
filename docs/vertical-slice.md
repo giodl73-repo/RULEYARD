@@ -161,8 +161,33 @@ Current anchor smoke results with `--pack balanced --route old-road`:
 | `workshop-row` | 38 | 5 | 1 | 109 | 86 | 151 | 6.9 | 96.5 |
 | `open-common` | 31 | 5 | 2 | 102 | 91 | 151 | 20.9 | 94.5 |
 
+### End-of-loop loss ledger
+
+The lose-visibly phase now emits an explicit ledger. It explains how the
+player-facing choices became carry-forward memory:
+
+```text
+ledger:packed label=Mobile structures value=42.0 explanation=Hearth kit preserved 69 cargo and 66 identity
+ledger:anchored label=Permanent settlement value=45.0 explanation=Memory stone made the new site permanent
+ledger:salvaged label=Recovered material value=2.0 explanation=Memory stone recovered material from 1 abandoned structure(s)
+ledger:abandoned label=Visible loss value=1.0 explanation=Sheltered valley left visible loss at severity 11.4
+ledger:wasted label=Unrecoverable waste value=6.4 explanation=resources that could not become cargo, salvage, or memory
+ledger:remembered label=Campaign memory value=180.0 explanation=carry-forward memory now explains reputation 97
+```
+
+Ledger categories:
+
+| Category | Meaning |
+|---|---|
+| `packed` | What left the old settlement as mobile structure/cargo identity. |
+| `anchored` | What became permanent in the new settlement. |
+| `salvaged` | What was recovered from potential abandonment. |
+| `abandoned` | What stayed behind as visible loss. |
+| `wasted` | What could not become cargo, salvage, or memory. |
+| `remembered` | What remains as campaign memory and reputation context. |
+
 ## Next implementation step
 
-The next implementation should add an explicit end-of-loop loss ledger that
-lists what was packed, anchored, salvaged, abandoned, wasted, and remembered so
-the playable run can explain why carry-forward memory changed.
+The next implementation should compare two complete playable plans side by side
+so pack, route, and anchor choices can be evaluated as player-facing strategy
+rather than isolated smoke outputs.

@@ -63,3 +63,6 @@ The second selectable decision is `--route`, which currently supports
 The third selectable decision is `--anchor`, which currently supports
 `hearth-circle`, `storehouse-yard`, `memory-stone`, `workshop-row`, and
 `open-common`.
+The lose-visibly phase now emits a ledger for `packed`, `anchored`, `salvaged`,
+`abandoned`, `wasted`, and `remembered` outcomes so carry-forward memory is
+explainable.
