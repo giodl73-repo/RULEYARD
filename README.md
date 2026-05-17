@@ -84,6 +84,17 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-player-choi
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-command-receipt --priority continuity --choice resume
 ```
 
+## MUDDLE surface API
+
+BANISH exposes a product-owned Pilgrim Loss play surface for MUDDLE adapter work:
+
+```rust
+let surface = banish::pilgrim_loss_muddle_surface();
+```
+
+The surface provides room ids, exits, resource/status defaults, objectives, and
+command hints without moving MUDDLE renderer code into BANISH.
+
 Variants:
 
 | Variant | Purpose |
