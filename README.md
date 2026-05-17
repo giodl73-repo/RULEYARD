@@ -77,6 +77,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-start --pri
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-compare --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-export --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-export-receipt --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-adoption-packet --priority continuity
 ```
 
 Variants:

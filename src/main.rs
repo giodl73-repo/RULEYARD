@@ -748,6 +748,16 @@ struct PlayableCampaignLauncherCardExportReceipt {
     adoption_target: &'static str,
 }
 
+#[derive(Debug, Clone)]
+struct PlayableCampaignLauncherAdoptionPacket {
+    version: &'static str,
+    receipt: PlayableCampaignLauncherCardExportReceipt,
+    packet_id: String,
+    handoff_target: &'static str,
+    adoption_ready: bool,
+    ui_cards: Vec<String>,
+}
+
 #[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
@@ -3280,6 +3290,16 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_pilgrim_loss_policy)
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    if has_flag("--launcher-adoption-packet") || has_flag("--launcher-card-adoption") {
+        let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
+        let packet = build_campaign_launcher_adoption_packet(seed, policy, &priority);
+        println!("BANISH playable vertical slice: campaign launcher adoption packet");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        print_campaign_launcher_adoption_packet(&packet);
+        return;
+    }
+
     if has_flag("--launcher-card-export-receipt") || has_flag("--launcher-card-receipt") {
         let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
         let receipt = receipt_campaign_launcher_card_export(seed, policy, &priority);
@@ -8785,6 +8805,30 @@ fn receipt_campaign_launcher_card_export(
     }
 }
 
+fn build_campaign_launcher_adoption_packet(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+    priority: &str,
+) -> PlayableCampaignLauncherAdoptionPacket {
+    let receipt = receipt_campaign_launcher_card_export(seed, policy, priority);
+    let comparison = &receipt.export.comparison;
+    let ui_cards = vec![
+        comparison.start.card_id.clone(),
+        comparison.resume.card_id.clone(),
+    ];
+    let adoption_ready =
+        receipt.accepted && receipt.export.fields.len() == receipt.required_fields.len();
+
+    PlayableCampaignLauncherAdoptionPacket {
+        packet_id: format!("adopt-{}", receipt.receipt_id),
+        handoff_target: comparison.resume.packet.target,
+        receipt,
+        adoption_ready,
+        ui_cards,
+        version: "pilgrim-loss-launcher-adoption-packet-v1",
+    }
+}
+
 fn normalize_playable_goal(goal: &str) -> &'static str {
     match goal {
         "memory" | "remembered" => "memory",
@@ -9604,6 +9648,26 @@ fn print_campaign_launcher_card_export_receipt(
         receipt.required_fields.join(",")
     );
     println!("receipt:ready_boundary=ui-adoption");
+}
+
+fn print_campaign_launcher_adoption_packet(packet: &PlayableCampaignLauncherAdoptionPacket) {
+    println!("adoption:version={}", packet.version);
+    println!("adoption:id={}", packet.packet_id);
+    println!("adoption:ready={}", packet.adoption_ready);
+    println!("adoption:target={}", packet.receipt.adoption_target);
+    println!("adoption:handoff_target={}", packet.handoff_target);
+    println!("adoption:receipt_id={}", packet.receipt.receipt_id);
+    println!("adoption:export_id={}", packet.receipt.export.export_id);
+    println!(
+        "adoption:comparison_id={}",
+        packet.receipt.export.comparison.comparison_id
+    );
+    println!("adoption:ui_cards={}", packet.ui_cards.join(","));
+    println!(
+        "adoption:required_fields={}",
+        packet.receipt.required_fields.join(",")
+    );
+    println!("adoption:next_boundary=launcher-ui-render");
 }
 
 fn print_plan_delta(metric: &str, baseline: f64, candidate: f64) {
@@ -10903,6 +10967,32 @@ mod tests {
                 "memory,carryover,reputation,loss_ledger,continuity_score".to_string()
             )
         );
+    }
+
+    #[test]
+    fn campaign_launcher_adoption_packet_bundles_receipt_and_handoff_target() {
+        let packet = build_campaign_launcher_adoption_packet(
+            "slice-smoke",
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+            "continuity",
+        );
+
+        assert_eq!(packet.version, "pilgrim-loss-launcher-adoption-packet-v1");
+        assert!(packet
+            .packet_id
+            .contains("receipt-export-compare-start-card-public-chronicle-continuity-slice-smoke"));
+        assert!(packet.adoption_ready);
+        assert_eq!(packet.receipt.adoption_target, "launcher-ui");
+        assert_eq!(packet.handoff_target, "future-ui");
+        assert_eq!(
+            packet.ui_cards,
+            vec![
+                "start-card-public-chronicle-continuity-slice-smoke".to_string(),
+                "card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke".to_string()
+            ]
+        );
+        assert_eq!(packet.receipt.export.fields.len(), 12);
+        assert_eq!(packet.receipt.required_fields.len(), 12);
     }
 
     #[test]

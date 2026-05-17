@@ -44,6 +44,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-start --pri
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-compare --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-export --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-export-receipt --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-adoption-packet --priority continuity
 ```
 
 ## Spine policies
@@ -152,3 +153,5 @@ Use `--launcher-card-export --priority <priority>` to emit stable fields for the
 start and resume cards.
 Use `--launcher-card-export-receipt --priority <priority>` to confirm those
 fields are ready for launcher UI adoption.
+Use `--launcher-adoption-packet --priority <priority>` to bundle the accepted
+receipt with the first launcher UI handoff target.

@@ -821,7 +821,32 @@ receipt:required_fields=start_card_id,resume_card_id,start_title,resume_title,st
 receipt:ready_boundary=ui-adoption
 ```
 
+### Campaign launcher adoption packet
+
+Use `--launcher-adoption-packet --priority <priority>` to bundle the accepted
+card export receipt with the first launcher UI handoff target:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-adoption-packet --priority continuity
+```
+
+Current continuity adoption packet:
+
+```text
+adoption:version=pilgrim-loss-launcher-adoption-packet-v1
+adoption:id=adopt-receipt-export-compare-start-card-public-chronicle-continuity-slice-smoke-card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
+adoption:ready=true
+adoption:target=launcher-ui
+adoption:handoff_target=future-ui
+adoption:receipt_id=receipt-export-compare-start-card-public-chronicle-continuity-slice-smoke-card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
+adoption:export_id=export-compare-start-card-public-chronicle-continuity-slice-smoke-card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
+adoption:comparison_id=compare-start-card-public-chronicle-continuity-slice-smoke-card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
+adoption:ui_cards=start-card-public-chronicle-continuity-slice-smoke,card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
+adoption:required_fields=start_card_id,resume_card_id,start_title,resume_title,start_cta,resume_cta,start_run,resume_run,seed_change,total_gain,average_continuity_score,inspect_targets
+adoption:next_boundary=launcher-ui-render
+```
+
 ## Next implementation step
 
-The next implementation should add a launcher adoption packet that bundles the
-accepted card export receipt with the first UI handoff target.
+The next implementation should add a launcher UI render packet that turns the
+accepted adoption packet into render-ready card slots.
