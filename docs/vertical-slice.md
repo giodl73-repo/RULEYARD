@@ -484,7 +484,27 @@ contract version=pilgrim-loss-checklist-export-v1 final_seed=slice-smoke-next-ne
 after=inspect memory,carryover,reputation,loss_ledger,continuity_score
 ```
 
+### Campaign launcher session
+
+Use `--launcher-session --priority <priority>` to record that confirmed action as
+the start of a playable session:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-session --priority continuity
+```
+
+Current continuity session:
+
+```text
+launcher_session id=pilgrim-loss-public-chronicle-continuity-slice-smoke status=started confirmed=true
+started preset=public-chronicle priority=continuity seed=slice-smoke first_goal=reputation first_plan=public-legacy
+started_run=cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest --route ridge-pass --anchor open-common
+replay_contract=cargo run --quiet -- --stream playable --seed slice-smoke --policy pilgrim-loss --campaign-replay --campaign-preset public-chronicle
+current_seed=slice-smoke-next-next-next total_gain=228 average_continuity_score=153.6
+tracking=memory,carryover,reputation,loss_ledger,continuity_score
+```
+
 ## Next implementation step
 
-The next implementation should add a launcher session summary that records the
-confirmed action as the start of a playable session.
+The next implementation should add a launcher session resume view that can pick
+up from the recorded current seed and inspection targets.

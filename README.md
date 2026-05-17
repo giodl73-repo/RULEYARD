@@ -63,6 +63,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --preview-checklist --
 cargo run --quiet -- --stream playable --seed slice-smoke --preview-checklist-export --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-action --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-confirm --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-session --priority continuity
 ```
 
 Variants:

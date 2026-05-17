@@ -30,6 +30,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --preview-checklist --
 cargo run --quiet -- --stream playable --seed slice-smoke --preview-checklist-export --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-action --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-confirm --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-session --priority continuity
 ```
 
 ## Spine policies
@@ -110,3 +111,5 @@ Use `--launcher-action --priority <priority>` to print the first playable comman
 and follow-up inspection targets for a future launcher.
 Use `--launcher-confirm --priority <priority>` to echo the selected run command
 and replay contract before starting.
+Use `--launcher-session --priority <priority>` to record the confirmed action as
+a started playable session.

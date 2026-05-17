@@ -248,6 +248,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --preview-checklist --
 cargo run --quiet -- --stream playable --seed slice-smoke --preview-checklist-export --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-action --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-confirm --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-session --priority continuity
 ```
 
 Acceptance gates:
@@ -307,9 +308,12 @@ Campaign launcher action now distills the export into the first playable command
 inspection targets, and next seed for a future launcher.
 Campaign launcher confirmation now echoes the chosen run command, replay
 contract command, contract summary, and inspection targets before a run.
+Campaign launcher session now records that confirmed action as a started session
+with a deterministic session id, current seed, replay contract, and tracked
+continuity state.
 
-The next step is adding a launcher session summary that records the confirmed
-action as the start of a playable session.
+The next step is adding a launcher session resume view that can pick up from the
+recorded current seed and inspection targets.
 
 ## Upstream dependencies
 

@@ -619,6 +619,15 @@ struct PlayableCampaignLauncherConfirmation {
     confirmed: bool,
 }
 
+#[derive(Debug, Clone)]
+struct PlayableCampaignLauncherSession {
+    confirmation: PlayableCampaignLauncherConfirmation,
+    session_id: String,
+    status: &'static str,
+    started_seed: String,
+    current_seed: String,
+}
+
 #[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
@@ -3151,6 +3160,16 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_pilgrim_loss_policy)
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    if has_flag("--launcher-session") || has_flag("--launcher-session-summary") {
+        let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
+        let session = summarize_campaign_launcher_session(seed, policy, &priority);
+        println!("BANISH playable vertical slice: campaign launcher session");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        print_campaign_launcher_session(&session);
+        return;
+    }
+
     if has_flag("--launcher-confirm") || has_flag("--confirm-launcher-action") {
         let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
         let confirmation = confirm_campaign_launcher_action(seed, policy, &priority);
@@ -8120,6 +8139,37 @@ fn confirm_campaign_launcher_action(
     }
 }
 
+fn summarize_campaign_launcher_session(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+    priority: &str,
+) -> PlayableCampaignLauncherSession {
+    let confirmation = confirm_campaign_launcher_action(seed, policy, priority);
+    let preset = confirmation
+        .action
+        .export
+        .checklist
+        .preview
+        .recommendation
+        .preset
+        .name;
+    let priority = confirmation
+        .action
+        .export
+        .checklist
+        .preview
+        .recommendation
+        .priority;
+
+    PlayableCampaignLauncherSession {
+        session_id: format!("pilgrim-loss-{preset}-{priority}-{seed}"),
+        started_seed: seed.to_string(),
+        current_seed: confirmation.action.next_seed.clone(),
+        confirmation,
+        status: "started",
+    }
+}
+
 fn normalize_playable_goal(goal: &str) -> &'static str {
     match goal {
         "memory" | "remembered" => "memory",
@@ -8536,6 +8586,32 @@ fn print_campaign_launcher_confirmation(confirmation: &PlayableCampaignLauncherC
         "after=inspect {}",
         confirmation.action.after_targets.join(",")
     );
+}
+
+fn print_campaign_launcher_session(session: &PlayableCampaignLauncherSession) {
+    let confirmation = &session.confirmation;
+    let preview = &confirmation.action.export.checklist.preview;
+    println!(
+        "launcher_session id={} status={} confirmed={}",
+        session.session_id, session.status, confirmation.confirmed
+    );
+    println!(
+        "started preset={} priority={} seed={} first_goal={} first_plan={}",
+        preview.recommendation.preset.name,
+        preview.recommendation.priority,
+        session.started_seed,
+        preview.first_goal,
+        preview.first_plan.name
+    );
+    println!("started_run={}", confirmation.action.run_command);
+    println!("replay_contract={}", confirmation.replay_command);
+    println!(
+        "current_seed={} total_gain={} average_continuity_score={:.1}",
+        session.current_seed,
+        preview.contract.log.total_continuity_gain,
+        preview.contract.log.average_continuity_score
+    );
+    println!("tracking={}", confirmation.action.after_targets.join(","));
 }
 
 fn print_plan_delta(metric: &str, baseline: f64, candidate: f64) {
@@ -9281,6 +9357,38 @@ mod tests {
             "public-chronicle"
         );
         assert_eq!(confirmation.action.next_seed, "slice-smoke-next-next-next");
+    }
+
+    #[test]
+    fn campaign_launcher_session_records_confirmed_start() {
+        let session = summarize_campaign_launcher_session(
+            "slice-smoke",
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+            "continuity",
+        );
+
+        assert_eq!(
+            session.session_id,
+            "pilgrim-loss-public-chronicle-continuity-slice-smoke"
+        );
+        assert_eq!(session.status, "started");
+        assert!(session.confirmation.confirmed);
+        assert_eq!(session.started_seed, "slice-smoke");
+        assert_eq!(session.current_seed, "slice-smoke-next-next-next");
+        assert_eq!(
+            session.confirmation.action.run_command,
+            session
+                .confirmation
+                .action
+                .export
+                .checklist
+                .preview
+                .first_playable_command
+        );
+        assert!(session
+            .confirmation
+            .replay_command
+            .contains("--campaign-preset public-chronicle"));
     }
 
     #[test]
