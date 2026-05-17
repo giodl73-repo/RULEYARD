@@ -42,6 +42,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-handoff --p
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-ui --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-start --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-compare --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-export --priority continuity
 ```
 
 ## Spine policies
@@ -146,3 +147,5 @@ Use `--launcher-start --priority <priority>` to present the initial confirmed ru
 as a player-facing start card.
 Use `--launcher-card-compare --priority <priority>` to show start and resume
 cards side by side.
+Use `--launcher-card-export --priority <priority>` to emit stable fields for the
+start and resume cards.

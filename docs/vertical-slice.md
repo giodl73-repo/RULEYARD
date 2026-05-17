@@ -767,7 +767,37 @@ continuity total_gain=228 average_continuity_score=153.6
 inspect_targets=memory,carryover,reputation,loss_ledger,continuity_score
 ```
 
+### Campaign launcher card export
+
+Use `--launcher-card-export --priority <priority>` to emit stable fields for the
+start and resume cards:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-export --priority continuity
+```
+
+Current continuity card export:
+
+```text
+export:version=pilgrim-loss-launcher-card-export-v1
+export:id=export-compare-start-card-public-chronicle-continuity-slice-smoke-card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
+export:target=future-ui-save
+export:comparison_id=compare-start-card-public-chronicle-continuity-slice-smoke-card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
+export:start_card_id=start-card-public-chronicle-continuity-slice-smoke
+export:resume_card_id=card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
+export:start_title=Start Public chronicle / Public legacy
+export:resume_title=Resume Public chronicle / Public legacy
+export:start_cta=Start pilgrimage
+export:resume_cta=Resume pilgrimage
+export:start_run=cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest --route ridge-pass --anchor open-common
+export:resume_run=cargo run --quiet -- --stream playable --seed slice-smoke-next-next-next --pack memory-chest --route ridge-pass --anchor open-common
+export:seed_change=slice-smoke=>slice-smoke-next-next-next
+export:total_gain=228
+export:average_continuity_score=153.6
+export:inspect_targets=memory,carryover,reputation,loss_ledger,continuity_score
+```
+
 ## Next implementation step
 
-The next implementation should add a launcher card export with stable fields for
-start and resume UI cards.
+The next implementation should add a launcher card export receipt that confirms
+the stable fields are ready for UI adoption.

@@ -729,6 +729,15 @@ struct PlayableCampaignLauncherCardComparison {
     target: &'static str,
 }
 
+#[derive(Debug, Clone)]
+struct PlayableCampaignLauncherCardExport {
+    version: &'static str,
+    comparison: PlayableCampaignLauncherCardComparison,
+    export_id: String,
+    target: &'static str,
+    fields: Vec<(String, String)>,
+}
+
 #[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
@@ -3261,6 +3270,16 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_pilgrim_loss_policy)
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    if has_flag("--launcher-card-export") || has_flag("--launcher-ui-card-export") {
+        let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
+        let export = export_campaign_launcher_cards(seed, policy, &priority);
+        println!("BANISH playable vertical slice: campaign launcher card export");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        print_campaign_launcher_card_export(&export);
+        return;
+    }
+
     if has_flag("--launcher-card-compare") || has_flag("--launcher-card-comparison") {
         let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
         let comparison = compare_campaign_launcher_cards(seed, policy, &priority);
@@ -8648,6 +8667,70 @@ fn compare_campaign_launcher_cards(
     }
 }
 
+fn export_campaign_launcher_cards(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+    priority: &str,
+) -> PlayableCampaignLauncherCardExport {
+    let comparison = compare_campaign_launcher_cards(seed, policy, priority);
+    let start_preview = &comparison
+        .start
+        .confirmation
+        .action
+        .export
+        .checklist
+        .preview;
+    let resume_receipt = &comparison.resume.packet.closeout.receipt;
+    let fields = vec![
+        (
+            "start_card_id".to_string(),
+            comparison.start.card_id.clone(),
+        ),
+        (
+            "resume_card_id".to_string(),
+            comparison.resume.card_id.clone(),
+        ),
+        ("start_title".to_string(), comparison.start.title.clone()),
+        ("resume_title".to_string(), comparison.resume.title.clone()),
+        ("start_cta".to_string(), comparison.start.cta.to_string()),
+        ("resume_cta".to_string(), comparison.resume.cta.to_string()),
+        (
+            "start_run".to_string(),
+            comparison.start.confirmation.action.run_command.clone(),
+        ),
+        (
+            "resume_run".to_string(),
+            resume_receipt.resumed_command.clone(),
+        ),
+        ("seed_change".to_string(), comparison.seed_change.clone()),
+        (
+            "total_gain".to_string(),
+            start_preview.contract.log.total_continuity_gain.to_string(),
+        ),
+        (
+            "average_continuity_score".to_string(),
+            format!("{:.1}", start_preview.contract.log.average_continuity_score),
+        ),
+        (
+            "inspect_targets".to_string(),
+            comparison
+                .resume
+                .packet
+                .closeout
+                .remaining_inspect
+                .join(","),
+        ),
+    ];
+
+    PlayableCampaignLauncherCardExport {
+        export_id: format!("export-{}", comparison.comparison_id),
+        comparison,
+        target: "future-ui-save",
+        fields,
+        version: "pilgrim-loss-launcher-card-export-v1",
+    }
+}
+
 fn normalize_playable_goal(goal: &str) -> &'static str {
     match goal {
         "memory" | "remembered" => "memory",
@@ -9436,6 +9519,16 @@ fn print_campaign_launcher_card_comparison(comparison: &PlayableCampaignLauncher
             .remaining_inspect
             .join(",")
     );
+}
+
+fn print_campaign_launcher_card_export(export: &PlayableCampaignLauncherCardExport) {
+    println!("export:version={}", export.version);
+    println!("export:id={}", export.export_id);
+    println!("export:target={}", export.target);
+    println!("export:comparison_id={}", export.comparison.comparison_id);
+    for (field, value) in &export.fields {
+        println!("export:{field}={value}");
+    }
 }
 
 fn print_plan_delta(metric: &str, baseline: f64, candidate: f64) {
@@ -10631,6 +10724,61 @@ mod tests {
                 "loss_ledger",
                 "continuity_score"
             ]
+        );
+    }
+
+    #[test]
+    fn campaign_launcher_card_export_has_stable_fields() {
+        let export = export_campaign_launcher_cards(
+            "slice-smoke",
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+            "continuity",
+        );
+
+        assert_eq!(export.version, "pilgrim-loss-launcher-card-export-v1");
+        assert!(export
+            .export_id
+            .contains("compare-start-card-public-chronicle-continuity-slice-smoke"));
+        assert_eq!(export.target, "future-ui-save");
+        assert_eq!(export.fields.len(), 12);
+        assert_eq!(export.fields[0].0, "start_card_id");
+        assert_eq!(
+            export.fields[0].1,
+            "start-card-public-chronicle-continuity-slice-smoke"
+        );
+        assert_eq!(export.fields[1].0, "resume_card_id");
+        assert!(export.fields[1]
+            .1
+            .contains("card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle"));
+        assert_eq!(
+            export.fields[4],
+            ("start_cta".to_string(), "Start pilgrimage".to_string())
+        );
+        assert_eq!(
+            export.fields[5],
+            ("resume_cta".to_string(), "Resume pilgrimage".to_string())
+        );
+        assert_eq!(
+            export.fields[8],
+            (
+                "seed_change".to_string(),
+                "slice-smoke=>slice-smoke-next-next-next".to_string()
+            )
+        );
+        assert_eq!(
+            export.fields[9],
+            ("total_gain".to_string(), "228".to_string())
+        );
+        assert_eq!(
+            export.fields[10],
+            ("average_continuity_score".to_string(), "153.6".to_string())
+        );
+        assert_eq!(
+            export.fields[11],
+            (
+                "inspect_targets".to_string(),
+                "memory,carryover,reputation,loss_ledger,continuity_score".to_string()
+            )
         );
     }
 

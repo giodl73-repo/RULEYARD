@@ -261,6 +261,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-handoff --p
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-ui --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-start --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-compare --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-card-export --priority continuity
 ```
 
 Acceptance gates:
@@ -347,9 +348,12 @@ Campaign launcher start card now presents the initial confirmed run as a
 player-facing start card before the save/restore path.
 Campaign launcher card comparison now shows the start and resume cards side by
 side with commands, CTAs, seed change, continuity, and inspect targets.
+Campaign launcher card export now emits stable `export:*` fields for both cards
+so future UI/save consumers can read ids, titles, CTAs, commands, seed change,
+continuity, and inspect targets without parsing comparison prose.
 
-The next step is adding a launcher card export with stable fields for start and
-resume UI cards.
+The next step is adding a launcher card export receipt that confirms the stable
+fields are ready for UI adoption.
 
 ## Upstream dependencies
 
