@@ -362,6 +362,41 @@ struct LegibleLossSummary {
     legibility_score: f64,
 }
 
+#[derive(Debug, Clone, Copy)]
+struct LanternPolicy {
+    name: &'static str,
+    oil_bonus: i32,
+    census_bonus: i32,
+    service_bonus: i32,
+    trust_bonus: i32,
+    upkeep_burden: i32,
+}
+
+#[derive(Debug, Clone)]
+struct LanternResult {
+    run: SimulationRun,
+    nights: u32,
+    visible_households: i32,
+    total_households: i32,
+    missed_services: i32,
+    lantern_uptime: f64,
+    census_accuracy: f64,
+    trust: i32,
+    trace: ActorTrace,
+    metrics: Vec<SimulationMetric>,
+    report: ValidationReport,
+}
+
+#[derive(Debug, Clone)]
+struct LanternSummary {
+    runs: usize,
+    visibility_rate: f64,
+    missed_service_rate: f64,
+    lantern_uptime: f64,
+    census_accuracy: f64,
+    average_trust: f64,
+}
+
 const BASELINE: SettlementVariant = SettlementVariant {
     name: "baseline",
     food_bonus: 0,
@@ -861,6 +896,51 @@ const GRANARY_POLICIES: &[GranaryPolicy] = &[
     },
 ];
 
+const LANTERN_BASELINE: LanternPolicy = LanternPolicy {
+    name: "baseline",
+    oil_bonus: 0,
+    census_bonus: 0,
+    service_bonus: 0,
+    trust_bonus: 0,
+    upkeep_burden: 0,
+};
+
+const LANTERN_POLICIES: &[LanternPolicy] = &[
+    LANTERN_BASELINE,
+    LanternPolicy {
+        name: "oil-ration",
+        oil_bonus: 16,
+        census_bonus: 0,
+        service_bonus: 2,
+        trust_bonus: -2,
+        upkeep_burden: 2,
+    },
+    LanternPolicy {
+        name: "census-walkers",
+        oil_bonus: 4,
+        census_bonus: 18,
+        service_bonus: 8,
+        trust_bonus: 6,
+        upkeep_burden: 4,
+    },
+    LanternPolicy {
+        name: "signal-windows",
+        oil_bonus: 8,
+        census_bonus: 8,
+        service_bonus: 14,
+        trust_bonus: 4,
+        upkeep_burden: 0,
+    },
+    LanternPolicy {
+        name: "night-watch",
+        oil_bonus: 14,
+        census_bonus: 16,
+        service_bonus: 14,
+        trust_bonus: 10,
+        upkeep_burden: -6,
+    },
+];
+
 fn main() {
     let seed = option_value("--seed").unwrap_or_else(|| "first-winter-smoke".to_string());
     let years = option_value("--years")
@@ -909,6 +989,10 @@ fn main() {
     }
     if stream == "loss" || stream == "legible-loss" {
         run_legible_loss_cli(&seed, runs);
+        return;
+    }
+    if stream == "lantern" || stream == "lantern-census" {
+        run_lantern_cli(&seed, runs);
         return;
     }
 
@@ -1122,6 +1206,13 @@ fn find_market_policy(name: &str) -> Option<MarketPolicy> {
 
 fn find_granary_policy(name: &str) -> Option<GranaryPolicy> {
     GRANARY_POLICIES
+        .iter()
+        .copied()
+        .find(|policy| policy.name == name)
+}
+
+fn find_lantern_policy(name: &str) -> Option<LanternPolicy> {
+    LANTERN_POLICIES
         .iter()
         .copied()
         .find(|policy| policy.name == name)
@@ -1807,6 +1898,95 @@ fn run_legible_loss_cli(seed: &str, runs: usize) {
         for finding in &result.report.findings {
             println!("{}:{}: {}", finding.severity, finding.code, finding.message);
         }
+    }
+}
+
+fn run_lantern_cli(seed: &str, runs: usize) {
+    let nights = option_value("--nights")
+        .and_then(|value| value.parse::<u32>().ok())
+        .unwrap_or(12);
+    if has_flag("--compare-policies") {
+        let runs = runs.max(24);
+        let baseline = summarize_lantern_batch(&simulate_lantern_batch(
+            seed,
+            runs,
+            nights,
+            LANTERN_BASELINE,
+        ));
+        println!("BANISH prototype: Lantern Census policy comparison");
+        println!("seed: {seed}");
+        println!("nights: {nights}");
+        println!("runs_per_policy: {runs}");
+        for policy in LANTERN_POLICIES {
+            let summary =
+                summarize_lantern_batch(&simulate_lantern_batch(seed, runs, nights, *policy));
+            let comparison = compare_lantern_to_baseline(&baseline, policy.name, &summary);
+            let status = if policy.name == "baseline" {
+                "baseline".to_string()
+            } else {
+                comparison.status().to_string()
+            };
+            let improved = if policy.name == "baseline" {
+                "-".to_string()
+            } else {
+                format!(
+                    "{}/{}",
+                    comparison.improved_count(),
+                    comparison.deltas.len()
+                )
+            };
+            println!(
+                "policy:{} status={} improved={} visibility_rate={:.1}% missed_service_rate={:.1}% lantern_uptime={:.1}% census_accuracy={:.1}% avg_trust={:.1}",
+                policy.name,
+                status,
+                improved,
+                summary.visibility_rate,
+                summary.missed_service_rate,
+                summary.lantern_uptime,
+                summary.census_accuracy,
+                summary.average_trust
+            );
+        }
+        return;
+    }
+
+    let policy = option_value("--policy")
+        .as_deref()
+        .and_then(find_lantern_policy)
+        .unwrap_or(LANTERN_BASELINE);
+    if runs > 1 {
+        let summary = summarize_lantern_batch(&simulate_lantern_batch(seed, runs, nights, policy));
+        println!("BANISH prototype: Lantern Census batch");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        println!("nights: {nights}");
+        println!("runs: {}", summary.runs);
+        println!("visibility_rate: {:.1}%", summary.visibility_rate);
+        println!("missed_service_rate: {:.1}%", summary.missed_service_rate);
+        println!("lantern_uptime: {:.1}%", summary.lantern_uptime);
+        println!("census_accuracy: {:.1}%", summary.census_accuracy);
+        println!("average_trust: {:.1}", summary.average_trust);
+        return;
+    }
+
+    let result = simulate_lantern(seed, nights, policy);
+    println!("BANISH prototype: Lantern Census");
+    println!("run_id: {}", result.run.run_id);
+    println!("policy: {}", policy.name);
+    println!("status: {}", result.report.status());
+    println!("nights: {}", result.nights);
+    println!("visible_households: {}", result.visible_households);
+    println!("total_households: {}", result.total_households);
+    println!("missed_services: {}", result.missed_services);
+    println!("lantern_uptime: {:.1}%", result.lantern_uptime);
+    println!("census_accuracy: {:.1}%", result.census_accuracy);
+    println!("trust: {}", result.trust);
+    println!("planner_actions: {}", result.trace.actions);
+    for metric in &result.metrics {
+        println!("metric:{}={:.2}", metric.name, metric.value);
+    }
+    for finding in &result.report.findings {
+        println!("{}:{}: {}", finding.severity, finding.code, finding.message);
     }
 }
 
@@ -3463,6 +3643,176 @@ fn compare_granary_to_baseline(
     report
 }
 
+fn simulate_lantern(seed: &str, nights: u32, policy: LanternPolicy) -> LanternResult {
+    let run = SimulationRun::new("banish", &format!("lantern-census-{}", policy.name), seed);
+    let mut rng = run.rng();
+    let mut trace = ActorTrace::new("lamp-warden", "census-planner");
+    let households = 24;
+    let mut lit_households = 16 + policy.oil_bonus / 3;
+    let mut visible_households = 0;
+    let mut missed_services = 0;
+    let mut accurate_counts = 0;
+    let mut trust = 50 + policy.trust_bonus;
+    let mut oil = 58 + policy.oil_bonus;
+
+    for night in 1..=nights {
+        trace.record_action();
+        let weather_drag = 8 + rng.next_bounded(12) as i32 + night as i32 / 2;
+        let upkeep = 10 + policy.upkeep_burden + weather_drag / 3;
+        oil -= upkeep;
+        let relit = (policy.oil_bonus / 2 + policy.service_bonus / 3 + trust / 12).max(0);
+        lit_households += relit - weather_drag / 2;
+        if oil < 0 {
+            lit_households += oil / 3;
+            trust -= 4;
+            oil = 0;
+            trace.record_blocked_turn();
+        }
+        lit_households = lit_households.clamp(0, households);
+        visible_households += lit_households;
+
+        let census_noise = rng.next_bounded(8) as i32 - policy.census_bonus / 4;
+        let counted =
+            (lit_households + policy.census_bonus / 3 - census_noise).clamp(0, households);
+        accurate_counts += counted;
+        let invisible = households - counted;
+        if invisible > 0 {
+            missed_services += (invisible - policy.service_bonus / 4).max(0);
+            trust -= invisible / 3;
+            trace.record_blocked_turn();
+        } else {
+            trust += 3 + policy.trust_bonus / 4;
+        }
+        oil += 9 + rng.next_bounded(8) as i32 + policy.oil_bonus / 4;
+        trust = trust.clamp(0, 140);
+        oil = oil.clamp(0, 140);
+    }
+
+    let possible_household_nights = households * nights as i32;
+    let visibility_rate = visible_households as f64 * 100.0 / possible_household_nights as f64;
+    let missed_service_rate = missed_services as f64 * 100.0 / possible_household_nights as f64;
+    let lantern_uptime = visibility_rate;
+    let census_accuracy = accurate_counts as f64 * 100.0 / possible_household_nights as f64;
+    let mut findings = Vec::new();
+    if visibility_rate < 75.0 {
+        findings.push(ValidationFinding::warning(
+            "low-household-visibility",
+            "docs/original-designs.md#design-006---lantern-census",
+            "too many households became invisible to planners",
+        ));
+    }
+    if missed_service_rate > 20.0 {
+        findings.push(ValidationFinding::warning(
+            "missed-services",
+            "docs/prototypes.md#legible-loss-thesis",
+            "invisible households missed too many services",
+        ));
+    }
+    if trust < 45 {
+        findings.push(ValidationFinding::warning(
+            "census-distrust",
+            "PRODUCT_PLAN.md#prototype-thesis-legible-loss",
+            "the lantern census revealed households without preserving trust",
+        ));
+    }
+
+    LanternResult {
+        run,
+        nights,
+        visible_households,
+        total_households: possible_household_nights,
+        missed_services,
+        lantern_uptime,
+        census_accuracy,
+        trust,
+        trace,
+        metrics: vec![
+            SimulationMetric::new("visibility_rate", visibility_rate),
+            SimulationMetric::new("missed_service_rate", missed_service_rate),
+            SimulationMetric::new("lantern_uptime", lantern_uptime),
+            SimulationMetric::new("census_accuracy", census_accuracy),
+            SimulationMetric::new("trust", trust as f64),
+        ],
+        report: ValidationReport {
+            subject: "lantern-census".to_string(),
+            findings,
+        },
+    }
+}
+
+fn simulate_lantern_batch(
+    seed: &str,
+    runs: usize,
+    nights: u32,
+    policy: LanternPolicy,
+) -> Vec<LanternResult> {
+    (0..runs)
+        .map(|idx| simulate_lantern(&format!("{seed}-{idx}"), nights, policy))
+        .collect()
+}
+
+fn summarize_lantern_batch(results: &[LanternResult]) -> LanternSummary {
+    let count = results.len().max(1) as f64;
+    LanternSummary {
+        runs: results.len(),
+        visibility_rate: results
+            .iter()
+            .map(|result| metric_value(&result.metrics, "visibility_rate"))
+            .sum::<f64>()
+            / count,
+        missed_service_rate: results
+            .iter()
+            .map(|result| metric_value(&result.metrics, "missed_service_rate"))
+            .sum::<f64>()
+            / count,
+        lantern_uptime: results
+            .iter()
+            .map(|result| result.lantern_uptime)
+            .sum::<f64>()
+            / count,
+        census_accuracy: results
+            .iter()
+            .map(|result| result.census_accuracy)
+            .sum::<f64>()
+            / count,
+        average_trust: results.iter().map(|result| result.trust).sum::<i32>() as f64 / count,
+    }
+}
+
+fn compare_lantern_to_baseline(
+    baseline: &LanternSummary,
+    candidate_id: &str,
+    candidate: &LanternSummary,
+) -> ComparisonReport {
+    let mut report = ComparisonReport::new("lantern-census", "baseline", candidate_id);
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "visibility_rate",
+        baseline.visibility_rate,
+        candidate.visibility_rate,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "missed_service_rate",
+        baseline.missed_service_rate,
+        candidate.missed_service_rate,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "lantern_uptime",
+        baseline.lantern_uptime,
+        candidate.lantern_uptime,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "census_accuracy",
+        baseline.census_accuracy,
+        candidate.census_accuracy,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_trust",
+        baseline.average_trust,
+        candidate.average_trust,
+    ));
+    report
+}
+
 fn simulate_legible_loss(seed: &str) -> LegibleLossResult {
     let run = SimulationRun::new("banish", "legible-loss", seed);
     let mut trace = ActorTrace::new("prototype-council", "loss-reader");
@@ -3487,13 +3837,27 @@ fn simulate_legible_loss(seed: &str) -> LegibleLossResult {
         find_granary_policy("open-ledger").unwrap(),
     ));
     trace.record_action();
+    let lantern = summarize_lantern_batch(&simulate_lantern_batch(
+        seed,
+        24,
+        12,
+        find_lantern_policy("night-watch").unwrap(),
+    ));
+    trace.record_action();
 
     let packed = (pilgrim.average_cargo + (100.0 - pilgrim.abandonment_rate)) / 2.0;
     let shared = (granary.average_trust + granary.contribution_rate.min(120.0)) / 2.0;
-    let revealed = (market.service_rate + (100.0 - market.hidden_shortage_rate)) / 2.0;
+    let revealed = (market.service_rate
+        + (100.0 - market.hidden_shortage_rate)
+        + lantern.visibility_rate
+        + lantern.census_accuracy)
+        / 4.0;
     let wasted = ((granary.average_spoilage + market.average_hoarding) / 2.0).min(100.0);
-    let remembered =
-        (pilgrim.average_identity + granary.average_trust + market.average_trust) / 3.0;
+    let remembered = (pilgrim.average_identity
+        + granary.average_trust
+        + market.average_trust
+        + lantern.average_trust)
+        / 4.0;
     let legibility_score = (packed + shared + revealed + remembered + (100.0 - wasted)) / 5.0;
     let mut findings = Vec::new();
 
@@ -3814,5 +4178,24 @@ mod tests {
         assert!(summary.packed > 0.0);
         assert!(summary.shared > 0.0);
         assert!(summary.legibility_score > 0.0);
+    }
+
+    #[test]
+    fn night_watch_improves_lantern_visibility() {
+        let baseline = summarize_lantern_batch(&simulate_lantern_batch(
+            "lantern-variant",
+            24,
+            12,
+            LANTERN_BASELINE,
+        ));
+        let watch = summarize_lantern_batch(&simulate_lantern_batch(
+            "lantern-variant",
+            24,
+            12,
+            find_lantern_policy("night-watch").unwrap(),
+        ));
+
+        assert!(watch.visibility_rate >= baseline.visibility_rate);
+        assert!(watch.missed_service_rate <= baseline.missed_service_rate);
     }
 }

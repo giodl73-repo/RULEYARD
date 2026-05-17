@@ -118,6 +118,13 @@ withdrawal control, and free-riding control, but creates a spoilage tradeoff.
 `open-ledger` is the lower-risk alternative when avoiding waste matters more
 than maximum reserves.
 
+Lantern Census is now active as the fourth prototype stream. It tests whether
+household visibility can be maintained through lantern upkeep, census walks,
+service routing, and trust.
+
+Current policy signal: `night-watch` improves visibility, missed services,
+lantern uptime, census accuracy, and trust together.
+
 ## Prototype thesis: Legible Loss
 
 The active prototypes now roll up into one thesis: BANISH should make crisis
@@ -125,9 +132,8 @@ loss legible. A good run should teach what was packed, shared, revealed, wasted,
 or remembered after pressure hits.
 
 Current synthesis signal: `--stream loss` scores the prototype set strongly
-overall, with the weakest dimensions being revelation and memory. That points
-the next design work toward clearer observability and more durable campaign or
-community memory.
+overall. Lantern Census lifts revelation and memory; the next design work should
+turn those visible losses into durable choices rather than just better metrics.
 
 ## Upstream dependencies
 

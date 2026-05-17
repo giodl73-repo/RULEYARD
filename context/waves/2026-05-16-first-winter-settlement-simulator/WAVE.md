@@ -29,6 +29,7 @@ that can compare settlement-opening policies without cloning any existing game.
 - Activate The Last Market Day as the second concrete prototype stream.
 - Activate The Common Granary as the third concrete prototype stream.
 - Add Legible Loss as the cross-prototype thesis layer.
+- Activate Lantern Census as the observability prototype stream.
 - Document BANISH as the world-building/video-game design stream.
 
 ## Non-goals
@@ -54,6 +55,7 @@ that can compare settlement-opening policies without cloning any existing game.
 | [Pulse 10 - Last Market Day prototype](pulses/pulse-10.md) | Active | Add the periodic-distribution prototype stream. |
 | [Pulse 11 - Common Granary prototype](pulses/pulse-11.md) | Active | Add the shared-storage legitimacy prototype stream. |
 | [Pulse 12 - Legible Loss thesis](pulses/pulse-12.md) | Active | Synthesize prototypes into a cross-prototype thesis. |
+| [Pulse 13 - Lantern Census prototype](pulses/pulse-13.md) | Active | Add the household-visibility prototype stream. |
 
 ## Validation
 
@@ -71,5 +73,6 @@ cargo run --quiet -- --stream prototype --seed prototype-smoke --runs 24
 cargo run --quiet -- --stream pilgrim --seed pilgrim-smoke --compare-policies --runs 24 --migrations 6
 cargo run --quiet -- --stream market --seed market-smoke --compare-policies --runs 24 --seasons 8
 cargo run --quiet -- --stream granary --seed granary-smoke --compare-policies --runs 24 --seasons 8
+cargo run --quiet -- --stream lantern --seed lantern-smoke --compare-policies --runs 24 --nights 12
 cargo run --quiet -- --stream loss --seed loss-smoke --runs 24
 ```

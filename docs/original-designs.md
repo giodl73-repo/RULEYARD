@@ -61,7 +61,8 @@ through winter; unlit households become invisible to planners and services.
 
 **Core pressure:** Information failure precedes material failure.
 
-**Simulator target:** Add observability as a metric separate from survival.
+**Simulator target:** Active Lantern Census prototype with visibility, lantern
+uptime, census accuracy, missed services, and trust.
 
 ## Design 007 - Pilgrim Engine
 
