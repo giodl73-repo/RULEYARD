@@ -397,6 +397,42 @@ struct LanternSummary {
     average_trust: f64,
 }
 
+#[derive(Debug, Clone, Copy)]
+struct OrchardPolicy {
+    name: &'static str,
+    maturity_bonus: i32,
+    legitimacy_bonus: i32,
+    food_bonus: i32,
+    memory_bonus: i32,
+    blight_risk: i32,
+}
+
+#[derive(Debug, Clone)]
+struct OrchardResult {
+    run: SimulationRun,
+    years: u32,
+    orchard_maturity: i32,
+    law_legitimacy: i32,
+    food_yield: i32,
+    repeal_cost: i32,
+    civic_memory: i32,
+    blight_events: u32,
+    trace: ActorTrace,
+    metrics: Vec<SimulationMetric>,
+    report: ValidationReport,
+}
+
+#[derive(Debug, Clone)]
+struct OrchardSummary {
+    runs: usize,
+    average_maturity: f64,
+    average_legitimacy: f64,
+    average_food_yield: f64,
+    average_repeal_cost: f64,
+    average_memory: f64,
+    blight_rate: f64,
+}
+
 const BASELINE: SettlementVariant = SettlementVariant {
     name: "baseline",
     food_bonus: 0,
@@ -941,6 +977,51 @@ const LANTERN_POLICIES: &[LanternPolicy] = &[
     },
 ];
 
+const ORCHARD_BASELINE: OrchardPolicy = OrchardPolicy {
+    name: "baseline",
+    maturity_bonus: 0,
+    legitimacy_bonus: 0,
+    food_bonus: 0,
+    memory_bonus: 0,
+    blight_risk: 0,
+};
+
+const ORCHARD_POLICIES: &[OrchardPolicy] = &[
+    ORCHARD_BASELINE,
+    OrchardPolicy {
+        name: "quick-decrees",
+        maturity_bonus: -6,
+        legitimacy_bonus: 12,
+        food_bonus: -2,
+        memory_bonus: 2,
+        blight_risk: 4,
+    },
+    OrchardPolicy {
+        name: "deep-roots",
+        maturity_bonus: 16,
+        legitimacy_bonus: 4,
+        food_bonus: 10,
+        memory_bonus: 8,
+        blight_risk: 2,
+    },
+    OrchardPolicy {
+        name: "harvest-charter",
+        maturity_bonus: 8,
+        legitimacy_bonus: 8,
+        food_bonus: 18,
+        memory_bonus: 4,
+        blight_risk: 8,
+    },
+    OrchardPolicy {
+        name: "living-law",
+        maturity_bonus: 14,
+        legitimacy_bonus: 14,
+        food_bonus: 12,
+        memory_bonus: 16,
+        blight_risk: -4,
+    },
+];
+
 fn main() {
     let seed = option_value("--seed").unwrap_or_else(|| "first-winter-smoke".to_string());
     let years = option_value("--years")
@@ -993,6 +1074,10 @@ fn main() {
     }
     if stream == "lantern" || stream == "lantern-census" {
         run_lantern_cli(&seed, runs);
+        return;
+    }
+    if stream == "orchard" || stream == "orchard-law" {
+        run_orchard_cli(&seed, runs);
         return;
     }
 
@@ -1213,6 +1298,13 @@ fn find_granary_policy(name: &str) -> Option<GranaryPolicy> {
 
 fn find_lantern_policy(name: &str) -> Option<LanternPolicy> {
     LANTERN_POLICIES
+        .iter()
+        .copied()
+        .find(|policy| policy.name == name)
+}
+
+fn find_orchard_policy(name: &str) -> Option<OrchardPolicy> {
+    ORCHARD_POLICIES
         .iter()
         .copied()
         .find(|policy| policy.name == name)
@@ -1981,6 +2073,93 @@ fn run_lantern_cli(seed: &str, runs: usize) {
     println!("lantern_uptime: {:.1}%", result.lantern_uptime);
     println!("census_accuracy: {:.1}%", result.census_accuracy);
     println!("trust: {}", result.trust);
+    println!("planner_actions: {}", result.trace.actions);
+    for metric in &result.metrics {
+        println!("metric:{}={:.2}", metric.name, metric.value);
+    }
+    for finding in &result.report.findings {
+        println!("{}:{}: {}", finding.severity, finding.code, finding.message);
+    }
+}
+
+fn run_orchard_cli(seed: &str, runs: usize) {
+    let years = option_value("--years")
+        .and_then(|value| value.parse::<u32>().ok())
+        .unwrap_or(10);
+    if has_flag("--compare-policies") {
+        let runs = runs.max(24);
+        let baseline =
+            summarize_orchard_batch(&simulate_orchard_batch(seed, runs, years, ORCHARD_BASELINE));
+        println!("BANISH prototype: Orchard Law policy comparison");
+        println!("seed: {seed}");
+        println!("years: {years}");
+        println!("runs_per_policy: {runs}");
+        for policy in ORCHARD_POLICIES {
+            let summary =
+                summarize_orchard_batch(&simulate_orchard_batch(seed, runs, years, *policy));
+            let comparison = compare_orchard_to_baseline(&baseline, policy.name, &summary);
+            let status = if policy.name == "baseline" {
+                "baseline".to_string()
+            } else {
+                comparison.status().to_string()
+            };
+            let improved = if policy.name == "baseline" {
+                "-".to_string()
+            } else {
+                format!(
+                    "{}/{}",
+                    comparison.improved_count(),
+                    comparison.deltas.len()
+                )
+            };
+            println!(
+                "policy:{} status={} improved={} avg_maturity={:.1} avg_legitimacy={:.1} avg_food={:.1} avg_repeal_cost={:.1} avg_memory={:.1} blight_rate={:.1}%",
+                policy.name,
+                status,
+                improved,
+                summary.average_maturity,
+                summary.average_legitimacy,
+                summary.average_food_yield,
+                summary.average_repeal_cost,
+                summary.average_memory,
+                summary.blight_rate
+            );
+        }
+        return;
+    }
+
+    let policy = option_value("--policy")
+        .as_deref()
+        .and_then(find_orchard_policy)
+        .unwrap_or(ORCHARD_BASELINE);
+    if runs > 1 {
+        let summary = summarize_orchard_batch(&simulate_orchard_batch(seed, runs, years, policy));
+        println!("BANISH prototype: Orchard Law batch");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        println!("years: {years}");
+        println!("runs: {}", summary.runs);
+        println!("average_maturity: {:.1}", summary.average_maturity);
+        println!("average_legitimacy: {:.1}", summary.average_legitimacy);
+        println!("average_food_yield: {:.1}", summary.average_food_yield);
+        println!("average_repeal_cost: {:.1}", summary.average_repeal_cost);
+        println!("average_memory: {:.1}", summary.average_memory);
+        println!("blight_rate: {:.1}%", summary.blight_rate);
+        return;
+    }
+
+    let result = simulate_orchard(seed, years, policy);
+    println!("BANISH prototype: Orchard Law");
+    println!("run_id: {}", result.run.run_id);
+    println!("policy: {}", policy.name);
+    println!("status: {}", result.report.status());
+    println!("years: {}", result.years);
+    println!("orchard_maturity: {}", result.orchard_maturity);
+    println!("law_legitimacy: {}", result.law_legitimacy);
+    println!("food_yield: {}", result.food_yield);
+    println!("repeal_cost: {}", result.repeal_cost);
+    println!("civic_memory: {}", result.civic_memory);
+    println!("blight_events: {}", result.blight_events);
     println!("planner_actions: {}", result.trace.actions);
     for metric in &result.metrics {
         println!("metric:{}={:.2}", metric.name, metric.value);
@@ -3813,6 +3992,178 @@ fn compare_lantern_to_baseline(
     report
 }
 
+fn simulate_orchard(seed: &str, years: u32, policy: OrchardPolicy) -> OrchardResult {
+    let run = SimulationRun::new("banish", &format!("orchard-law-{}", policy.name), seed);
+    let mut rng = run.rng();
+    let mut trace = ActorTrace::new("orchard-council", "law-gardener");
+    let mut orchard_maturity = 12 + policy.maturity_bonus;
+    let mut law_legitimacy = 46 + policy.legitimacy_bonus;
+    let mut food_yield = 18 + policy.food_bonus;
+    let mut repeal_cost = 8;
+    let mut civic_memory = 24 + policy.memory_bonus;
+    let mut blight_events = 0;
+
+    for year in 1..=years {
+        trace.record_action();
+        let blight_chance = (18 + policy.blight_risk - orchard_maturity / 12).clamp(2, 75) as u32;
+        if rng.percent_chance(blight_chance) {
+            blight_events += 1;
+            orchard_maturity -= 6;
+            food_yield -= 5;
+            law_legitimacy -= 4;
+            trace.record_blocked_turn();
+        } else {
+            orchard_maturity += 5 + policy.maturity_bonus / 5;
+            food_yield += 4 + policy.food_bonus / 4;
+            civic_memory += 3 + policy.memory_bonus / 4;
+        }
+
+        if year % 3 == 0 {
+            law_legitimacy += policy.legitimacy_bonus / 3 + orchard_maturity / 20;
+            repeal_cost += 3 + civic_memory / 30;
+        }
+        if food_yield < 25 {
+            law_legitimacy -= 5;
+            civic_memory -= 2;
+            trace.record_blocked_turn();
+        }
+        orchard_maturity = orchard_maturity.clamp(0, 180);
+        law_legitimacy = law_legitimacy.clamp(0, 180);
+        food_yield = food_yield.clamp(0, 180);
+        repeal_cost = repeal_cost.clamp(0, 140);
+        civic_memory = civic_memory.clamp(0, 180);
+    }
+
+    let blight_rate = percent_of(blight_events, years);
+    let mut findings = Vec::new();
+    if law_legitimacy < 60 {
+        findings.push(ValidationFinding::warning(
+            "weak-law-legitimacy",
+            "docs/original-designs.md#design-008---orchard-law",
+            "orchard law did not become legitimate enough to preserve civic memory",
+        ));
+    }
+    if repeal_cost > 75 {
+        findings.push(ValidationFinding::warning(
+            "law-too-sticky",
+            "docs/prototypes.md#orchard-law-interpretation",
+            "law memory became so durable that changing course may be too expensive",
+        ));
+    }
+    if blight_rate > 35.0 {
+        findings.push(ValidationFinding::warning(
+            "orchard-blight",
+            "PRODUCT_PLAN.md#prototype-thesis-legible-loss",
+            "ecological risk repeatedly damaged law and food together",
+        ));
+    }
+
+    OrchardResult {
+        run,
+        years,
+        orchard_maturity,
+        law_legitimacy,
+        food_yield,
+        repeal_cost,
+        civic_memory,
+        blight_events,
+        trace,
+        metrics: vec![
+            SimulationMetric::new("orchard_maturity", orchard_maturity as f64),
+            SimulationMetric::new("law_legitimacy", law_legitimacy as f64),
+            SimulationMetric::new("food_yield", food_yield as f64),
+            SimulationMetric::new("repeal_cost", repeal_cost as f64),
+            SimulationMetric::new("civic_memory", civic_memory as f64),
+            SimulationMetric::new("blight_rate", blight_rate),
+        ],
+        report: ValidationReport {
+            subject: "orchard-law".to_string(),
+            findings,
+        },
+    }
+}
+
+fn simulate_orchard_batch(
+    seed: &str,
+    runs: usize,
+    years: u32,
+    policy: OrchardPolicy,
+) -> Vec<OrchardResult> {
+    (0..runs)
+        .map(|idx| simulate_orchard(&format!("{seed}-{idx}"), years, policy))
+        .collect()
+}
+
+fn summarize_orchard_batch(results: &[OrchardResult]) -> OrchardSummary {
+    let count = results.len().max(1) as f64;
+    let blighted = results
+        .iter()
+        .filter(|result| result.blight_events > 0)
+        .count() as u32;
+    OrchardSummary {
+        runs: results.len(),
+        average_maturity: results
+            .iter()
+            .map(|result| result.orchard_maturity)
+            .sum::<i32>() as f64
+            / count,
+        average_legitimacy: results
+            .iter()
+            .map(|result| result.law_legitimacy)
+            .sum::<i32>() as f64
+            / count,
+        average_food_yield: results.iter().map(|result| result.food_yield).sum::<i32>() as f64
+            / count,
+        average_repeal_cost: results.iter().map(|result| result.repeal_cost).sum::<i32>() as f64
+            / count,
+        average_memory: results
+            .iter()
+            .map(|result| result.civic_memory)
+            .sum::<i32>() as f64
+            / count,
+        blight_rate: percent_of(blighted, results.len() as u32),
+    }
+}
+
+fn compare_orchard_to_baseline(
+    baseline: &OrchardSummary,
+    candidate_id: &str,
+    candidate: &OrchardSummary,
+) -> ComparisonReport {
+    let mut report = ComparisonReport::new("orchard-law", "baseline", candidate_id);
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_maturity",
+        baseline.average_maturity,
+        candidate.average_maturity,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_legitimacy",
+        baseline.average_legitimacy,
+        candidate.average_legitimacy,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_food_yield",
+        baseline.average_food_yield,
+        candidate.average_food_yield,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "average_repeal_cost",
+        baseline.average_repeal_cost,
+        candidate.average_repeal_cost,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_memory",
+        baseline.average_memory,
+        candidate.average_memory,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "blight_rate",
+        baseline.blight_rate,
+        candidate.blight_rate,
+    ));
+    report
+}
+
 fn simulate_legible_loss(seed: &str) -> LegibleLossResult {
     let run = SimulationRun::new("banish", "legible-loss", seed);
     let mut trace = ActorTrace::new("prototype-council", "loss-reader");
@@ -3844,6 +4195,13 @@ fn simulate_legible_loss(seed: &str) -> LegibleLossResult {
         find_lantern_policy("night-watch").unwrap(),
     ));
     trace.record_action();
+    let orchard = summarize_orchard_batch(&simulate_orchard_batch(
+        seed,
+        24,
+        10,
+        find_orchard_policy("living-law").unwrap(),
+    ));
+    trace.record_action();
 
     let packed = (pilgrim.average_cargo + (100.0 - pilgrim.abandonment_rate)) / 2.0;
     let shared = (granary.average_trust + granary.contribution_rate.min(120.0)) / 2.0;
@@ -3852,12 +4210,15 @@ fn simulate_legible_loss(seed: &str) -> LegibleLossResult {
         + lantern.visibility_rate
         + lantern.census_accuracy)
         / 4.0;
-    let wasted = ((granary.average_spoilage + market.average_hoarding) / 2.0).min(100.0);
+    let wasted = ((granary.average_spoilage + market.average_hoarding + orchard.blight_rate) / 3.0)
+        .min(100.0);
     let remembered = (pilgrim.average_identity
         + granary.average_trust
         + market.average_trust
-        + lantern.average_trust)
-        / 4.0;
+        + lantern.average_trust
+        + orchard.average_memory
+        + orchard.average_legitimacy)
+        / 6.0;
     let legibility_score = (packed + shared + revealed + remembered + (100.0 - wasted)) / 5.0;
     let mut findings = Vec::new();
 
@@ -4197,5 +4558,24 @@ mod tests {
 
         assert!(watch.visibility_rate >= baseline.visibility_rate);
         assert!(watch.missed_service_rate <= baseline.missed_service_rate);
+    }
+
+    #[test]
+    fn living_law_improves_civic_memory() {
+        let baseline = summarize_orchard_batch(&simulate_orchard_batch(
+            "orchard-variant",
+            24,
+            10,
+            ORCHARD_BASELINE,
+        ));
+        let living = summarize_orchard_batch(&simulate_orchard_batch(
+            "orchard-variant",
+            24,
+            10,
+            find_orchard_policy("living-law").unwrap(),
+        ));
+
+        assert!(living.average_memory >= baseline.average_memory);
+        assert!(living.average_legitimacy >= baseline.average_legitimacy);
     }
 }

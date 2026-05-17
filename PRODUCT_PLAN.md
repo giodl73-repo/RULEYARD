@@ -125,6 +125,13 @@ service routing, and trust.
 Current policy signal: `night-watch` improves visibility, missed services,
 lantern uptime, census accuracy, and trust together.
 
+Orchard Law is now active as the fifth prototype stream. It tests whether laws
+can become remembered places by tying legitimacy, food, repeal cost, and civic
+memory to public orchards.
+
+Current policy signal: `living-law` strongly improves civic memory, legitimacy,
+food yield, and maturity, while leaving blight as an explicit ecological cost.
+
 ## Prototype thesis: Legible Loss
 
 The active prototypes now roll up into one thesis: BANISH should make crisis
@@ -132,8 +139,9 @@ loss legible. A good run should teach what was packed, shared, revealed, wasted,
 or remembered after pressure hits.
 
 Current synthesis signal: `--stream loss` scores the prototype set strongly
-overall. Lantern Census lifts revelation and memory; the next design work should
-turn those visible losses into durable choices rather than just better metrics.
+overall. Lantern Census lifts revelation and Orchard Law strengthens memory, but
+orchard blight increases the waste axis. That is useful: remembered loss should
+carry ecological debt, not just permanent bonuses.
 
 ## Upstream dependencies
 

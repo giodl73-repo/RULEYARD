@@ -10,6 +10,7 @@ BANISH has moved from stream discovery into concrete prototype tracks.
 | The Last Market Day | `--stream market` | How should periodic distribution prevent hidden shortages, rumors, hoarding, and trust collapse? | `market-commons` improves service, shortage visibility, rumors, hoarding, and trust together. |
 | The Common Granary | `--stream granary` | Can shared food storage stay legitimate when hamlets can contribute, withdraw, or free-ride? | `common-covenant` is strongest overall, while `open-ledger` is the low-waste alternative. |
 | Lantern Census | `--stream lantern` | Can the settlement see invisible households before service failure becomes collapse? | `night-watch` improves visibility, service, uptime, census accuracy, and trust together. |
+| Orchard Law | `--stream orchard` | Can laws become remembered places by attaching legitimacy to living food sources? | `living-law` improves memory, legitimacy, maturity, and food yield, but keeps blight as a cost. |
 
 ## Commands
 
@@ -18,6 +19,7 @@ cargo run --quiet -- --stream pilgrim --seed pilgrim-smoke --compare-policies --
 cargo run --quiet -- --stream market --seed market-smoke --compare-policies --runs 24 --seasons 8
 cargo run --quiet -- --stream granary --seed granary-smoke --compare-policies --runs 24 --seasons 8
 cargo run --quiet -- --stream lantern --seed lantern-smoke --compare-policies --runs 24 --nights 12
+cargo run --quiet -- --stream orchard --seed orchard-smoke --compare-policies --runs 24 --years 10
 cargo run --quiet -- --stream loss --seed loss-smoke --runs 24
 ```
 
@@ -32,8 +34,8 @@ forward.
 | Packed | Pilgrim Engine | What can move forward without losing identity. |
 | Shared | Common Granary | What the community can trust enough to pool. |
 | Revealed | Last Market Day + Lantern Census | What shortages become visible before collapse. |
-| Wasted | Common Granary + Market | What abundance or hoarding destroys. |
-| Remembered | Pilgrim + Granary + Market + Lantern | What remains as community or campaign memory. |
+| Wasted | Common Granary + Market + Orchard Law | What abundance, hoarding, or living-place failure destroys. |
+| Remembered | Pilgrim + Granary + Market + Lantern + Orchard Law | What remains as community or campaign memory. |
 
 Current smoke signal:
 
@@ -42,13 +44,14 @@ Current smoke signal:
 | Packed | 103.0 |
 | Shared | 99.4 |
 | Revealed | 92.4 |
-| Wasted | 6.8 |
-| Remembered | 87.8 |
-| Legibility score | 95.1 |
+| Wasted | 26.3 |
+| Remembered | 88.1 |
+| Legibility score | 91.3 |
 
 Interpretation: BANISH now has a strong material/social/visibility prototype
-base. The next design pressure should turn revealed losses into durable choices:
-what the player does once invisible households become visible.
+base. Orchard Law adds remembered places, but it also raises the waste axis
+through blight. The next design pressure should make that ecological debt a
+deliberate choice rather than a hidden penalty.
 
 ## Pilgrim Engine interpretation
 
@@ -105,3 +108,16 @@ itself is a survival resource:
 dimensions. `oil-ration` keeps lights on but does not build enough trust, while
 `census-walkers` and `signal-windows` solve much of the visibility problem with
 less complete civic confidence.
+
+## Orchard Law interpretation
+
+Orchard Law should not be a tech tree with decorations. The prototype signal
+says law is stronger when it is spatial, productive, and costly to repeal:
+
+- **Maturity:** whether a public place grows into a stabilizing institution.
+- **Legitimacy:** whether law feels inherited and maintained rather than imposed.
+- **Blight:** whether long-lived civic food sources can also fail visibly.
+
+`living-law` is the first strong policy because it turns law into memory while
+also keeping ecological failure visible. That makes it a better BANISH fit than
+a pure bonus system: the place remembers, feeds, legitimizes, and can still rot.

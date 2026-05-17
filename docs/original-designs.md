@@ -81,7 +81,8 @@ as the orchard matures, but cutting it down removes both food and legitimacy.
 
 **Core pressure:** Governance is spatial and ecological.
 
-**Simulator target:** Couple social stability to long-lived productive assets.
+**Simulator target:** Active as `--stream orchard`; tests whether public orchards
+can bind law legitimacy, food yield, repeal cost, blight, and civic memory.
 
 ## Design 009 - Blacksoil Compact
 

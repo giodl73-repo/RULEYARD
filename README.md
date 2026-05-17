@@ -37,6 +37,7 @@ cargo run --quiet -- --stream pilgrim --seed pilgrim-smoke --compare-policies --
 cargo run --quiet -- --stream market --seed market-smoke --compare-policies --runs 24 --seasons 8
 cargo run --quiet -- --stream granary --seed granary-smoke --compare-policies --runs 24 --seasons 8
 cargo run --quiet -- --stream lantern --seed lantern-smoke --compare-policies --runs 24 --nights 12
+cargo run --quiet -- --stream orchard --seed orchard-smoke --compare-policies --runs 24 --years 10
 cargo run --quiet -- --stream loss --seed loss-smoke --runs 24
 ```
 
@@ -71,8 +72,10 @@ hidden shortages, rumors, hoarding, and trust. The third prototype, **The Common
 Granary**, tests shared storage as political legitimacy. Active prototype notes
 are in [`docs/prototypes.md`](docs/prototypes.md). The current cross-prototype
 thesis is **legible loss**: crises should teach what was packed, shared,
-revealed, wasted, or remembered. **Lantern Census** now strengthens the revealed
-axis by making invisible households measurable before collapse.
+revealed, wasted, or remembered. **Lantern Census** strengthens the revealed
+axis by making invisible households measurable before collapse, while
+**Orchard Law** adds remembered-place pressure through laws attached to living
+food sources.
 
 ## Relationship to other game-design repos
 
