@@ -591,6 +591,12 @@ struct PlayableCampaignReplayPreview {
     first_playable_command: String,
 }
 
+#[derive(Debug, Clone)]
+struct PlayableCampaignPreviewChecklist {
+    preview: PlayableCampaignReplayPreview,
+    steps: Vec<String>,
+}
+
 #[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
@@ -3123,6 +3129,16 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_pilgrim_loss_policy)
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    if has_flag("--preview-checklist") || has_flag("--campaign-checklist") {
+        let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
+        let checklist = build_campaign_preview_checklist(seed, policy, &priority);
+        println!("BANISH playable vertical slice: campaign preview checklist");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        print_campaign_preview_checklist(&checklist);
+        return;
+    }
+
     if has_flag("--preview-campaign-replay") || has_flag("--replay-preview") {
         let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
         let preview = preview_campaign_replay(seed, policy, &priority);
@@ -7969,6 +7985,36 @@ fn preview_campaign_replay(
     }
 }
 
+fn build_campaign_preview_checklist(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+    priority: &str,
+) -> PlayableCampaignPreviewChecklist {
+    let preview = preview_campaign_replay(seed, policy, priority);
+    let steps = vec![
+        format!("choose_priority={}", preview.recommendation.priority),
+        format!(
+            "use_preset={} goals={}",
+            preview.recommendation.preset.name,
+            preview.contract.input_goals.join(",")
+        ),
+        format!("run_first_playable={}", preview.first_playable_command),
+        format!("save_replay_contract={}", preview.recommendation.replay_command),
+        format!(
+            "inspect_after_run=memory,carryover,reputation,loss_ledger,continuity_score; first_goal={} first_plan={}",
+            preview.first_goal, preview.first_plan.name
+        ),
+        format!(
+            "continue_from={} total_gain={} average_continuity_score={:.1}",
+            preview.contract.log.final_seed,
+            preview.contract.log.total_continuity_gain,
+            preview.contract.log.average_continuity_score
+        ),
+    ];
+
+    PlayableCampaignPreviewChecklist { preview, steps }
+}
+
 fn normalize_playable_goal(goal: &str) -> &'static str {
     match goal {
         "memory" | "remembered" => "memory",
@@ -8295,6 +8341,21 @@ fn print_campaign_replay_preview(preview: &PlayableCampaignReplayPreview) {
         preview.first_plan.label,
         preview.first_playable_command
     );
+}
+
+fn print_campaign_preview_checklist(checklist: &PlayableCampaignPreviewChecklist) {
+    println!(
+        "checklist priority={} preset={} label=\"{}\" first_goal={} first_plan={} final_seed={}",
+        checklist.preview.recommendation.priority,
+        checklist.preview.recommendation.preset.name,
+        checklist.preview.recommendation.preset.label,
+        checklist.preview.first_goal,
+        checklist.preview.first_plan.name,
+        checklist.preview.contract.log.final_seed
+    );
+    for (index, step) in checklist.steps.iter().enumerate() {
+        println!("checklist_step:{} {}", index + 1, step);
+    }
 }
 
 fn print_plan_delta(metric: &str, baseline: f64, candidate: f64) {
@@ -8927,6 +8988,27 @@ mod tests {
             .recommendation
             .replay_command
             .contains("--campaign-preset public-chronicle"));
+    }
+
+    #[test]
+    fn campaign_preview_checklist_links_steps_to_preview() {
+        let checklist = build_campaign_preview_checklist(
+            "slice-smoke",
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+            "continuity",
+        );
+
+        assert_eq!(
+            checklist.preview.recommendation.preset.name,
+            "public-chronicle"
+        );
+        assert_eq!(checklist.steps.len(), 6);
+        assert!(checklist.steps[0].contains("choose_priority=continuity"));
+        assert!(checklist.steps[1].contains("use_preset=public-chronicle"));
+        assert!(checklist.steps[2].contains("--stream playable"));
+        assert!(checklist.steps[3].contains("--campaign-replay"));
+        assert!(checklist.steps[4].contains("loss_ledger"));
+        assert!(checklist.steps[5].contains("slice-smoke-next-next-next"));
     }
 
     #[test]

@@ -399,7 +399,28 @@ contract_output entries=3 final_seed=slice-smoke-next-next-next total_gain=228 a
 first_playable goal=reputation plan=public-legacy label="Public legacy" command=cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest --route ridge-pass --anchor open-common
 ```
 
+### Campaign preview checklist
+
+Use `--preview-checklist --priority <priority>` to turn the replay preview into
+prototype handoff steps:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --preview-checklist --priority continuity
+```
+
+Current continuity checklist:
+
+```text
+checklist priority=continuity preset=public-chronicle label="Public chronicle" first_goal=reputation first_plan=public-legacy final_seed=slice-smoke-next-next-next
+checklist_step:1 choose_priority=continuity
+checklist_step:2 use_preset=public-chronicle goals=reputation,memory,readiness
+checklist_step:3 run_first_playable=cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest --route ridge-pass --anchor open-common
+checklist_step:4 save_replay_contract=cargo run --quiet -- --stream playable --seed slice-smoke --policy pilgrim-loss --campaign-replay --campaign-preset public-chronicle
+checklist_step:5 inspect_after_run=memory,carryover,reputation,loss_ledger,continuity_score; first_goal=reputation first_plan=public-legacy
+checklist_step:6 continue_from=slice-smoke-next-next-next total_gain=228 average_continuity_score=153.6
+```
+
 ## Next implementation step
 
-The next implementation should add a compact handoff checklist for using the
-preview in an interactive prototype.
+The next implementation should add a compact export shape for moving the
+checklist into a future UI/save surface.

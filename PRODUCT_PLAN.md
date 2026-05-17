@@ -244,6 +244,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --campaign-replay --ca
 cargo run --quiet -- --stream playable --seed slice-smoke --compare-campaign-presets
 cargo run --quiet -- --stream playable --seed slice-smoke --recommend-campaign-preset --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --preview-campaign-replay --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --preview-checklist --priority continuity
 ```
 
 Acceptance gates:
@@ -294,9 +295,12 @@ Campaign preset recommendation now selects a named arc for a priority:
 `continuity`, `score`, `memory`, `salvage`, `safety`, or `reputation`.
 Campaign replay preview now shows the recommended preset, replay contract
 summary, and first playable command together.
+Campaign preview checklist now turns that preview into prototype handoff steps:
+priority, preset, first command, replay contract, inspection targets, and next
+seed.
 
-The next step is adding a compact handoff checklist for using the preview in an
-interactive prototype.
+The next step is adding a compact export shape for moving the checklist into a
+future UI/save surface.
 
 ## Upstream dependencies
 

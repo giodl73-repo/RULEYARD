@@ -26,6 +26,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --campaign-replay --ca
 cargo run --quiet -- --stream playable --seed slice-smoke --compare-campaign-presets
 cargo run --quiet -- --stream playable --seed slice-smoke --recommend-campaign-preset --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --preview-campaign-replay --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --preview-checklist --priority continuity
 ```
 
 ## Spine policies
@@ -98,3 +99,5 @@ Use `--recommend-campaign-preset --priority <priority>` to pick an arc for
 `continuity`, `score`, `memory`, `salvage`, `safety`, or `reputation`.
 Use `--preview-campaign-replay --priority <priority>` to print the recommended
 preset, replay contract summary, and first playable command together.
+Use `--preview-checklist --priority <priority>` to turn that preview into
+prototype handoff steps.
