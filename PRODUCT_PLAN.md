@@ -256,6 +256,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-manifest --
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-restore --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-receipt --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-closeout --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-handoff --priority continuity
 ```
 
 Acceptance gates:
@@ -333,9 +334,11 @@ Campaign launcher receipt now marks the verified manifest as resumed with a
 deterministic receipt id, resumed seed, resumed command, and verified checks.
 Campaign launcher closeout now records what the receipt completed and what
 remains inspectable after the resumed command.
+Campaign launcher handoff now bundles the closeout, resumed command, continuity
+summary, and remaining inspect targets for a future UI.
 
-The next step is adding a launcher handoff packet that bundles closeout,
-remaining inspect targets, and the resumed command for a future UI.
+The next step is adding a launcher UI summary that turns the handoff packet into
+a player-facing ready card.
 
 ## Upstream dependencies
 

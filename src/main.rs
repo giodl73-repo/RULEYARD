@@ -689,6 +689,15 @@ struct PlayableCampaignLauncherCloseout {
     remaining_inspect: Vec<&'static str>,
 }
 
+#[derive(Debug, Clone)]
+struct PlayableCampaignLauncherHandoffPacket {
+    version: &'static str,
+    closeout: PlayableCampaignLauncherCloseout,
+    packet_id: String,
+    target: &'static str,
+    handoff_ready: bool,
+}
+
 #[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
@@ -3221,6 +3230,16 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_pilgrim_loss_policy)
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    if has_flag("--launcher-handoff") || has_flag("--launcher-handoff-packet") {
+        let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
+        let packet = build_campaign_launcher_handoff_packet(seed, policy, &priority);
+        println!("BANISH playable vertical slice: campaign launcher handoff packet");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        print_campaign_launcher_handoff_packet(&packet);
+        return;
+    }
+
     if has_flag("--launcher-closeout") || has_flag("--launcher-closeout-summary") {
         let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
         let closeout = build_campaign_launcher_closeout(seed, policy, &priority);
@@ -8457,6 +8476,23 @@ fn build_campaign_launcher_closeout(
     }
 }
 
+fn build_campaign_launcher_handoff_packet(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+    priority: &str,
+) -> PlayableCampaignLauncherHandoffPacket {
+    let closeout = build_campaign_launcher_closeout(seed, policy, priority);
+    let closeout_id = closeout.closeout_id.clone();
+
+    PlayableCampaignLauncherHandoffPacket {
+        packet_id: format!("handoff-{closeout_id}"),
+        closeout,
+        target: "future-ui",
+        handoff_ready: true,
+        version: "pilgrim-loss-launcher-handoff-v1",
+    }
+}
+
 fn normalize_playable_goal(goal: &str) -> &'static str {
     match goal {
         "memory" | "remembered" => "memory",
@@ -9109,6 +9145,35 @@ fn print_campaign_launcher_closeout(closeout: &PlayableCampaignLauncherCloseout)
         preview.contract.log.total_continuity_gain, preview.contract.log.average_continuity_score
     );
     println!("remaining_inspect={}", closeout.remaining_inspect.join(","));
+}
+
+fn print_campaign_launcher_handoff_packet(packet: &PlayableCampaignLauncherHandoffPacket) {
+    let closeout = &packet.closeout;
+    let receipt = &closeout.receipt;
+    let report = &receipt.checklist.manifest.telemetry.report;
+    let resume = &report.resume;
+    let preview = &resume.session.confirmation.action.export.checklist.preview;
+    println!(
+        "launcher_handoff version={} id={} target={} ready={}",
+        packet.version, packet.packet_id, packet.target, packet.handoff_ready
+    );
+    println!(
+        "handoff_closeout id={} status={} receipt={}",
+        closeout.closeout_id, closeout.status, receipt.receipt_id
+    );
+    println!(
+        "handoff_resume seed={} command={}",
+        receipt.resumed_seed, receipt.resumed_command
+    );
+    println!("handoff_completed={}", closeout.completed.join(","));
+    println!(
+        "handoff_continuity total_gain={} average_continuity_score={:.1}",
+        preview.contract.log.total_continuity_gain, preview.contract.log.average_continuity_score
+    );
+    println!(
+        "handoff_inspect_targets={}",
+        closeout.remaining_inspect.join(",")
+    );
 }
 
 fn print_plan_delta(metric: &str, baseline: f64, candidate: f64) {
@@ -10133,6 +10198,43 @@ mod tests {
             .contains("--seed slice-smoke-next-next-next"));
         assert_eq!(
             closeout.remaining_inspect,
+            vec![
+                "memory",
+                "carryover",
+                "reputation",
+                "loss_ledger",
+                "continuity_score"
+            ]
+        );
+    }
+
+    #[test]
+    fn campaign_launcher_handoff_packet_bundles_closeout_for_ui() {
+        let packet = build_campaign_launcher_handoff_packet(
+            "slice-smoke",
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+            "continuity",
+        );
+
+        assert_eq!(packet.version, "pilgrim-loss-launcher-handoff-v1");
+        assert_eq!(
+            packet.packet_id,
+            "handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke"
+        );
+        assert_eq!(packet.target, "future-ui");
+        assert!(packet.handoff_ready);
+        assert_eq!(packet.closeout.status, "closed");
+        assert_eq!(
+            packet.closeout.completed,
+            vec!["manifest_verified", "restore_resumed", "receipt_recorded"]
+        );
+        assert!(packet
+            .closeout
+            .receipt
+            .resumed_command
+            .contains("--seed slice-smoke-next-next-next"));
+        assert_eq!(
+            packet.closeout.remaining_inspect,
             vec![
                 "memory",
                 "carryover",

@@ -38,6 +38,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-manifest --
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-restore --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-receipt --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-closeout --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-handoff --priority continuity
 ```
 
 ## Spine policies
@@ -134,3 +135,5 @@ Use `--launcher-receipt --priority <priority>` to mark a verified manifest as
 resumed.
 Use `--launcher-closeout --priority <priority>` to record what the receipt
 completed and what remains inspectable.
+Use `--launcher-handoff --priority <priority>` to bundle closeout, resumed
+command, and inspect targets for a future UI.

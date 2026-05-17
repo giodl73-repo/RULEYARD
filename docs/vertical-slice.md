@@ -677,7 +677,27 @@ continuity total_gain=228 average_continuity_score=153.6
 remaining_inspect=memory,carryover,reputation,loss_ledger,continuity_score
 ```
 
+### Campaign launcher handoff
+
+Use `--launcher-handoff --priority <priority>` to bundle closeout, resumed
+command, and inspect targets for a future UI:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-handoff --priority continuity
+```
+
+Current continuity handoff packet:
+
+```text
+launcher_handoff version=pilgrim-loss-launcher-handoff-v1 id=handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke target=future-ui ready=true
+handoff_closeout id=closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke status=closed receipt=resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
+handoff_resume seed=slice-smoke-next-next-next command=cargo run --quiet -- --stream playable --seed slice-smoke-next-next-next --pack memory-chest --route ridge-pass --anchor open-common
+handoff_completed=manifest_verified,restore_resumed,receipt_recorded
+handoff_continuity total_gain=228 average_continuity_score=153.6
+handoff_inspect_targets=memory,carryover,reputation,loss_ledger,continuity_score
+```
+
 ## Next implementation step
 
-The next implementation should add a launcher handoff packet that bundles
-closeout, remaining inspect targets, and the resumed command for a future UI.
+The next implementation should add a launcher UI summary that turns the handoff
+packet into a player-facing ready card.
