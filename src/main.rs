@@ -582,6 +582,15 @@ struct PlayableCampaignPresetRecommendation {
     replay_command: String,
 }
 
+#[derive(Debug, Clone)]
+struct PlayableCampaignReplayPreview {
+    recommendation: PlayableCampaignPresetRecommendation,
+    contract: PlayableCampaignReplayContract,
+    first_goal: &'static str,
+    first_plan: PlayablePlan,
+    first_playable_command: String,
+}
+
 #[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
@@ -3114,6 +3123,16 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_pilgrim_loss_policy)
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    if has_flag("--preview-campaign-replay") || has_flag("--replay-preview") {
+        let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
+        let preview = preview_campaign_replay(seed, policy, &priority);
+        println!("BANISH playable vertical slice: campaign replay preview");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        print_campaign_replay_preview(&preview);
+        return;
+    }
+
     if has_flag("--recommend-campaign-preset") || has_flag("--recommend-preset") {
         let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
         let recommendation = recommend_campaign_preset(seed, policy, &priority);
@@ -7924,6 +7943,32 @@ fn campaign_preset_reason(priority: &str, log: &PlayableCampaignLog) -> String {
     }
 }
 
+fn preview_campaign_replay(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+    priority: &str,
+) -> PlayableCampaignReplayPreview {
+    let recommendation = recommend_campaign_preset(seed, policy, priority);
+    let contract =
+        simulate_campaign_replay_contract(seed, policy, None, Some(recommendation.preset.name));
+    let first_entry = contract
+        .log
+        .entries
+        .first()
+        .expect("recommended replay always has at least one entry");
+    let first_goal = first_entry.handoff.goal;
+    let first_plan = first_entry.handoff.plan;
+    let first_playable_command = playable_plan_command(seed, first_plan);
+
+    PlayableCampaignReplayPreview {
+        recommendation,
+        contract,
+        first_goal,
+        first_plan,
+        first_playable_command,
+    }
+}
+
 fn normalize_playable_goal(goal: &str) -> &'static str {
     match goal {
         "memory" | "remembered" => "memory",
@@ -8224,6 +8269,32 @@ fn print_campaign_preset_recommendation(recommendation: &PlayableCampaignPresetR
         recommendation.preset.label, recommendation.priority, recommendation.reason
     );
     println!("replay_command:{}", recommendation.replay_command);
+}
+
+fn print_campaign_replay_preview(preview: &PlayableCampaignReplayPreview) {
+    print_campaign_preset_recommendation(&preview.recommendation);
+    println!("contract_version:{}", preview.contract.version);
+    println!(
+        "contract_input seed={} policy={} preset={} goals={}",
+        preview.contract.input_seed,
+        preview.contract.policy_name,
+        preview.recommendation.preset.name,
+        preview.contract.input_goals.join(",")
+    );
+    println!(
+        "contract_output entries={} final_seed={} total_gain={} average_continuity_score={:.1}",
+        preview.contract.log.entries.len(),
+        preview.contract.log.final_seed,
+        preview.contract.log.total_continuity_gain,
+        preview.contract.log.average_continuity_score
+    );
+    println!(
+        "first_playable goal={} plan={} label=\"{}\" command={}",
+        preview.first_goal,
+        preview.first_plan.name,
+        preview.first_plan.label,
+        preview.first_playable_command
+    );
 }
 
 fn print_plan_delta(metric: &str, baseline: f64, candidate: f64) {
@@ -8832,6 +8903,30 @@ mod tests {
             .contains("--campaign-preset public-chronicle"));
         assert_eq!(safety.priority, "safety");
         assert!(safety.reason.contains("visible-loss"));
+    }
+
+    #[test]
+    fn campaign_replay_preview_links_recommendation_contract_and_first_command() {
+        let preview = preview_campaign_replay(
+            "slice-smoke",
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+            "continuity",
+        );
+
+        assert_eq!(preview.recommendation.preset.name, "public-chronicle");
+        assert_eq!(
+            preview.contract.input_preset.unwrap().name,
+            "public-chronicle"
+        );
+        assert_eq!(preview.first_goal, "reputation");
+        assert_eq!(preview.first_plan.name, "public-legacy");
+        assert!(preview
+            .first_playable_command
+            .contains("--pack memory-chest"));
+        assert!(preview
+            .recommendation
+            .replay_command
+            .contains("--campaign-preset public-chronicle"));
     }
 
     #[test]

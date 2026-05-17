@@ -380,7 +380,26 @@ prompt:Replay Public chronicle for continuity: highest total continuity gain at 
 replay_command:cargo run --quiet -- --stream playable --seed slice-smoke --policy pilgrim-loss --campaign-replay --campaign-preset public-chronicle
 ```
 
+### Campaign replay preview
+
+Use `--preview-campaign-replay --priority <priority>` to combine the
+recommendation, replay contract summary, and first playable command:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --preview-campaign-replay --priority continuity
+```
+
+Current continuity preview:
+
+```text
+recommendation priority=continuity preset=public-chronicle label="Public chronicle" score=228.0 goals=reputation,memory,readiness total_gain=228 average_continuity_score=153.6 reason=highest total continuity gain at 228
+contract_version:pilgrim-loss-replay-v1
+contract_input seed=slice-smoke policy=pilgrim-loss preset=public-chronicle goals=reputation,memory,readiness
+contract_output entries=3 final_seed=slice-smoke-next-next-next total_gain=228 average_continuity_score=153.6
+first_playable goal=reputation plan=public-legacy label="Public legacy" command=cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest --route ridge-pass --anchor open-common
+```
+
 ## Next implementation step
 
-The next implementation should add a preset replay preview that shows the
-recommended contract and its first playable command together.
+The next implementation should add a compact handoff checklist for using the
+preview in an interactive prototype.

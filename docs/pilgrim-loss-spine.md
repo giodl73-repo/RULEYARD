@@ -25,6 +25,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --campaign-replay --go
 cargo run --quiet -- --stream playable --seed slice-smoke --campaign-replay --campaign-preset safe-legacy
 cargo run --quiet -- --stream playable --seed slice-smoke --compare-campaign-presets
 cargo run --quiet -- --stream playable --seed slice-smoke --recommend-campaign-preset --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --preview-campaign-replay --priority continuity
 ```
 
 ## Spine policies
@@ -95,3 +96,5 @@ Use `--campaign-preset <name>` with log or replay commands to pick a named arc:
 Use `--compare-campaign-presets` to rank those named arcs before replaying one.
 Use `--recommend-campaign-preset --priority <priority>` to pick an arc for
 `continuity`, `score`, `memory`, `salvage`, `safety`, or `reputation`.
+Use `--preview-campaign-replay --priority <priority>` to print the recommended
+preset, replay contract summary, and first playable command together.
