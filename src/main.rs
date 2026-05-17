@@ -572,6 +572,16 @@ struct PlayableCampaignPresetComparison {
     best_average_score: f64,
 }
 
+#[derive(Debug, Clone)]
+struct PlayableCampaignPresetRecommendation {
+    priority: &'static str,
+    preset: PlayableCampaignPreset,
+    log: PlayableCampaignLog,
+    score: f64,
+    reason: String,
+    replay_command: String,
+}
+
 #[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
@@ -3104,6 +3114,16 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_pilgrim_loss_policy)
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    if has_flag("--recommend-campaign-preset") || has_flag("--recommend-preset") {
+        let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
+        let recommendation = recommend_campaign_preset(seed, policy, &priority);
+        println!("BANISH playable vertical slice: campaign preset recommendation");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        print_campaign_preset_recommendation(&recommendation);
+        return;
+    }
+
     if has_flag("--compare-campaign-presets") || has_flag("--compare-presets") {
         let comparison = compare_campaign_presets(seed, policy);
         println!("BANISH playable vertical slice: campaign preset comparison");
@@ -7795,6 +7815,115 @@ fn compare_campaign_presets(
     }
 }
 
+fn recommend_campaign_preset(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+    priority: &str,
+) -> PlayableCampaignPresetRecommendation {
+    let normalized_priority = normalize_campaign_priority(priority);
+    let best_result = PLAYABLE_CAMPAIGN_PRESETS
+        .iter()
+        .copied()
+        .map(|preset| PlayableCampaignPresetResult {
+            preset,
+            log: simulate_campaign_log(seed, policy, None, Some(preset.name)),
+        })
+        .max_by(|left, right| {
+            score_campaign_preset(&left.log, normalized_priority)
+                .total_cmp(&score_campaign_preset(&right.log, normalized_priority))
+        })
+        .expect("campaign presets are always configured");
+    let score = score_campaign_preset(&best_result.log, normalized_priority);
+    let replay_command = campaign_replay_command(
+        seed,
+        policy.name,
+        &best_result.log.goals,
+        Some(best_result.preset),
+    );
+
+    PlayableCampaignPresetRecommendation {
+        priority: normalized_priority,
+        preset: best_result.preset,
+        reason: campaign_preset_reason(normalized_priority, &best_result.log),
+        log: best_result.log,
+        score,
+        replay_command,
+    }
+}
+
+fn normalize_campaign_priority(priority: &str) -> &'static str {
+    match priority {
+        "score" | "average" | "readiness" => "score",
+        "memory" | "remembered" => "memory",
+        "salvage" | "carryover" | "material" => "salvage",
+        "safety" | "safe" | "low-loss" => "safety",
+        "reputation" | "public" | "trust" => "reputation",
+        _ => "continuity",
+    }
+}
+
+fn score_campaign_preset(log: &PlayableCampaignLog, priority: &str) -> f64 {
+    match priority {
+        "score" => log.average_continuity_score,
+        "memory" => log
+            .entries
+            .iter()
+            .map(|entry| entry.handoff.next_memory as f64)
+            .sum(),
+        "salvage" => log
+            .entries
+            .iter()
+            .map(|entry| entry.handoff.next_carryover as f64)
+            .sum(),
+        "safety" => log
+            .entries
+            .iter()
+            .map(|entry| 160.0 - entry.handoff.first_run.visible_loss_severity)
+            .sum(),
+        "reputation" => log
+            .entries
+            .iter()
+            .map(|entry| entry.handoff.next_reputation as f64)
+            .sum(),
+        _ => log.total_continuity_gain as f64,
+    }
+}
+
+fn campaign_preset_reason(priority: &str, log: &PlayableCampaignLog) -> String {
+    match priority {
+        "score" => format!(
+            "highest average continuity score at {:.1}",
+            log.average_continuity_score
+        ),
+        "memory" => format!(
+            "highest carried memory total at {}",
+            log.entries
+                .iter()
+                .map(|entry| entry.handoff.next_memory)
+                .sum::<i32>()
+        ),
+        "salvage" => format!(
+            "highest carried material total at {}",
+            log.entries
+                .iter()
+                .map(|entry| entry.handoff.next_carryover)
+                .sum::<i32>()
+        ),
+        "safety" => "lowest visible-loss pressure across the arc".to_string(),
+        "reputation" => format!(
+            "highest public reputation total at {}",
+            log.entries
+                .iter()
+                .map(|entry| entry.handoff.next_reputation)
+                .sum::<i32>()
+        ),
+        _ => format!(
+            "highest total continuity gain at {}",
+            log.total_continuity_gain
+        ),
+    }
+}
+
 fn normalize_playable_goal(goal: &str) -> &'static str {
     match goal {
         "memory" | "remembered" => "memory",
@@ -8076,6 +8205,25 @@ fn print_campaign_preset_comparison(comparison: &PlayableCampaignPresetCompariso
             result.log.final_seed
         );
     }
+}
+
+fn print_campaign_preset_recommendation(recommendation: &PlayableCampaignPresetRecommendation) {
+    println!(
+        "recommendation priority={} preset={} label=\"{}\" score={:.1} goals={} total_gain={} average_continuity_score={:.1} reason={}",
+        recommendation.priority,
+        recommendation.preset.name,
+        recommendation.preset.label,
+        recommendation.score,
+        recommendation.preset.goals.join(","),
+        recommendation.log.total_continuity_gain,
+        recommendation.log.average_continuity_score,
+        recommendation.reason
+    );
+    println!(
+        "prompt:Replay {} for {}: {}.",
+        recommendation.preset.label, recommendation.priority, recommendation.reason
+    );
+    println!("replay_command:{}", recommendation.replay_command);
 }
 
 fn print_plan_delta(metric: &str, baseline: f64, candidate: f64) {
@@ -8667,6 +8815,23 @@ mod tests {
             .results
             .windows(2)
             .all(|pair| pair[0].log.total_continuity_gain >= pair[1].log.total_continuity_gain));
+    }
+
+    #[test]
+    fn campaign_preset_recommendation_matches_priority() {
+        let policy = find_pilgrim_loss_policy("pilgrim-loss").unwrap();
+        let continuity = recommend_campaign_preset("slice-smoke", policy, "continuity");
+        let safety = recommend_campaign_preset("slice-smoke", policy, "safety");
+
+        assert_eq!(continuity.priority, "continuity");
+        assert_eq!(continuity.preset.name, "public-chronicle");
+        assert!(continuity.score > 0.0);
+        assert!(continuity.reason.contains("continuity"));
+        assert!(continuity
+            .replay_command
+            .contains("--campaign-preset public-chronicle"));
+        assert_eq!(safety.priority, "safety");
+        assert!(safety.reason.contains("visible-loss"));
     }
 
     #[test]

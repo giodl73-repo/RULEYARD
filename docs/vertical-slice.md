@@ -362,7 +362,25 @@ preset_rank:3 name=hard-salvage label="Hard salvage" goals=salvage,safety,readin
 preset_rank:4 name=safe-legacy label="Safe legacy" goals=safety,memory,reputation total_gain=221 average_continuity_score=148.0 best_goal=reputation best_plan=public-legacy final_seed=slice-smoke-next-next-next
 ```
 
+### Campaign preset recommendation
+
+Use `--recommend-campaign-preset --priority <priority>` to select one named arc
+for `continuity`, `score`, `memory`, `salvage`, `safety`, or `reputation`:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --recommend-campaign-preset --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --recommend-campaign-preset --priority safety
+```
+
+Current continuity recommendation:
+
+```text
+recommendation priority=continuity preset=public-chronicle label="Public chronicle" score=228.0 goals=reputation,memory,readiness total_gain=228 average_continuity_score=153.6 reason=highest total continuity gain at 228
+prompt:Replay Public chronicle for continuity: highest total continuity gain at 228.
+replay_command:cargo run --quiet -- --stream playable --seed slice-smoke --policy pilgrim-loss --campaign-replay --campaign-preset public-chronicle
+```
+
 ## Next implementation step
 
-The next implementation should add a preset recommendation command that picks
-the best arc for a selected campaign priority.
+The next implementation should add a preset replay preview that shows the
+recommended contract and its first playable command together.
