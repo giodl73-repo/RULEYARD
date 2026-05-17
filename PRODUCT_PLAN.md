@@ -227,7 +227,11 @@ settle -> lose visibly -> carry forward**.
 
 The first vertical slice is defined in [`docs/vertical-slice.md`](docs/vertical-slice.md).
 It deliberately keeps the playable scope to Pilgrim Engine, Storm Cycle, and
-Legible Loss.
+Legible Loss. It now has a runnable state-model smoke:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke
+```
 
 Acceptance gates:
 
@@ -239,8 +243,10 @@ Acceptance gates:
 | Abandonment pressure | Below `25.0`. |
 | Loss legibility | Above `90.0`. |
 
-The next implementation step is a smallest playable state model: one departure,
-one migration, one settlement, one loss report, and one carry-forward result.
+The current playable state model runs one departure, one migration, one
+settlement, one visible loss report, and one carry-forward result. The next step
+is making the prepare phase selectable so pack choices visibly change migration,
+settlement, loss, and memory outcomes.
 
 ## Upstream dependencies
 

@@ -12,6 +12,7 @@ core streams:
 
 ```powershell
 cargo run --quiet -- --stream pilgrim-loss --seed spine-smoke --compare-policies --runs 12
+cargo run --quiet -- --stream playable --seed slice-smoke
 ```
 
 ## Spine policies
@@ -47,4 +48,7 @@ The first playable BANISH loop should therefore start with **prepare -> migrate
 -> settle -> lose visibly -> carry forward**. Other streams should stay outside
 the first vertical slice unless they directly support one of those verbs.
 
-The vertical-slice contract is in [`vertical-slice.md`](vertical-slice.md).
+The vertical-slice contract and first playable state model are in
+[`vertical-slice.md`](vertical-slice.md). The playable stream runs one departure,
+one migration, one settlement, one visible loss report, and one carry-forward
+result.

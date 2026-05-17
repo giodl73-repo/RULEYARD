@@ -395,6 +395,30 @@ struct PilgrimLossSummary {
     spine_score: f64,
 }
 
+#[derive(Debug, Clone)]
+struct PlayableSliceDecision {
+    phase: &'static str,
+    verb: &'static str,
+    decision: String,
+    consequence: String,
+}
+
+#[derive(Debug, Clone)]
+struct PlayableSliceResult {
+    run: SimulationRun,
+    decisions: Vec<PlayableSliceDecision>,
+    packed_structures: i32,
+    anchored_structures: i32,
+    abandoned_structures: i32,
+    carryover: i32,
+    reputation: i32,
+    memory: i32,
+    playable_readiness: f64,
+    trace: ActorTrace,
+    metrics: Vec<SimulationMetric>,
+    report: ValidationReport,
+}
+
 #[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
@@ -1559,6 +1583,10 @@ fn main() {
         run_pilgrim_loss_cli(&seed, runs);
         return;
     }
+    if stream == "playable" || stream == "vertical-slice" || stream == "slice" {
+        run_playable_slice_cli(&seed);
+        return;
+    }
     if stream == "lantern" || stream == "lantern-census" {
         run_lantern_cli(&seed, runs);
         return;
@@ -2612,6 +2640,40 @@ fn run_pilgrim_loss_cli(seed: &str, runs: usize) {
         for finding in &result.report.findings {
             println!("{}:{}: {}", finding.severity, finding.code, finding.message);
         }
+    }
+}
+
+fn run_playable_slice_cli(seed: &str) {
+    let policy = option_value("--policy")
+        .as_deref()
+        .and_then(find_pilgrim_loss_policy)
+        .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    let result = simulate_playable_slice(seed, policy);
+
+    println!("BANISH playable vertical slice: Pilgrim Loss");
+    println!("seed: {seed}");
+    println!("policy: {}", policy.name);
+    println!("status: {}", result.report.status());
+    println!("run_id: {}", result.run.run_id);
+    println!("planner_actions: {}", result.trace.actions);
+    for decision in &result.decisions {
+        println!(
+            "phase:{} verb={} decision={} consequence={}",
+            decision.phase, decision.verb, decision.decision, decision.consequence
+        );
+    }
+    println!("packed_structures: {}", result.packed_structures);
+    println!("anchored_structures: {}", result.anchored_structures);
+    println!("abandoned_structures: {}", result.abandoned_structures);
+    println!("carryover: {}", result.carryover);
+    println!("reputation: {}", result.reputation);
+    println!("memory: {}", result.memory);
+    println!("playable_readiness: {:.1}", result.playable_readiness);
+    for metric in &result.metrics {
+        println!("metric:{}={:.2}", metric.name, metric.value);
+    }
+    for finding in &result.report.findings {
+        println!("{}:{}: {}", finding.severity, finding.code, finding.message);
     }
 }
 
@@ -6561,6 +6623,128 @@ fn compare_pilgrim_loss_to_baseline(
     report
 }
 
+fn simulate_playable_slice(seed: &str, policy: PilgrimLossPolicy) -> PlayableSliceResult {
+    let run = SimulationRun::new("banish", &format!("playable-slice-{}", policy.name), seed);
+    let mut trace = ActorTrace::new("spine-council", "playable-slice-planner");
+    let pilgrim_policy = find_pilgrim_policy(policy.pilgrim_policy).unwrap();
+    let storm_policy = find_storm_policy(policy.storm_policy).unwrap();
+    let pilgrim = simulate_pilgrim(seed, 1, pilgrim_policy);
+    trace.record_action();
+    let storm = simulate_storm(seed, 1, storm_policy);
+    trace.record_action();
+    let loss = simulate_legible_loss(seed);
+    trace.record_action();
+    let spine = simulate_pilgrim_loss(seed, policy);
+    trace.record_action();
+
+    let forced_abandonment = ((pilgrim.strain + storm.impatience) / 55).max(1);
+    let abandoned_structures = (pilgrim.abandoned + forced_abandonment).max(1);
+    let packed_structures = pilgrim.packed.max(0);
+    let anchored_structures = (pilgrim.permanent + storm.carryover / 8).max(0);
+    let carryover =
+        (storm.carryover + pilgrim.cargo / 3 + loss.remembered.round() as i32 / 5).clamp(0, 180);
+    let reputation =
+        (storm.reputation + pilgrim.identity / 4 + loss.shared.round() as i32 / 6).clamp(0, 180);
+    let memory = (loss.remembered.round() as i32 + pilgrim.identity / 3 + anchored_structures / 2)
+        .clamp(0, 180);
+    let playable_readiness = ((spine.spine_score * 0.45)
+        + (spine.movement_identity * 0.2)
+        + (spine.campaign_continuity * 0.2)
+        + (loss.legibility_score * 0.15))
+        .clamp(0.0, 120.0);
+
+    let decisions = vec![
+        PlayableSliceDecision {
+            phase: "prepare",
+            verb: "pack",
+            decision: format!(
+                "pack {} mobile structures and {} cargo",
+                packed_structures, pilgrim.cargo
+            ),
+            consequence: format!("identity starts at {}", pilgrim.identity),
+        },
+        PlayableSliceDecision {
+            phase: "migrate",
+            verb: "move",
+            decision: format!("accept {} route strain", pilgrim.strain),
+            consequence: format!(
+                "leave {} structure(s) for visible loss",
+                abandoned_structures
+            ),
+        },
+        PlayableSliceDecision {
+            phase: "settle",
+            verb: "anchor",
+            decision: format!("anchor {} structures at the new site", anchored_structures),
+            consequence: format!("carryover rises to {}", carryover),
+        },
+        PlayableSliceDecision {
+            phase: "lose-visibly",
+            verb: "read-loss",
+            decision: format!(
+                "read packed {:.0}, shared {:.0}, wasted {:.0}, remembered {:.0}",
+                loss.packed, loss.shared, loss.wasted, loss.remembered
+            ),
+            consequence: format!("loss legibility is {:.1}", loss.legibility_score),
+        },
+        PlayableSliceDecision {
+            phase: "carry-forward",
+            verb: "continue",
+            decision: format!("bank {} memory and {} reputation", memory, reputation),
+            consequence: format!("playable readiness is {:.1}", playable_readiness),
+        },
+    ];
+
+    let mut findings = Vec::new();
+    if abandoned_structures == 0 {
+        findings.push(ValidationFinding::warning(
+            "no-visible-loss",
+            "docs/vertical-slice.md#core-loop",
+            "the slice needs at least one abandoned structure to make loss legible",
+        ));
+    }
+    if carryover < 35 {
+        findings.push(ValidationFinding::warning(
+            "weak-carry-forward",
+            "docs/vertical-slice.md#required-systems",
+            "the playable slice did not preserve enough carryover for the next settlement",
+        ));
+    }
+    if playable_readiness < 85.0 {
+        findings.push(ValidationFinding::warning(
+            "slice-not-ready",
+            "docs/vertical-slice.md#acceptance-gates",
+            "the playable state model is below the readiness target for the vertical slice",
+        ));
+    }
+
+    PlayableSliceResult {
+        run,
+        decisions,
+        packed_structures,
+        anchored_structures,
+        abandoned_structures,
+        carryover,
+        reputation,
+        memory,
+        playable_readiness,
+        trace,
+        metrics: vec![
+            SimulationMetric::new("packed_structures", packed_structures as f64),
+            SimulationMetric::new("anchored_structures", anchored_structures as f64),
+            SimulationMetric::new("abandoned_structures", abandoned_structures as f64),
+            SimulationMetric::new("carryover", carryover as f64),
+            SimulationMetric::new("reputation", reputation as f64),
+            SimulationMetric::new("memory", memory as f64),
+            SimulationMetric::new("playable_readiness", playable_readiness),
+        ],
+        report: ValidationReport {
+            subject: "playable-slice".to_string(),
+            findings,
+        },
+    }
+}
+
 fn average_household_value(
     households: &[HouseholdState],
     value: impl Fn(&HouseholdState) -> i32,
@@ -6827,6 +7011,27 @@ mod tests {
         assert!(spine.movement_identity >= baseline.movement_identity);
         assert!(spine.campaign_continuity >= baseline.campaign_continuity);
         assert!(spine.spine_score >= baseline.spine_score);
+    }
+
+    #[test]
+    fn playable_slice_runs_full_core_loop() {
+        let slice = simulate_playable_slice(
+            "slice-smoke",
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+        );
+
+        assert_eq!(slice.decisions.len(), 5);
+        assert_eq!(slice.decisions[0].phase, "prepare");
+        assert_eq!(slice.decisions[1].phase, "migrate");
+        assert_eq!(slice.decisions[2].phase, "settle");
+        assert_eq!(slice.decisions[3].phase, "lose-visibly");
+        assert_eq!(slice.decisions[4].phase, "carry-forward");
+        assert!(slice.packed_structures > 0);
+        assert!(slice.anchored_structures > 0);
+        assert!(slice.abandoned_structures > 0);
+        assert!(slice.carryover > 0);
+        assert!(slice.memory > 0);
+        assert!(slice.playable_readiness >= 85.0);
     }
 
     #[test]

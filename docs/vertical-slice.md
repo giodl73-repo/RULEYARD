@@ -58,8 +58,39 @@ campaign memory.
 | `campaign-only` | 74.3 | 96.9 | 98.4 | 18.7 | 88.8 |
 | `pilgrim-loss` | 93.3 | 96.9 | 98.4 | 11.7 | 94.4 |
 
+## First playable state model
+
+The contract now has a smallest runnable state model:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke
+```
+
+The model runs one complete loop:
+
+| Phase | Output |
+|---|---|
+| Prepare | Packs mobile structures and cargo while preserving identity. |
+| Migrate | Applies route strain and leaves at least one visible loss. |
+| Settle | Anchors structures at the new site and raises carryover. |
+| Lose visibly | Reports packed, shared, wasted, and remembered values. |
+| Carry forward | Banks memory and reputation for the next settlement. |
+
+Current smoke result:
+
+| Metric | Value |
+|---|---:|
+| Packed structures | 38 |
+| Anchored structures | 33 |
+| Abandoned structures | 1 |
+| Carryover | 92 |
+| Reputation | 82 |
+| Memory | 138 |
+| Playable readiness | 95.5 |
+
 ## Next implementation step
 
-The next implementation should convert this contract into a smallest playable
-state model: one departure, one migration, one settlement, one loss report, and
-one carry-forward result.
+The next implementation should turn the state model into the first interaction
+surface: expose the prepare decision as selectable pack choices, then show how
+that choice changes migration strain, settlement anchoring, visible loss, and
+carry-forward memory.

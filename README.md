@@ -45,6 +45,7 @@ cargo run --quiet -- --stream hearthline --seed hearthline-smoke --compare-polic
 cargo run --quiet -- --stream rootwater --seed rootwater-smoke --compare-policies --runs 24 --seasons 10
 cargo run --quiet -- --stream loss --seed loss-smoke --runs 24
 cargo run --quiet -- --stream pilgrim-loss --seed spine-smoke --compare-policies --runs 12
+cargo run --quiet -- --stream playable --seed slice-smoke
 ```
 
 Variants:
@@ -95,7 +96,8 @@ The streams should now be mixed into focused game spines rather than combined
 all at once. The current recommendation is **Pilgrim Loss** as the first playable
 spine: Pilgrim Engine + Storm Cycle + Legible Loss. The runnable spine notes are
 in [`docs/pilgrim-loss-spine.md`](docs/pilgrim-loss-spine.md), and the first
-vertical-slice contract is in [`docs/vertical-slice.md`](docs/vertical-slice.md).
+vertical-slice contract and playable state model are in
+[`docs/vertical-slice.md`](docs/vertical-slice.md).
 
 ## Relationship to other game-design repos
 
