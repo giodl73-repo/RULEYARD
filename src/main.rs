@@ -231,6 +231,41 @@ struct PrototypeScore {
     signal_policy: &'static str,
 }
 
+#[derive(Debug, Clone, Copy)]
+struct PilgrimPolicy {
+    name: &'static str,
+    pack_bonus: i32,
+    anchor_bonus: i32,
+    salvage_bonus: i32,
+    pace_bonus: i32,
+    strain_shift: i32,
+}
+
+#[derive(Debug, Clone)]
+struct PilgrimResult {
+    run: SimulationRun,
+    migrations: u32,
+    packed: i32,
+    permanent: i32,
+    abandoned: i32,
+    identity: i32,
+    cargo: i32,
+    strain: i32,
+    trace: ActorTrace,
+    metrics: Vec<SimulationMetric>,
+    report: ValidationReport,
+}
+
+#[derive(Debug, Clone)]
+struct PilgrimSummary {
+    runs: usize,
+    average_identity: f64,
+    average_cargo: f64,
+    average_strain: f64,
+    abandonment_rate: f64,
+    permanence_rate: f64,
+}
+
 const BASELINE: SettlementVariant = SettlementVariant {
     name: "baseline",
     food_bonus: 0,
@@ -595,6 +630,51 @@ const PROTOTYPE_CANDIDATES: &[PrototypeCandidate] = &[
     },
 ];
 
+const PILGRIM_BASELINE: PilgrimPolicy = PilgrimPolicy {
+    name: "baseline",
+    pack_bonus: 0,
+    anchor_bonus: 0,
+    salvage_bonus: 0,
+    pace_bonus: 0,
+    strain_shift: 0,
+};
+
+const PILGRIM_POLICIES: &[PilgrimPolicy] = &[
+    PILGRIM_BASELINE,
+    PilgrimPolicy {
+        name: "pack-light",
+        pack_bonus: 14,
+        anchor_bonus: -6,
+        salvage_bonus: 2,
+        pace_bonus: 8,
+        strain_shift: -4,
+    },
+    PilgrimPolicy {
+        name: "anchor-shrines",
+        pack_bonus: -3,
+        anchor_bonus: 18,
+        salvage_bonus: 0,
+        pace_bonus: -4,
+        strain_shift: 2,
+    },
+    PilgrimPolicy {
+        name: "salvage-caravan",
+        pack_bonus: 6,
+        anchor_bonus: 2,
+        salvage_bonus: 18,
+        pace_bonus: 0,
+        strain_shift: 3,
+    },
+    PilgrimPolicy {
+        name: "balanced-pilgrim",
+        pack_bonus: 12,
+        anchor_bonus: 12,
+        salvage_bonus: 10,
+        pace_bonus: 6,
+        strain_shift: -8,
+    },
+];
+
 fn main() {
     let seed = option_value("--seed").unwrap_or_else(|| "first-winter-smoke".to_string());
     let years = option_value("--years")
@@ -627,6 +707,10 @@ fn main() {
     }
     if stream == "prototype" || stream == "prototypes" {
         run_prototype_cli(&seed, runs);
+        return;
+    }
+    if stream == "pilgrim" || stream == "pilgrim-engine" {
+        run_pilgrim_cli(&seed, runs);
         return;
     }
 
@@ -819,6 +903,13 @@ fn find_storm_policy(name: &str) -> Option<StormPolicy> {
 
 fn find_story_policy(name: &str) -> Option<StoryPolicy> {
     STORY_POLICIES
+        .iter()
+        .copied()
+        .find(|policy| policy.name == name)
+}
+
+fn find_pilgrim_policy(name: &str) -> Option<PilgrimPolicy> {
+    PILGRIM_POLICIES
         .iter()
         .copied()
         .find(|policy| policy.name == name)
@@ -1208,6 +1299,96 @@ fn run_prototype_cli(seed: &str, runs: usize) {
             score.strongest_stream,
             score.signal_policy
         );
+    }
+}
+
+fn run_pilgrim_cli(seed: &str, runs: usize) {
+    let migrations = option_value("--migrations")
+        .and_then(|value| value.parse::<u32>().ok())
+        .unwrap_or(6);
+    if has_flag("--compare-policies") {
+        let runs = runs.max(24);
+        let baseline = summarize_pilgrim_batch(&simulate_pilgrim_batch(
+            seed,
+            runs,
+            migrations,
+            PILGRIM_BASELINE,
+        ));
+        println!("BANISH prototype: Pilgrim Engine policy comparison");
+        println!("seed: {seed}");
+        println!("migrations: {migrations}");
+        println!("runs_per_policy: {runs}");
+        for policy in PILGRIM_POLICIES {
+            let summary =
+                summarize_pilgrim_batch(&simulate_pilgrim_batch(seed, runs, migrations, *policy));
+            let comparison = compare_pilgrim_to_baseline(&baseline, policy.name, &summary);
+            let status = if policy.name == "baseline" {
+                "baseline".to_string()
+            } else {
+                comparison.status().to_string()
+            };
+            let improved = if policy.name == "baseline" {
+                "-".to_string()
+            } else {
+                format!(
+                    "{}/{}",
+                    comparison.improved_count(),
+                    comparison.deltas.len()
+                )
+            };
+            println!(
+                "policy:{} status={} improved={} avg_identity={:.1} avg_cargo={:.1} avg_strain={:.1} abandonment_rate={:.1}% permanence_rate={:.1}%",
+                policy.name,
+                status,
+                improved,
+                summary.average_identity,
+                summary.average_cargo,
+                summary.average_strain,
+                summary.abandonment_rate,
+                summary.permanence_rate
+            );
+        }
+        return;
+    }
+
+    let policy = option_value("--policy")
+        .as_deref()
+        .and_then(find_pilgrim_policy)
+        .unwrap_or(PILGRIM_BASELINE);
+    if runs > 1 {
+        let summary =
+            summarize_pilgrim_batch(&simulate_pilgrim_batch(seed, runs, migrations, policy));
+        println!("BANISH prototype: Pilgrim Engine batch");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        println!("migrations: {migrations}");
+        println!("runs: {}", summary.runs);
+        println!("average_identity: {:.1}", summary.average_identity);
+        println!("average_cargo: {:.1}", summary.average_cargo);
+        println!("average_strain: {:.1}", summary.average_strain);
+        println!("abandonment_rate: {:.1}%", summary.abandonment_rate);
+        println!("permanence_rate: {:.1}%", summary.permanence_rate);
+        return;
+    }
+
+    let result = simulate_pilgrim(seed, migrations, policy);
+    println!("BANISH prototype: Pilgrim Engine");
+    println!("run_id: {}", result.run.run_id);
+    println!("policy: {}", policy.name);
+    println!("status: {}", result.report.status());
+    println!("migrations: {}", result.migrations);
+    println!("packed: {}", result.packed);
+    println!("permanent: {}", result.permanent);
+    println!("abandoned: {}", result.abandoned);
+    println!("identity: {}", result.identity);
+    println!("cargo: {}", result.cargo);
+    println!("strain: {}", result.strain);
+    println!("planner_actions: {}", result.trace.actions);
+    for metric in &result.metrics {
+        println!("metric:{}={:.2}", metric.name, metric.value);
+    }
+    for finding in &result.report.findings {
+        println!("{}:{}: {}", finding.severity, finding.code, finding.message);
     }
 }
 
@@ -2345,6 +2526,169 @@ fn comparison_strength(report: &ComparisonReport) -> f64 {
     }
 }
 
+fn simulate_pilgrim(seed: &str, migrations: u32, policy: PilgrimPolicy) -> PilgrimResult {
+    let run = SimulationRun::new("banish", &format!("pilgrim-engine-{}", policy.name), seed);
+    let mut rng = run.rng();
+    let mut trace = ActorTrace::new("caravan", "migration-planner");
+    let mut packed = 18 + policy.pack_bonus;
+    let mut permanent = 10 + policy.anchor_bonus;
+    let mut abandoned = 0;
+    let mut identity = 42 + policy.anchor_bonus / 2;
+    let mut cargo = 46 + policy.pack_bonus;
+    let mut strain = 26 + policy.strain_shift;
+
+    for migration in 1..=migrations {
+        trace.record_action();
+        let terrain_drag = 30 + migration as i32 * 5 + rng.next_bounded(22) as i32;
+        let carrying_capacity = cargo + packed / 2 + policy.pace_bonus - strain / 4;
+        if carrying_capacity >= terrain_drag {
+            packed += 5 + policy.pack_bonus / 4;
+            permanent += 3 + policy.anchor_bonus / 5;
+            identity += 7 + policy.anchor_bonus / 4;
+            cargo += 6 + policy.salvage_bonus / 4;
+            strain = (strain + terrain_drag / 8 - policy.pace_bonus / 2).clamp(0, 140);
+        } else if carrying_capacity + policy.salvage_bonus >= terrain_drag - 12 {
+            let salvage = 7 + policy.salvage_bonus + rng.next_bounded(9) as i32;
+            abandoned += 2;
+            packed += 2 + policy.pack_bonus / 5;
+            permanent += 1 + policy.anchor_bonus / 6;
+            identity += 2 + policy.anchor_bonus / 5;
+            cargo += salvage;
+            strain += 7 + policy.strain_shift.max(0);
+            trace.record_blocked_turn();
+        } else {
+            abandoned += 5;
+            packed = (packed - 4 + policy.pack_bonus / 6).max(0);
+            permanent = (permanent - 2 + policy.anchor_bonus / 8).max(0);
+            identity -= 10;
+            cargo = (cargo / 2 + policy.salvage_bonus / 2).max(0);
+            strain += 16 + policy.strain_shift.max(0);
+            trace.record_blocked_turn();
+        }
+        identity = identity.clamp(0, 180);
+        cargo = cargo.clamp(0, 180);
+        packed = packed.clamp(0, 180);
+        permanent = permanent.clamp(0, 180);
+        strain = strain.clamp(0, 180);
+    }
+
+    let structures = (packed + permanent + abandoned).max(1);
+    let abandonment_rate = abandoned as f64 * 100.0 / structures as f64;
+    let permanence_rate = permanent as f64 * 100.0 / structures as f64;
+    let mut findings = Vec::new();
+    if identity < 55 {
+        findings.push(ValidationFinding::warning(
+            "weak-caravan-identity",
+            "docs/original-designs.md#design-007---pilgrim-engine",
+            "the moving settlement did not retain a strong identity across migrations",
+        ));
+    }
+    if abandonment_rate > 35.0 {
+        findings.push(ValidationFinding::warning(
+            "abandonment-dominates",
+            "docs/streams.md#current-interpretation",
+            "too much of the settlement identity was lost as abandoned structure",
+        ));
+    }
+    if strain > 80 {
+        findings.push(ValidationFinding::warning(
+            "migration-strain",
+            "PRODUCT_PLAN.md#prototype-selection",
+            "migration strain became the dominant prototype pressure",
+        ));
+    }
+
+    PilgrimResult {
+        run,
+        migrations,
+        packed,
+        permanent,
+        abandoned,
+        identity,
+        cargo,
+        strain,
+        trace,
+        metrics: vec![
+            SimulationMetric::new("identity", identity as f64),
+            SimulationMetric::new("cargo", cargo as f64),
+            SimulationMetric::new("strain", strain as f64),
+            SimulationMetric::new("abandonment_rate", abandonment_rate),
+            SimulationMetric::new("permanence_rate", permanence_rate),
+        ],
+        report: ValidationReport {
+            subject: "pilgrim-engine".to_string(),
+            findings,
+        },
+    }
+}
+
+fn simulate_pilgrim_batch(
+    seed: &str,
+    runs: usize,
+    migrations: u32,
+    policy: PilgrimPolicy,
+) -> Vec<PilgrimResult> {
+    (0..runs)
+        .map(|idx| simulate_pilgrim(&format!("{seed}-{idx}"), migrations, policy))
+        .collect()
+}
+
+fn summarize_pilgrim_batch(results: &[PilgrimResult]) -> PilgrimSummary {
+    let identity_sum = results.iter().map(|result| result.identity).sum::<i32>();
+    let cargo_sum = results.iter().map(|result| result.cargo).sum::<i32>();
+    let strain_sum = results.iter().map(|result| result.strain).sum::<i32>();
+    let abandoned = results.iter().map(|result| result.abandoned).sum::<i32>();
+    let permanent = results.iter().map(|result| result.permanent).sum::<i32>();
+    let structures = results
+        .iter()
+        .map(|result| result.packed + result.permanent + result.abandoned)
+        .sum::<i32>()
+        .max(1);
+
+    PilgrimSummary {
+        runs: results.len(),
+        average_identity: identity_sum as f64 / results.len().max(1) as f64,
+        average_cargo: cargo_sum as f64 / results.len().max(1) as f64,
+        average_strain: strain_sum as f64 / results.len().max(1) as f64,
+        abandonment_rate: abandoned as f64 * 100.0 / structures as f64,
+        permanence_rate: permanent as f64 * 100.0 / structures as f64,
+    }
+}
+
+fn compare_pilgrim_to_baseline(
+    baseline: &PilgrimSummary,
+    candidate_id: &str,
+    candidate: &PilgrimSummary,
+) -> ComparisonReport {
+    let mut report = ComparisonReport::new("pilgrim-engine", "baseline", candidate_id);
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_identity",
+        baseline.average_identity,
+        candidate.average_identity,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_cargo",
+        baseline.average_cargo,
+        candidate.average_cargo,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "average_strain",
+        baseline.average_strain,
+        candidate.average_strain,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "abandonment_rate",
+        baseline.abandonment_rate,
+        candidate.abandonment_rate,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "permanence_rate",
+        baseline.permanence_rate,
+        candidate.permanence_rate,
+    ));
+    report
+}
+
 fn average_household_value(
     households: &[HouseholdState],
     value: impl Fn(&HouseholdState) -> i32,
@@ -2526,5 +2870,24 @@ mod tests {
         assert_eq!(scores.len(), PROTOTYPE_CANDIDATES.len());
         assert!(scores.first().unwrap().score >= scores.last().unwrap().score);
         assert!(scores.iter().any(|score| score.name == "Pilgrim Engine"));
+    }
+
+    #[test]
+    fn balanced_pilgrim_improves_moving_settlement_identity() {
+        let baseline = summarize_pilgrim_batch(&simulate_pilgrim_batch(
+            "pilgrim-variant",
+            24,
+            6,
+            PILGRIM_BASELINE,
+        ));
+        let balanced = summarize_pilgrim_batch(&simulate_pilgrim_batch(
+            "pilgrim-variant",
+            24,
+            6,
+            find_pilgrim_policy("balanced-pilgrim").unwrap(),
+        ));
+
+        assert!(balanced.average_identity >= baseline.average_identity);
+        assert!(balanced.average_strain <= baseline.average_strain);
     }
 }

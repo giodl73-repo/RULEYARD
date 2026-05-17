@@ -70,8 +70,8 @@ which are packed, and which are abandoned before each migration.
 
 **Core pressure:** Settlement identity persists while the map changes.
 
-**Simulator target:** Storm Cycle with carryover constraints and abandonment
-cost.
+**Simulator target:** Active Pilgrim Engine prototype with migration decisions,
+packed/permanent/abandoned structure pressure, identity, cargo, and strain.
 
 ## Design 008 - Orchard Law
 
@@ -134,3 +134,22 @@ Current ranking:
 Decision: move **Pilgrim Engine** toward the first prototype because the
 repeated-settlement stream has the cleanest current signal and gives BANISH a
 distinct campaign-loop identity.
+
+## Active prototype: Pilgrim Engine
+
+```powershell
+cargo run --quiet -- --stream pilgrim --seed pilgrim-smoke --compare-policies --runs 24 --migrations 6
+```
+
+Current policy signal:
+
+| Policy | Signal |
+|---|---|
+| `balanced-pilgrim` | Improves identity, cargo, strain, abandonment, and permanence together. |
+| `pack-light` | Reduces strain and protects cargo, but weakens permanence and settlement identity. |
+| `anchor-shrines` | Builds permanence and identity, but migration strain becomes too high. |
+| `salvage-caravan` | Builds cargo through recovery, but does not protect identity or permanence enough. |
+
+Prototype conclusion: **Pilgrim Engine** should become a moving-settlement
+design where the central choice is not "keep or lose buildings"; it is how much
+identity lives in packed structures, anchored places, and recoverable salvage.

@@ -33,6 +33,7 @@ cargo run --quiet -- --stream logistics --seed logistics-smoke --compare-policie
 cargo run --quiet -- --stream storm --seed storm-smoke --compare-policies --runs 24 --cycles 5
 cargo run --quiet -- --stream story --seed story-smoke --compare-policies --runs 24 --chapters 8
 cargo run --quiet -- --stream prototype --seed prototype-smoke --runs 24
+cargo run --quiet -- --stream pilgrim --seed pilgrim-smoke --compare-policies --runs 24 --migrations 6
 ```
 
 Variants:
@@ -59,7 +60,9 @@ are design-pressure models, not clones of reference games.
 
 The current prototype selector ranks **Pilgrim Engine** as the first design seed
 to move toward a prototype because the Storm Cycle stream has the strongest
-carryover and abandonment signal.
+carryover and abandonment signal. The first Pilgrim Engine prototype now tests
+packed, permanent, and abandoned structure decisions across migrations.
+Active prototype notes are in [`docs/prototypes.md`](docs/prototypes.md).
 
 ## Relationship to other game-design repos
 
