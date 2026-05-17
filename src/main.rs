@@ -266,6 +266,41 @@ struct PilgrimSummary {
     permanence_rate: f64,
 }
 
+#[derive(Debug, Clone, Copy)]
+struct MarketPolicy {
+    name: &'static str,
+    cadence_bonus: i32,
+    transparency_bonus: i32,
+    ration_bonus: i32,
+    rumor_control: i32,
+    hoard_pressure: i32,
+}
+
+#[derive(Debug, Clone)]
+struct MarketResult {
+    run: SimulationRun,
+    seasons: u32,
+    served_households: i32,
+    demanded_households: i32,
+    hidden_shortages: i32,
+    rumors: i32,
+    hoarding: i32,
+    trust: i32,
+    trace: ActorTrace,
+    metrics: Vec<SimulationMetric>,
+    report: ValidationReport,
+}
+
+#[derive(Debug, Clone)]
+struct MarketSummary {
+    runs: usize,
+    service_rate: f64,
+    hidden_shortage_rate: f64,
+    average_rumors: f64,
+    average_hoarding: f64,
+    average_trust: f64,
+}
+
 const BASELINE: SettlementVariant = SettlementVariant {
     name: "baseline",
     food_bonus: 0,
@@ -675,6 +710,51 @@ const PILGRIM_POLICIES: &[PilgrimPolicy] = &[
     },
 ];
 
+const MARKET_BASELINE: MarketPolicy = MarketPolicy {
+    name: "baseline",
+    cadence_bonus: 0,
+    transparency_bonus: 0,
+    ration_bonus: 0,
+    rumor_control: 0,
+    hoard_pressure: 0,
+};
+
+const MARKET_POLICIES: &[MarketPolicy] = &[
+    MARKET_BASELINE,
+    MarketPolicy {
+        name: "weekly-stalls",
+        cadence_bonus: 14,
+        transparency_bonus: 2,
+        ration_bonus: 0,
+        rumor_control: 4,
+        hoard_pressure: -2,
+    },
+    MarketPolicy {
+        name: "public-ledger",
+        cadence_bonus: 4,
+        transparency_bonus: 16,
+        ration_bonus: 2,
+        rumor_control: 10,
+        hoard_pressure: -6,
+    },
+    MarketPolicy {
+        name: "ration-tokens",
+        cadence_bonus: 2,
+        transparency_bonus: 4,
+        ration_bonus: 16,
+        rumor_control: 2,
+        hoard_pressure: -8,
+    },
+    MarketPolicy {
+        name: "market-commons",
+        cadence_bonus: 12,
+        transparency_bonus: 12,
+        ration_bonus: 10,
+        rumor_control: 12,
+        hoard_pressure: -12,
+    },
+];
+
 fn main() {
     let seed = option_value("--seed").unwrap_or_else(|| "first-winter-smoke".to_string());
     let years = option_value("--years")
@@ -711,6 +791,10 @@ fn main() {
     }
     if stream == "pilgrim" || stream == "pilgrim-engine" {
         run_pilgrim_cli(&seed, runs);
+        return;
+    }
+    if stream == "market" || stream == "last-market-day" {
+        run_market_cli(&seed, runs);
         return;
     }
 
@@ -910,6 +994,13 @@ fn find_story_policy(name: &str) -> Option<StoryPolicy> {
 
 fn find_pilgrim_policy(name: &str) -> Option<PilgrimPolicy> {
     PILGRIM_POLICIES
+        .iter()
+        .copied()
+        .find(|policy| policy.name == name)
+}
+
+fn find_market_policy(name: &str) -> Option<MarketPolicy> {
+    MARKET_POLICIES
         .iter()
         .copied()
         .find(|policy| policy.name == name)
@@ -1383,6 +1474,91 @@ fn run_pilgrim_cli(seed: &str, runs: usize) {
     println!("identity: {}", result.identity);
     println!("cargo: {}", result.cargo);
     println!("strain: {}", result.strain);
+    println!("planner_actions: {}", result.trace.actions);
+    for metric in &result.metrics {
+        println!("metric:{}={:.2}", metric.name, metric.value);
+    }
+    for finding in &result.report.findings {
+        println!("{}:{}: {}", finding.severity, finding.code, finding.message);
+    }
+}
+
+fn run_market_cli(seed: &str, runs: usize) {
+    let seasons = option_value("--seasons")
+        .and_then(|value| value.parse::<u32>().ok())
+        .unwrap_or(8);
+    if has_flag("--compare-policies") {
+        let runs = runs.max(24);
+        let baseline =
+            summarize_market_batch(&simulate_market_batch(seed, runs, seasons, MARKET_BASELINE));
+        println!("BANISH prototype: The Last Market Day policy comparison");
+        println!("seed: {seed}");
+        println!("seasons: {seasons}");
+        println!("runs_per_policy: {runs}");
+        for policy in MARKET_POLICIES {
+            let summary =
+                summarize_market_batch(&simulate_market_batch(seed, runs, seasons, *policy));
+            let comparison = compare_market_to_baseline(&baseline, policy.name, &summary);
+            let status = if policy.name == "baseline" {
+                "baseline".to_string()
+            } else {
+                comparison.status().to_string()
+            };
+            let improved = if policy.name == "baseline" {
+                "-".to_string()
+            } else {
+                format!(
+                    "{}/{}",
+                    comparison.improved_count(),
+                    comparison.deltas.len()
+                )
+            };
+            println!(
+                "policy:{} status={} improved={} service_rate={:.1}% hidden_shortage_rate={:.1}% avg_rumors={:.1} avg_hoarding={:.1} avg_trust={:.1}",
+                policy.name,
+                status,
+                improved,
+                summary.service_rate,
+                summary.hidden_shortage_rate,
+                summary.average_rumors,
+                summary.average_hoarding,
+                summary.average_trust
+            );
+        }
+        return;
+    }
+
+    let policy = option_value("--policy")
+        .as_deref()
+        .and_then(find_market_policy)
+        .unwrap_or(MARKET_BASELINE);
+    if runs > 1 {
+        let summary = summarize_market_batch(&simulate_market_batch(seed, runs, seasons, policy));
+        println!("BANISH prototype: The Last Market Day batch");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        println!("seasons: {seasons}");
+        println!("runs: {}", summary.runs);
+        println!("service_rate: {:.1}%", summary.service_rate);
+        println!("hidden_shortage_rate: {:.1}%", summary.hidden_shortage_rate);
+        println!("average_rumors: {:.1}", summary.average_rumors);
+        println!("average_hoarding: {:.1}", summary.average_hoarding);
+        println!("average_trust: {:.1}", summary.average_trust);
+        return;
+    }
+
+    let result = simulate_market(seed, seasons, policy);
+    println!("BANISH prototype: The Last Market Day");
+    println!("run_id: {}", result.run.run_id);
+    println!("policy: {}", policy.name);
+    println!("status: {}", result.report.status());
+    println!("seasons: {}", result.seasons);
+    println!("served_households: {}", result.served_households);
+    println!("demanded_households: {}", result.demanded_households);
+    println!("hidden_shortages: {}", result.hidden_shortages);
+    println!("rumors: {}", result.rumors);
+    println!("hoarding: {}", result.hoarding);
+    println!("trust: {}", result.trust);
     println!("planner_actions: {}", result.trace.actions);
     for metric in &result.metrics {
         println!("metric:{}={:.2}", metric.name, metric.value);
@@ -2689,6 +2865,178 @@ fn compare_pilgrim_to_baseline(
     report
 }
 
+fn simulate_market(seed: &str, seasons: u32, policy: MarketPolicy) -> MarketResult {
+    let run = SimulationRun::new("banish", &format!("last-market-day-{}", policy.name), seed);
+    let mut rng = run.rng();
+    let mut trace = ActorTrace::new("market-council", "distribution-planner");
+    let households = 18;
+    let mut served_households = 0;
+    let mut hidden_shortages = 0;
+    let mut demanded_households = 0;
+    let mut rumors = 6;
+    let mut hoarding = 8 + policy.hoard_pressure.max(0);
+    let mut trust = 54 + policy.transparency_bonus / 2;
+    let mut stores = 72 + policy.ration_bonus;
+
+    for season in 1..=seasons {
+        trace.record_action();
+        let market_capacity = 10 + policy.cadence_bonus / 2 + policy.ration_bonus / 3
+            - hoarding / 5
+            + rng.next_bounded(7) as i32;
+        let demand = households + season as i32 + rng.next_bounded(8) as i32;
+        demanded_households += demand;
+        let served = market_capacity.min(demand).min(stores.max(0));
+        served_households += served.max(0);
+        stores += 18 + rng.next_bounded(14) as i32 - demand / 2;
+        stores -= served / 2;
+
+        let unserved = (demand - served).max(0);
+        if unserved > 0 {
+            hidden_shortages += (unserved - policy.transparency_bonus / 4).max(0);
+            rumors += unserved / 2 + 2 - policy.rumor_control / 4;
+            hoarding += unserved / 3 + policy.hoard_pressure.max(0);
+            trust -= 5 + unserved / 3;
+            trace.record_blocked_turn();
+        } else {
+            trust += 5 + policy.transparency_bonus / 5;
+            rumors -= 2 + policy.rumor_control / 5;
+            hoarding += policy.hoard_pressure;
+        }
+
+        if stores < 20 {
+            hidden_shortages += 2;
+            rumors += 3 - policy.rumor_control / 6;
+            trust -= 4;
+            trace.record_blocked_turn();
+        }
+        if season % 2 == 0 {
+            stores += policy.ration_bonus / 2;
+            trust += policy.transparency_bonus / 6;
+        }
+        stores = stores.clamp(0, 160);
+        rumors = rumors.clamp(0, 140);
+        hoarding = hoarding.clamp(0, 140);
+        trust = trust.clamp(0, 140);
+    }
+
+    let total_demand = demanded_households.max(1);
+    let service_rate = served_households as f64 * 100.0 / total_demand.max(1) as f64;
+    let hidden_shortage_rate = hidden_shortages as f64 * 100.0 / total_demand.max(1) as f64;
+    let mut findings = Vec::new();
+    if service_rate < 75.0 {
+        findings.push(ValidationFinding::warning(
+            "low-market-service",
+            "docs/original-designs.md#design-010---the-last-market-day",
+            "market cadence failed to serve enough households",
+        ));
+    }
+    if hidden_shortage_rate > 20.0 {
+        findings.push(ValidationFinding::warning(
+            "hidden-shortages",
+            "docs/prototypes.md#active-prototypes",
+            "unseen shortages became a major distribution failure",
+        ));
+    }
+    if rumors > trust {
+        findings.push(ValidationFinding::warning(
+            "rumor-market",
+            "PRODUCT_PLAN.md#prototype-selection",
+            "rumors exceeded trust and began driving market behavior",
+        ));
+    }
+
+    MarketResult {
+        run,
+        seasons,
+        served_households,
+        demanded_households,
+        hidden_shortages,
+        rumors,
+        hoarding,
+        trust,
+        trace,
+        metrics: vec![
+            SimulationMetric::new("service_rate", service_rate),
+            SimulationMetric::new("hidden_shortage_rate", hidden_shortage_rate),
+            SimulationMetric::new("rumors", rumors as f64),
+            SimulationMetric::new("hoarding", hoarding as f64),
+            SimulationMetric::new("trust", trust as f64),
+        ],
+        report: ValidationReport {
+            subject: "last-market-day".to_string(),
+            findings,
+        },
+    }
+}
+
+fn simulate_market_batch(
+    seed: &str,
+    runs: usize,
+    seasons: u32,
+    policy: MarketPolicy,
+) -> Vec<MarketResult> {
+    (0..runs)
+        .map(|idx| simulate_market(&format!("{seed}-{idx}"), seasons, policy))
+        .collect()
+}
+
+fn summarize_market_batch(results: &[MarketResult]) -> MarketSummary {
+    let service_sum = results
+        .iter()
+        .map(|result| metric_value(&result.metrics, "service_rate"))
+        .sum::<f64>();
+    let hidden_sum = results
+        .iter()
+        .map(|result| metric_value(&result.metrics, "hidden_shortage_rate"))
+        .sum::<f64>();
+    let rumor_sum = results.iter().map(|result| result.rumors).sum::<i32>();
+    let hoard_sum = results.iter().map(|result| result.hoarding).sum::<i32>();
+    let trust_sum = results.iter().map(|result| result.trust).sum::<i32>();
+
+    MarketSummary {
+        runs: results.len(),
+        service_rate: service_sum / results.len().max(1) as f64,
+        hidden_shortage_rate: hidden_sum / results.len().max(1) as f64,
+        average_rumors: rumor_sum as f64 / results.len().max(1) as f64,
+        average_hoarding: hoard_sum as f64 / results.len().max(1) as f64,
+        average_trust: trust_sum as f64 / results.len().max(1) as f64,
+    }
+}
+
+fn compare_market_to_baseline(
+    baseline: &MarketSummary,
+    candidate_id: &str,
+    candidate: &MarketSummary,
+) -> ComparisonReport {
+    let mut report = ComparisonReport::new("last-market-day", "baseline", candidate_id);
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "service_rate",
+        baseline.service_rate,
+        candidate.service_rate,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "hidden_shortage_rate",
+        baseline.hidden_shortage_rate,
+        candidate.hidden_shortage_rate,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "average_rumors",
+        baseline.average_rumors,
+        candidate.average_rumors,
+    ));
+    report.add_delta(ComparisonDelta::lower_is_better(
+        "average_hoarding",
+        baseline.average_hoarding,
+        candidate.average_hoarding,
+    ));
+    report.add_delta(ComparisonDelta::higher_is_better(
+        "average_trust",
+        baseline.average_trust,
+        candidate.average_trust,
+    ));
+    report
+}
+
 fn average_household_value(
     households: &[HouseholdState],
     value: impl Fn(&HouseholdState) -> i32,
@@ -2889,5 +3237,24 @@ mod tests {
 
         assert!(balanced.average_identity >= baseline.average_identity);
         assert!(balanced.average_strain <= baseline.average_strain);
+    }
+
+    #[test]
+    fn market_commons_improves_distribution_trust() {
+        let baseline = summarize_market_batch(&simulate_market_batch(
+            "market-variant",
+            24,
+            8,
+            MARKET_BASELINE,
+        ));
+        let commons = summarize_market_batch(&simulate_market_batch(
+            "market-variant",
+            24,
+            8,
+            find_market_policy("market-commons").unwrap(),
+        ));
+
+        assert!(commons.service_rate >= baseline.service_rate);
+        assert!(commons.average_trust >= baseline.average_trust);
     }
 }

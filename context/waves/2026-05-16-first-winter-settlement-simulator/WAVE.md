@@ -26,6 +26,7 @@ that can compare settlement-opening policies without cloning any existing game.
 - Add a prototype selector that ranks original design seeds against stream
   signals.
 - Activate Pilgrim Engine as the first concrete prototype stream.
+- Activate The Last Market Day as the second concrete prototype stream.
 - Document BANISH as the world-building/video-game design stream.
 
 ## Non-goals
@@ -48,6 +49,7 @@ that can compare settlement-opening policies without cloning any existing game.
 | [Pulse 07 - Story Colony](pulses/pulse-07.md) | Active | Add the character/event continuity simulator. |
 | [Pulse 08 - Prototype selector](pulses/pulse-08.md) | Active | Rank original design seeds against simulator signals. |
 | [Pulse 09 - Pilgrim Engine prototype](pulses/pulse-09.md) | Active | Add the first moving-settlement prototype stream. |
+| [Pulse 10 - Last Market Day prototype](pulses/pulse-10.md) | Active | Add the periodic-distribution prototype stream. |
 
 ## Validation
 
@@ -63,4 +65,5 @@ cargo run --quiet -- --stream storm --seed storm-smoke --compare-policies --runs
 cargo run --quiet -- --stream story --seed story-smoke --compare-policies --runs 24 --chapters 8
 cargo run --quiet -- --stream prototype --seed prototype-smoke --runs 24
 cargo run --quiet -- --stream pilgrim --seed pilgrim-smoke --compare-policies --runs 24 --migrations 6
+cargo run --quiet -- --stream market --seed market-smoke --compare-policies --runs 24 --seasons 8
 ```

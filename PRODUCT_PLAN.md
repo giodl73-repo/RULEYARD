@@ -93,7 +93,7 @@ stream signals. The current ranking puts **Pilgrim Engine** first, ahead of
 Next prototype target: **Pilgrim Engine**, because it turns BANISH's strongest
 new signal into a distinct moving-settlement loop.
 
-## First prototype: Pilgrim Engine
+## Active prototypes
 
 Pilgrim Engine is now active as the first prototype stream. It tests whether a
 moving settlement can preserve identity while deciding what to pack, what to
@@ -101,6 +101,13 @@ make permanent, and what to abandon before each migration.
 
 Current policy signal: `balanced-pilgrim` improves identity, cargo, migration
 strain, abandonment, and permanence together.
+
+The Last Market Day is now active as the second prototype stream. It tests
+whether periodic distribution can prevent hidden shortages from becoming rumors,
+hoarding, and trust collapse.
+
+Current policy signal: `market-commons` improves service rate, hidden shortage
+rate, rumors, hoarding, and trust together.
 
 ## Upstream dependencies
 

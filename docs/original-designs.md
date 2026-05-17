@@ -99,8 +99,8 @@ rumors, hoarding, and hidden household shortages.
 
 **Core pressure:** Distribution cadence is more important than total stock.
 
-**Simulator target:** Logistics Flow with periodic distribution and hidden
-household state.
+**Simulator target:** Active Last Market Day prototype with periodic
+distribution, hidden shortages, rumors, hoarding, and trust.
 
 ## Design gaps these cover
 
@@ -153,3 +153,22 @@ Current policy signal:
 Prototype conclusion: **Pilgrim Engine** should become a moving-settlement
 design where the central choice is not "keep or lose buildings"; it is how much
 identity lives in packed structures, anchored places, and recoverable salvage.
+
+## Active prototype: The Last Market Day
+
+```powershell
+cargo run --quiet -- --stream market --seed market-smoke --compare-policies --runs 24 --seasons 8
+```
+
+Current policy signal:
+
+| Policy | Signal |
+|---|---|
+| `market-commons` | Improves service, hidden shortages, rumors, hoarding, and trust together. |
+| `weekly-stalls` | Strongly improves service cadence, but trust remains fragile. |
+| `ration-tokens` | Reduces hidden shortages and hoarding, but does not rebuild legitimacy enough. |
+| `public-ledger` | Improves transparency, but cadence remains too weak. |
+
+Prototype conclusion: **The Last Market Day** should become a distribution game
+where missed market cadence creates invisible household state before visible
+collapse.
