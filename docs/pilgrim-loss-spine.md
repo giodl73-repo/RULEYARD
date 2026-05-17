@@ -31,6 +31,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --preview-checklist-ex
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-action --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-confirm --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-session --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-resume --priority continuity
 ```
 
 ## Spine policies
@@ -113,3 +114,5 @@ Use `--launcher-confirm --priority <priority>` to echo the selected run command
 and replay contract before starting.
 Use `--launcher-session --priority <priority>` to record the confirmed action as
 a started playable session.
+Use `--launcher-resume --priority <priority>` to emit the resume command for the
+recorded current seed and tracked inspection fields.

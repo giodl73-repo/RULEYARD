@@ -504,7 +504,28 @@ current_seed=slice-smoke-next-next-next total_gain=228 average_continuity_score=
 tracking=memory,carryover,reputation,loss_ledger,continuity_score
 ```
 
+### Campaign launcher resume
+
+Use `--launcher-resume --priority <priority>` to emit the resume command for the
+recorded current seed and tracked inspection fields:
+
+```powershell
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-resume --priority continuity
+```
+
+Current continuity resume:
+
+```text
+launcher_resume id=pilgrim-loss-public-chronicle-continuity-slice-smoke status=ready from_status=started
+resume preset=public-chronicle priority=continuity seed=slice-smoke-next-next-next first_goal=reputation first_plan=public-legacy
+resume_run=cargo run --quiet -- --stream playable --seed slice-smoke-next-next-next --pack memory-chest --route ridge-pass --anchor open-common
+source_run=cargo run --quiet -- --stream playable --seed slice-smoke --pack memory-chest --route ridge-pass --anchor open-common
+replay_contract=cargo run --quiet -- --stream playable --seed slice-smoke --policy pilgrim-loss --campaign-replay --campaign-preset public-chronicle
+continuity total_gain=228 average_continuity_score=153.6
+inspect=memory,carryover,reputation,loss_ledger,continuity_score
+```
+
 ## Next implementation step
 
-The next implementation should add a launcher session resume view that can pick
-up from the recorded current seed and inspection targets.
+The next implementation should add a launcher session report that compares the
+original start command with the resumed command after the current seed advances.

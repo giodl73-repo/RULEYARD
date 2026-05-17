@@ -249,6 +249,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --preview-checklist-ex
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-action --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-confirm --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-session --priority continuity
+cargo run --quiet -- --stream playable --seed slice-smoke --launcher-resume --priority continuity
 ```
 
 Acceptance gates:
@@ -311,9 +312,11 @@ contract command, contract summary, and inspection targets before a run.
 Campaign launcher session now records that confirmed action as a started session
 with a deterministic session id, current seed, replay contract, and tracked
 continuity state.
+Campaign launcher resume now turns that session into a ready-to-run resume view
+using the recorded current seed and inspection targets.
 
-The next step is adding a launcher session resume view that can pick up from the
-recorded current seed and inspection targets.
+The next step is adding a launcher session report that compares the original
+start command with the resumed command after the current seed advances.
 
 ## Upstream dependencies
 

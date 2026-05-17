@@ -628,6 +628,15 @@ struct PlayableCampaignLauncherSession {
     current_seed: String,
 }
 
+#[derive(Debug, Clone)]
+struct PlayableCampaignLauncherResume {
+    session: PlayableCampaignLauncherSession,
+    status: &'static str,
+    resume_seed: String,
+    resume_command: String,
+    inspect_targets: Vec<&'static str>,
+}
+
 #[derive(Debug, Clone, Copy)]
 struct LanternPolicy {
     name: &'static str,
@@ -3160,6 +3169,16 @@ fn run_playable_slice_cli(seed: &str) {
         .as_deref()
         .and_then(find_pilgrim_loss_policy)
         .unwrap_or_else(|| find_pilgrim_loss_policy("pilgrim-loss").unwrap());
+    if has_flag("--launcher-resume") || has_flag("--launcher-session-resume") {
+        let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
+        let resume = resume_campaign_launcher_session(seed, policy, &priority);
+        println!("BANISH playable vertical slice: campaign launcher resume");
+        println!("seed: {seed}");
+        println!("policy: {}", policy.name);
+        print_campaign_launcher_resume(&resume);
+        return;
+    }
+
     if has_flag("--launcher-session") || has_flag("--launcher-session-summary") {
         let priority = option_value("--priority").unwrap_or_else(|| "continuity".to_string());
         let session = summarize_campaign_launcher_session(seed, policy, &priority);
@@ -8170,6 +8189,30 @@ fn summarize_campaign_launcher_session(
     }
 }
 
+fn resume_campaign_launcher_session(
+    seed: &str,
+    policy: PilgrimLossPolicy,
+    priority: &str,
+) -> PlayableCampaignLauncherResume {
+    let session = summarize_campaign_launcher_session(seed, policy, priority);
+    let first_plan = session
+        .confirmation
+        .action
+        .export
+        .checklist
+        .preview
+        .first_plan;
+    let resume_command = playable_plan_command(&session.current_seed, first_plan);
+
+    PlayableCampaignLauncherResume {
+        resume_seed: session.current_seed.clone(),
+        resume_command,
+        inspect_targets: session.confirmation.action.after_targets.clone(),
+        session,
+        status: "ready",
+    }
+}
+
 fn normalize_playable_goal(goal: &str) -> &'static str {
     match goal {
         "memory" | "remembered" => "memory",
@@ -8612,6 +8655,32 @@ fn print_campaign_launcher_session(session: &PlayableCampaignLauncherSession) {
         preview.contract.log.average_continuity_score
     );
     println!("tracking={}", confirmation.action.after_targets.join(","));
+}
+
+fn print_campaign_launcher_resume(resume: &PlayableCampaignLauncherResume) {
+    let session = &resume.session;
+    let confirmation = &session.confirmation;
+    let preview = &confirmation.action.export.checklist.preview;
+    println!(
+        "launcher_resume id={} status={} from_status={}",
+        session.session_id, resume.status, session.status
+    );
+    println!(
+        "resume preset={} priority={} seed={} first_goal={} first_plan={}",
+        preview.recommendation.preset.name,
+        preview.recommendation.priority,
+        resume.resume_seed,
+        preview.first_goal,
+        preview.first_plan.name
+    );
+    println!("resume_run={}", resume.resume_command);
+    println!("source_run={}", confirmation.action.run_command);
+    println!("replay_contract={}", confirmation.replay_command);
+    println!(
+        "continuity total_gain={} average_continuity_score={:.1}",
+        preview.contract.log.total_continuity_gain, preview.contract.log.average_continuity_score
+    );
+    println!("inspect={}", resume.inspect_targets.join(","));
 }
 
 fn print_plan_delta(metric: &str, baseline: f64, candidate: f64) {
@@ -9386,6 +9455,41 @@ mod tests {
                 .first_playable_command
         );
         assert!(session
+            .confirmation
+            .replay_command
+            .contains("--campaign-preset public-chronicle"));
+    }
+
+    #[test]
+    fn campaign_launcher_resume_uses_current_seed_and_tracking() {
+        let resume = resume_campaign_launcher_session(
+            "slice-smoke",
+            find_pilgrim_loss_policy("pilgrim-loss").unwrap(),
+            "continuity",
+        );
+
+        assert_eq!(resume.status, "ready");
+        assert_eq!(
+            resume.session.session_id,
+            "pilgrim-loss-public-chronicle-continuity-slice-smoke"
+        );
+        assert_eq!(resume.resume_seed, "slice-smoke-next-next-next");
+        assert!(resume
+            .resume_command
+            .contains("--seed slice-smoke-next-next-next"));
+        assert!(resume.resume_command.contains("--pack memory-chest"));
+        assert_eq!(
+            resume.inspect_targets,
+            vec![
+                "memory",
+                "carryover",
+                "reputation",
+                "loss_ledger",
+                "continuity_score"
+            ]
+        );
+        assert!(resume
+            .session
             .confirmation
             .replay_command
             .contains("--campaign-preset public-chronicle"));
