@@ -158,6 +158,12 @@ in [`docs/pilgrim-loss-spine.md`](docs/pilgrim-loss-spine.md), and the first
 vertical-slice contract and playable state model are in
 [`docs/vertical-slice.md`](docs/vertical-slice.md).
 
+The next cross-system project map is
+[`docs/porto-ceres-map-project.md`](docs/porto-ceres-map-project.md): an Ash Vale
+BANISH slice where PORTO supplies place/route constraints, CERES supplies
+facility economy evidence, and RLINE `rfacility-core` supplies aligned facility
+vocabulary.
+
 ## Relationship to other game-design repos
 
 HUNT owns puzzle-hunt production. QUEST owns tabletop RPG workshop structure.
