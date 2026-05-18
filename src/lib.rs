@@ -319,6 +319,58 @@ impl MuddleHost for BanishPilgrimLossMuddleHost {
         }
     }
 
+    fn export_checkpoint(&self) -> Option<String> {
+        Some(format!(
+            "selected_choice={};manifest_ready={};session_started={}",
+            self.state.selected_choice.as_deref().unwrap_or("none"),
+            self.state.manifest_ready,
+            self.state.session_started
+        ))
+    }
+
+    fn import_checkpoint(&mut self, checkpoint: &str) -> Result<(), MuddleError> {
+        let mut selected_choice = None;
+        let mut manifest_ready = None;
+        let mut session_started = None;
+
+        for part in checkpoint.split(';') {
+            let (key, value) =
+                part.split_once('=')
+                    .ok_or_else(|| MuddleError::InvalidHostCheckpoint {
+                        message: format!("malformed checkpoint field `{part}`"),
+                    })?;
+            match key {
+                "selected_choice" => {
+                    selected_choice = Some(if value == "none" {
+                        None
+                    } else {
+                        Some(value.to_string())
+                    });
+                }
+                "manifest_ready" => manifest_ready = Some(parse_checkpoint_bool(key, value)?),
+                "session_started" => session_started = Some(parse_checkpoint_bool(key, value)?),
+                _ => {
+                    return Err(MuddleError::InvalidHostCheckpoint {
+                        message: format!("unknown checkpoint field `{key}`"),
+                    });
+                }
+            }
+        }
+
+        self.state = BanishPilgrimLossMuddleState {
+            selected_choice: selected_choice.ok_or_else(|| MuddleError::InvalidHostCheckpoint {
+                message: "missing selected_choice checkpoint field".to_string(),
+            })?,
+            manifest_ready: manifest_ready.ok_or_else(|| MuddleError::InvalidHostCheckpoint {
+                message: "missing manifest_ready checkpoint field".to_string(),
+            })?,
+            session_started: session_started.ok_or_else(|| MuddleError::InvalidHostCheckpoint {
+                message: "missing session_started checkpoint field".to_string(),
+            })?,
+        };
+        Ok(())
+    }
+
     fn handle_command(
         &mut self,
         room_id: &str,
@@ -390,6 +442,16 @@ fn hints(items: &[(&str, &str)]) -> Vec<MuddleCommandHint> {
         .collect()
 }
 
+fn parse_checkpoint_bool(key: &str, value: &str) -> Result<bool, MuddleError> {
+    match value {
+        "true" => Ok(true),
+        "false" => Ok(false),
+        _ => Err(MuddleError::InvalidHostCheckpoint {
+            message: format!("invalid boolean checkpoint field `{key}={value}`"),
+        }),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -456,6 +518,43 @@ mod tests {
         resumed
             .play_turn(&mut resumed_host, MuddleCommand::parse("go trail"))
             .expect("resumed manifest state permits trail entry");
+
+        assert_eq!(resumed.current_room, "migration-trail");
+        assert!(resumed_host.state().manifest_ready);
+        assert_eq!(
+            resumed_host.state().selected_choice.as_deref(),
+            Some("resume")
+        );
+    }
+
+    #[test]
+    fn product_owned_muddle_host_resumes_from_checkpoint_save() {
+        let mut host = pilgrim_loss_muddle_host();
+        let mut session = MuddleSession::for_host(&host).expect("host has start room");
+        session
+            .play_turn(&mut host, MuddleCommand::parse("choose resume"))
+            .expect("resume starts session");
+        session
+            .play_turn(&mut host, MuddleCommand::parse("inspect manifest"))
+            .expect("manifest can be inspected");
+
+        let save = session.save_for_host(&host);
+        assert_eq!(
+            save.host_checkpoint.as_deref(),
+            Some("selected_choice=resume;manifest_ready=true;session_started=true")
+        );
+
+        let checkpoint_only_save = muddle_core::MuddleSessionSave {
+            current_room: "campaign-brief".to_string(),
+            commands: vec!["go brief".to_string()],
+            host_checkpoint: save.host_checkpoint,
+        };
+        let mut resumed_host = pilgrim_loss_muddle_host();
+        let mut resumed = MuddleSession::resume_for_host(&mut resumed_host, &checkpoint_only_save)
+            .expect("session resumes from host checkpoint");
+        resumed
+            .play_turn(&mut resumed_host, MuddleCommand::parse("go trail"))
+            .expect("checkpoint restored started session");
 
         assert_eq!(resumed.current_room, "migration-trail");
         assert!(resumed_host.state().manifest_ready);

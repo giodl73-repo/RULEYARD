@@ -95,7 +95,9 @@ let host = banish::pilgrim_loss_muddle_host();
 
 The surface provides room ids, exits, resource/status defaults, objectives, and
 command hints without moving MUDDLE renderer code into BANISH. The host implements
-MUDDLE's `MuddleHost` contract for stateful Pilgrim Loss play.
+MUDDLE's `MuddleHost` contract for stateful Pilgrim Loss play, including
+checkpoint export/import for launcher choice, manifest readiness, and session
+start state.
 
 Run the product-owned MUDDLE launcher with:
 
