@@ -2,7 +2,7 @@ use std::collections::HashMap;
 
 use muddle_core::{
     MuddleCommand, MuddleCommandHint, MuddleCommandOutcome, MuddleError, MuddleExit, MuddleHost,
-    MuddleInventoryItem, MuddleResource, MuddleRoom,
+    MuddleInventoryItem, MuddleResource, MuddleRoom, MuddleVisualNode,
 };
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -488,6 +488,93 @@ impl MuddleHost for BanishPilgrimLossMuddleHost {
         }
     }
 
+    fn visual_nodes(&self, current_room: &str) -> Vec<MuddleVisualNode> {
+        let mut children = vec![
+            MuddleVisualNode::sprite(
+                "pilgrim-loss-map",
+                "Pilgrim Loss route",
+                "sprites/banish/pilgrim-loss-route.png",
+                "A launcher-to-camp route strip for the Pilgrim Loss slice.",
+            )
+            .with_layer(0)
+            .with_rect(0, 0, 10, 4),
+            MuddleVisualNode::text("current-room-label", "Current room", current_room)
+                .with_layer(30)
+                .with_rect(1, 0, 4, 1),
+            banish_room_token(
+                "launcher-token",
+                "Launcher",
+                "pilgrim-launcher",
+                current_room,
+                1,
+            ),
+            banish_room_token("brief-token", "Brief", "campaign-brief", current_room, 2),
+            banish_room_token("trail-token", "Trail", "migration-trail", current_room, 3),
+            banish_room_token("crossing-token", "Crossing", "loss-crossing", current_room, 4),
+            banish_room_token("camp-token", "Camp", "winter-camp", current_room, 5),
+        ];
+
+        if self.state.manifest_ready {
+            children.push(
+                MuddleVisualNode::sprite(
+                    "manifest-ready-badge",
+                    "Manifest ready",
+                    "sprites/banish/replay-manifest.png",
+                    "Replay manifest ready badge.",
+                )
+                .with_layer(20)
+                .with_rect(1, 5, 2, 1)
+                .with_frame("ready"),
+            );
+        }
+        if self.state.route_scouted {
+            children.push(
+                MuddleVisualNode::sprite(
+                    "route-scouted-badge",
+                    "Route scouted",
+                    "sprites/banish/lowland-route.png",
+                    "Lowland route scouted badge.",
+                )
+                .with_layer(20)
+                .with_rect(3, 5, 2, 1)
+                .with_frame("scouted"),
+            );
+        }
+        if self.state.loss_resolved {
+            children.push(
+                MuddleVisualNode::sprite(
+                    "loss-resolved-badge",
+                    "Loss resolved",
+                    "sprites/banish/remembered-beams.png",
+                    "Remembered beams recovered from visible loss.",
+                )
+                .with_layer(20)
+                .with_rect(5, 5, 2, 1)
+                .with_frame("resolved"),
+            );
+        }
+        if self.state.hearth_lit {
+            children.push(
+                MuddleVisualNode::sprite(
+                    "hearth-lit-badge",
+                    "Hearth lit",
+                    "sprites/banish/winter-hearth.png",
+                    "Winter hearth lit badge.",
+                )
+                .with_layer(20)
+                .with_rect(7, 5, 2, 1)
+                .with_frame("lit")
+                .with_animation("pulse"),
+            );
+        }
+
+        vec![MuddleVisualNode::group(
+            "pilgrim-loss-scene",
+            "Pilgrim Loss scene",
+            children,
+        )]
+    }
+
     fn export_checkpoint(&self) -> Option<String> {
         Some(format!(
             "selected_choice={};manifest_ready={};session_started={};route_scouted={};supplies_secured={};loss_resolved={};hearth_lit={};closeout_ready={};supplies={};continuity={}",
@@ -716,6 +803,29 @@ fn marker(current_room: &str, room_id: &str) -> &'static str {
     }
 }
 
+fn banish_room_token(
+    id: &str,
+    label: &str,
+    room_id: &str,
+    current_room: &str,
+    order: i32,
+) -> MuddleVisualNode {
+    let frame = if current_room == room_id {
+        "active"
+    } else {
+        "idle"
+    };
+    MuddleVisualNode::sprite(
+        id,
+        label,
+        format!("sprites/banish/{room_id}.png"),
+        format!("{label} room token"),
+    )
+    .with_layer(10)
+    .with_rect(order * 2 - 1, 2, 1, 1)
+    .with_frame(frame)
+}
+
 fn hints(items: &[(&str, &str)]) -> Vec<MuddleCommandHint> {
     items
         .iter()
@@ -838,6 +948,36 @@ mod tests {
 
         assert_eq!(session.current_room, "winter-camp");
         assert!(host.state().closeout_ready);
+    }
+
+    #[test]
+    fn product_owned_muddle_host_emits_visual_scene_nodes() {
+        let mut host = pilgrim_loss_muddle_host();
+        let mut session = MuddleSession::for_host(&host).expect("host has start room");
+        for command in [
+            "choose resume",
+            "inspect manifest",
+            "pack memory",
+            "go trail",
+            "scout route",
+            "ration supplies",
+            "go crossing",
+            "resolve loss",
+            "go camp",
+            "light hearth",
+        ] {
+            session
+                .play_turn(&mut host, MuddleCommand::parse(command))
+                .expect("command plays");
+        }
+
+        let visuals = host.visual_nodes(&session.current_room);
+        let scene = visuals
+            .iter()
+            .find(|node| node.id == "pilgrim-loss-scene")
+            .expect("scene group exists");
+        assert!(scene.children.iter().any(|node| node.id == "camp-token"));
+        assert!(scene.children.iter().any(|node| node.id == "hearth-lit-badge"));
     }
 
     #[test]
