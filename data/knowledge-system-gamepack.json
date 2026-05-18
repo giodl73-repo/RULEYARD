@@ -1,0 +1,224 @@
+{
+  "schema_version": "banish.knowledge_gamepack.v1",
+  "required_systems": ["LUCIA", "MAXIM", "CERES", "PORTO", "CANON"],
+  "rubric_axes": [
+    "banish_playability",
+    "lucia_people_history",
+    "maxim_reference_grounding",
+    "ceres_economy",
+    "porto_map_access",
+    "canon_continuity"
+  ],
+  "games": [
+    {
+      "game_id": "last-road-before-winter",
+      "title": "Last Road Before Winter",
+      "canon_id": "scenario:banish:last-road-before-winter",
+      "thesis": "A settlement must decide whether the shared forge survives at Hillkiln, moves toward Riverford, or fails as winter roads degrade.",
+      "systems": {
+        "LUCIA": "People-history continuity frames which households remember the old forge obligations.",
+        "MAXIM": "Reference grounding supplies repair, fuel, road, and civic-heat concepts.",
+        "CERES": "Facility economics score the shared forge under winter access burden.",
+        "PORTO": "Ash Vale routes and access profiles provide mud, pass, ford, and roadhead constraints.",
+        "CANON": "Canonical ids preserve scenario, place, facility, concept, and winter decision continuity."
+      },
+      "rubric": {
+        "banish_playability": 4,
+        "lucia_people_history": 3,
+        "maxim_reference_grounding": 3,
+        "ceres_economy": 4,
+        "porto_map_access": 4,
+        "canon_continuity": 4
+      }
+    },
+    {
+      "game_id": "lantern-census-of-the-floodplain",
+      "title": "Lantern Census of the Floodplain",
+      "canon_id": "scenario:banish:lantern-census-of-the-floodplain",
+      "thesis": "Flood warnings only work if invisible households become countable before evacuation choices are made.",
+      "systems": {
+        "LUCIA": "Household and ward histories explain who trusts census walkers and who hides.",
+        "MAXIM": "Reference grounding supplies census, signaling, floodplain, and public-service concepts.",
+        "CERES": "Civic-service cost frames lantern oil, watch labor, and warning infrastructure.",
+        "PORTO": "Floodplain access, river crossings, and high-ground routes define service reach.",
+        "CANON": "Canonical ids keep households, warning posts, and flood seasons stable across iterations."
+      },
+      "rubric": {
+        "banish_playability": 4,
+        "lucia_people_history": 4,
+        "maxim_reference_grounding": 3,
+        "ceres_economy": 3,
+        "porto_map_access": 4,
+        "canon_continuity": 4
+      }
+    },
+    {
+      "game_id": "orchard-oath",
+      "title": "Orchard Oath",
+      "canon_id": "scenario:banish:orchard-oath",
+      "thesis": "Law is remembered through living orchards that feed, legitimize, and visibly fail.",
+      "systems": {
+        "LUCIA": "People-history continuity tracks how oath trees become inherited civic memory.",
+        "MAXIM": "Reference grounding supplies orchard, customary law, blight, and commons concepts.",
+        "CERES": "Orchard labor and storage viability score civic food commitments.",
+        "PORTO": "Soil, slope, frost, and route reach constrain where law-orchards can matter.",
+        "CANON": "Canonical ids bind orchard places, oath events, and legal continuity."
+      },
+      "rubric": {
+        "banish_playability": 4,
+        "lucia_people_history": 4,
+        "maxim_reference_grounding": 4,
+        "ceres_economy": 3,
+        "porto_map_access": 3,
+        "canon_continuity": 4
+      }
+    },
+    {
+      "game_id": "blacksoil-compact",
+      "title": "Blacksoil Compact",
+      "canon_id": "scenario:banish:blacksoil-compact",
+      "thesis": "Mining prosperity creates a binding soil-repair debt that citizens must vote to honor.",
+      "systems": {
+        "LUCIA": "People-history continuity records who accepted extraction debt and who inherited repair.",
+        "MAXIM": "Reference grounding supplies mining, soil toxicity, remediation, and compact concepts.",
+        "CERES": "Industry economics compare ore surplus against long-run food and remediation costs.",
+        "PORTO": "Resource nodes, farm reach, and haul routes define where extraction debt travels.",
+        "CANON": "Canonical ids preserve compact votes, mine sites, fields, and debt events."
+      },
+      "rubric": {
+        "banish_playability": 4,
+        "lucia_people_history": 3,
+        "maxim_reference_grounding": 4,
+        "ceres_economy": 4,
+        "porto_map_access": 3,
+        "canon_continuity": 4
+      }
+    },
+    {
+      "game_id": "salt-year",
+      "title": "Salt Year",
+      "canon_id": "scenario:banish:salt-year",
+      "thesis": "A coastal storm is both fertility and field debt, forcing recovery memory before salt ruins food.",
+      "systems": {
+        "LUCIA": "People-history continuity records storm years as remembered civic obligations.",
+        "MAXIM": "Reference grounding supplies salinity, drainage, crop rotation, and coastal storm concepts.",
+        "CERES": "Food and recovery economics score short-term yield against delayed field loss.",
+        "PORTO": "Coast, lowland, drainage routes, and evacuation edges shape storm decisions.",
+        "CANON": "Canonical ids keep named storm years and recovery practices stable."
+      },
+      "rubric": {
+        "banish_playability": 4,
+        "lucia_people_history": 3,
+        "maxim_reference_grounding": 4,
+        "ceres_economy": 3,
+        "porto_map_access": 4,
+        "canon_continuity": 4
+      }
+    },
+    {
+      "game_id": "hearthline-pass",
+      "title": "Hearthline Pass",
+      "canon_id": "scenario:banish:hearthline-pass",
+      "thesis": "Winter survival depends on heated paths between homes and civic rooms, not isolated stoves.",
+      "systems": {
+        "LUCIA": "People-history continuity tracks which families maintain the warm paths.",
+        "MAXIM": "Reference grounding supplies heat, insulation, path networks, and public-room concepts.",
+        "CERES": "Fuel, labor, and utility economics score central warmth versus household heat.",
+        "PORTO": "Pass closures, exposure, and settlement layout define heated-route value.",
+        "CANON": "Canonical ids preserve warm rooms, path segments, households, and winter events."
+      },
+      "rubric": {
+        "banish_playability": 4,
+        "lucia_people_history": 3,
+        "maxim_reference_grounding": 3,
+        "ceres_economy": 4,
+        "porto_map_access": 4,
+        "canon_continuity": 4
+      }
+    },
+    {
+      "game_id": "rootwater-commons",
+      "title": "Rootwater Commons",
+      "canon_id": "scenario:banish:rootwater-commons",
+      "thesis": "Living infrastructure must serve water, farms, roads, and housing without turning into overgrowth debt.",
+      "systems": {
+        "LUCIA": "People-history continuity records which caretakers inherit rootwater maintenance.",
+        "MAXIM": "Reference grounding supplies wetlands, living infrastructure, irrigation, and maintenance concepts.",
+        "CERES": "Maintenance economics compare water reliability against labor and field opportunity cost.",
+        "PORTO": "Terrain, watercourses, roads, and farm access constrain the living network.",
+        "CANON": "Canonical ids preserve rootwater sites, maintenance events, and commons obligations."
+      },
+      "rubric": {
+        "banish_playability": 4,
+        "lucia_people_history": 3,
+        "maxim_reference_grounding": 4,
+        "ceres_economy": 3,
+        "porto_map_access": 4,
+        "canon_continuity": 4
+      }
+    },
+    {
+      "game_id": "last-market-bell",
+      "title": "Last Market Bell",
+      "canon_id": "scenario:banish:last-market-bell",
+      "thesis": "Distribution cadence, rumors, and hidden shortages decide whether a market remains legitimate.",
+      "systems": {
+        "LUCIA": "People-history continuity records market trust, hoarding memory, and household reputation.",
+        "MAXIM": "Reference grounding supplies market, rationing, rumor, ledger, and trust concepts.",
+        "CERES": "Market economics score throughput, price pressure, labor, and civic-service burdens.",
+        "PORTO": "Market reach, roadhead access, and route reliability define who can attend.",
+        "CANON": "Canonical ids preserve market days, bell events, household claims, and shortage records."
+      },
+      "rubric": {
+        "banish_playability": 4,
+        "lucia_people_history": 4,
+        "maxim_reference_grounding": 4,
+        "ceres_economy": 4,
+        "porto_map_access": 3,
+        "canon_continuity": 4
+      }
+    },
+    {
+      "game_id": "common-granary-of-riverford",
+      "title": "Common Granary of Riverford",
+      "canon_id": "scenario:banish:common-granary-of-riverford",
+      "thesis": "A shared granary becomes legitimate only if contribution, withdrawal, audit, and spoilage stay visible.",
+      "systems": {
+        "LUCIA": "People-history continuity records covenant, free-riding, and remembered famine.",
+        "MAXIM": "Reference grounding supplies granary, spoilage, audit, covenant, and commons concepts.",
+        "CERES": "Storage economics score reserve size, labor, spoilage, and civic legitimacy.",
+        "PORTO": "Hamlet reach, river roads, and flood/winter risk define granary service area.",
+        "CANON": "Canonical ids preserve granary, audit events, hamlet obligations, and famine memory."
+      },
+      "rubric": {
+        "banish_playability": 4,
+        "lucia_people_history": 4,
+        "maxim_reference_grounding": 4,
+        "ceres_economy": 4,
+        "porto_map_access": 4,
+        "canon_continuity": 4
+      }
+    },
+    {
+      "game_id": "pilgrim-ledger",
+      "title": "Pilgrim Ledger",
+      "canon_id": "scenario:banish:pilgrim-ledger",
+      "thesis": "A migrating settlement survives by deciding what can be packed, anchored, salvaged, or abandoned without losing identity.",
+      "systems": {
+        "LUCIA": "People-history continuity records migration memory and the people carried forward.",
+        "MAXIM": "Reference grounding supplies migration, portable infrastructure, salvage, and archive concepts.",
+        "CERES": "Moving-economy scoring compares portable capital, lost facilities, and repair capacity.",
+        "PORTO": "Route corridors, external connectors, and abandoned-place reach define migration options.",
+        "CANON": "Canonical ids preserve packed objects, abandoned sites, migration events, and identity continuity."
+      },
+      "rubric": {
+        "banish_playability": 4,
+        "lucia_people_history": 4,
+        "maxim_reference_grounding": 4,
+        "ceres_economy": 3,
+        "porto_map_access": 4,
+        "canon_continuity": 4
+      }
+    }
+  ]
+}

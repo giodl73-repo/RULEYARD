@@ -75,3 +75,24 @@ games.
    from any reference game.
 2. Do not build a general engine until the rubric produces repeated simulator
    findings worth making interactive.
+
+## Knowledge-system gamepack gate
+
+The ten-game knowledge-system pack adds a second rubric layer for cross-repo
+readiness. A BANISH game seed should not move from scenario pack to prototype
+planning until it scores at least 3/4 on all of these axes:
+
+| Axis | Owning repo | What must be visible |
+|---|---|---|
+| BANISH playability | BANISH | A repeated lossy player choice. |
+| People-history continuity | LUCIA | Households, obligations, or civic memory that affect play. |
+| Reference grounding | MAXIM | Concepts, mechanisms, and confusion checks to research. |
+| Economy viability | CERES | Facility, storage, market, labor, or production alternatives. |
+| Map/access pressure | PORTO | Place, route, terrain, seasonality, or supply reach constraints. |
+| Identity continuity | CANON | Stable ids for scenario entities and consequence events. |
+
+Validation:
+
+```powershell
+python scripts\validate_knowledge_gamepack.py
+```

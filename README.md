@@ -168,6 +168,10 @@ vocabulary.
 identity and continuity ids for that slice so BANISH can iterate the scenario
 without renaming the same places, forge, and winter-route decision each time.
 
+[`docs/knowledge-system-gamepack.md`](docs/knowledge-system-gamepack.md) expands
+that pattern into ten BANISH game seeds that each use LUCIA, MAXIM, CERES,
+PORTO, and CANON with explicit cross-system rubric scores.
+
 ## Relationship to other game-design repos
 
 HUNT owns puzzle-hunt production. QUEST owns tabletop RPG workshop structure.
