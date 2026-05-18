@@ -29,7 +29,7 @@ checksum = "f8ca58f447f06ed17d5fc4043ce1b10dd205e060fb3ce5b979b8ed8e59ff3f79"
 [[package]]
 name = "muddle-amaze-spike"
 version = "0.1.0"
-source = "git+https://github.com/giodl73-repo/MUDDLE.git#cd194c4e3639fd0a27adcbd7fb0c6c7dacaf1971"
+source = "git+https://github.com/giodl73-repo/MUDDLE.git#6f25fcf16cd30d541379e1ca460f4d5c4a5fbc6e"
 dependencies = [
  "muddle-core",
 ]
@@ -37,7 +37,7 @@ dependencies = [
 [[package]]
 name = "muddle-banish-spike"
 version = "0.1.0"
-source = "git+https://github.com/giodl73-repo/MUDDLE.git#cd194c4e3639fd0a27adcbd7fb0c6c7dacaf1971"
+source = "git+https://github.com/giodl73-repo/MUDDLE.git#6f25fcf16cd30d541379e1ca460f4d5c4a5fbc6e"
 dependencies = [
  "muddle-core",
 ]
@@ -45,7 +45,7 @@ dependencies = [
 [[package]]
 name = "muddle-cli"
 version = "0.1.0"
-source = "git+https://github.com/giodl73-repo/MUDDLE.git#cd194c4e3639fd0a27adcbd7fb0c6c7dacaf1971"
+source = "git+https://github.com/giodl73-repo/MUDDLE.git#6f25fcf16cd30d541379e1ca460f4d5c4a5fbc6e"
 dependencies = [
  "muddle-amaze-spike",
  "muddle-banish-spike",
@@ -56,12 +56,12 @@ dependencies = [
 [[package]]
 name = "muddle-core"
 version = "0.1.0"
-source = "git+https://github.com/giodl73-repo/MUDDLE.git#cd194c4e3639fd0a27adcbd7fb0c6c7dacaf1971"
+source = "git+https://github.com/giodl73-repo/MUDDLE.git#6f25fcf16cd30d541379e1ca460f4d5c4a5fbc6e"
 
 [[package]]
 name = "muddle-mock-sim"
 version = "0.1.0"
-source = "git+https://github.com/giodl73-repo/MUDDLE.git#cd194c4e3639fd0a27adcbd7fb0c6c7dacaf1971"
+source = "git+https://github.com/giodl73-repo/MUDDLE.git#6f25fcf16cd30d541379e1ca460f4d5c4a5fbc6e"
 dependencies = [
  "muddle-core",
 ]
@@ -69,7 +69,7 @@ dependencies = [
 [[package]]
 name = "muddle-window"
 version = "0.1.0"
-source = "git+https://github.com/giodl73-repo/MUDDLE.git#cd194c4e3639fd0a27adcbd7fb0c6c7dacaf1971"
+source = "git+https://github.com/giodl73-repo/MUDDLE.git#6f25fcf16cd30d541379e1ca460f4d5c4a5fbc6e"
 dependencies = [
  "muddle-amaze-spike",
  "muddle-banish-spike",

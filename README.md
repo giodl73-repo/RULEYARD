@@ -105,6 +105,8 @@ cargo run --quiet --bin banish-muddle -- --save pilgrim-loss.muddle
 cargo run --quiet --bin banish-muddle -- --load pilgrim-loss.muddle --save pilgrim-loss.muddle
 cargo run --quiet --bin banish-muddle -- --transcript pilgrim-loss-transcript.txt
 cargo run --quiet --bin banish-muddle-window -- --open
+cargo run --quiet --bin banish-muddle-window -- --save pilgrim-loss.window.muddle --transcript pilgrim-loss.window.txt --open
+cargo run --quiet --bin banish-muddle-window -- --load pilgrim-loss.window.muddle --save pilgrim-loss.window.muddle --transcript pilgrim-loss.window.txt --open
 ```
 
 Variants:
