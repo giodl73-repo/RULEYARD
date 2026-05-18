@@ -510,7 +510,13 @@ impl MuddleHost for BanishPilgrimLossMuddleHost {
             ),
             banish_room_token("brief-token", "Brief", "campaign-brief", current_room, 2),
             banish_room_token("trail-token", "Trail", "migration-trail", current_room, 3),
-            banish_room_token("crossing-token", "Crossing", "loss-crossing", current_room, 4),
+            banish_room_token(
+                "crossing-token",
+                "Crossing",
+                "loss-crossing",
+                current_room,
+                4,
+            ),
             banish_room_token("camp-token", "Camp", "winter-camp", current_room, 5),
         ];
 
@@ -977,7 +983,10 @@ mod tests {
             .find(|node| node.id == "pilgrim-loss-scene")
             .expect("scene group exists");
         assert!(scene.children.iter().any(|node| node.id == "camp-token"));
-        assert!(scene.children.iter().any(|node| node.id == "hearth-lit-badge"));
+        assert!(scene
+            .children
+            .iter()
+            .any(|node| node.id == "hearth-lit-badge"));
     }
 
     #[test]
