@@ -1,0 +1,395 @@
+{
+  "schema_version": "banish.panel_loop_gamepack.v1",
+  "required_systems": ["LUCIA", "MAXIM", "CERES", "PORTO", "CANON", "FAUNA", "FLORA", "RITE"],
+  "rubric_axes": [
+    "banish_playability",
+    "repo_grammar",
+    "consumer_usefulness",
+    "evidence_readiness",
+    "boundary_discipline",
+    "rubric_learning",
+    "cross_system_coupling"
+  ],
+  "games": [
+    {
+      "game_id": "ice-bridge-tithe",
+      "title": "Ice Bridge Tithe",
+      "canon_id": "scenario:banish:ice-bridge-tithe",
+      "thesis": "A short-lived river ice bridge can move winter stores, but a shrine tithe, seal migration, and reed-bank damage turn the crossing into a legitimacy test.",
+      "systems": {
+        "LUCIA": "Old bridge failures and family tithe memories determine who trusts the crossing order.",
+        "MAXIM": "Reference prompts cover river-ice safety, winter hauling, seal disturbance, and reed-bank erosion.",
+        "CERES": "Grain, salt fish, hauling labor, and bridge timing form the production-storage tradeoff.",
+        "PORTO": "The ice bridge is a seasonal route with bank access, load limits, and thaw risk.",
+        "CANON": "Bridge, shrine, tithe ledger, and crossing incidents receive stable scenario ids.",
+        "FAUNA": "Migrating seals make noise, risk, and food opportunity part of the crossing window.",
+        "FLORA": "Reed banks stabilize the route but are damaged by sled staging and emergency cuts.",
+        "RITE": "The river shrine tithe decides whether crossing before offering is legitimate."
+      },
+      "rubric": {
+        "banish_playability": 4,
+        "repo_grammar": 4,
+        "consumer_usefulness": 4,
+        "evidence_readiness": 3,
+        "boundary_discipline": 4,
+        "rubric_learning": 3,
+        "cross_system_coupling": 4
+      },
+      "panel_loop": {
+        "brief": "Evaluate whether a seasonal route seed can join logistics, ecology, and ritual without making PORTO own the whole game.",
+        "artifact": "BANISH scenario seed with eight Knowledge Systems contributions.",
+        "panel": {
+          "primary_repo_steward": "BANISH keeps the lossy choice: cross early, pay tithe first, or reroute stores.",
+          "consumer_advocate": "PORTO, CERES, FAUNA, FLORA, and RITE each receive a usable hook without bespoke interpretation.",
+          "boundary_skeptic": "Ice physics stay as route constraint; economic math remains CERES; shrine law remains RITE.",
+          "evidence_source_lens": "Needs future Rust fixture evidence for route windows and store movement.",
+          "clarity_user_lens": "The player dilemma is legible: food moves only while social trust and river ecology hold."
+        },
+        "innovation": "Seasonal access should be scored as a coupled route-plus-legitimacy window.",
+        "handoff": "Adopt as a panel-loop pack seed; prototype only after route-window fixture support exists."
+      }
+    },
+    {
+      "game_id": "miller-crows-appeal",
+      "title": "Miller Crows' Appeal",
+      "canon_id": "scenario:banish:miller-crows-appeal",
+      "thesis": "Crows strip the mill field before tax grain is measured, forcing players to weigh scare labor, seed barley, water rights, and a public appeal rite.",
+      "systems": {
+        "LUCIA": "A remembered mill dispute shapes which households believe the miller is cheating.",
+        "MAXIM": "Reference prompts cover corvid crop pressure, water milling, grain tithe disputes, and field rotation.",
+        "CERES": "Meal output, seed reserve, mill labor, and tax grain all compete for the same harvest.",
+        "PORTO": "Mill race, field paths, and storage distance determine who can guard or move grain.",
+        "CANON": "Miller, crow field, tax measure, and appeal hearing are canonical scenario entities.",
+        "FAUNA": "Crows learn guard patterns and exploit exposed sheaves near the mill.",
+        "FLORA": "Barley stand height, stubble, and reseeding plans shape losses and next-year recovery.",
+        "RITE": "The appeal rite can suspend tax measurement, but abusing it damages civic trust."
+      },
+      "rubric": {
+        "banish_playability": 4,
+        "repo_grammar": 4,
+        "consumer_usefulness": 4,
+        "evidence_readiness": 3,
+        "boundary_discipline": 4,
+        "rubric_learning": 3,
+        "cross_system_coupling": 4
+      },
+      "panel_loop": {
+        "brief": "Test whether an animal-learning pressure can be connected to economy and public legitimacy.",
+        "artifact": "BANISH scenario seed for crop loss, mill access, and appeal timing.",
+        "panel": {
+          "primary_repo_steward": "BANISH owns the repeated guard, harvest, or appeal choice.",
+          "consumer_advocate": "CERES can model grain tradeoffs while FAUNA gets a behavior pattern rather than a pest label.",
+          "boundary_skeptic": "The seed avoids turning RITE into law code or FAUNA into encounter AI.",
+          "evidence_source_lens": "Future evidence should cite crop-bird behavior and produce a seed-loss fixture.",
+          "clarity_user_lens": "The miller dispute gives the pressure a human reason, not just a resource penalty."
+        },
+        "innovation": "Animal learning may need a rubric note separate from static pest presence.",
+        "handoff": "Adopt as scenario-pack content; defer simulator work until crop-loss fixtures exist."
+      }
+    },
+    {
+      "game_id": "bone-ash-orchard",
+      "title": "Bone Ash Orchard",
+      "canon_id": "scenario:banish:bone-ash-orchard",
+      "thesis": "A blighted orchard can be renewed with bone ash from an ancestor kiln, but fox dens, soil repair, and burial obligations make fertilizer a moral hazard.",
+      "systems": {
+        "LUCIA": "Ancestor memory and household burial claims decide who may authorize ash use.",
+        "MAXIM": "Reference prompts cover orchard blight, ash fertilization, fox denning, and funerary handling.",
+        "CERES": "Fruit yield, kiln fuel, labor, and winter food reserves frame the renewal decision.",
+        "PORTO": "Orchard slope, kiln path, fox den, and burial ground proximity shape access.",
+        "CANON": "Ancestor kiln, orchard block, fox den, and renewal event remain stable across consequences.",
+        "FAUNA": "Foxes occupy the abandoned orchard and affect poultry safety and den disturbance.",
+        "FLORA": "Tree blight, soil amendment, and multi-year orchard recovery create delayed payoff.",
+        "RITE": "Bone ash use requires public consent because burial material is protected."
+      },
+      "rubric": {
+        "banish_playability": 4,
+        "repo_grammar": 4,
+        "consumer_usefulness": 4,
+        "evidence_readiness": 3,
+        "boundary_discipline": 4,
+        "rubric_learning": 4,
+        "cross_system_coupling": 4
+      },
+      "panel_loop": {
+        "brief": "Evaluate whether regeneration debt can be tied to ancestry without making RITE decide theology.",
+        "artifact": "BANISH scenario seed for orchard recovery and protected material use.",
+        "panel": {
+          "primary_repo_steward": "BANISH keeps the choice between food recovery, animal displacement, and trust.",
+          "consumer_advocate": "FLORA gets succession evidence; LUCIA and RITE get clear but separate memory and obligation hooks.",
+          "boundary_skeptic": "The scenario does not prescribe real burial practice or turn CANON into ethics.",
+          "evidence_source_lens": "Needs fixture fields for protected material, renewal horizon, and den disturbance.",
+          "clarity_user_lens": "Players can understand why the best agricultural move may be socially forbidden."
+        },
+        "innovation": "Protected material use is a reusable bridge between RITE, LUCIA, CERES, and FLORA.",
+        "handoff": "Adopt and mark as a strong rubric-learning example for future amendment clustering."
+      }
+    },
+    {
+      "game_id": "salt-road-lambing",
+      "title": "Salt Road Lambing",
+      "canon_id": "scenario:banish:salt-road-lambing",
+      "thesis": "A salt caravan arrives during lambing week, while thaw mud, willow browse, and a first-milk vow split labor between trade, herd survival, and legitimacy.",
+      "systems": {
+        "LUCIA": "Past caravan betrayals and midwife obligations affect who is trusted to leave lambing pens.",
+        "MAXIM": "Reference prompts cover salt preservation, lambing labor, thaw roads, and willow browse.",
+        "CERES": "Salt enables food preservation but competes with lambing labor and pen repairs.",
+        "PORTO": "Mud road, sheep pens, caravan ford, and willow browse corridor set movement costs.",
+        "CANON": "Caravan, lambing pens, first-milk vow, and trade incident receive canonical ids.",
+        "FAUNA": "Ewes and lambs need guarded timing; predators and stress punish absent herders.",
+        "FLORA": "Willow browse and wet pasture regrowth determine whether the flock can recover.",
+        "RITE": "First milk must be offered before sale or slaughter, limiting emergency trade."
+      },
+      "rubric": {
+        "banish_playability": 4,
+        "repo_grammar": 4,
+        "consumer_usefulness": 4,
+        "evidence_readiness": 3,
+        "boundary_discipline": 4,
+        "rubric_learning": 3,
+        "cross_system_coupling": 4
+      },
+      "panel_loop": {
+        "brief": "Test whether a trade opportunity can remain a BANISH dilemma while using animal lifecycle and rite timing.",
+        "artifact": "BANISH scenario seed for salt trade, lambing, and thaw access.",
+        "panel": {
+          "primary_repo_steward": "BANISH owns the timing conflict among trade, herd care, and vow completion.",
+          "consumer_advocate": "CERES gets a preservation economy hook; FAUNA gets animal lifecycle pressure.",
+          "boundary_skeptic": "The caravan remains a scenario entity, not a generic market system inside BANISH.",
+          "evidence_source_lens": "Future fixture should bind lambing week, salt stock, and road thaw windows.",
+          "clarity_user_lens": "The decision is concrete because one labor pool cannot do all three tasks."
+        },
+        "innovation": "Lifecycle timing should be treated as more than animal presence in panel scoring.",
+        "handoff": "Adopt for scenario pack; prototype after labor-window data shape is established."
+      }
+    },
+    {
+      "game_id": "bell-mine-lichen",
+      "title": "Bell Mine Lichen",
+      "canon_id": "scenario:banish:bell-mine-lichen",
+      "thesis": "A shallow ore pit reopens under a bell oath, but goat paths, lichen warning growth, and fuel scarcity make mining a question of safe access and shared truth.",
+      "systems": {
+        "LUCIA": "Mine-collapse memory and survivor families shape consent to reopen the pit.",
+        "MAXIM": "Reference prompts cover shallow mining, lichen as environmental signal, goats on scree, and fuel demand.",
+        "CERES": "Ore output, fuel, tool repair, and labor injury risk decide whether reopening is viable.",
+        "PORTO": "Pit slope, goat trail, bell post, and fuelwood route determine safe access.",
+        "CANON": "Mine, bell oath, survivor line, and reopening event keep stable identifiers.",
+        "FAUNA": "Goats reveal unstable scree paths but also damage warning growth and block routes.",
+        "FLORA": "Lichen and sparse slope plants mark moisture, exposure, and recovery after trampling.",
+        "RITE": "The bell oath requires work to stop when warning signs are rung."
+      },
+      "rubric": {
+        "banish_playability": 4,
+        "repo_grammar": 4,
+        "consumer_usefulness": 4,
+        "evidence_readiness": 3,
+        "boundary_discipline": 4,
+        "rubric_learning": 4,
+        "cross_system_coupling": 4
+      },
+      "panel_loop": {
+        "brief": "Evaluate whether environmental indicators can become play pressure without overclaiming scientific fidelity.",
+        "artifact": "BANISH scenario seed for mine reopening, warning signs, and oath stoppage.",
+        "panel": {
+          "primary_repo_steward": "BANISH owns stop-work choices and risk appetite.",
+          "consumer_advocate": "MAXIM gets explicit research prompts; PORTO gets route/access constraints.",
+          "boundary_skeptic": "The lichen signal is a scenario warning device, not a general environmental science model.",
+          "evidence_source_lens": "Needs sourced prompts before any claim about lichen reliability becomes factual.",
+          "clarity_user_lens": "The bell gives players a visible rule: warning signs cost production when honored."
+        },
+        "innovation": "Panel packs should distinguish sourced mechanism prompts from asserted facts.",
+        "handoff": "Adopt with evidence-readiness score capped until MAXIM source custody is added."
+      }
+    },
+    {
+      "game_id": "feast-of-empty-nets",
+      "title": "Feast of Empty Nets",
+      "canon_id": "scenario:banish:feast-of-empty-nets",
+      "thesis": "A required fish feast arrives after otters raid the weirs and river weeds clog the channel, making cancellation, rationing, or habitat repair all costly.",
+      "systems": {
+        "LUCIA": "Feast memory marks prior famine years and affects whether elders accept smaller portions.",
+        "MAXIM": "Reference prompts cover weir fishing, otter predation, aquatic weeds, and feast ration norms.",
+        "CERES": "Fish stores, repair labor, meal distribution, and substitute foods set the economy.",
+        "PORTO": "Weir channel, reed shallows, village hall, and alternate ford define the map pressure.",
+        "CANON": "Feast, weir, otter raid, and ration decision become canonical continuity events.",
+        "FAUNA": "Otters exploit concentrated fish and force guard or redesign choices.",
+        "FLORA": "River weeds and reeds clog weirs but also provide habitat and repair material.",
+        "RITE": "The feast must be public; hidden rationing violates the obligation even if it preserves food."
+      },
+      "rubric": {
+        "banish_playability": 4,
+        "repo_grammar": 4,
+        "consumer_usefulness": 4,
+        "evidence_readiness": 3,
+        "boundary_discipline": 4,
+        "rubric_learning": 3,
+        "cross_system_coupling": 4
+      },
+      "panel_loop": {
+        "brief": "Test whether public distribution can connect animal predation and plant obstruction without becoming only a food shortage.",
+        "artifact": "BANISH scenario seed for feast obligation, weir repair, and ration trust.",
+        "panel": {
+          "primary_repo_steward": "BANISH keeps the lossy choice among repair, public honesty, and emergency substitution.",
+          "consumer_advocate": "RITE, FAUNA, FLORA, and CERES each get a direct downstream fixture hook.",
+          "boundary_skeptic": "The seed does not make RITE calculate ration law or CERES decide legitimacy.",
+          "evidence_source_lens": "Future source work should separate otter behavior from generic fish loss.",
+          "clarity_user_lens": "The empty-net feast explains why a small resource problem becomes civic pressure."
+        },
+        "innovation": "Public distribution rites can make shortages socially visible rather than merely numeric.",
+        "handoff": "Adopt as a high-coupling scenario seed."
+      }
+    },
+    {
+      "game_id": "widow-hill-firebreak",
+      "title": "Widow Hill Firebreak",
+      "canon_id": "scenario:banish:widow-hill-firebreak",
+      "thesis": "Dry hill grass threatens the settlement, but widow allotments, nesting hares, and an oath against cutting grave grass constrain the fastest firebreak.",
+      "systems": {
+        "LUCIA": "Widow allotment history and grave-keeping obligations determine who bears the firebreak cost.",
+        "MAXIM": "Reference prompts cover grassland firebreaks, allotment rights, hare nesting, and dry-season fuel.",
+        "CERES": "Labor, hay, fuel, housing risk, and compensation stores define viable mitigation.",
+        "PORTO": "Hill slope, grave path, housing edge, and wind corridor shape fire spread and access.",
+        "CANON": "Widow hill, grave grass, firebreak cut, and compensation ruling receive stable ids.",
+        "FAUNA": "Hares nest in the dry grass and signal disturbance before the burn window.",
+        "FLORA": "Dry grass fuel, regrowth, hay value, and cut timing drive the environmental tradeoff.",
+        "RITE": "Grave grass is protected unless a public oath names restitution."
+      },
+      "rubric": {
+        "banish_playability": 4,
+        "repo_grammar": 4,
+        "consumer_usefulness": 4,
+        "evidence_readiness": 3,
+        "boundary_discipline": 4,
+        "rubric_learning": 4,
+        "cross_system_coupling": 4
+      },
+      "panel_loop": {
+        "brief": "Evaluate whether emergency mitigation can include property memory and animal habitat without moralizing the answer.",
+        "artifact": "BANISH scenario seed for firebreak placement and protected grass.",
+        "panel": {
+          "primary_repo_steward": "BANISH keeps the emergency choice: cut now, reroute, compensate, or risk spread.",
+          "consumer_advocate": "LUCIA and CANON make ownership/memory trackable while FLORA models fuel pressure.",
+          "boundary_skeptic": "The seed does not make PORTO simulate fire broadly or RITE adjudicate real ethics.",
+          "evidence_source_lens": "Needs a future fixture for protected land, fuel load, and compensation action.",
+          "clarity_user_lens": "Players can see why the obvious firebreak has a social price."
+        },
+        "innovation": "Emergency exceptions should be a repeated panel category for RITE and BANISH.",
+        "handoff": "Adopt and watch for clustered amendment need around emergency exception scoring."
+      }
+    },
+    {
+      "game_id": "turnip-saint-quarantine",
+      "title": "Turnip Saint Quarantine",
+      "canon_id": "scenario:banish:turnip-saint-quarantine",
+      "thesis": "A livestock fever reaches the turnip commons during the saint-day market, forcing quarantine against trade, fodder harvest, and pilgrimage expectations.",
+      "systems": {
+        "LUCIA": "Past fever blame and saint-day promises influence compliance with quarantine.",
+        "MAXIM": "Reference prompts cover livestock disease control, turnip fodder, commons markets, and pilgrimage gatherings.",
+        "CERES": "Market trade, fodder, herd loss, and quarantine labor determine survival economics.",
+        "PORTO": "Commons, market road, quarantine gate, and fodder fields form containment geography.",
+        "CANON": "Fever case, saint-day market, quarantine gate, and commons ruling are stable events.",
+        "FAUNA": "Livestock fever spreads through herd contact and market gathering.",
+        "FLORA": "Turnip fodder must be lifted before rot, but harvesting increases exposure.",
+        "RITE": "Saint-day travel is expected; canceling it requires a public explanation and substitute rite."
+      },
+      "rubric": {
+        "banish_playability": 4,
+        "repo_grammar": 4,
+        "consumer_usefulness": 4,
+        "evidence_readiness": 3,
+        "boundary_discipline": 4,
+        "rubric_learning": 4,
+        "cross_system_coupling": 4
+      },
+      "panel_loop": {
+        "brief": "Test whether quarantine can be modeled as access, animal health, crop timing, and ritual legitimacy together.",
+        "artifact": "BANISH scenario seed for commons quarantine and saint-day substitution.",
+        "panel": {
+          "primary_repo_steward": "BANISH owns the repeated containment versus food/trust tradeoff.",
+          "consumer_advocate": "FAUNA, PORTO, CERES, FLORA, and RITE all receive concrete fixture surfaces.",
+          "boundary_skeptic": "The seed avoids medical advice; it only defines game pressure and research prompts.",
+          "evidence_source_lens": "MAXIM must own factual disease-control grounding before simulator claims expand.",
+          "clarity_user_lens": "Quarantine is legible because market, fodder, and pilgrimage all want the same open gate."
+        },
+        "innovation": "Health-pressure seeds need explicit disclaimer-like source custody before fact expansion.",
+        "handoff": "Adopt with evidence-readiness capped until source-backed MAXIM prompts are added."
+      }
+    },
+    {
+      "game_id": "charcoal-bee-bargain",
+      "title": "Charcoal Bee Bargain",
+      "canon_id": "scenario:banish:charcoal-bee-bargain",
+      "thesis": "Charcoal burners need coppice wood just as bee forage blooms under the same trees, and a bargain rite requires both fuel and honey for winter peace.",
+      "systems": {
+        "LUCIA": "Burner families and beekeeper households carry old bargain debts into the current dispute.",
+        "MAXIM": "Reference prompts cover coppicing, charcoal production, bee forage, and seasonal labor bargaining.",
+        "CERES": "Fuel, honey, tool repair, labor, and winter heat create a linked production decision.",
+        "PORTO": "Coppice grove, kilns, hive line, and storage path define access and smoke exposure.",
+        "CANON": "Bargain rite, grove, kiln, hive line, and winter peace event receive stable ids.",
+        "FAUNA": "Bee foraging and hive stress change whether cutting and smoke are safe.",
+        "FLORA": "Coppice regrowth and flowering understory determine future fuel and forage.",
+        "RITE": "The winter bargain requires visible contribution from both burners and beekeepers."
+      },
+      "rubric": {
+        "banish_playability": 4,
+        "repo_grammar": 4,
+        "consumer_usefulness": 4,
+        "evidence_readiness": 3,
+        "boundary_discipline": 4,
+        "rubric_learning": 3,
+        "cross_system_coupling": 4
+      },
+      "panel_loop": {
+        "brief": "Evaluate whether production cooperation can create a stronger dilemma than a pure resource conflict.",
+        "artifact": "BANISH scenario seed for coppice, bees, charcoal, and bargain obligation.",
+        "panel": {
+          "primary_repo_steward": "BANISH keeps cooperation as a repeated allocation choice.",
+          "consumer_advocate": "CERES can own production alternatives while FLORA and FAUNA explain why timing matters.",
+          "boundary_skeptic": "The bargain is RITE legitimacy, not a hidden diplomacy subsystem.",
+          "evidence_source_lens": "Future fixtures should record smoke exposure, bloom window, and coppice age.",
+          "clarity_user_lens": "The player sees why winter heat and social peace use the same grove."
+        },
+        "innovation": "Cooperative production rites may be a reusable pattern distinct from taboo pressure.",
+        "handoff": "Adopt as a candidate for later RITE rubric clustering."
+      }
+    },
+    {
+      "game_id": "flooded-ink-house",
+      "title": "Flooded Ink House",
+      "canon_id": "scenario:banish:flooded-ink-house",
+      "thesis": "Floodwater reaches the record house, while beavers alter the channel, alder roots hold the bank, and a naming rite prevents moving ledgers without witnesses.",
+      "systems": {
+        "LUCIA": "Household histories and debt memories depend on records threatened by the flood.",
+        "MAXIM": "Reference prompts cover flood storage, beaver dam effects, alder bank stabilization, and witness records.",
+        "CERES": "Ledger loss affects stored-credit claims, labor obligations, and rebuilding allocations.",
+        "PORTO": "Record house, flood channel, alder bank, beaver dam, and evacuation route define place pressure.",
+        "CANON": "Ledgers, record house, witness move, and flood consequence are canonical continuity objects.",
+        "FAUNA": "Beaver damming changes water level and emergency route timing.",
+        "FLORA": "Alder roots stabilize the bank but cutting them may speed short-term access and long-term erosion.",
+        "RITE": "The naming rite requires witnesses before ledgers can be moved or copied."
+      },
+      "rubric": {
+        "banish_playability": 4,
+        "repo_grammar": 4,
+        "consumer_usefulness": 4,
+        "evidence_readiness": 3,
+        "boundary_discipline": 4,
+        "rubric_learning": 4,
+        "cross_system_coupling": 4
+      },
+      "panel_loop": {
+        "brief": "Test whether records and canonical identity can become play pressure without making CANON run gameplay.",
+        "artifact": "BANISH scenario seed for flood, ledgers, witnesses, and bank ecology.",
+        "panel": {
+          "primary_repo_steward": "BANISH owns the choice between quick salvage, witnessed legitimacy, and bank damage.",
+          "consumer_advocate": "CANON gets durable ids; LUCIA gets memory stakes; PORTO gets flood access surfaces.",
+          "boundary_skeptic": "CANON tracks identity and continuity only; it does not adjudicate the player outcome.",
+          "evidence_source_lens": "Needs fixture fields for record custody, witness status, water timing, and bank damage.",
+          "clarity_user_lens": "The ledger stakes make abstract continuity visible to players."
+        },
+        "innovation": "Record custody is a reusable bridge between CANON, LUCIA, RITE, and BANISH.",
+        "handoff": "Adopt and flag for future CANON consumer fixture design."
+      }
+    }
+  ]
+}

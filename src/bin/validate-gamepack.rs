@@ -22,6 +22,8 @@ struct Game {
     systems: serde_json::Map<String, serde_json::Value>,
     #[serde(default)]
     rubric: serde_json::Map<String, serde_json::Value>,
+    #[serde(default)]
+    panel_loop: serde_json::Map<String, serde_json::Value>,
 }
 
 fn main() -> Result<(), Box<dyn Error>> {
@@ -46,8 +48,13 @@ fn validate(gamepack: &Gamepack) -> Result<(), String> {
     let expected_systems = match gamepack.schema_version.as_str() {
         "banish.knowledge_gamepack.v1" => ["LUCIA", "MAXIM", "CERES", "PORTO", "CANON"].as_slice(),
         "banish.nature_rite_gamepack.v1" => ["FAUNA", "FLORA", "RITE"].as_slice(),
+        "banish.panel_loop_gamepack.v1" => [
+            "LUCIA", "MAXIM", "CERES", "PORTO", "CANON", "FAUNA", "FLORA", "RITE",
+        ]
+        .as_slice(),
         other => return Err(format!("unknown schema_version {other}")),
     };
+    let require_panel_loop = gamepack.schema_version == "banish.panel_loop_gamepack.v1";
     let expected = sorted(expected_systems.iter().copied());
     let actual = sorted(gamepack.required_systems.iter().map(String::as_str));
     if actual != expected {
@@ -99,6 +106,49 @@ fn validate(gamepack: &Gamepack) -> Result<(), String> {
                 ));
             }
         }
+
+        if require_panel_loop {
+            validate_panel_loop(game)?;
+        }
+    }
+
+    Ok(())
+}
+
+fn validate_panel_loop(game: &Game) -> Result<(), String> {
+    for field in ["brief", "artifact", "innovation", "handoff"] {
+        if !non_empty_string(game.panel_loop.get(field)) {
+            return Err(format!(
+                "{} panel_loop.{field} must be a string",
+                game.game_id
+            ));
+        }
+    }
+
+    let Some(panel) = game
+        .panel_loop
+        .get("panel")
+        .and_then(serde_json::Value::as_object)
+    else {
+        return Err(format!(
+            "{} panel_loop.panel must be an object",
+            game.game_id
+        ));
+    };
+
+    for voice in [
+        "primary_repo_steward",
+        "consumer_advocate",
+        "boundary_skeptic",
+        "evidence_source_lens",
+        "clarity_user_lens",
+    ] {
+        if !non_empty_string(panel.get(voice)) {
+            return Err(format!(
+                "{} panel_loop.panel.{voice} must be a string",
+                game.game_id
+            ));
+        }
     }
 
     Ok(())
@@ -129,5 +179,18 @@ mod tests {
             games: Vec::new(),
         };
         assert!(validate(&gamepack).is_err());
+    }
+
+    #[test]
+    fn rejects_panel_loop_without_review_voices() {
+        let game = Game {
+            game_id: "missing-panel".to_string(),
+            canon_id: "scenario:banish:missing-panel".to_string(),
+            systems: serde_json::Map::new(),
+            rubric: serde_json::Map::new(),
+            panel_loop: serde_json::Map::new(),
+        };
+
+        assert!(validate_panel_loop(&game).is_err());
     }
 }

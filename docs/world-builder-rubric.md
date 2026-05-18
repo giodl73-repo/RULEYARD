@@ -117,3 +117,26 @@ Validation:
 ```powershell
 cargo run --quiet --bin validate-gamepack -- data\nature-rite-gamepack.json
 ```
+
+## Panel-loop gamepack gate
+
+The panel-loop pack adds a fourth rubric layer for Design Labs-style governance.
+A seed should not move from panel-loop pack to prototype planning until it scores
+at least 3/4 on all axes and includes a complete brief, artifact, five-voice
+panel, innovation, and handoff record.
+
+| Axis | Owning repo | What must be visible |
+|---|---|---|
+| BANISH playability | BANISH | A repeated lossy player choice. |
+| Repo grammar | Each Knowledge System | Each contribution uses the owning repo's actual grammar. |
+| Consumer usefulness | TRACKER + downstream repos | The seed can become fixtures, validators, or scenario packets. |
+| Evidence readiness | MAXIM + repo fixtures | Source prompts, fixture path, or validation command is named. |
+| Boundary discipline | TRACKER | No system absorbs sibling-owned maps, economy, identity, ecology, interpretation, or ritual work. |
+| Rubric learning | TRACKER + Knowledge Systems | The panel identifies a reusable scoring insight or caps it. |
+| Cross-system coupling | BANISH + Knowledge Systems | The systems form one indivisible settlement dilemma. |
+
+Validation:
+
+```powershell
+cargo run --quiet --bin validate-gamepack -- data\panel-loop-gamepack.json
+```
