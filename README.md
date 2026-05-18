@@ -164,6 +164,10 @@ BANISH slice where PORTO supplies place/route constraints, CERES supplies
 facility economy evidence, and RLINE `rfacility-core` supplies aligned facility
 vocabulary.
 
+[`docs/canon-ash-vale-scenario.md`](docs/canon-ash-vale-scenario.md) adds CANON
+identity and continuity ids for that slice so BANISH can iterate the scenario
+without renaming the same places, forge, and winter-route decision each time.
+
 ## Relationship to other game-design repos
 
 HUNT owns puzzle-hunt production. QUEST owns tabletop RPG workshop structure.
