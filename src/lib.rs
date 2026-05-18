@@ -575,6 +575,12 @@ impl MuddleHost for BanishPilgrimLossMuddleHost {
     ) -> Result<MuddleCommandOutcome, MuddleError> {
         match (room_id, command.normalized().as_str()) {
             (_, "look") | (_, "status") => self.look(room_id),
+            (_, "go camp") if !self.state.loss_resolved => Ok(MuddleCommandOutcome::stay(
+                "Winter camp is the destination, but the crossing loss must be resolved before the route is safe.",
+            )),
+            (_, "resolve loss") if room_id != "loss-crossing" => Ok(MuddleCommandOutcome::stay(
+                "The visible loss has to be faced at the crossing. Scout, ration, and go crossing first.",
+            )),
             ("pilgrim-launcher", "choose resume") | ("pilgrim-launcher", "start") => {
                 self.state.selected_choice = Some("resume".to_string());
                 self.state.session_started = true;
@@ -804,6 +810,34 @@ mod tests {
             .inventory_panel()
             .iter()
             .any(|item| item.label == "replay manifest"));
+    }
+
+    #[test]
+    fn product_owned_muddle_host_guides_friction_commands() {
+        let mut host = pilgrim_loss_muddle_host();
+        let mut session = MuddleSession::for_host(&host).expect("host has start room");
+        for command in [
+            "go camp",
+            "choose resume",
+            "inspect manifest",
+            "pack memory",
+            "go trail",
+            "resolve loss",
+            "scout route",
+            "ration supplies",
+            "go crossing",
+            "resolve loss",
+            "go camp",
+            "light hearth",
+            "closeout",
+        ] {
+            session
+                .play_turn(&mut host, MuddleCommand::parse(command))
+                .expect("friction command remains guided");
+        }
+
+        assert_eq!(session.current_room, "winter-camp");
+        assert!(host.state().closeout_ready);
     }
 
     #[test]
