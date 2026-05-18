@@ -61,6 +61,13 @@ pub struct BanishPilgrimLossMuddleState {
     pub selected_choice: Option<String>,
     pub manifest_ready: bool,
     pub session_started: bool,
+    pub route_scouted: bool,
+    pub supplies_secured: bool,
+    pub loss_resolved: bool,
+    pub hearth_lit: bool,
+    pub closeout_ready: bool,
+    pub supplies: i32,
+    pub continuity: i32,
 }
 
 pub fn pilgrim_loss_muddle_surface() -> BanishMuddleSurface {
@@ -99,11 +106,47 @@ pub fn pilgrim_loss_muddle_surface() -> BanishMuddleSurface {
             BanishMuddleRoom {
                 id: "migration-trail",
                 title: "Migration Trail",
-                description: "Resolve visible loss while preserving remembered continuity.",
+                description: "Scout the lowland route and choose what the settlement can carry.",
+                exits: vec![
+                    BanishMuddleExit {
+                        command: "go brief",
+                        target_room: "campaign-brief",
+                        label: "Campaign Brief",
+                    },
+                    BanishMuddleExit {
+                        command: "go crossing",
+                        target_room: "loss-crossing",
+                        label: "Loss Crossing",
+                    },
+                ],
+            },
+            BanishMuddleRoom {
+                id: "loss-crossing",
+                title: "Loss Crossing",
+                description:
+                    "Commit the painful trade: what is carried forward and what becomes memory.",
+                exits: vec![
+                    BanishMuddleExit {
+                        command: "go trail",
+                        target_room: "migration-trail",
+                        label: "Migration Trail",
+                    },
+                    BanishMuddleExit {
+                        command: "go camp",
+                        target_room: "winter-camp",
+                        label: "Winter Camp",
+                    },
+                ],
+            },
+            BanishMuddleRoom {
+                id: "winter-camp",
+                title: "Winter Camp",
+                description:
+                    "Close the slice by lighting the remembered hearth and recording continuity.",
                 exits: vec![BanishMuddleExit {
-                    command: "go brief",
-                    target_room: "campaign-brief",
-                    label: "Campaign Brief",
+                    command: "go crossing",
+                    target_room: "loss-crossing",
+                    label: "Loss Crossing",
                 }],
             },
         ],
@@ -117,8 +160,12 @@ pub fn pilgrim_loss_muddle_surface() -> BanishMuddleSurface {
                 value: "continuity",
             },
             BanishMuddlePanelValue {
-                label: "choice",
-                value: "resume",
+                label: "supplies",
+                value: "3",
+            },
+            BanishMuddlePanelValue {
+                label: "continuity",
+                value: "0",
             },
         ],
         objectives: vec![
@@ -132,7 +179,15 @@ pub fn pilgrim_loss_muddle_surface() -> BanishMuddleSurface {
             },
             BanishMuddleObjective {
                 room_id: "migration-trail",
+                text: "Scout the route, ration supplies, then enter the loss crossing.",
+            },
+            BanishMuddleObjective {
+                room_id: "loss-crossing",
                 text: "Resolve the visible loss beat and preserve continuity.",
+            },
+            BanishMuddleObjective {
+                room_id: "winter-camp",
+                text: "Light the hearth and close out the migration slice.",
             },
         ],
         commands: vec![
@@ -147,9 +202,34 @@ pub fn pilgrim_loss_muddle_surface() -> BanishMuddleSurface {
                 description: "Prepare the save/replay manifest.",
             },
             BanishMuddleCommand {
+                room_id: "campaign-brief",
+                command: "pack memory",
+                description: "Pack the memory chest as the continuity anchor.",
+            },
+            BanishMuddleCommand {
                 room_id: "migration-trail",
+                command: "scout route",
+                description: "Reveal the safer lowland crossing.",
+            },
+            BanishMuddleCommand {
+                room_id: "migration-trail",
+                command: "ration supplies",
+                description: "Spend supplies carefully before the crossing.",
+            },
+            BanishMuddleCommand {
+                room_id: "loss-crossing",
                 command: "resolve loss",
                 description: "Resolve the legible loss beat.",
+            },
+            BanishMuddleCommand {
+                room_id: "winter-camp",
+                command: "light hearth",
+                description: "Turn carried memory into a settlement hearth.",
+            },
+            BanishMuddleCommand {
+                room_id: "winter-camp",
+                command: "closeout",
+                description: "End the vertical slice with the settlement alive.",
             },
         ],
     }
@@ -191,6 +271,13 @@ impl BanishPilgrimLossMuddleHost {
                 selected_choice: None,
                 manifest_ready: false,
                 session_started: false,
+                route_scouted: false,
+                supplies_secured: false,
+                loss_resolved: false,
+                hearth_lit: false,
+                closeout_ready: false,
+                supplies: 3,
+                continuity: 0,
             },
         }
     }
@@ -206,11 +293,17 @@ impl BanishPilgrimLossMuddleHost {
                 room_id: room_id.to_string(),
             })?;
         Ok(MuddleCommandOutcome::stay(format!(
-            "{}\n| banish: choice={} manifest_ready={} session_started={}",
+            "{}\n| banish: choice={} manifest_ready={} session_started={} route_scouted={} supplies={} continuity={} loss_resolved={} hearth_lit={} closeout_ready={}",
             room.ascii_card(),
             self.state.selected_choice.as_deref().unwrap_or("none"),
             self.state.manifest_ready,
-            self.state.session_started
+            self.state.session_started,
+            self.state.route_scouted,
+            self.state.supplies,
+            self.state.continuity,
+            self.state.loss_resolved,
+            self.state.hearth_lit,
+            self.state.closeout_ready
         )))
     }
 }
@@ -246,6 +339,22 @@ impl MuddleHost for BanishPilgrimLossMuddleHost {
                     "pending".to_string()
                 },
             },
+            MuddleResource {
+                label: "supplies".to_string(),
+                value: self.state.supplies.to_string(),
+            },
+            MuddleResource {
+                label: "continuity".to_string(),
+                value: self.state.continuity.to_string(),
+            },
+            MuddleResource {
+                label: "closeout".to_string(),
+                value: if self.state.closeout_ready {
+                    "complete".to_string()
+                } else {
+                    "open".to_string()
+                },
+            },
         ]
     }
 
@@ -269,15 +378,38 @@ impl MuddleHost for BanishPilgrimLossMuddleHost {
             });
         }
 
+        if self.state.route_scouted {
+            items.push(MuddleInventoryItem {
+                label: "lowland route".to_string(),
+                detail: "scouted before the crossing".to_string(),
+            });
+        }
+
+        if self.state.loss_resolved {
+            items.push(MuddleInventoryItem {
+                label: "remembered beams".to_string(),
+                detail: "abandoned structures became usable memory".to_string(),
+            });
+        }
+
+        if self.state.hearth_lit {
+            items.push(MuddleInventoryItem {
+                label: "winter hearth".to_string(),
+                detail: "continuity converted into shelter".to_string(),
+            });
+        }
+
         items
     }
 
     fn map_panel(&self, current_room: &str) -> Option<String> {
         Some(format!(
-            "{} Launcher -- {} Brief -- {} Trail",
+            "{} Launcher -- {} Brief -- {} Trail -- {} Crossing -- {} Camp",
             marker(current_room, "pilgrim-launcher"),
             marker(current_room, "campaign-brief"),
-            marker(current_room, "migration-trail")
+            marker(current_room, "migration-trail"),
+            marker(current_room, "loss-crossing"),
+            marker(current_room, "winter-camp")
         ))
     }
 
@@ -289,9 +421,31 @@ impl MuddleHost for BanishPilgrimLossMuddleHost {
             "campaign-brief" if !self.state.manifest_ready => {
                 vec!["Inspect the manifest before entering the trail.".to_string()]
             }
+            "campaign-brief" if self.state.continuity == 0 => {
+                vec!["Pack memory before the crossing so continuity can survive.".to_string()]
+            }
             "campaign-brief" => vec!["Enter the migration trail.".to_string()],
-            "migration-trail" => {
-                vec!["Resolve the visible loss beat and preserve continuity.".to_string()]
+            "migration-trail" if !self.state.route_scouted => {
+                vec!["Scout the route before committing the settlement.".to_string()]
+            }
+            "migration-trail" if !self.state.supplies_secured => {
+                vec!["Ration supplies so the crossing has a winter buffer.".to_string()]
+            }
+            "migration-trail" => vec!["Enter the loss crossing.".to_string()],
+            "loss-crossing" if !self.state.loss_resolved => {
+                vec!["Resolve visible loss and decide what becomes memory.".to_string()]
+            }
+            "loss-crossing" => {
+                vec!["Move the survivors into winter camp.".to_string()]
+            }
+            "winter-camp" if !self.state.hearth_lit => {
+                vec!["Light the hearth from the carried memory chest.".to_string()]
+            }
+            "winter-camp" if !self.state.closeout_ready => {
+                vec!["Close out the slice with the settlement alive.".to_string()]
+            }
+            "winter-camp" => {
+                vec!["Slice complete: save, export, or restart for another route.".to_string()]
             }
             _ => Vec::new(),
         }
@@ -307,13 +461,28 @@ impl MuddleHost for BanishPilgrimLossMuddleHost {
             "campaign-brief" => hints(&[
                 ("look", "Show the campaign brief."),
                 ("inspect manifest", "Prepare the save/replay manifest."),
+                ("pack memory", "Pack the memory chest continuity anchor."),
                 ("go trail", "Enter the playable migration slice."),
                 ("go launcher", "Return to the launcher."),
             ]),
             "migration-trail" => hints(&[
                 ("look", "Show the trail room."),
-                ("resolve loss", "Resolve the legible loss beat."),
+                ("scout route", "Reveal the safer lowland crossing."),
+                ("ration supplies", "Prepare the settlement's winter buffer."),
+                ("go crossing", "Enter the loss crossing."),
                 ("go brief", "Return to the campaign brief."),
+            ]),
+            "loss-crossing" => hints(&[
+                ("look", "Show the loss crossing."),
+                ("resolve loss", "Resolve the legible loss beat."),
+                ("go camp", "Move to winter camp after resolving loss."),
+                ("go trail", "Return to the migration trail."),
+            ]),
+            "winter-camp" => hints(&[
+                ("look", "Show the winter camp."),
+                ("light hearth", "Convert carried memory into shelter."),
+                ("closeout", "Complete the playable slice."),
+                ("go crossing", "Return to the loss crossing."),
             ]),
             _ => Vec::new(),
         }
@@ -321,10 +490,17 @@ impl MuddleHost for BanishPilgrimLossMuddleHost {
 
     fn export_checkpoint(&self) -> Option<String> {
         Some(format!(
-            "selected_choice={};manifest_ready={};session_started={}",
+            "selected_choice={};manifest_ready={};session_started={};route_scouted={};supplies_secured={};loss_resolved={};hearth_lit={};closeout_ready={};supplies={};continuity={}",
             self.state.selected_choice.as_deref().unwrap_or("none"),
             self.state.manifest_ready,
-            self.state.session_started
+            self.state.session_started,
+            self.state.route_scouted,
+            self.state.supplies_secured,
+            self.state.loss_resolved,
+            self.state.hearth_lit,
+            self.state.closeout_ready,
+            self.state.supplies,
+            self.state.continuity
         ))
     }
 
@@ -332,6 +508,13 @@ impl MuddleHost for BanishPilgrimLossMuddleHost {
         let mut selected_choice = None;
         let mut manifest_ready = None;
         let mut session_started = None;
+        let mut route_scouted = None;
+        let mut supplies_secured = None;
+        let mut loss_resolved = None;
+        let mut hearth_lit = None;
+        let mut closeout_ready = None;
+        let mut supplies = None;
+        let mut continuity = None;
 
         for part in checkpoint.split(';') {
             let (key, value) =
@@ -349,6 +532,13 @@ impl MuddleHost for BanishPilgrimLossMuddleHost {
                 }
                 "manifest_ready" => manifest_ready = Some(parse_checkpoint_bool(key, value)?),
                 "session_started" => session_started = Some(parse_checkpoint_bool(key, value)?),
+                "route_scouted" => route_scouted = Some(parse_checkpoint_bool(key, value)?),
+                "supplies_secured" => supplies_secured = Some(parse_checkpoint_bool(key, value)?),
+                "loss_resolved" => loss_resolved = Some(parse_checkpoint_bool(key, value)?),
+                "hearth_lit" => hearth_lit = Some(parse_checkpoint_bool(key, value)?),
+                "closeout_ready" => closeout_ready = Some(parse_checkpoint_bool(key, value)?),
+                "supplies" => supplies = Some(parse_checkpoint_i32(key, value)?),
+                "continuity" => continuity = Some(parse_checkpoint_i32(key, value)?),
                 _ => {
                     return Err(MuddleError::InvalidHostCheckpoint {
                         message: format!("unknown checkpoint field `{key}`"),
@@ -367,6 +557,13 @@ impl MuddleHost for BanishPilgrimLossMuddleHost {
             session_started: session_started.ok_or_else(|| MuddleError::InvalidHostCheckpoint {
                 message: "missing session_started checkpoint field".to_string(),
             })?,
+            route_scouted: route_scouted.unwrap_or(false),
+            supplies_secured: supplies_secured.unwrap_or(false),
+            loss_resolved: loss_resolved.unwrap_or(false),
+            hearth_lit: hearth_lit.unwrap_or(false),
+            closeout_ready: closeout_ready.unwrap_or(false),
+            supplies: supplies.unwrap_or(3),
+            continuity: continuity.unwrap_or(0),
         };
         Ok(())
     }
@@ -400,21 +597,102 @@ impl MuddleHost for BanishPilgrimLossMuddleHost {
                     "Manifest ready: start_run, resume_run, replay_contract, inspect_targets.",
                 ))
             }
-            ("campaign-brief", "go trail") if self.state.session_started => {
+            ("campaign-brief", "pack memory") => {
+                if self.state.continuity == 0 {
+                    self.state.continuity = 1;
+                }
+                Ok(MuddleCommandOutcome::stay(
+                    "Memory chest packed: names, beam marks, and the old hearth-stone are ready to carry.",
+                ))
+            }
+            ("campaign-brief", "go trail")
+                if self.state.session_started && self.state.manifest_ready =>
+            {
                 Ok(MuddleCommandOutcome::move_to(
                     "You enter the first migration trail slice.",
                     "migration-trail",
                 ))
             }
+            ("campaign-brief", "go trail") if !self.state.manifest_ready => Ok(
+                MuddleCommandOutcome::stay("Inspect the manifest before entering the trail."),
+            ),
             ("campaign-brief", "go trail") => Ok(MuddleCommandOutcome::stay(
                 "Choose resume before entering the migration trail.",
             )),
-            ("migration-trail", "resolve loss") => Ok(MuddleCommandOutcome::stay(
-                "Visible loss resolved: packed structures survive, abandoned structures become memory.",
+            ("migration-trail", "scout route") => {
+                self.state.route_scouted = true;
+                Ok(MuddleCommandOutcome::stay(
+                    "Scouts mark the lowland crossing and flag which wagons must be abandoned before dark.",
+                ))
+            }
+            ("migration-trail", "ration supplies") => {
+                if !self.state.supplies_secured {
+                    self.state.supplies = (self.state.supplies - 1).max(0);
+                    self.state.supplies_secured = true;
+                }
+                Ok(MuddleCommandOutcome::stay(
+                    "Supplies rationed: one crate becomes a winter buffer instead of trail comfort.",
+                ))
+            }
+            ("migration-trail", "go crossing")
+                if self.state.route_scouted && self.state.supplies_secured =>
+            {
+                Ok(MuddleCommandOutcome::move_to(
+                    "The settlement reaches the lowland loss crossing with scouts and rations ready.",
+                    "loss-crossing",
+                ))
+            }
+            ("migration-trail", "go crossing") => Ok(MuddleCommandOutcome::stay(
+                "Scout the route and ration supplies before the crossing.",
             )),
             ("migration-trail", "go brief") => Ok(MuddleCommandOutcome::move_to(
                 "You return to the campaign brief.",
                 "campaign-brief",
+            )),
+            ("loss-crossing", "resolve loss") => {
+                if !self.state.loss_resolved {
+                    self.state.loss_resolved = true;
+                    self.state.continuity += 2;
+                }
+                Ok(MuddleCommandOutcome::stay(
+                    "Visible loss resolved: packed structures survive, abandoned structures become memory.",
+                ))
+            }
+            ("loss-crossing", "go camp") if self.state.loss_resolved => {
+                Ok(MuddleCommandOutcome::move_to(
+                    "Survivors carry the named beams into the first winter camp.",
+                    "winter-camp",
+                ))
+            }
+            ("loss-crossing", "go camp") => Ok(MuddleCommandOutcome::stay(
+                "Resolve the visible loss before moving to winter camp.",
+            )),
+            ("loss-crossing", "go trail") => Ok(MuddleCommandOutcome::move_to(
+                "You step back from the crossing to reconsider the trail.",
+                "migration-trail",
+            )),
+            ("winter-camp", "light hearth") if self.state.loss_resolved => {
+                self.state.hearth_lit = true;
+                self.state.continuity += 1;
+                Ok(MuddleCommandOutcome::stay(
+                    "The old hearth-stone catches. The settlement has a remembered center again.",
+                ))
+            }
+            ("winter-camp", "light hearth") => Ok(MuddleCommandOutcome::stay(
+                "The hearth needs resolved memory from the crossing first.",
+            )),
+            ("winter-camp", "closeout") if self.state.hearth_lit => {
+                self.state.closeout_ready = true;
+                Ok(MuddleCommandOutcome::stay(
+                    "Pilgrim Loss slice complete: a smaller camp survives with continuity recorded.",
+                ))
+            }
+            ("winter-camp", "closeout") => Ok(MuddleCommandOutcome::stay(
+                "Light the hearth before closing out the slice.",
+            )),
+            ("winter-camp", "go crossing") => Ok(MuddleCommandOutcome::move_to(
+                "You return to the loss crossing.",
+                "loss-crossing",
             )),
             _ => Err(MuddleError::UnknownCommand {
                 room_id: room_id.to_string(),
@@ -452,6 +730,14 @@ fn parse_checkpoint_bool(key: &str, value: &str) -> Result<bool, MuddleError> {
     }
 }
 
+fn parse_checkpoint_i32(key: &str, value: &str) -> Result<i32, MuddleError> {
+    value
+        .parse::<i32>()
+        .map_err(|_| MuddleError::InvalidHostCheckpoint {
+            message: format!("invalid integer checkpoint field `{key}={value}`"),
+        })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -463,14 +749,11 @@ mod tests {
 
         assert_eq!(surface.host_name, "banish-pilgrim-loss");
         assert_eq!(surface.start_room, "pilgrim-launcher");
-        assert!(surface
-            .rooms
-            .iter()
-            .any(|room| room.id == "migration-trail"));
+        assert!(surface.rooms.iter().any(|room| room.id == "winter-camp"));
         assert!(surface
             .commands
             .iter()
-            .any(|command| command.command == "resolve loss"));
+            .any(|command| command.command == "closeout"));
     }
 
     #[test]
@@ -485,14 +768,37 @@ mod tests {
             .play_turn(&mut host, MuddleCommand::parse("inspect manifest"))
             .expect("manifest can be inspected");
         session
+            .play_turn(&mut host, MuddleCommand::parse("pack memory"))
+            .expect("memory can be packed");
+        session
             .play_turn(&mut host, MuddleCommand::parse("go trail"))
             .expect("started session enters trail");
         session
+            .play_turn(&mut host, MuddleCommand::parse("scout route"))
+            .expect("route can be scouted");
+        session
+            .play_turn(&mut host, MuddleCommand::parse("ration supplies"))
+            .expect("supplies can be rationed");
+        session
+            .play_turn(&mut host, MuddleCommand::parse("go crossing"))
+            .expect("prepared session enters crossing");
+        session
             .play_turn(&mut host, MuddleCommand::parse("resolve loss"))
-            .expect("trail resolves loss");
+            .expect("crossing resolves loss");
+        session
+            .play_turn(&mut host, MuddleCommand::parse("go camp"))
+            .expect("resolved loss reaches camp");
+        session
+            .play_turn(&mut host, MuddleCommand::parse("light hearth"))
+            .expect("camp lights hearth");
+        session
+            .play_turn(&mut host, MuddleCommand::parse("closeout"))
+            .expect("slice closes out");
 
-        assert_eq!(session.current_room, "migration-trail");
+        assert_eq!(session.current_room, "winter-camp");
         assert!(host.state().manifest_ready);
+        assert!(host.state().closeout_ready);
+        assert_eq!(host.state().continuity, 4);
         assert_eq!(host.resource_panel()[2].value, "ready");
         assert!(host
             .inventory_panel()
@@ -541,7 +847,7 @@ mod tests {
         let save = session.save_for_host(&host);
         assert_eq!(
             save.host_checkpoint.as_deref(),
-            Some("selected_choice=resume;manifest_ready=true;session_started=true")
+            Some("selected_choice=resume;manifest_ready=true;session_started=true;route_scouted=false;supplies_secured=false;loss_resolved=false;hearth_lit=false;closeout_ready=false;supplies=3;continuity=0")
         );
 
         let checkpoint_only_save = muddle_core::MuddleSessionSave {

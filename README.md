@@ -96,8 +96,9 @@ let host = banish::pilgrim_loss_muddle_host();
 The surface provides room ids, exits, resource/status defaults, objectives, and
 command hints without moving MUDDLE renderer code into BANISH. The host implements
 MUDDLE's `MuddleHost` contract for stateful Pilgrim Loss play, including
-checkpoint export/import for launcher choice, manifest readiness, and session
-start state.
+checkpoint export/import for launcher choice, manifest readiness, route scouting,
+supplies, continuity, visible loss resolution, hearth lighting, and closeout
+state.
 
 Run the product-owned MUDDLE launcher with:
 
@@ -109,7 +110,15 @@ cargo run --quiet --bin banish-muddle -- --transcript pilgrim-loss-transcript.tx
 cargo run --quiet --bin banish-muddle-window -- --open
 cargo run --quiet --bin banish-muddle-window -- --save pilgrim-loss.window.muddle --transcript pilgrim-loss.window.txt --open
 cargo run --quiet --bin banish-muddle-window -- --load pilgrim-loss.window.muddle --save pilgrim-loss.window.muddle --transcript pilgrim-loss.window.txt --open
+cargo run --quiet --bin banish-muddle-macroquad
+cargo run --quiet --bin banish-muddle-macroquad -- --save pilgrim-loss.macroquad.muddle --transcript pilgrim-loss.macroquad.txt
 ```
+
+The native Macroquad launcher opens the Pilgrim Loss slice directly with a
+product-owned title and default save/transcript/import/export paths. The first
+complete command arc is: `choose resume`, `inspect manifest`, `pack memory`,
+`go trail`, `scout route`, `ration supplies`, `go crossing`, `resolve loss`,
+`go camp`, `light hearth`, `closeout`.
 
 Variants:
 

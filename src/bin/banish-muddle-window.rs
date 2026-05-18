@@ -7,7 +7,7 @@ fn main() -> std::io::Result<()> {
         category: "Games",
         description: "BANISH Pilgrim Loss: product-owned MUDDLE window host.",
         suggested_commands:
-            "`look`, `choose resume`, `inspect manifest`, `go trail`, `resolve loss`.",
+            "`look`, `choose resume`, `inspect manifest`, `pack memory`, `go trail`, `scout route`, `ration supplies`, `go crossing`, `resolve loss`, `go camp`, `light hearth`, `closeout`.",
         create: || Box::new(pilgrim_loss_muddle_host()),
     }])
 }

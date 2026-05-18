@@ -228,7 +228,8 @@ settle -> lose visibly -> carry forward**.
 
 The first vertical slice is defined in [`docs/vertical-slice.md`](docs/vertical-slice.md).
 It deliberately keeps the playable scope to Pilgrim Engine, Storm Cycle, and
-Legible Loss. It now has a runnable state-model smoke:
+Legible Loss. It now has both a runnable state-model smoke and a visible
+MUDDLE/Macroquad vertical slice:
 
 ```powershell
 cargo run --quiet -- --stream playable --seed slice-smoke
@@ -268,6 +269,7 @@ cargo run --quiet -- --stream playable --seed slice-smoke --launcher-ui-render-p
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-ui-screen --priority continuity
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-player-choice --priority continuity --choice resume
 cargo run --quiet -- --stream playable --seed slice-smoke --launcher-command-receipt --priority continuity --choice resume
+cargo run --quiet --bin banish-muddle-macroquad
 ```
 
 Acceptance gates:
@@ -375,7 +377,11 @@ Campaign launcher command receipt now confirms the selected start or resume
 command is seed-bound, present, and ready for execution.
 
 Good stopping point: the text-first launcher can now present start/resume, record
-a player choice, and confirm the selected command is ready to execute.
+a player choice, and confirm the selected command is ready to execute. The native
+MUDDLE/Macroquad launcher now starts the Pilgrim Loss host directly and carries a
+small complete command arc: choose resume, inspect manifest, pack memory, scout
+route, ration supplies, resolve visible loss, light the winter hearth, and close
+out with continuity recorded.
 
 ## Upstream dependencies
 

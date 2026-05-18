@@ -18,12 +18,18 @@ name = "banish-muddle-window"
 path = "src/bin/banish-muddle-window.rs"
 
 [[bin]]
+name = "banish-muddle-macroquad"
+path = "src/bin/banish-muddle-macroquad.rs"
+
+[[bin]]
 name = "validate-gamepack"
 path = "src/bin/validate-gamepack.rs"
 
 [dependencies]
+macroquad = "0.4"
 muddle-cli = { git = "https://github.com/giodl73-repo/MUDDLE.git" }
 muddle-core = { git = "https://github.com/giodl73-repo/MUDDLE.git" }
+muddle-macroquad = { git = "https://github.com/giodl73-repo/MUDDLE.git" }
 muddle-window = { git = "https://github.com/giodl73-repo/MUDDLE.git" }
 rally-core = { git = "https://github.com/giodl73-repo/RALLY.git" }
 serde = { version = "1", features = ["derive"] }
