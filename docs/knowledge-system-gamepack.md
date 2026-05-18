@@ -2,7 +2,7 @@
 
 Status: scenario pack  
 Data: [`data\knowledge-system-gamepack.json`](..\data\knowledge-system-gamepack.json)  
-Validation: `python scripts\validate_knowledge_gamepack.py`
+Validation: `cargo run --quiet --bin validate-gamepack`
 
 ## Goal
 
@@ -52,6 +52,6 @@ when every axis is at least 3.
 ## Validation
 
 ```powershell
-python scripts\validate_knowledge_gamepack.py
+cargo run --quiet --bin validate-gamepack
 git grep -n "Last Road Before Winter" -- docs\knowledge-system-gamepack.md data\knowledge-system-gamepack.json
 ```

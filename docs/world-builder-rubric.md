@@ -94,5 +94,26 @@ planning until it scores at least 3/4 on all of these axes:
 Validation:
 
 ```powershell
-python scripts\validate_knowledge_gamepack.py
+cargo run --quiet --bin validate-gamepack
+```
+
+## Nature-rite gamepack gate
+
+The FAUNA/FLORA/RITE gamepack adds a third rubric layer for ecological and
+meaning-system readiness. A BANISH game seed should not move from nature-rite
+scenario pack to prototype planning until it scores at least 3/4 on all of these
+axes:
+
+| Axis | Owning repo | What must be visible |
+|---|---|---|
+| BANISH playability | BANISH | A repeated lossy player choice. |
+| Living animal pressure | FAUNA | Animal behavior changes timing, safety, food, labor, disease, fear, or trust. |
+| Plant growth/succession | FLORA | Growth, regeneration, blight, soil, fuel, medicine, fiber, or succession changes the decision. |
+| Meaning/obligation | RITE | Sacred obligation changes what choices are legitimate, forbidden, costly, or trusted. |
+| Cross-system coupling | BANISH + Knowledge Systems | Animal, plant, and ritual pressures form one indivisible player dilemma. |
+
+Validation:
+
+```powershell
+cargo run --quiet --bin validate-gamepack -- data\nature-rite-gamepack.json
 ```
