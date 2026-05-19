@@ -494,10 +494,87 @@ impl MuddleHost for BanishPilgrimLossMuddleHost {
                 "pilgrim-loss-map",
                 "Pilgrim Loss route",
                 "sprites/banish/pilgrim-loss-route.png",
-                "A launcher-to-camp route strip for the Pilgrim Loss slice.",
+                "A playable overworld surface for the Pilgrim Loss slice, not a menu strip.",
             )
             .with_layer(0)
             .with_rect(0, 0, 10, 4),
+            MuddleVisualNode::sprite(
+                "game-world-surface",
+                "Game world surface",
+                "sprites/banish/game-world-surface.png",
+                "The visible video-game world plane: launcher clearing, trail, crossing, and camp are spaces the player moves through.",
+            )
+            .with_layer(1)
+            .with_rect(0, 1, 10, 4)
+            .with_frame("scouted"),
+            MuddleVisualNode::sprite(
+                "camera-vignette",
+                "Camera frame",
+                "sprites/banish/camera-vignette.png",
+                "A game camera frame around the world surface.",
+            )
+            .with_layer(2)
+            .with_rect(0, 0, 10, 5)
+            .with_frame("ready"),
+            MuddleVisualNode::sprite(
+                "player-avatar",
+                "Pilgrim avatar",
+                "sprites/banish/pilgrim-avatar.png",
+                format!("Player avatar standing in {current_room}."),
+            )
+            .with_layer(16)
+            .with_rect(
+                match current_room {
+                    "pilgrim-launcher" | "campaign-brief" => 1,
+                    "migration-trail" => 4,
+                    "loss-crossing" => 6,
+                    "winter-camp" => 8,
+                    _ => 1,
+                },
+                3,
+                1,
+                1,
+            )
+            .with_frame(if self.state.loss_resolved {
+                "resolved"
+            } else {
+                "ready"
+            }),
+            MuddleVisualNode::sprite(
+                "terrain-ridge",
+                "Terrain ridge",
+                "sprites/banish/terrain-ridge.png",
+                "A low ridge gives the route physical height and direction.",
+            )
+            .with_layer(5)
+            .with_rect(2, 2, 5, 1)
+            .with_frame("scouted"),
+            MuddleVisualNode::sprite(
+                "river-crossing-surface",
+                "River crossing",
+                "sprites/banish/river-crossing.png",
+                "The visible loss crossing as a place on the game map.",
+            )
+            .with_layer(6)
+            .with_rect(6, 3, 2, 1)
+            .with_frame(if self.state.loss_resolved {
+                "resolved"
+            } else {
+                "ready"
+            }),
+            MuddleVisualNode::sprite(
+                "game-hud-strip",
+                "Game HUD",
+                "sprites/banish/game-hud-strip.png",
+                "In-world HUD strip for manifest, route, loss, hearth, and closeout state.",
+            )
+            .with_layer(25)
+            .with_rect(0, 5, 10, 1)
+            .with_frame(if self.state.closeout_ready {
+                "lit"
+            } else {
+                "ready"
+            }),
             MuddleVisualNode::text("current-room-label", "Current room", current_room)
                 .with_layer(30)
                 .with_rect(1, 0, 4, 1),
@@ -983,6 +1060,15 @@ mod tests {
             .find(|node| node.id == "pilgrim-loss-scene")
             .expect("scene group exists");
         assert!(scene.children.iter().any(|node| node.id == "camp-token"));
+        assert!(scene
+            .children
+            .iter()
+            .any(|node| node.id == "game-world-surface"));
+        assert!(scene.children.iter().any(|node| node.id == "player-avatar"));
+        assert!(scene
+            .children
+            .iter()
+            .any(|node| node.id == "game-hud-strip"));
         assert!(scene
             .children
             .iter()
