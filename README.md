@@ -189,8 +189,15 @@ PORTO, and CANON with explicit cross-system rubric scores.
 ## Relationship to other game-design repos
 
 HUNT owns puzzle-hunt production. QUEST owns tabletop RPG workshop structure.
-TIGRIS owns board-game design. AMAZE owns escape-room/trailer-scale simulation.
+TIGRIS owns board-game design. AMAZE owns escape-room design and simulation.
 BANISH is the video-game/world-building stream.
+
+## Games infrastructure
+
+BANISH uses two shared games-design tools:
+
+- **[RALLY](https://github.com/giodl73-repo/RALLY)** — shared simulation and validation substrate. Deterministic seeded runs, actor traces, metrics, validation findings, and variant comparison reports.
+- **[MUDDLE](https://github.com/giodl73-repo/MUDDLE)** — shared room-command UX engine. BANISH hosts the Pilgrim Loss vertical slice through MUDDLE's adapter contracts, with CLI, browser-window, and native Macroquad clients.
 
 ## Non-goals
 
