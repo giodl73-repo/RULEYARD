@@ -18,3 +18,4 @@ site-visits/private/
 # OS files
 .DS_Store
 Thumbs.db
+.cargo/config.toml
