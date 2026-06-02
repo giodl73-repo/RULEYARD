@@ -45,8 +45,8 @@ variant comparisons, evidence packets, and visible launcher/playable slices.
 
 ```powershell
 cargo test --quiet
-cargo run --quiet -- --seed first-winter-smoke
-cargo run --quiet -- --stream playable --seed slice-smoke
+cargo run --quiet --bin banish -- --seed first-winter-smoke
+cargo run --quiet --bin banish -- --stream playable --seed slice-smoke
 cargo run --quiet --bin validate-gamepack
 cargo run --quiet --bin banish-muddle -- --save target\pilgrim-loss.muddle
 ```

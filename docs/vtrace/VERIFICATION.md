@@ -14,8 +14,8 @@ Baseline date: 2026-06-01
 |---|---|---|---|---|---|
 | L0 | VER-BAN-001 | REQ-BAN-003 | Inspect `README.md`, `PRODUCT_PLAN.md`, `docs/streams.md`, `docs/prototypes.md` | Confirm active streams, prototypes, and policy signals are discoverable. | Current state and next decision are visible. |
 | L0 | VER-BAN-002 | REQ-BAN-004, IF-BAN-002 | `cargo test --quiet` | Prove repo-local baseline tests pass. | Passing test output or explicit blocker. |
-| L1 | VER-BAN-003 | REQ-BAN-001, REQ-BAN-002, IF-BAN-001 | `cargo run --quiet -- --seed first-winter-smoke` | Verify default deterministic simulation evidence. | Stream, seed, policy/run/result context or scoped blocker. |
-| L1 | VER-BAN-004 | REQ-BAN-004, REQ-BAN-005, IF-BAN-003 | `cargo run --quiet -- --stream playable --seed slice-smoke` | Verify playable slice evidence remains prototype-scoped. | Playable output and claim label. |
+| L1 | VER-BAN-003 | REQ-BAN-001, REQ-BAN-002, IF-BAN-001 | `cargo run --quiet --bin banish -- --seed first-winter-smoke` | Verify default deterministic simulation evidence. | Stream, seed, policy/run/result context or scoped blocker. |
+| L1 | VER-BAN-004 | REQ-BAN-004, REQ-BAN-005, IF-BAN-003 | `cargo run --quiet --bin banish -- --stream playable --seed slice-smoke` | Verify playable slice evidence remains prototype-scoped. | Playable output and claim label. |
 | L2 | VER-BAN-005 | REQ-BAN-006, IF-BAN-004 | `cargo run --quiet --bin validate-gamepack` | Verify gamepack adoption packet. | Validation pass or blocked packet status. |
 | L2 | VER-BAN-006 | REQ-BAN-007, IF-BAN-005 | `cargo run --quiet --bin banish-muddle -- --save target\pilgrim-loss.muddle` | Verify product-owned MUDDLE fixture. | Save/surface proof without renderer ownership transfer. |
 
