@@ -22,6 +22,14 @@ Baseline date: 2026-06-01
 | `docs/vtrace/VALIDATION.md` | reviewed |
 | `docs/vtrace/TRACE.md` | reviewed |
 
+## Review Lanes
+
+| Lane | Required | Decision | Evidence / Rationale |
+|---|---|---|---|
+| Safety and operations | yes | accepted | Physical readiness concerns are deferred to work packages with explicit thresholds. |
+| Traceability | yes | accepted | Mission, requirements, interfaces, validation, trace, and work packages are coherent for the current scope. |
+| Shared-engine boundary | yes | accepted | MUDDLE, COURT, and RACKET fixture proof remains product-owned by AMAZE. |
+
 ## Fixed-Point Findings
 
 | Finding ID | Finding | Disposition |

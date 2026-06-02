@@ -24,6 +24,11 @@ Baseline date: 2026-06-01
 | GAP-AMZ-001 | Room-specific promotion thresholds are not locked. | Create work package for lifecycle/readiness threshold refinement. |
 | GAP-AMZ-002 | Shared-engine fixture schemas need package-level proof. | Create work package for MUDDLE/COURT fixture schema evidence. |
 
+Deferred specification visibility: SPEC-AMZ-UNK-001, SPEC-AMZ-UNK-002, and
+SPEC-AMZ-UNK-003 are intentionally dispositioned through later architecture,
+interface, verification, and work-package rows rather than treated as accepted
+implementation specs.
+
 ## Role Review Summary
 
 Role lenses applied from `.roles/`. No critical or major actionable trace gaps
