@@ -26,6 +26,11 @@ Baseline date: 2026-06-01
 | GAP-BAN-002 | Gamepack schema/failure taxonomy is not VTRACE-indexed. | Create work package for gamepack adoption taxonomy. |
 | GAP-BAN-003 | Launcher readiness levels need closure criteria. | Create work package for playable/launcher readiness labels. |
 
+Deferred specification visibility: SPEC-BAN-UNK-001, SPEC-BAN-UNK-002, and
+SPEC-BAN-UNK-003 are intentionally dispositioned through later verification,
+interfaces, validation, and work-package rows rather than treated as accepted
+implementation specs.
+
 ## Role Review Summary
 
 BANISH does not currently expose `.roles/`; documented product lenses were used.

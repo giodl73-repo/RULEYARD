@@ -22,6 +22,14 @@ Baseline date: 2026-06-01
 | `docs/vtrace/VALIDATION.md` | reviewed |
 | `docs/vtrace/TRACE.md` | reviewed |
 
+## Review Lanes
+
+| Lane | Required | Decision | Evidence / Rationale |
+|---|---|---|---|
+| Simulation evidence | yes | accepted | Stream proof remains tied to stream, seed, policy, run count, and result context. |
+| Gamepack adoption | yes | accepted | Gamepack taxonomy and validation are deferred to work packages. |
+| Prototype and MUDDLE boundary | yes | accepted | Playable and shared-client evidence remains prototype/product-owned until gates close. |
+
 ## Fixed-Point Findings
 
 | Finding ID | Finding | Disposition |
