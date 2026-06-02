@@ -41,10 +41,10 @@ design, simulation, scoring, surprise logging, improvement, and version lock.
 ## Initial Validation Expectations
 
 ```powershell
-cargo run --manifest-path tools\amaze-harness\Cargo.toml -- check --room rooms\TEMPLATE
-cargo run --manifest-path tools\amaze-harness\Cargo.toml -- lint --rooms rooms
-cargo run --manifest-path tools\amaze-harness\Cargo.toml -- score --rooms rooms
-cargo run --manifest-path tools\amaze-harness\Cargo.toml -- matrix --room rooms\0001-signal-in-the-silverstream
+cargo run --manifest-path tools\amaze-harness\Cargo.toml --bin amaze -- check --room rooms\TEMPLATE
+cargo run --manifest-path tools\amaze-harness\Cargo.toml --bin amaze -- lint --rooms rooms
+cargo run --manifest-path tools\amaze-harness\Cargo.toml --bin amaze -- score --rooms rooms
+cargo run --manifest-path tools\amaze-harness\Cargo.toml --bin amaze -- matrix --room rooms\0001-signal-in-the-silverstream
 ```
 
 ## Role Review Summary
