@@ -1,12 +1,18 @@
 # BANISH
 
-**A world-building simulator lab for video-game design.**
+**Settlement / world-building pressure lab for video-game design** — deterministic
+streams on [RALLY](https://github.com/giodl73-repo/RALLY) and a Pilgrim Loss play
+surface on [MUDDLE](https://github.com/giodl73-repo/MUDDLE). Not a shippable
+city-builder and not a commercial-game clone.
 
-BANISH starts the video-game design series with settlement survival and
-world-building systems: food, shelter, labor, weather, population pressure, and
-the design decisions that make a simulated town feel alive. It is interested in
-the genre space around survival city-builders and colony/world simulators, not in
-recreating any one commercial game.
+> **Hand this repo to someone for 20 minutes?** start at [SHOWCASE.md](SHOWCASE.md)
+> (designer door + implementer door).
+
+## SKU (lab product)
+
+Seeded, variant-comparable **world-building pressure models** (First Winter and
+sibling streams) plus a product-owned **Pilgrim Loss** MUDDLE slice — so design
+bets become metrics, traces, and playable room arcs you can review.
 
 ## What this repo does
 
@@ -206,6 +212,16 @@ BANISH uses two shared games-design tools:
 - BANISH will not move settlement-specific policy into RALLY.
 - BANISH will not become a game engine before the design simulator proves which
   systems are worth making interactive.
+
+## Docs
+
+| Doc | Role |
+|---|---|
+| [SHOWCASE.md](SHOWCASE.md) | Dual-audience handoff |
+| [docs/show/designer-brief.md](docs/show/designer-brief.md) | Systems designer path |
+| [docs/show/implementer-brief.md](docs/show/implementer-brief.md) | Sim implementer path |
+| [PRODUCT_PLAN.md](PRODUCT_PLAN.md) | Thesis and wedge |
+| [docs/vertical-slice.md](docs/vertical-slice.md) | Pilgrim Loss vertical slice |
 
 ## License
 
