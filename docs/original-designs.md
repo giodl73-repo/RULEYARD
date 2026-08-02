@@ -112,6 +112,20 @@ rumors, hoarding, and hidden household shortages.
 **Simulator target:** Active Last Market Day prototype with periodic
 distribution, hidden shortages, rumors, hoarding, and trust.
 
+## Design 011 - Reading the Runes: World's End
+
+**Premise:** Rival institutes investigate the Great Pyramid and other monuments,
+connect incomplete evidence into competing catastrophe theories, and prepare
+settlements before the hidden causal history repeats.
+
+**Core pressure:** A specific theory enables high-leverage preparation, but every
+untested shared premise can make several defenses fail together.
+
+**Simulator target:** Candidate wave only. Test generated causal histories,
+derived clues, evidence provenance, theory revision, preparation regret, and
+legible loss before promotion to an active stream. See
+[`reading-the-runes-worlds-end.md`](reading-the-runes-worlds-end.md).
+
 ## Design gaps these cover
 
 | Gap | Covered by |
@@ -124,6 +138,7 @@ distribution, hidden shortages, rumors, hoarding, and trust.
 | Information/observability as a survival pressure | Lantern Census, Last Market Day |
 | Moving or repeated settlements | Pilgrim Engine |
 | Living terrain / infrastructure co-evolution | Rootwater |
+| Causal uncertainty before catastrophe | Reading the Runes: World's End |
 
 ## Prototype selector
 
