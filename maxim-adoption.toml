@@ -1,0 +1,36 @@
+schema_version = "tracker.reuse-adoption.v1"
+consumer = "giodl73-repo/BANISH"
+provider = "giodl73-repo/MAXIM"
+mode = "advisory-reference-grounding"
+provider_contract = "giodl73-repo/MAXIM:docs/adoption/reuse-boundary.md"
+status = "adopted-with-evidence-cap"
+
+consumer_records = [
+  "data/knowledge-system-gamepack.json",
+  "data/panel-loop-gamepack.json",
+  "docs/knowledge-system-gamepack.md",
+  "docs/panel-loop-gamepack.md",
+]
+
+adopted_surfaces = [
+  "concept and mechanism research prompts",
+  "materials and comparison prompts",
+  "confusion-point checks",
+  "old-world/new-world bridge prompts",
+]
+
+consumer_owns = [
+  "game rules and playability",
+  "simulation claims",
+  "scenario transformations",
+  "source review for product claims",
+]
+
+verification = "cargo run --quiet --bin validate-gamepack"
+rollback = "Remove or downgrade MAXIM grounding scores when named concepts or evidence status cannot be supported."
+
+[evidence]
+named_guide_refs_required_for_claims = true
+source_custody_required_for_evidence_ready = true
+certified_gold_assumed = false
+content_vendoring_allowed = false

@@ -20,6 +20,10 @@ Each game must use:
 - **PORTO** for map, route, access, terrain, climate, and seasonal constraints.
 - **CANON** for stable ids, aliases, scenario continuity, and event memory.
 
+BANISH records its bounded MAXIM consumer posture in
+[`maxim-adoption.toml`](..\maxim-adoption.toml). MAXIM prompts guide research;
+they do not certify game rules, simulations, or factual claims.
+
 ## Ten game seeds
 
 | # | Game | Core pressure | Strongest knowledge-system hinge |
