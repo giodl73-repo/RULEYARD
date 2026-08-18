@@ -205,6 +205,20 @@ BANISH uses two shared games-design tools:
 - **[RALLY](https://github.com/giodl73-repo/RALLY)** — shared simulation and validation substrate. Deterministic seeded runs, actor traces, metrics, validation findings, and variant comparison reports.
 - **[MUDDLE](https://github.com/giodl73-repo/MUDDLE)** — shared room-command UX engine. BANISH hosts the Pilgrim Loss vertical slice through MUDDLE's adapter contracts, with CLI, browser-window, and native Macroquad clients.
 
+## Reuse boundary
+
+BANISH is a specialist video-game and world-building product, not a supported
+portfolio library. Settlement policy, simulation streams, prototype selection,
+Pilgrim Loss state, and the BANISH-side MUDDLE host remain local. Its public
+Rust surface currently serves BANISH-owned binaries and clients.
+
+The `muddle-banish-spike` crate is a MUDDLE-owned experimental fixture and does
+not depend on BANISH. Knowledge-system gamepacks, validation binaries, examples,
+and planned scenario maps are likewise not downstream adoption. Generic seeded
+simulation belongs to RALLY and room-command contracts belong to MUDDLE. BANISH
+becomes directly reusable only when a separate consumer pins a bounded versioned
+surface and owns compatibility proof for it.
+
 ## Non-goals
 
 - BANISH is not a clone, rules recreation, asset pack, or walkthrough for any
