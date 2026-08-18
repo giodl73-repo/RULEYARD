@@ -140,6 +140,21 @@ and owns the current room-command client contract; COURT describes the portable
 experience shape; RACKET can consume the snapshot for adapter compatibility
 diagnostics and a windowless runtime-loop smoke without owning AMAZE puzzle rules.
 
+## Reuse boundary
+
+AMAZE is intentionally a specialist physical escape-room workshop and product
+corpus. `amaze-harness`, its room lifecycle records, component inventory,
+rubrics, checkpoints, and COURT snapshots are product-owned fixtures; they are
+not a portable room SDK or a supported cross-repository crate contract. No
+downstream manifest pins AMAZE and no consumer-owned compatibility test protects
+those shapes.
+
+Consumers should adopt the shared owners AMAZE exercises instead: MUDDLE for
+room-command hosts and clients, RALLY for simulation evidence, and COURT/RACKET
+for portable experience and adapter contracts. Direct AMAZE reuse should wait
+for a named escape-room adopter with a versioned neutral surface and its own
+build, safety, reset, and migration proof.
+
 Run the product-owned MUDDLE launcher from `tools\amaze-harness` with:
 
 ```powershell
