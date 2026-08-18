@@ -96,10 +96,11 @@ folders from [`rooms/TEMPLATE/`](rooms/TEMPLATE/) and keep all eight room
 surfaces current as the design moves from seed to simulation, prototype,
 playtest, and field-ready versions.
 
-## Current status
+## Current status and stewardship
 
-Foundation scaffold plus first room seed:
-[`rooms/0001-signal-in-the-silverstream/`](rooms/0001-signal-in-the-silverstream/).
+Gio is the active steward. AMAZE contains nine room concepts plus an active
+Rust harness for linting, simulation, timing, scoring, operations, and lifecycle
+gates. Room-specific source and evidence remain under [`rooms/`](rooms/).
 
 ## MUDDLE surface API
 
@@ -143,29 +144,15 @@ Run the product-owned MUDDLE launcher from `tools\amaze-harness` with:
 
 ```powershell
 cargo run --quiet --bin amaze-muddle
-cargo run --quiet --bin amaze-muddle -- --save silverstream.muddle
-cargo run --quiet --bin amaze-muddle -- --load silverstream.muddle --save silverstream.muddle
-cargo run --quiet --bin amaze-muddle -- --transcript silverstream-transcript.txt
 cargo run --quiet --bin amaze-prism-muddle
-cargo run --quiet --bin amaze-muddle-window -- --open
 cargo run --quiet --bin amaze-muddle-window -- --host amaze-prism-vault --open
-cargo run --quiet --bin amaze-muddle-window -- --save silverstream.window.muddle --transcript silverstream.window.txt --open
-cargo run --quiet --bin amaze-muddle-window -- --load silverstream.window.muddle --save silverstream.window.muddle --transcript silverstream.window.txt --open
 cargo run --quiet --bin amaze-muddle-macroquad
-cargo run --quiet --bin amaze-muddle-macroquad -- --host amaze-prism-vault
-cargo run --quiet --bin amaze-muddle-macroquad -- --save silverstream.macroquad.muddle --transcript silverstream.macroquad.txt
 ```
 
-The native Macroquad launcher uses AMAZE-level chrome and defaults to the full
-Silverstream route-to-radio arc, with Silverstream save/transcript/import/export
-paths. Passing `--host amaze-prism-vault` opens Prism Vault with Prism-specific
-default save/transcript/import/export paths. The first Silverstream command arc
-is: `go route`, `sort postcards`, `go breaker`, `set breakers`, `go galley`,
-`sort galley`, `go table`, `align table`, `go radio`, `tune radio`,
-`unlock hatch`, `go hatch`.
-The Prism Vault command arc is: `go lens`, `align lens`, `go color`,
-`mix color`, `go mirrors`, `set mirrors`, `go vault`, `unlock vault`,
-`go exit`.
+Launchers support load, save, and transcript paths. The shared window and
+Macroquad clients accept `--host amaze-prism-vault` to select Prism Vault
+instead of Silverstream. Product-owned room files remain authoritative for
+command arcs.
 
 ## Games infrastructure
 
