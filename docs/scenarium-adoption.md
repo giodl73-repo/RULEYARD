@@ -2,13 +2,12 @@
 
 ## Decision
 
-BANISH is a valid named SCENARIUM adopter, but migration is **conditionally
-admitted**. Do not add an additive dual-write projection: it would increase
-evidence glue while leaving all duplicated RALLY types in place.
+BANISH pressure testing is closed as **stop-value-exhausted**. The First Winter
+replacement prototype preserved deterministic and CLI behavior, but it added
+substantially more production evidence glue than it removed.
 
-The first implementation slice must replace the complete First Winter evidence
-family while preserving RALLY-owned deterministic mechanics and BANISH-owned
-world-building policy.
+Do not merge the prototype, add a SCENARIUM dependency, or expand SCENARIUM from
+this result. BANISH remains on RALLY's current evidence records.
 
 ## Frame
 
@@ -53,20 +52,20 @@ An additive projection is rejected because it removes no production type use.
 Replacing only metrics is also rejected because it leaves two parallel evidence
 models in one result.
 
-## Contract gap
+## Contract gap found during the pressure test
 
 SCENARIUM `Finding` exposes `severity()` but not `code()`, `location()`, or
 `message()`. BANISH prints those fields as part of its established CLI evidence
 contract. A direct migration would otherwise require JSON re-parsing, duplicate
 BANISH finding storage, or loss of output.
 
-The only admissible SCENARIUM API prerequisite is read-only accessors for those
-three already-persisted fields. This does not change `scenarium.v1` and must be
-covered by existing finding round-trip tests.
+The prototype added read-only accessors for those already-persisted fields and
+the `RunRecord` findings collection on an isolated SCENARIUM branch. The accessors
+were sufficient to preserve output without JSON re-parsing, but the BANISH
+deletion gate still failed. They are therefore not justified for merge by this
+adopter alone.
 
-No other SCENARIUM API expansion is admitted by this review.
-
-## First Winter slice
+## First Winter slice attempted
 
 The implementation slice must:
 
@@ -82,25 +81,34 @@ The implementation slice must:
 7. record production LOC added and removed;
 8. stop if evidence glue is not reduced or if BANISH policy must move upstream.
 
-Success authorizes migration of the remaining BANISH streams one family at a
-time. It does not authorize immediate deletion of the RALLY definitions; those
-remain until every recorded RALLY consumer has migrated or pinned its rollback
-revision.
+The prototype:
+
+- pinned the isolated SCENARIUM accessor revision;
+- replaced First Winter run, metric, finding, validation, and comparison
+  construction;
+- retained RALLY `RunSeed`, `ActorTrace`, and the legacy run identity;
+- produced byte-for-byte identical single-run, variant-comparison, and
+  profile-comparison CLI output;
+- added deterministic and non-finite-evidence tests.
+
+The attempted diff was 401 added and 119 removed lines across the touched Rust
+files, including the two new tests. Even allowing for tests and formatting, the
+slice was clearly net additive. The prototype and dependency were removed.
 
 ## Role review
 
 | Role | Decision | Finding |
 |---|---|---|
 | World-Building Systems Designer | pass | Settlement rules, variants, profiles, thresholds, and finding language remain BANISH-owned. |
-| Simulation Evidence Auditor | conditional pass | SCENARIUM strengthens metric direction and invalid-evidence behavior, but deterministic and CLI parity must be retained. |
+| Simulation Evidence Auditor | pass | Deterministic and CLI parity were proven, including BANISH-local compatibility for RALLY comparison status semantics. |
 | Playable Slice Producer | pass with limit | Evidence migration must not expand launcher or player-facing machinery. |
-| Shared Kernel Boundary Engineer | conditional pass | Keep RALLY mechanics; replace only its duplicate neutral evidence records. Add only missing read-only `Finding` accessors upstream. |
+| Shared Kernel Boundary Engineer | stop | The bounded replacement needed more adapter construction than the duplicated First Winter evidence it removed. |
 | Originality & Provenance Reviewer | pass | The migration introduces no external content, names, assets, or commercial-game rules. |
-| Skeptical Game Director | conditional pass | A dual-write is rejected. Continue only if the First Winter slice records measurable simplification. |
-| Evidence Contract Editor | blocked pending accessor | Existing finding code, location, and message output cannot be preserved through the current SCENARIUM API. |
+| Skeptical Game Director | stop | The deletion thesis failed; preserving the simpler existing RALLY path is the stronger product decision. |
+| Evidence Contract Editor | pass | Accessor proof preserved finding and CLI fields, but does not outweigh the failed simplification gate. |
 | Product Narrative Editor | pass | The migration supports the existing First Winter product story and adds no new product claim. |
 | World-Builder Player | pass | No player rule or consequence changes are proposed. |
-| Gameplay Programmer | conditional pass | RALLY RNG identity, rollback pins, and save/replay independence must remain explicit. |
+| Gameplay Programmer | stop | The prototype preserved RNG identity and output but increased migration surface across an 18-stream simulator. |
 | Future Agent | pass | Scope, prerequisite, deletion target, stop gate, and affected files are named here. |
 
 ## Rollback
@@ -117,3 +125,13 @@ Stop the migration if any of the following occurs:
 - SCENARIUM must learn settlement or game policy;
 - production evidence glue does not decrease;
 - deterministic sequences or established CLI fields change.
+
+## Outcome
+
+The stop gate fired on production evidence glue. BANISH proves that SCENARIUM's
+contract can represent First Winter evidence, but representation compatibility
+is not sufficient reason to replace a working owner path.
+
+Revisit only if multiple BANISH streams independently need SCENARIUM-native
+packets and a shared BANISH-local adapter can produce net deletion. Do not
+generalize from this prototype and do not add RUNE descriptors.
