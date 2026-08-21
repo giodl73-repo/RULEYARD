@@ -204,6 +204,9 @@ Read [`.roles/ROLE.md`](.roles/ROLE.md) before changing simulation claims,
 playable-slice behavior, evidence contracts, external references, or shared
 RALLY, MUDDLE, and SCENARIUM boundaries.
 
+The current consumer-led SCENARIUM migration gate is documented in
+[`docs/scenarium-adoption.md`](docs/scenarium-adoption.md).
+
 ## Games infrastructure
 
 BANISH uses two shared games-design tools:
