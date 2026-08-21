@@ -109,18 +109,35 @@ The prototype and dependency were removed from the active branch.
 Reproduce the proof from clean worktrees with:
 
 ```powershell
-cargo test --manifest-path C:\src\banish-scenarium-evidence\Cargo.toml --locked scenarium_tests
+$repo = (git rev-parse --show-toplevel)
+$parent = Split-Path $repo -Parent
+$baseline = Join-Path $parent "banish-scenarium-baseline"
+$prototype = Join-Path $parent "banish-scenarium-prototype"
 
-cargo run --quiet --manifest-path C:\src\banish-scenarium-baseline\Cargo.toml --bin banish -- --seed scenarium-smoke --years 5 > baseline.txt
-cargo run --quiet --manifest-path C:\src\banish-scenarium-evidence\Cargo.toml --locked --bin banish -- --seed scenarium-smoke --years 5 > candidate.txt
-Compare-Object (Get-Content baseline.txt) (Get-Content candidate.txt) -SyncWindow 0
+git fetch origin evidence/scenarium-first-winter
+git worktree add --detach $baseline 2ae8f1790fed1065b5b6507a39c3bdcca7f568fc
+git worktree add --detach $prototype 4363c65b4eeeaf9195297209bc9cf6deed519a3f
 
-# Repeat both commands with:
-# --runs 24 --compare-variants
-# --runs 24 --compare-profiles
+cargo test --manifest-path (Join-Path $prototype "Cargo.toml") --locked scenarium_tests
+
+$cases = @{
+  single = "--seed scenarium-smoke --years 5"
+  variants = "--seed scenarium-smoke --years 5 --runs 24 --compare-variants"
+  profiles = "--seed scenarium-smoke --years 5 --runs 24 --compare-profiles"
+}
+
+foreach ($case in $cases.GetEnumerator()) {
+  $baselineOut = Join-Path $parent "$($case.Key)-baseline.txt"
+  $prototypeOut = Join-Path $parent "$($case.Key)-prototype.txt"
+  & $env:ComSpec /d /c "cargo run --quiet --manifest-path `"$baseline\Cargo.toml`" --bin banish -- $($case.Value) > `"$baselineOut`""
+  & $env:ComSpec /d /c "cargo run --quiet --manifest-path `"$prototype\Cargo.toml`" --locked --bin banish -- $($case.Value) > `"$prototypeOut`""
+  if ((Get-FileHash $baselineOut).Hash -ne (Get-FileHash $prototypeOut).Hash) {
+    throw "$($case.Key) output differs"
+  }
+}
 ```
 
-All three comparisons return no differences.
+All three SHA-256 comparisons match.
 
 ## Role review
 
