@@ -91,9 +91,36 @@ The prototype:
   profile-comparison CLI output;
 - added deterministic and non-finite-evidence tests.
 
-The attempted diff was 401 added and 119 removed lines across the touched Rust
-files, including the two new tests. Even allowing for tests and formatting, the
-slice was clearly net additive. The prototype and dependency were removed.
+The rejected prototype is retained at BANISH commit
+`4363c65b4eeeaf9195297209bc9cf6deed519a3f` on
+`evidence/scenarium-first-winter`. Its production-only diff, excluding Cargo
+metadata and the two tests, is 362 lines added and 118 removed:
+
+| File | Added | Removed |
+|---|---:|---:|
+| `src/main.rs` | 60 | 16 |
+| `src/types.rs` | 4 | 5 |
+| `src/support/misc.rs` | 21 | 5 |
+| `src/support/report.rs` | 97 | 46 |
+| `src/support/sim.rs` | 180 | 46 |
+
+The prototype and dependency were removed from the active branch.
+
+Reproduce the proof from clean worktrees with:
+
+```powershell
+cargo test --manifest-path C:\src\banish-scenarium-evidence\Cargo.toml --locked scenarium_tests
+
+cargo run --quiet --manifest-path C:\src\banish-scenarium-baseline\Cargo.toml --bin banish -- --seed scenarium-smoke --years 5 > baseline.txt
+cargo run --quiet --manifest-path C:\src\banish-scenarium-evidence\Cargo.toml --locked --bin banish -- --seed scenarium-smoke --years 5 > candidate.txt
+Compare-Object (Get-Content baseline.txt) (Get-Content candidate.txt) -SyncWindow 0
+
+# Repeat both commands with:
+# --runs 24 --compare-variants
+# --runs 24 --compare-profiles
+```
+
+All three comparisons return no differences.
 
 ## Role review
 
@@ -108,7 +135,7 @@ slice was clearly net additive. The prototype and dependency were removed.
 | Evidence Contract Editor | pass | Accessor proof preserved finding and CLI fields, but does not outweigh the failed simplification gate. |
 | Product Narrative Editor | pass | The migration supports the existing First Winter product story and adds no new product claim. |
 | World-Builder Player | pass | No player rule or consequence changes are proposed. |
-| Gameplay Programmer | stop | The prototype preserved RNG identity and output but increased migration surface across an 18-stream simulator. |
+| Gameplay Programmer | stop | The prototype preserved RNG identity and output but increased migration surface across 18 result types spanning 15 simulator streams. |
 | Future Agent | pass | Scope, prerequisite, deletion target, stop gate, and affected files are named here. |
 
 ## Rollback
