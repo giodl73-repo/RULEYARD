@@ -198,6 +198,15 @@ HUNT owns puzzle-hunt production. QUEST owns tabletop RPG workshop structure.
 TIGRIS owns board-game design. AMAZE owns escape-room design and simulation.
 BANISH is the video-game/world-building stream.
 
+## Review roles
+
+Read [`.roles/ROLE.md`](.roles/ROLE.md) before changing simulation claims,
+playable-slice behavior, evidence contracts, external references, or shared
+RALLY, MUDDLE, and SCENARIUM boundaries.
+
+The completed consumer-led SCENARIUM pressure test and stop gate are documented in
+[`docs/scenarium-adoption.md`](docs/scenarium-adoption.md).
+
 ## Games infrastructure
 
 BANISH uses two shared games-design tools:
