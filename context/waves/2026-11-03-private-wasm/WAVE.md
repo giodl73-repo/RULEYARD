@@ -54,3 +54,13 @@ Role lenses (AI-simulated, not human approval): systems design, simulation
 evidence, shared-kernel boundary, playable slice/player, provenance, skeptical
 director and editorial evidence/product narrative. Record concrete findings and
 unresolved boundaries in pulse evidence.
+
+Final artifact visual review found that the mobile year table wrapped its
+headings into narrow vertical text despite passing the viewport-overflow check.
+The follow-up retains readable columns inside a labelled, focusable horizontal
+scroll region, with a visible small-screen scroll cue. The existing mobile case
+now checks column width, unwrapped headings and actual keyboard scrolling, in
+addition to inert own input and no page overflow. The corrected 390px screenshot
+was reviewed. Native policy, dependency pins and source/grant boundaries remain
+unchanged; exact follow-up source/package/browser delivery is requalified before
+the TRACKER snapshot.
