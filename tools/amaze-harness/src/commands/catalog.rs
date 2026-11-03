@@ -1,4 +1,4 @@
-use std::fs;
+use crate::platform as fs;
 
 use crate::cli::{InventoryArgs, PackagesArgs};
 use crate::domain::CatalogDoc;

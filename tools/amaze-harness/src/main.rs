@@ -6,6 +6,7 @@ mod commands;
 mod domain;
 mod evidence;
 mod markdown;
+mod platform;
 mod room;
 mod rules;
 mod scenes;

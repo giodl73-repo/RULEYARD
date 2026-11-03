@@ -369,10 +369,10 @@ pub(crate) fn is_usable_visual_reference(room: &Path, text: &str) -> bool {
 
 fn visual_path_exists(room: &Path, path: &str) -> bool {
     let normalized = normalize_visual_path(path);
-    room.join(path).exists()
-        || Path::new(path).exists()
-        || room.join(&normalized).exists()
-        || normalized.exists()
+    crate::platform::exists(room.join(path))
+        || crate::platform::exists(Path::new(path))
+        || crate::platform::exists(room.join(&normalized))
+        || crate::platform::exists(&normalized)
 }
 
 fn normalize_visual_path(path: &str) -> PathBuf {

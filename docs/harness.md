@@ -21,7 +21,7 @@ while the room model is still changing, but the code is split along stable seams
 |---|---|
 | `main.rs` | binary entrypoint, CLI parse call, and process exit handling |
 | `cli.rs` | argument parsing, command structs, defaults, and help text |
-| `domain.rs` + `domain\*.rs` | named Markdown section loaders, typed row contracts, and scene/build/playtest/evidence/catalog document bundles |
+| `domain/mod.rs` + `domain\*.rs` | named Markdown section loaders, typed row contracts, and scene/build/playtest/evidence/catalog document bundles |
 | `evidence.rs` | bench/admin/chaos evidence extraction, filtering, status normalization, and sprint filters |
 | `markdown.rs` | Markdown table extraction/scanning, row lookup, minute parsing, section appends, and report-cell escaping |
 | `room.rs` | typed room contract issues, required room-file plus exact heading-line checks for every room artifact, active room discovery, and typed room document reads |

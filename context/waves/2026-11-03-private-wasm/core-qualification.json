@@ -1,0 +1,48 @@
+{
+  "original_cli_cases": 56,
+  "complete_stdout_stderr_exit_and_proposals_match": true,
+  "failures": [],
+  "platform": "nt",
+  "windows_path_display_lines": 5,
+  "path_boundary": "Only known synthetic-room pathname cells/diagnostic prefixes in Windows reference reports use POSIX separators for the WASM comparison. Raw original/native outputs remain retained and must match exactly. No policy values, numeric results, arbitrary user text or generated proposal bytes are normalized. Linux comparison needs no normalization.",
+  "scope": "CLI report/control-stage only; browser, privacy, source/package, notice and delivery qualification remains required",
+  "wasm_cases": 56,
+  "wasm_bytes": 670537,
+  "wasm_sha256": "d8e8a0f356fcd85611b25dedabeb5aacd6c6fb52c8dad65d39e4816a5595c2bc",
+  "memory_max_bytes": 134217728,
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-pc-windows-msvc\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+  "status": "Core stage verified on Windows; browser UI, Linux CI, source/notices package and actual private delivery remain pending",
+  "admission_cases": 37,
+  "raw_stdin_refusals": 2,
+  "original_native_tests": 94,
+  "native_corpus_regression": [
+    {
+      "name": "template-check",
+      "original_stdout_sha256": "969625bbbfea55e078b08d32ce43757534d2f1bf7970805fde5c5e29e83a8467",
+      "exact_match": true
+    },
+    {
+      "name": "room-lint",
+      "original_stdout_sha256": "5459168c131fda1c31732c2c44ffe298419eb1c834404e8efb0d6fa1ddc3cac6",
+      "exact_match": true
+    },
+    {
+      "name": "room-score",
+      "original_stdout_sha256": "9009070c632b9a1f146ade773bce9edbab222b3b266b65489b66c40201cd831e",
+      "exact_match": true
+    },
+    {
+      "name": "bench-open",
+      "original_stdout_sha256": "a5451d25c144fd115776f4274ed308fd9db119fdd8a4785fe335e59cfb9e274e",
+      "exact_match": true
+    },
+    {
+      "name": "silverstream-timing",
+      "original_stdout_sha256": "73bc711bd06caf0b65b5e44ba8c537e3d45e1ffb1e9d1aac9ce2217c8e1f6a6f",
+      "exact_match": true
+    }
+  ],
+  "foundation_scope": "195 original bodies verified after reversing only six declared IO substitutions, plus byte-identical domain relocation; three navigation/build-ignore files mutable",
+  "original_code_reconstructed_files": 40,
+  "frozen_original_cli_sha256": "fdf3025af365ea857a2c338756f339f79055570079b3d8cd7772f176ae229d9d"
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AMAZE · Room workbench</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a class="brand" href="./">AMAZE <span>ROOM WORKBENCH</span></a><span class="badge">PRIVATE · RUST / WASM</span></header>
+<main>
+<section class="intro"><p class="eyebrow">ESCAPE-ROOM DESIGN · BEFORE THE BUILD</p><h1>Edit the beats.<br>See the pressure.</h1><p>Try a synthetic room, change its timing and run the real AMAZE harness. Explore the report before deciding what to test with people.</p><p class="scope">Design and supplied-packet evidence. Physical safety, playtest and build approval stay with the room’s review process.</p></section>
+<div class="workspace">
+<aside class="task-card"><h2>1. Ask a design question</h2>
+<form id="task-form">
+<label>Question<select id="operation">
+<option value="simulate">Simulate a room</option><option value="optimize">Inspect session timing</option><option value="analyze">Compare measured beat times</option><option value="run">Create a run sheet</option><option value="matrix">Plan team passes</option><option value="check">Check room structure</option><option value="lint">Lint the room packet</option><option value="score">Draft a scorecard</option><option value="visuals">Review visual evidence</option><option value="bench">Inspect bench evidence</option><option value="ops">Review operations</option><option value="lifecycle">Inspect lifecycle gates</option><option value="inventory">Search components</option><option value="packages">Search beat packages</option><option value="record">Draft a simulation record</option><option value="help">Native harness help</option>
+</select></label>
+<div id="quick-controls">
+<label id="room-label">Room path<input id="room" value="rooms/synthetic" spellcheck="false"></label>
+<label id="portfolio-label" class="check"><input id="portfolio" type="checkbox"> Review all rooms under a root</label>
+<label id="root-label" hidden>Rooms root<input id="rooms-root" value="rooms" spellcheck="false"></label>
+<label id="catalog-label" hidden>Catalogue path<input id="catalog" value="components/INVENTORY.md" spellcheck="false"></label>
+<div class="pair"><label id="runs-label">Runs<input id="runs" type="number" min="0" max="128" value="24"></label><label id="target-label">Session target · min<input id="target" type="number" min="0" max="1000" value="45"></label></div>
+<label id="seed-label">Seed<input id="seed" value="42" inputmode="numeric" spellcheck="false"></label>
+<label id="actual-label" hidden>Measured beat times<input id="actual" value="P1=4,P2=5" spellcheck="false"></label>
+<label id="team-label" hidden>Team archetype<input id="team" value="Confused family"></label>
+<label id="query-label" hidden>Search text<input id="query" value=""></label>
+<label id="run-id-label" hidden>Proposed record ID<input id="run-id" value="synthetic-01" spellcheck="false"></label>
+</div>
+<details id="arguments-details"><summary>Exact harness arguments</summary><label class="check"><input id="exact" type="checkbox"> Use the arguments below</label><label>Argument array · JSON<textarea id="args" rows="6" spellcheck="false">[]</textarea></label><p class="small">Imported packets use their exact arguments. Clear the checkbox to use the question controls.</p></details>
+<button id="run" type="submit">Run with Rust</button><button id="cancel" class="secondary" type="button" disabled>Cancel</button>
+</form>
+<p id="status" role="status" aria-live="polite">Loading the synthetic packet…</p><button id="retry" class="secondary" type="button" hidden>Retry Rust</button>
+<p class="small">Up to 128 simulation runs. Seed text goes directly to Rust. Files stay in this page; record changes are returned as proposals.</p>
+</aside>
+<section class="packet-card" aria-labelledby="packet-title"><div class="card-heading"><h2 id="packet-title">2. Shape the room packet</h2><button id="example" class="secondary" type="button">Reset synthetic example</button></div>
+<p class="small">The example uses inert cards and a dial mock-up. Edit SCENES.md to change the beats. Explore the other files for build, operations and evidence inputs.</p>
+<label>Packet file<select id="file-select" aria-label="Packet file"></select></label><label class="editor-label" for="editor">File contents · UTF-8 Markdown</label><textarea id="editor" rows="17" spellcheck="false" aria-describedby="editor-note"></textarea><p id="editor-note" class="small">Edits invalidate the previous answer. No source repository is updated.</p>
+<details><summary>Add or remove packet files</summary><label>New logical path<input id="new-path" placeholder="rooms/synthetic/NOTES.md" spellcheck="false"></label><button id="add-file" class="secondary" type="button">Add text file</button><button id="remove-file" class="secondary" type="button">Remove selected file</button></details>
+<div class="imports"><label>Open your packet JSON<input id="upload" type="file" accept=".json,application/json"></label><p class="small">The file is checked by Rust before it becomes the editable packet. Original bytes remain a separate download, including after a refusal or unavailable runtime.</p><button id="original" class="secondary" type="button" disabled>Download original file bytes</button><button id="packet-download" class="secondary" type="button">Download current packet JSON</button></div>
+</section>
+</div>
+<section class="answer" aria-labelledby="answer-title"><div class="card-heading"><h2 id="answer-title">3. Read the native report</h2><span id="answer-state" class="badge">WAITING FOR RUST</span></div>
+<p id="report-note" class="small">Complete stdout, stderr and proposed files remain available below.</p><div id="report"></div><div id="packet-links" class="packet-links"></div>
+<div class="exports"><button id="answer-download" type="button" disabled>Download complete answer JSON</button><button id="request-download" class="secondary" type="button" disabled>Download exact request</button><button id="stdout-download" class="secondary" type="button" disabled>Download native stdout</button><button id="stderr-download" class="secondary" type="button" disabled>Download native stderr</button></div>
+<div id="proposals" class="proposals"></div>
+<details><summary>Complete native text and response</summary><h3>Standard output</h3><pre id="stdout"></pre><h3>Standard error</h3><pre id="stderr"></pre><h3>Response JSON</h3><pre id="native"></pre></details>
+<details><summary>Exact request sent to Rust</summary><pre id="request"></pre></details>
+</section>
+<section class="boundary"><h2>A model result is the start of a test.</h2><p>AMAZE’s existing Rust policy produces every report. A structural score or supplied lifecycle label does not approve a physical room, certify safety or establish real playtest evidence. Room safety, accessibility, reset, operator and build gates still require their own evidence.</p><p>A record report can say PLAYTEST.md was updated. In this workbench that means the supplied in-memory copy; download the proposed file to review it. It does not update the repository. Diagram existence checks describe the supplied packet, not the quality or approval of a real build.</p></section>
+<footer><h2>Source &amp; reproducibility</h2><p><a id="source-zip" href="source.zip" download>Complete source ZIP</a> · <a href="pkg/amaze_workbench_bg.wasm" download>Compiled WASM</a> · <a id="repo-link" href="https://github.com/giodl73-repo/AMAZE">Repository &amp; Rust source</a> · <a href="BUILD.md">Build &amp; private download</a> · <a href="SOURCE-SCOPE.md">Source and access scope</a> · <a href="licenses.html">Dependency notices</a> · <a href="LICENSE">Original split license</a> · <a href="synthetic-packet.json" download>Synthetic packet</a></p><p class="small">Original software/content grants and third-party notices retain their existing scopes. Private source and artifacts require existing repository access. No public publication or physical-room approval is implied.</p><p id="build-note" class="small">Build metadata is loading. Source and documentation links remain available if WASM cannot start.</p></footer>
+</main><script type="module" src="app.js"></script></body></html>

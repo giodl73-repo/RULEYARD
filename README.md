@@ -102,6 +102,23 @@ Gio is the active steward. AMAZE contains nine room concepts plus an active
 Rust harness for linting, simulation, timing, scoring, operations, and lifecycle
 gates. Room-specific source and evidence remain under [`rooms/`](rooms/).
 
+## Private Rust/WASM room workbench
+
+The [private browser workbench](browser/room-workbench/BUILD.md) runs the existing
+Rust harness on editable synthetic/supplied room files. Change beats, timing,
+team and seed inputs; inspect native simulation, scoring, lint, operations and
+lifecycle reports; and download complete answers or proposed record files.
+The worker-based UI uses the same Rust policies as the native CLI.
+
+Download `room-workbench-private-demo` from a successful
+[private workflow run](https://github.com/giodl73-repo/AMAZE/actions/workflows/room-workbench-core.yml),
+then follow BUILD.md to serve it on loopback. Rust is not needed to use that
+artifact. Complete source, compiled WASM, original grants and dependency/runtime
+notices are available inside the workbench. Exact dated qualification belongs
+in the [wave](context/waves/2026-11-03-private-wasm/WAVE.md), rather than implying
+every later branch or replacement artifact is already qualified. Simulation and
+structural scores do not approve a real physical room; record files are proposals.
+
 ## MUDDLE surface API
 
 The harness exposes product-owned escape-room play surfaces for MUDDLE adapter
@@ -184,6 +201,13 @@ AMAZE uses three shared games-design tools:
   framework and engine adapter. Prism Vault exposes a COURT adoption fixture
   that RACKET consumes for compatibility diagnostics and windowless runtime
   smokes.
+
+## PITFALL doctrine
+
+AMAZE's reusable failure memory is indexed at
+[`.pitfall/PITFALL.md`](.pitfall/PITFALL.md). It keeps search-soup, fragile prop,
+invisible operator state, reset, and late-safety-review failures visible during
+room design and playtest passes.
 
 ## License
 

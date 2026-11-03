@@ -55,13 +55,13 @@ fn check_failures(room: &Path) -> Result<(Vec<CheckFailure>, Vec<String>), Strin
     let mut notes = Vec::new();
 
     let build_path = room_file_path(room, BUILD_FILE);
-    if build_path.exists() {
+    if crate::platform::exists(&build_path) {
         let build = read_room_file(room, BUILD_FILE)?;
         check_visual_references(room, &build, &mut visual_failures, &mut notes);
     }
 
     let scenes_path = room_file_path(room, SCENES_FILE);
-    if scenes_path.exists() {
+    if crate::platform::exists(&scenes_path) {
         let scenes_doc = read_scenes_doc(room)?;
         let beat_cards = scenes_doc.require_beat_cards()?;
         failures.extend(
@@ -76,7 +76,7 @@ fn check_failures(room: &Path) -> Result<(Vec<CheckFailure>, Vec<String>), Strin
     }
 
     let ops_path = room_file_path(room, OPS_FILE);
-    if ops_path.exists() {
+    if crate::platform::exists(&ops_path) {
         let ops_doc = read_optional_ops_doc(room);
         failures.extend(
             check_ops_readiness(

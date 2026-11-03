@@ -19,3 +19,7 @@ site-visits/private/
 .DS_Store
 Thumbs.db
 .cargo/config.toml
+/browser/room-workbench/.cache/
+/browser/room-workbench/__pycache__/
+/browser/room-workbench/node_modules/
+/browser/room-workbench/test-results/

@@ -269,7 +269,7 @@ fn lint_room(room: &Path) -> Result<Vec<LintIssue>, String> {
 
     for file_name in REQUIRED_ROOM_FILES {
         let file_path = room_file_path(room, file_name);
-        if file_path.exists() {
+        if crate::platform::exists(&file_path) {
             let markdown = read_room_file(room, file_name)?;
             issues.extend(lint_markdown_file(
                 file_name,
@@ -428,7 +428,7 @@ fn section_uri(uri_path: &str, anchor: &str) -> String {
 }
 
 fn md_uri_path(path: &Path) -> String {
-    let relative = std::env::current_dir()
+    let relative = crate::platform::current_dir()
         .ok()
         .and_then(|cwd| path.strip_prefix(cwd).ok().map(Path::to_path_buf))
         .unwrap_or_else(|| path.to_path_buf());

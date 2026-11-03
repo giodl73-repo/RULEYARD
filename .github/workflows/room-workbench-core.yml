@@ -1,0 +1,95 @@
+name: Private room workbench
+on:
+  push:
+    branches: [main, feat/private-wasm-workbench]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  core:
+    if: github.event.repository.private == true
+    runs-on: ubuntu-latest
+    env:
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+      CARGO_TARGET_DIR: ${{ github.workspace }}/target/cargo
+    steps:
+      - name: Verify live private boundary
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api repos/${{ github.repository }} --jq .private)" = true
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: dtolnay/rust-toolchain@1.95.0
+        with:
+          targets: wasm32-unknown-unknown
+          components: rustfmt, clippy
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: browser/room-workbench/package-lock.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            tools/amaze-harness -> ../../target/cargo
+            browser/room-workbench -> ../../target/cargo
+      - name: Install exact WASM bindings tool outside checkout
+        run: |
+          curl --fail --location --retry 3 https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.127/wasm-bindgen-0.2.127-x86_64-unknown-linux-musl.tar.gz -o "$RUNNER_TEMP/bindgen.tgz"
+          tar -xzf "$RUNNER_TEMP/bindgen.tgz" -C "$RUNNER_TEMP"
+          echo "BINDGEN=$RUNNER_TEMP/wasm-bindgen-0.2.127-x86_64-unknown-linux-musl/wasm-bindgen" >> "$GITHUB_ENV"
+      - name: Native formatting and 94 original tests
+        run: |
+          cargo +1.95.0 fmt --manifest-path tools/amaze-harness/Cargo.toml --check
+          cargo +1.95.0 fmt --manifest-path browser/room-workbench/Cargo.toml --check
+          cargo +1.95.0 test --locked --manifest-path tools/amaze-harness/Cargo.toml
+      - name: Original reference, supplied-packet native and actual WASM controls
+        run: python browser/room-workbench/build-core.py --bindgen "$BINDGEN"
+      - name: Build development preview and install browser tools
+        run: |
+          python browser/room-workbench/build-preview.py
+          npm ci --ignore-scripts --prefix browser/room-workbench
+          cd browser/room-workbench
+          npx playwright install --with-deps chromium
+      - name: Editable packet, reports, proposal/source custody and browser recovery
+        working-directory: browser/room-workbench
+        run: node node_modules/@playwright/test/cli.js test --reporter=json > .cache/browser-qualification.json
+      - name: Existing room contract, lint and scoring ladder
+        run: |
+          cargo +1.95.0 run --locked --manifest-path tools/amaze-harness/Cargo.toml --bin amaze -- check --room rooms/TEMPLATE
+          cargo +1.95.0 run --locked --manifest-path tools/amaze-harness/Cargo.toml --bin amaze -- lint --rooms rooms
+          cargo +1.95.0 run --locked --manifest-path tools/amaze-harness/Cargo.toml --bin amaze -- score --rooms rooms
+      - name: Package exact complete source and original target notices
+        run: |
+          rustup component add rust-docs --toolchain 1.95.0
+          python browser/room-workbench/package-private.py
+          python browser/room-workbench/verify-package.py --git-root .
+      - name: Rebuild complete delivered source outside Git
+        run: python browser/room-workbench/verify-source.py --bindgen "$BINDGEN"
+      - name: Final private package browser checks
+        working-directory: browser/room-workbench
+        env:
+          AMAZE_SITE_DIR: ../../target/room-release
+        run: node node_modules/@playwright/test/cli.js test --reporter=json > .cache/final-browser.json
+      - name: Recheck live private boundary before upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api repos/${{ github.repository }} --jq .private)" = true
+      - uses: actions/upload-artifact@v7
+        with:
+          name: room-workbench-private-demo
+          path: target/room-release
+          retention-days: 90
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: room-workbench-qualification
+          include-hidden-files: true
+          path: browser/room-workbench/.cache
+          retention-days: 90
+          if-no-files-found: error

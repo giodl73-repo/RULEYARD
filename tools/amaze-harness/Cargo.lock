@@ -68,6 +68,11 @@ checksum = "3d7b894f5411737b7867f4827955924d7c254fc9f4d91a6aad6b097804b1018b"
 [[package]]
 name = "court-core"
 version = "0.1.0"
+source = "git+https://github.com/giodl73-repo/COURT.git?branch=main#9af0d6de0aea1a54e61c9a78c8e18ac6a8b24706"
+dependencies = [
+ "rune-core",
+ "rune-derive",
+]
 
 [[package]]
 name = "crc32fast"
@@ -343,14 +348,65 @@ dependencies = [
 [[package]]
 name = "racket-core"
 version = "0.1.0"
+source = "git+https://github.com/giodl73-repo/RACKET.git?branch=main#65a1ddebd749720578cb6517450c4ede3072ae8d"
 dependencies = [
  "court-core",
+ "rune-core",
+ "rune-derive",
 ]
 
 [[package]]
 name = "rally-core"
 version = "0.1.0"
 source = "git+https://github.com/giodl73-repo/RALLY.git#b2e383b77919d35f22b830a7964b872bd18f0f19"
+
+[[package]]
+name = "rune-core"
+version = "0.1.0"
+source = "git+https://github.com/giodl73-repo/RUNE.git?rev=ad0097001138c63c12d23e5caef861eac0f5aed6#ad0097001138c63c12d23e5caef861eac0f5aed6"
+dependencies = [
+ "serde",
+]
+
+[[package]]
+name = "rune-derive"
+version = "0.1.0"
+source = "git+https://github.com/giodl73-repo/RUNE.git?rev=ad0097001138c63c12d23e5caef861eac0f5aed6#ad0097001138c63c12d23e5caef861eac0f5aed6"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.117",
+]
+
+[[package]]
+name = "serde"
+version = "1.0.229"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+dependencies = [
+ "serde_core",
+ "serde_derive",
+]
+
+[[package]]
+name = "serde_core"
+version = "1.0.229"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
+dependencies = [
+ "serde_derive",
+]
+
+[[package]]
+name = "serde_derive"
+version = "1.0.229"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.4",
+]
 
 [[package]]
 name = "simd-adler32"
@@ -363,6 +419,17 @@ name = "syn"
 version = "2.0.117"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e665b8803e7b1d2a727f4023456bbbbe74da67099c585258af0ad9c5013b9b99"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "unicode-ident",
+]
+
+[[package]]
+name = "syn"
+version = "3.0.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e6275cddf4610d1775e6d1fe9469b2e77d0f39fd98fb7450901b821e0c53649f"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -386,7 +453,7 @@ checksum = "ebc4ee7f67670e9b64d05fa4253e753e016c6c95ff35b89b7941d6b856dec1d5"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn",
+ "syn 2.0.117",
 ]
 
 [[package]]

@@ -1,4 +1,4 @@
-use std::fs;
+use crate::platform as fs;
 use std::path::{Path, PathBuf};
 
 use crate::domain::{BuildDoc, OpsDoc, PlaytestDoc, ScenesDoc};
@@ -112,7 +112,7 @@ pub(crate) fn active_room_paths(rooms_root: &Path) -> Result<Vec<PathBuf>, Strin
     for entry in entries {
         let entry = entry.map_err(|err| format!("failed to read room entry: {err}"))?;
         let path = entry.path();
-        if !path.is_dir() || !room_file_path(&path, BUILD_FILE).exists() {
+        if !fs::is_dir(&path) || !fs::exists(room_file_path(&path, BUILD_FILE)) {
             continue;
         }
         if path
@@ -166,7 +166,7 @@ pub(crate) fn required_file_issues(room: &Path) -> Vec<RoomContractIssue> {
     REQUIRED_ROOM_FILES
         .iter()
         .map(|file| room_file_path(room, file))
-        .filter(|path| !path.exists())
+        .filter(|path| !fs::exists(path))
         .map(|path| RoomContractIssue::MissingFile { path })
         .collect()
 }
@@ -183,7 +183,7 @@ pub(crate) fn room_contract_issues(room: &Path) -> Result<Vec<RoomContractIssue>
     let mut issues = required_file_issues(room);
 
     for (file_name, headings) in REQUIRED_HEADING_SETS {
-        if room_file_path(room, file_name).exists() {
+        if fs::exists(room_file_path(room, file_name)) {
             let markdown = read_room_file(room, file_name)?;
             issues.extend(required_heading_issues(file_name, &markdown, headings));
         }
