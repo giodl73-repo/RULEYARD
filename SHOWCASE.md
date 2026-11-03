@@ -1,5 +1,14 @@
 # BANISH Showcase
 
+## Browser door
+
+The [private Rust/WASM design desk](browser/settlement-workbench/BUILD.md)
+offers these same two showcase wedges: own-seed First Winter inspection and
+comparison, plus native Pilgrim Loss text commands and save/resume. Source,
+complete results/Debug, original file bytes and native saves have separate
+downloads. Private access and all existing prototype/adoption boundaries remain.
+
+
 **Who this is for:** someone you would hand the repo to for 15–40 minutes —
 a **game / systems designer** who cares whether settlement and loss pressure is
 legible, or a **sim / CLI implementer** wiring RALLY + MUDDLE without drowning in

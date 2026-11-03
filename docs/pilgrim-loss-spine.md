@@ -167,3 +167,9 @@ Use `--launcher-player-choice --priority <priority> --choice <start|resume>` to
 record which launcher card the player selected.
 Use `--launcher-command-receipt --priority <priority> --choice <start|resume>`
 to confirm the selected launcher command is ready to execute.
+
+All launcher packets that expose ready/save/render/command state are
+prototype-scoped evidence. They must carry
+`readiness_scope=prototype-evidence-not-release-ready`; run
+`pwsh -NoProfile -File tests\check-launcher-readiness-scope.ps1` before changing
+launcher readiness language.

@@ -1,0 +1,19 @@
+{
+  "original_native_revision": "cf13a86b6ee9126da37f596fce467e9c4be46d60",
+  "licensed_portable_revision": "f3ed593128bdcd242057c8e71a707945d679524e",
+  "original_core_blob": "b833096f690d2bdd0455b24e46d70338f2b39af8",
+  "licensed_core_blob": "34e8ce9961301177fc664de892c0f8a8081bf5c4",
+  "license_blob": "97ac97e3d96794c3ba9709fb527d321ced702ad7",
+  "license_sha256": "297222396f08df8c2bd3dcacaac3603f35ef69a18bb30aeffce3fde20a25e08a",
+  "original_production_tokens_sha256": "7eedc7bdff62d58286a1b52f303817e31e09983253a8042441599035ea9ba944",
+  "production_token_match_after_only_named_rune_additions_removed": true,
+  "removed_from_comparison_only": [
+    "RUNE imports",
+    "RUNE_COLLECTION_ID/VERSION constants",
+    "RUNE derive marker and rune/rune_field metadata attributes",
+    "new RUNE_CONTRACTS registry and rune_descriptor_collection function"
+  ],
+  "source_files_unmodified": true,
+  "tests_scope": "Upstream test modules excluded from production token comparison. Original native BANISH tests and independent old-version typed oracle remain required; portable native/WASM values must match them.",
+  "license_scope": "Old native reference has no LICENSE; no retroactive grant inferred. Distributed portable code uses the existing licensed revision, with its own original split grant retained. RUNE transitive dependencies are separately pinned and licensed."
+}

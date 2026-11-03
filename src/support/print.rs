@@ -6,10 +6,14 @@ use rally_core::{
     SimulationRun, ValidationFinding, ValidationReport,
 };
 use std::env;
-use std::path::{Path, PathBuf};
 use std::fs;
+use std::path::{Path, PathBuf};
 
-pub(crate) fn print_playable_plan_summary(label: &str, plan: PlayablePlan, result: &PlayableSliceResult) {
+pub(crate) fn print_playable_plan_summary(
+    label: &str,
+    plan: PlayablePlan,
+    result: &PlayableSliceResult,
+) {
     println!(
         "plan:{} name={} label=\"{}\" pack={} route={} anchor={} readiness={:.1} memory={} carryover={} reputation={} loss_severity={:.1} abandoned={} salvaged={} anchored={}",
         label,
@@ -29,7 +33,10 @@ pub(crate) fn print_playable_plan_summary(label: &str, plan: PlayablePlan, resul
     );
 }
 
-pub(crate) fn print_playable_recommendation(seed: &str, recommendation: &PlayablePlanRecommendation) {
+pub(crate) fn print_playable_recommendation(
+    seed: &str,
+    recommendation: &PlayablePlanRecommendation,
+) {
     println!(
         "recommendation goal={} plan={} label=\"{}\" pack={} route={} anchor={} score={:.1} readiness={:.1} memory={} carryover={} reputation={} loss_severity={:.1} abandoned={} reason={}",
         recommendation.goal,
@@ -111,9 +118,8 @@ pub(crate) fn print_campaign_summary(seed: &str, summary: &PlayableCampaignSumma
         println!("arc:{line}");
     }
     println!(
-        "summary_prompt:Carry {} forward as the remembered opening state for {}.",
-        summary.handoff.plan.label,
-        format!("{seed}-next")
+        "summary_prompt:Carry {} forward as the remembered opening state for {seed}-next.",
+        summary.handoff.plan.label
     );
 }
 
@@ -221,7 +227,9 @@ pub(crate) fn print_campaign_preset_comparison(comparison: &PlayableCampaignPres
     }
 }
 
-pub(crate) fn print_campaign_preset_recommendation(recommendation: &PlayableCampaignPresetRecommendation) {
+pub(crate) fn print_campaign_preset_recommendation(
+    recommendation: &PlayableCampaignPresetRecommendation,
+) {
     println!(
         "recommendation priority={} preset={} label=\"{}\" score={:.1} goals={} total_gain={} average_continuity_score={:.1} reason={}",
         recommendation.priority,
@@ -335,7 +343,9 @@ pub(crate) fn print_campaign_launcher_action(action: &PlayableCampaignLauncherAc
     );
 }
 
-pub(crate) fn print_campaign_launcher_confirmation(confirmation: &PlayableCampaignLauncherConfirmation) {
+pub(crate) fn print_campaign_launcher_confirmation(
+    confirmation: &PlayableCampaignLauncherConfirmation,
+) {
     let preview = &confirmation.action.export.checklist.preview;
     println!(
         "launcher_confirm preset={} priority={} confirmed={}",
@@ -486,6 +496,7 @@ pub(crate) fn print_campaign_launcher_manifest(manifest: &PlayableCampaignLaunch
     println!("manifest:version={}", manifest.version);
     println!("manifest:id={}", manifest.manifest_id);
     println!("manifest:save_status={}", manifest.save_status);
+    println!("manifest:readiness_scope={}", manifest.readiness_scope);
     println!("manifest:telemetry_version={}", telemetry.version);
     println!("manifest:session_id={}", session.session_id);
     println!(
@@ -521,7 +532,9 @@ pub(crate) fn print_campaign_launcher_manifest(manifest: &PlayableCampaignLaunch
     println!("manifest:boundary=save-ready");
 }
 
-pub(crate) fn print_campaign_launcher_restore_checklist(checklist: &PlayableCampaignLauncherRestoreChecklist) {
+pub(crate) fn print_campaign_launcher_restore_checklist(
+    checklist: &PlayableCampaignLauncherRestoreChecklist,
+) {
     let manifest = &checklist.manifest;
     let report = &manifest.telemetry.report;
     let resume = &report.resume;
@@ -540,7 +553,9 @@ pub(crate) fn print_campaign_launcher_restore_checklist(checklist: &PlayableCamp
     println!("restore_inspect={}", resume.inspect_targets.join(","));
 }
 
-pub(crate) fn print_campaign_launcher_restore_receipt(receipt: &PlayableCampaignLauncherRestoreReceipt) {
+pub(crate) fn print_campaign_launcher_restore_receipt(
+    receipt: &PlayableCampaignLauncherRestoreReceipt,
+) {
     let checklist = &receipt.checklist;
     let manifest = &checklist.manifest;
     let report = &manifest.telemetry.report;
@@ -592,7 +607,9 @@ pub(crate) fn print_campaign_launcher_closeout(closeout: &PlayableCampaignLaunch
     println!("remaining_inspect={}", closeout.remaining_inspect.join(","));
 }
 
-pub(crate) fn print_campaign_launcher_handoff_packet(packet: &PlayableCampaignLauncherHandoffPacket) {
+pub(crate) fn print_campaign_launcher_handoff_packet(
+    packet: &PlayableCampaignLauncherHandoffPacket,
+) {
     let closeout = &packet.closeout;
     let receipt = &closeout.receipt;
     let report = &receipt.checklist.manifest.telemetry.report;
@@ -602,6 +619,7 @@ pub(crate) fn print_campaign_launcher_handoff_packet(packet: &PlayableCampaignLa
         "launcher_handoff version={} id={} target={} ready={}",
         packet.version, packet.packet_id, packet.target, packet.handoff_ready
     );
+    println!("handoff_readiness_scope={}", packet.readiness_scope);
     println!(
         "handoff_closeout id={} status={} receipt={}",
         closeout.closeout_id, closeout.status, receipt.receipt_id
@@ -638,6 +656,7 @@ pub(crate) fn print_campaign_launcher_ui_summary(summary: &PlayableCampaignLaunc
         "launcher_ui version={} card={} ready={} target={}",
         summary.version, summary.card_id, packet.handoff_ready, packet.target
     );
+    println!("ui_readiness_scope={}", packet.readiness_scope);
     println!("ui_title={}", summary.title);
     println!("ui_subtitle={}", summary.subtitle);
     println!(
@@ -662,6 +681,7 @@ pub(crate) fn print_campaign_launcher_start_card(card: &PlayableCampaignLauncher
         "launcher_start_card version={} card={} confirmed={} target={}",
         card.version, card.card_id, confirmation.confirmed, card.target
     );
+    println!("start_readiness_scope={}", card.readiness_scope);
     println!("start_title={}", card.title);
     println!("start_subtitle={}", card.subtitle);
     println!(
@@ -685,7 +705,9 @@ pub(crate) fn print_campaign_launcher_start_card(card: &PlayableCampaignLauncher
     );
 }
 
-pub(crate) fn print_campaign_launcher_card_comparison(comparison: &PlayableCampaignLauncherCardComparison) {
+pub(crate) fn print_campaign_launcher_card_comparison(
+    comparison: &PlayableCampaignLauncherCardComparison,
+) {
     let start_preview = &comparison
         .start
         .confirmation
@@ -745,6 +767,7 @@ pub(crate) fn print_campaign_launcher_card_export_receipt(
     println!("receipt:id={}", receipt.receipt_id);
     println!("receipt:accepted={}", receipt.accepted);
     println!("receipt:adoption_target={}", receipt.adoption_target);
+    println!("receipt:readiness_scope={}", receipt.readiness_scope);
     println!("receipt:export_id={}", receipt.export.export_id);
     println!("receipt:export_target={}", receipt.export.target);
     println!(
@@ -759,11 +782,14 @@ pub(crate) fn print_campaign_launcher_card_export_receipt(
     println!("receipt:ready_boundary=ui-adoption");
 }
 
-pub(crate) fn print_campaign_launcher_adoption_packet(packet: &PlayableCampaignLauncherAdoptionPacket) {
+pub(crate) fn print_campaign_launcher_adoption_packet(
+    packet: &PlayableCampaignLauncherAdoptionPacket,
+) {
     println!("adoption:version={}", packet.version);
     println!("adoption:id={}", packet.packet_id);
     println!("adoption:ready={}", packet.adoption_ready);
     println!("adoption:target={}", packet.receipt.adoption_target);
+    println!("adoption:readiness_scope={}", packet.readiness_scope);
     println!("adoption:handoff_target={}", packet.handoff_target);
     println!("adoption:receipt_id={}", packet.receipt.receipt_id);
     println!("adoption:export_id={}", packet.receipt.export.export_id);
@@ -779,11 +805,14 @@ pub(crate) fn print_campaign_launcher_adoption_packet(packet: &PlayableCampaignL
     println!("adoption:next_boundary=launcher-ui-render");
 }
 
-pub(crate) fn print_campaign_launcher_ui_render_packet(packet: &PlayableCampaignLauncherUiRenderPacket) {
+pub(crate) fn print_campaign_launcher_ui_render_packet(
+    packet: &PlayableCampaignLauncherUiRenderPacket,
+) {
     println!("render:version={}", packet.version);
     println!("render:id={}", packet.packet_id);
     println!("render:ready={}", packet.render_ready);
     println!("render:target={}", packet.target);
+    println!("render:readiness_scope={}", packet.readiness_scope);
     println!("render:layout={}", packet.layout);
     println!("render:adoption_id={}", packet.adoption.packet_id);
     println!("render:handoff_target={}", packet.adoption.handoff_target);
@@ -796,7 +825,9 @@ pub(crate) fn print_campaign_launcher_ui_render_packet(packet: &PlayableCampaign
     println!("render:next_boundary=launcher-ui-screen");
 }
 
-pub(crate) fn print_campaign_launcher_ui_screen_summary(screen: &PlayableCampaignLauncherUiScreenSummary) {
+pub(crate) fn print_campaign_launcher_ui_screen_summary(
+    screen: &PlayableCampaignLauncherUiScreenSummary,
+) {
     let comparison = &screen.render.adoption.receipt.export.comparison;
     let preview = &comparison
         .start
@@ -808,6 +839,7 @@ pub(crate) fn print_campaign_launcher_ui_screen_summary(screen: &PlayableCampaig
     println!("screen:version={}", screen.version);
     println!("screen:id={}", screen.screen_id);
     println!("screen:status={}", screen.status);
+    println!("screen:readiness_scope={}", screen.readiness_scope);
     println!("screen:render_id={}", screen.render.packet_id);
     println!("screen:title={}", screen.title);
     println!("screen:subtitle={}", screen.subtitle);
@@ -853,11 +885,17 @@ pub(crate) fn print_campaign_launcher_player_choice_packet(
     println!("choice:next_boundary=launch-command");
 }
 
-pub(crate) fn print_campaign_launcher_command_receipt(receipt: &PlayableCampaignLauncherCommandReceipt) {
+pub(crate) fn print_campaign_launcher_command_receipt(
+    receipt: &PlayableCampaignLauncherCommandReceipt,
+) {
     println!("command_receipt:version={}", receipt.version);
     println!("command_receipt:id={}", receipt.receipt_id);
     println!("command_receipt:ready={}", receipt.command_ready);
     println!("command_receipt:kind={}", receipt.command_kind);
+    println!(
+        "command_receipt:readiness_scope={}",
+        receipt.readiness_scope
+    );
     println!("command_receipt:choice_id={}", receipt.choice.choice_id);
     println!(
         "command_receipt:selected_slot={}",
@@ -885,4 +923,3 @@ pub(crate) fn print_plan_delta(metric: &str, baseline: f64, candidate: f64) {
         candidate - baseline
     );
 }
-

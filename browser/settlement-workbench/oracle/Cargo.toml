@@ -1,0 +1,10 @@
+[package]
+name = "banish-original-oracle"
+version = "0.0.0"
+edition = "2021"
+publish = false
+license = "MIT"
+[workspace]
+[dependencies]
+rally-core = { git = "https://github.com/giodl73-repo/RALLY.git", rev = "dd0d9e2a82ede7e21a968ad648aaaa68f9655cfc" }
+muddle-core = { git = "https://github.com/giodl73-repo/MUDDLE.git", rev = "cf13a86b6ee9126da37f596fce467e9c4be46d60" }

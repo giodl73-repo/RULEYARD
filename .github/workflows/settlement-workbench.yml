@@ -1,0 +1,82 @@
+name: Private settlement design desk
+on:
+  push:
+    branches: [main, 'feat/private-wasm-workbench']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  core:
+    if: github.event.repository.private == true
+    runs-on: ubuntu-latest
+    env:
+      CARGO_TARGET_DIR: ${{ github.workspace }}/target/cargo
+    steps:
+      - name: Verify live private boundary
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api repos/${{ github.repository }} --jq '.private')" = true
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: dtolnay/rust-toolchain@1.95.0
+        with:
+          targets: wasm32-unknown-unknown
+          components: rustfmt, clippy
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            . -> target/cargo
+            browser/settlement-workbench -> target/cargo
+            browser/settlement-workbench/oracle -> target/cargo
+      - name: Install exact WASM tool outside checkout
+        run: curl --fail --location https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.127/wasm-bindgen-0.2.127-x86_64-unknown-linux-musl.tar.gz | tar xz -C "$RUNNER_TEMP"
+      - name: Original-library values, retained custody and actual WASM qualification
+        run: python browser/settlement-workbench/build-core.py --bindgen "${{ runner.temp }}/wasm-bindgen-0.2.127-x86_64-unknown-linux-musl/wasm-bindgen"
+      - name: Assemble development workbench
+        run: python browser/settlement-workbench/build-preview.py
+      - name: Install pinned browser tools
+        working-directory: browser/settlement-workbench
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: First Winter, native Pilgrim Loss saves and recovery browser checks
+        working-directory: browser/settlement-workbench
+        run: npx playwright test
+
+      - name: Package exact complete source and scoped notices
+        run: |
+          python browser/settlement-workbench/package-private.py
+          python browser/settlement-workbench/verify-package.py --git-root .
+      - name: Rebuild delivered source outside Git
+        run: python browser/settlement-workbench/verify-source.py --bindgen "${{ runner.temp }}/wasm-bindgen-0.2.127-x86_64-unknown-linux-musl/wasm-bindgen"
+      - name: Final private package browser checks
+        working-directory: browser/settlement-workbench
+        env:
+          BANISH_SITE_DIR: ../../target/settlement-release
+        run: npx playwright test
+      - name: Recheck live private boundary before upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api repos/${{ github.repository }} --jq '.private')" = true
+      - uses: actions/upload-artifact@v7
+        with:
+          name: settlement-workbench-private-demo
+          path: target/settlement-release/
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v7
+        with:
+          name: settlement-workbench-qualification
+          path: |
+            browser/settlement-workbench/.cache/
+            browser/settlement-workbench/test-results/
+          include-hidden-files: true
+          retention-days: 90

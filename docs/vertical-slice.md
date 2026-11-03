@@ -597,6 +597,7 @@ Current continuity manifest:
 manifest:version=pilgrim-loss-launcher-manifest-v1
 manifest:id=save-pilgrim-loss-public-chronicle-continuity-slice-smoke
 manifest:save_status=ready
+manifest:readiness_scope=prototype-evidence-not-release-ready
 manifest:telemetry_version=pilgrim-loss-launcher-telemetry-v1
 manifest:session_id=pilgrim-loss-public-chronicle-continuity-slice-smoke
 manifest:statuses=session:started resume:ready report:compared
@@ -690,6 +691,7 @@ Current continuity handoff packet:
 
 ```text
 launcher_handoff version=pilgrim-loss-launcher-handoff-v1 id=handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke target=future-ui ready=true
+handoff_readiness_scope=prototype-evidence-not-release-ready
 handoff_closeout id=closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke status=closed receipt=resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
 handoff_resume seed=slice-smoke-next-next-next command=cargo run --quiet -- --stream playable --seed slice-smoke-next-next-next --pack memory-chest --route ridge-pass --anchor open-common
 handoff_completed=manifest_verified,restore_resumed,receipt_recorded
@@ -710,6 +712,7 @@ Current continuity UI summary:
 
 ```text
 launcher_ui version=pilgrim-loss-launcher-ui-v1 card=card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke ready=true target=future-ui
+ui_readiness_scope=prototype-evidence-not-release-ready
 ui_title=Resume Public chronicle / Public legacy
 ui_subtitle=Continue from slice-smoke-next-next-next with 5 inspect targets
 ui_meta preset=public-chronicle priority=continuity plan=public-legacy
@@ -732,6 +735,7 @@ Current continuity start card:
 
 ```text
 launcher_start_card version=pilgrim-loss-launcher-start-card-v1 card=start-card-public-chronicle-continuity-slice-smoke confirmed=true target=future-ui
+start_readiness_scope=prototype-evidence-not-release-ready
 start_title=Start Public chronicle / Public legacy
 start_subtitle=Begin at slice-smoke; next save seed slice-smoke-next-next-next
 start_meta preset=public-chronicle priority=continuity plan=public-legacy
@@ -813,6 +817,7 @@ receipt:version=pilgrim-loss-launcher-card-export-receipt-v1
 receipt:id=receipt-export-compare-start-card-public-chronicle-continuity-slice-smoke-card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
 receipt:accepted=true
 receipt:adoption_target=launcher-ui
+receipt:readiness_scope=prototype-evidence-not-release-ready
 receipt:export_id=export-compare-start-card-public-chronicle-continuity-slice-smoke-card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
 receipt:export_target=future-ui-save
 receipt:comparison_id=compare-start-card-public-chronicle-continuity-slice-smoke-card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
@@ -837,6 +842,7 @@ adoption:version=pilgrim-loss-launcher-adoption-packet-v1
 adoption:id=adopt-receipt-export-compare-start-card-public-chronicle-continuity-slice-smoke-card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
 adoption:ready=true
 adoption:target=launcher-ui
+adoption:readiness_scope=prototype-evidence-not-release-ready
 adoption:handoff_target=future-ui
 adoption:receipt_id=receipt-export-compare-start-card-public-chronicle-continuity-slice-smoke-card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
 adoption:export_id=export-compare-start-card-public-chronicle-continuity-slice-smoke-card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
@@ -862,6 +868,7 @@ render:version=pilgrim-loss-launcher-ui-render-packet-v1
 render:id=render-adopt-receipt-export-compare-start-card-public-chronicle-continuity-slice-smoke-card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
 render:ready=true
 render:target=launcher-ui-render
+render:readiness_scope=prototype-evidence-not-release-ready
 render:layout=start-resume
 render:adoption_id=adopt-receipt-export-compare-start-card-public-chronicle-continuity-slice-smoke-card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
 render:handoff_target=future-ui
@@ -885,6 +892,7 @@ Current continuity UI screen summary:
 screen:version=pilgrim-loss-launcher-ui-screen-v1
 screen:id=screen-render-adopt-receipt-export-compare-start-card-public-chronicle-continuity-slice-smoke-card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
 screen:status=render-ready
+screen:readiness_scope=prototype-evidence-not-release-ready
 screen:render_id=render-adopt-receipt-export-compare-start-card-public-chronicle-continuity-slice-smoke-card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
 screen:title=Public chronicle launcher
 screen:subtitle=Choose start or resume for Public legacy with 228 continuity gain
@@ -935,6 +943,7 @@ command_receipt:version=pilgrim-loss-launcher-command-receipt-v1
 command_receipt:id=command-receipt-choice-screen-render-adopt-receipt-export-compare-start-card-public-chronicle-continuity-slice-smoke-card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke-resume
 command_receipt:ready=true
 command_receipt:kind=resume-command
+command_receipt:readiness_scope=prototype-evidence-not-release-ready
 command_receipt:choice_id=choice-screen-render-adopt-receipt-export-compare-start-card-public-chronicle-continuity-slice-smoke-card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke-resume
 command_receipt:selected_slot=resume
 command_receipt:selected_card=card-handoff-closeout-resume-save-pilgrim-loss-public-chronicle-continuity-slice-smoke
@@ -947,4 +956,6 @@ command_receipt:next_boundary=execute-launch-command
 ## Good stopping point
 
 The text-first launcher can now present start/resume options, record a player
-choice, and confirm the selected command is ready to execute.
+choice, and confirm the selected command is ready to execute as prototype
+evidence. Run `pwsh -NoProfile -File tests\check-launcher-readiness-scope.ps1`
+to verify launcher outputs do not imply release readiness.

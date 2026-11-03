@@ -53,9 +53,9 @@ cargo run --quiet --bin banish-muddle -- --save target\pilgrim-loss.muddle
 
 ## Role Review Summary
 
-BANISH does not currently expose `.roles/`. Mission review used documented
-product lenses: world-builder simulation, RALLY evidence, prototype/playable
-slice, MUDDLE adapter boundary, and future maintainer.
+BANISH exposes `.roles/ROLE.md`. Mission review uses the local world-builder
+simulation, RALLY evidence, prototype/playable slice, MUDDLE adapter boundary,
+originality/provenance, skeptical game-director, and future-agent lenses.
 
 Findings:
 

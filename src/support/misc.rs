@@ -6,8 +6,8 @@ use rally_core::{
     SimulationRun, ValidationFinding, ValidationReport,
 };
 use std::env;
-use std::path::{Path, PathBuf};
 use std::fs;
+use std::path::{Path, PathBuf};
 
 pub(crate) fn has_flag(name: &str) -> bool {
     env::args().any(|arg| arg == name)
@@ -1242,6 +1242,7 @@ pub(crate) fn build_campaign_launcher_manifest(
         telemetry,
         version: "pilgrim-loss-launcher-manifest-v1",
         save_status: "ready",
+        readiness_scope: LAUNCHER_READINESS_SCOPE,
     }
 }
 
@@ -1336,6 +1337,7 @@ pub(crate) fn build_campaign_launcher_handoff_packet(
         target: "future-ui",
         handoff_ready: true,
         version: "pilgrim-loss-launcher-handoff-v1",
+        readiness_scope: LAUNCHER_READINESS_SCOPE,
     }
 }
 
@@ -1402,6 +1404,7 @@ pub(crate) fn build_campaign_launcher_start_card(
         cta: "Start pilgrimage",
         target: "future-ui",
         version: "pilgrim-loss-launcher-start-card-v1",
+        readiness_scope: LAUNCHER_READINESS_SCOPE,
     }
 }
 
@@ -1500,6 +1503,7 @@ pub(crate) fn receipt_campaign_launcher_card_export(
         required_fields,
         adoption_target: "launcher-ui",
         version: "pilgrim-loss-launcher-card-export-receipt-v1",
+        readiness_scope: LAUNCHER_READINESS_SCOPE,
     }
 }
 
@@ -1524,6 +1528,7 @@ pub(crate) fn build_campaign_launcher_adoption_packet(
         adoption_ready,
         ui_cards,
         version: "pilgrim-loss-launcher-adoption-packet-v1",
+        readiness_scope: LAUNCHER_READINESS_SCOPE,
     }
 }
 
@@ -1572,6 +1577,7 @@ pub(crate) fn build_campaign_launcher_ui_render_packet(
         render_ready,
         slots,
         version: "pilgrim-loss-launcher-ui-render-packet-v1",
+        readiness_scope: LAUNCHER_READINESS_SCOPE,
     }
 }
 
@@ -1610,6 +1616,7 @@ pub(crate) fn build_campaign_launcher_ui_screen_summary(
         secondary_slot: "resume",
         status,
         version: "pilgrim-loss-launcher-ui-screen-v1",
+        readiness_scope: LAUNCHER_READINESS_SCOPE,
     }
 }
 
@@ -1694,6 +1701,7 @@ pub(crate) fn receipt_campaign_launcher_command(
         checks: vec!["slot-selected", "seed-bound", "command-present"],
         next_boundary: "execute-launch-command",
         version: "pilgrim-loss-launcher-command-receipt-v1",
+        readiness_scope: LAUNCHER_READINESS_SCOPE,
     }
 }
 
@@ -1745,7 +1753,11 @@ pub(crate) fn playable_goal_reason(goal: &str, result: &PlayableSliceResult) -> 
     }
 }
 
-pub(crate) fn playable_plan_prompt(goal: &str, plan: PlayablePlan, result: &PlayableSliceResult) -> String {
+pub(crate) fn playable_plan_prompt(
+    goal: &str,
+    plan: PlayablePlan,
+    result: &PlayableSliceResult,
+) -> String {
     format!(
         "Try {} for {}: use --pack {} --route {} --anchor {} to reach readiness {:.1}, memory {}, carryover {}, reputation {}, and loss severity {:.1}.",
         plan.label,
@@ -1782,7 +1794,11 @@ pub(crate) fn average_colonist_value(
     colonists.iter().map(value).sum::<i32>() as f64 / colonists.len().max(1) as f64
 }
 
-pub(crate) fn seasonal_penalty(rng: &mut RunSeed, variant: SettlementVariant, profile: DesignProfile) -> i32 {
+pub(crate) fn seasonal_penalty(
+    rng: &mut RunSeed,
+    variant: SettlementVariant,
+    profile: DesignProfile,
+) -> i32 {
     let base = 12 + variant.winter_penalty + profile.fuel_volatility / 3;
     if rng.percent_chance(25) {
         base + 18
@@ -1794,4 +1810,3 @@ pub(crate) fn seasonal_penalty(rng: &mut RunSeed, variant: SettlementVariant, pr
 pub(crate) fn final_population(result: &SettlementResult) -> u32 {
     result.years.last().map(|year| year.population).unwrap_or(0)
 }
-

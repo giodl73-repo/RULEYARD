@@ -6,8 +6,10 @@ use rally_core::{
     SimulationRun, ValidationFinding, ValidationReport,
 };
 use std::env;
-use std::path::{Path, PathBuf};
 use std::fs;
+use std::path::{Path, PathBuf};
+
+pub(crate) const LAUNCHER_READINESS_SCOPE: &str = "prototype-evidence-not-release-ready";
 
 #[derive(Debug, Clone, Copy)]
 pub(crate) struct SettlementVariant {
@@ -664,6 +666,7 @@ pub(crate) struct PlayableCampaignLauncherManifest {
     pub(crate) telemetry: PlayableCampaignLauncherTelemetry,
     pub(crate) manifest_id: String,
     pub(crate) save_status: &'static str,
+    pub(crate) readiness_scope: &'static str,
 }
 
 #[derive(Debug, Clone)]
@@ -701,6 +704,7 @@ pub(crate) struct PlayableCampaignLauncherHandoffPacket {
     pub(crate) packet_id: String,
     pub(crate) target: &'static str,
     pub(crate) handoff_ready: bool,
+    pub(crate) readiness_scope: &'static str,
 }
 
 #[derive(Debug, Clone)]
@@ -722,6 +726,7 @@ pub(crate) struct PlayableCampaignLauncherStartCard {
     pub(crate) subtitle: String,
     pub(crate) cta: &'static str,
     pub(crate) target: &'static str,
+    pub(crate) readiness_scope: &'static str,
 }
 
 #[derive(Debug, Clone)]
@@ -751,6 +756,7 @@ pub(crate) struct PlayableCampaignLauncherCardExportReceipt {
     pub(crate) accepted: bool,
     pub(crate) required_fields: Vec<&'static str>,
     pub(crate) adoption_target: &'static str,
+    pub(crate) readiness_scope: &'static str,
 }
 
 #[derive(Debug, Clone)]
@@ -761,6 +767,7 @@ pub(crate) struct PlayableCampaignLauncherAdoptionPacket {
     pub(crate) handoff_target: &'static str,
     pub(crate) adoption_ready: bool,
     pub(crate) ui_cards: Vec<String>,
+    pub(crate) readiness_scope: &'static str,
 }
 
 #[derive(Debug, Clone)]
@@ -781,6 +788,7 @@ pub(crate) struct PlayableCampaignLauncherUiRenderPacket {
     pub(crate) layout: &'static str,
     pub(crate) render_ready: bool,
     pub(crate) slots: Vec<PlayableCampaignLauncherRenderCardSlot>,
+    pub(crate) readiness_scope: &'static str,
 }
 
 #[derive(Debug, Clone)]
@@ -793,6 +801,7 @@ pub(crate) struct PlayableCampaignLauncherUiScreenSummary {
     pub(crate) primary_slot: &'static str,
     pub(crate) secondary_slot: &'static str,
     pub(crate) status: &'static str,
+    pub(crate) readiness_scope: &'static str,
 }
 
 #[derive(Debug, Clone)]
@@ -816,6 +825,7 @@ pub(crate) struct PlayableCampaignLauncherCommandReceipt {
     pub(crate) command_kind: &'static str,
     pub(crate) checks: Vec<&'static str>,
     pub(crate) next_boundary: &'static str,
+    pub(crate) readiness_scope: &'static str,
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -1076,4 +1086,3 @@ pub(crate) struct RootwaterSummary {
     pub(crate) average_overgrowth: f64,
     pub(crate) drought_break_rate: f64,
 }
-

@@ -6,8 +6,8 @@ use rally_core::{
     SimulationRun, ValidationFinding, ValidationReport,
 };
 use std::env;
-use std::path::{Path, PathBuf};
 use std::fs;
+use std::path::{Path, PathBuf};
 
 pub(crate) fn run_household_cli(seed: &str, runs: usize) {
     let seasons = option_value("--seasons")
@@ -1869,4 +1869,3 @@ pub(crate) fn run_rootwater_cli(seed: &str, runs: usize) {
         println!("{}:{}: {}", finding.severity, finding.code, finding.message);
     }
 }
-

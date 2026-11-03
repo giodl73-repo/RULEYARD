@@ -1,5 +1,21 @@
 # BANISH
 
+## Private Rust/WASM design desk
+
+Run the original First Winter model with your own seed, compare openings and
+profiles, or play/resume the native Pilgrim Loss text prototype in a browser.
+Full native results, findings, traces, session state, saves and Debug remain
+downloadable. The private workbench uses authenticated Actions artifact delivery
+and loopback serving, without public Pages publication.
+
+See [build/download guidance](browser/settlement-workbench/BUILD.md),
+[source/rights scope](browser/settlement-workbench/SOURCE-SCOPE.md) and the
+[execution wave](context/waves/2026-11-03-private-wasm/WAVE.md). Original gameplay,
+CLI, native manifest/lock and readiness gates stay unchanged. This remains
+exploratory design/prototype evidence; other lab streams and graphical clients
+retain their source/native contracts.
+
+
 **Settlement / world-building pressure lab for video-game design** — deterministic
 streams on [RALLY](https://github.com/giodl73-repo/RALLY) and a Pilgrim Loss play
 surface on [MUDDLE](https://github.com/giodl73-repo/MUDDLE). Not a shippable
@@ -30,6 +46,7 @@ years of food, fuel, housing, population, and winter pressure.
 
 ```powershell
 cargo test --quiet
+pwsh -NoProfile -File tests\check-launcher-readiness-scope.ps1
 cargo run --quiet -- --seed first-winter-smoke
 cargo run --quiet -- --seed first-winter-smoke --runs 24 --years 5
 cargo run --quiet -- --seed first-winter-smoke --compare-variants --runs 24 --years 5
@@ -125,6 +142,11 @@ product-owned title and default save/transcript/import/export paths. The first
 complete command arc is: `choose resume`, `inspect manifest`, `pack memory`,
 `go trail`, `scout route`, `ration supplies`, `go crossing`, `resolve loss`,
 `go camp`, `light hearth`, `closeout`.
+
+Launcher packets are prototype evidence, not release readiness. CLI outputs
+that expose ready/save/render/command status carry
+`readiness_scope=prototype-evidence-not-release-ready`, and
+`tests/check-launcher-readiness-scope.ps1` verifies that boundary.
 
 Variants:
 

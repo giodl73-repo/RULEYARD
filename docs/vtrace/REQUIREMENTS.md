@@ -31,9 +31,10 @@ Baseline date: 2026-06-01
 
 ## Role Review Summary
 
-BANISH does not currently expose `.roles/`. Requirements review used documented
-product lenses: world-builder simulation, RALLY evidence, prototype/playable
-slice, gamepack validation, MUDDLE boundary, and future maintainer.
+BANISH exposes `.roles/ROLE.md`. Requirements review uses the local
+world-builder simulation, RALLY evidence, prototype/playable slice, gamepack
+validation, MUDDLE boundary, originality/provenance, skeptical game-director,
+and future-agent lenses.
 
 Findings:
 

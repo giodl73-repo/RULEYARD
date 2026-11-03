@@ -1,0 +1,23 @@
+[package]
+name = "banish-workbench"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT"
+[workspace]
+[lib]
+crate-type = ["cdylib", "rlib"]
+[[bin]]
+name = "banish-workbench-control"
+path = "src/main.rs"
+[dependencies]
+rally-core = { git = "https://github.com/giodl73-repo/RALLY.git", rev = "dd0d9e2a82ede7e21a968ad648aaaa68f9655cfc" }
+muddle-core = { git = "https://github.com/giodl73-repo/MUDDLE.git", rev = "f3ed593128bdcd242057c8e71a707945d679524e" }
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.151"
+wasm-bindgen = "=0.2.127"
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"

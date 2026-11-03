@@ -21,14 +21,17 @@ Baseline date: 2026-06-01
 
 - Exploratory simulations cannot be cited as promoted product signals.
 - Playable evidence stays prototype-scoped until validation gates close.
+- Launcher ready/save/render/command packets carry
+  `readiness_scope=prototype-evidence-not-release-ready`.
 - Gamepack adoption is blocked by failed validation or unclear packet provenance.
 - BANISH must not claim clone fidelity.
 
 ## Role Review Summary
 
-BANISH does not currently expose `.roles/`. Review used documented product
-lenses: world-builder simulation, RALLY evidence, prototype/playable slice,
-gamepack validation, MUDDLE boundary, and future maintainer.
+BANISH exposes `.roles/ROLE.md`. Review uses the local world-builder
+simulation, RALLY evidence, prototype/playable slice, gamepack validation,
+MUDDLE boundary, originality/provenance, skeptical game-director, and
+future-agent lenses.
 
 No critical or major actionable findings remain. Acceptance thresholds and
 implementation tasks move to trace and work packages.

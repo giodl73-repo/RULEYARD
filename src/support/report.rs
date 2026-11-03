@@ -6,8 +6,8 @@ use rally_core::{
     SimulationRun, ValidationFinding, ValidationReport,
 };
 use std::env;
-use std::path::{Path, PathBuf};
 use std::fs;
+use std::path::{Path, PathBuf};
 
 pub(crate) fn compare_to_baseline(
     baseline: &BatchSummary,
@@ -774,4 +774,3 @@ pub(crate) fn metric_value(metrics: &[SimulationMetric], name: &str) -> f64 {
         .map(|metric| metric.value)
         .unwrap_or(0.0)
 }
-

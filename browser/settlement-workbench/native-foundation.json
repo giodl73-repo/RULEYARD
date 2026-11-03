@@ -1,0 +1,893 @@
+{
+  "commit": "5f0e121c0981f71a68201d7a3f2a3843ee7d28c3",
+  "files": [
+    {
+      "path": ".claude/skills/banish-pulse/SKILL.md",
+      "mode": "100644",
+      "sha256": "3d4015f7ecac1a947c440441e03cafc28f473560f39b727956b9b326f7c6d76a",
+      "normalized_sha256": "3d4015f7ecac1a947c440441e03cafc28f473560f39b727956b9b326f7c6d76a"
+    },
+    {
+      "path": ".claude/skills/banish-research/SKILL.md",
+      "mode": "100644",
+      "sha256": "058ad95c33e6de1e3678eec818945b32d56bd847acd8746d450c33b994135051",
+      "normalized_sha256": "058ad95c33e6de1e3678eec818945b32d56bd847acd8746d450c33b994135051"
+    },
+    {
+      "path": ".claude/skills/banish-wave/SKILL.md",
+      "mode": "100644",
+      "sha256": "729683a1f33270b222594a24e38201775efa641eabd6af01dbcb68853cd01abe",
+      "normalized_sha256": "729683a1f33270b222594a24e38201775efa641eabd6af01dbcb68853cd01abe"
+    },
+    {
+      "path": ".github/workflows/rust.yml",
+      "mode": "100644",
+      "sha256": "dce6dad9f9a0d0015006105d34490ed1a2fc99a65fff103d3fd241adb8dd4504",
+      "normalized_sha256": "dce6dad9f9a0d0015006105d34490ed1a2fc99a65fff103d3fd241adb8dd4504"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "sha256": "cb412bd9369b706776c4af7eb6f4c050cbaf70ddd669582decb12b474d47e8e1",
+      "normalized_sha256": "cb412bd9369b706776c4af7eb6f4c050cbaf70ddd669582decb12b474d47e8e1"
+    },
+    {
+      "path": ".pitfall/PITFALL.md",
+      "mode": "100644",
+      "sha256": "5aac61ae2625783af5b6ff85def650ca7084456faab497ecf486016250d515bd",
+      "normalized_sha256": "5aac61ae2625783af5b6ff85def650ca7084456faab497ecf486016250d515bd"
+    },
+    {
+      "path": ".pitfall/banish-invariants.md",
+      "mode": "100644",
+      "sha256": "718b9a2d1e026815a68d89e0c7ac8e84ea299667fa02b41a316f5e47a76ecd1f",
+      "normalized_sha256": "718b9a2d1e026815a68d89e0c7ac8e84ea299667fa02b41a316f5e47a76ecd1f"
+    },
+    {
+      "path": ".pitfall/banish-pitfalls.md",
+      "mode": "100644",
+      "sha256": "21339907fd63beda3afead70867ed09e4a8733ee42638db2a035c308d2751806",
+      "normalized_sha256": "21339907fd63beda3afead70867ed09e4a8733ee42638db2a035c308d2751806"
+    },
+    {
+      "path": ".pitfall/banish-principles.md",
+      "mode": "100644",
+      "sha256": "44e957630ea58c1f6e4a470da5cf303d6969ba0e049837dc44e97a1d3163e218",
+      "normalized_sha256": "44e957630ea58c1f6e4a470da5cf303d6969ba0e049837dc44e97a1d3163e218"
+    },
+    {
+      "path": ".roles/ROLE.md",
+      "mode": "100644",
+      "sha256": "0a1d71360f96138d545b57b629842a83746187c0d8f0cd00ab5b669175d939e0",
+      "normalized_sha256": "0a1d71360f96138d545b57b629842a83746187c0d8f0cd00ab5b669175d939e0"
+    },
+    {
+      "path": ".roles/editorial/evidence-contract-editor.md",
+      "mode": "100644",
+      "sha256": "68c5919266346805fd7ac9cd29cdc244769b47f167c5eeae2e69eeaac9c2f726",
+      "normalized_sha256": "68c5919266346805fd7ac9cd29cdc244769b47f167c5eeae2e69eeaac9c2f726"
+    },
+    {
+      "path": ".roles/editorial/product-narrative-editor.md",
+      "mode": "100644",
+      "sha256": "e98c3b170014e2235332039eab0f21ea6eca8c32378c8dda892db78ce2aa7261",
+      "normalized_sha256": "e98c3b170014e2235332039eab0f21ea6eca8c32378c8dda892db78ce2aa7261"
+    },
+    {
+      "path": ".roles/parliament/originality-and-provenance-reviewer.md",
+      "mode": "100644",
+      "sha256": "f79bfea307e06a5f7445a5737a6cd073a4dd6b9639fe21a5ce2f41df8b29b722",
+      "normalized_sha256": "f79bfea307e06a5f7445a5737a6cd073a4dd6b9639fe21a5ce2f41df8b29b722"
+    },
+    {
+      "path": ".roles/parliament/playable-slice-producer.md",
+      "mode": "100644",
+      "sha256": "c0875209b0c6711473c892325e9b1234f19396c0947e9f124a2eac636b3b8ed3",
+      "normalized_sha256": "c0875209b0c6711473c892325e9b1234f19396c0947e9f124a2eac636b3b8ed3"
+    },
+    {
+      "path": ".roles/parliament/shared-kernel-boundary-engineer.md",
+      "mode": "100644",
+      "sha256": "62b14d627874ef25caec4fa96f996a98b5b50dc3a476adb65514450b02136d11",
+      "normalized_sha256": "62b14d627874ef25caec4fa96f996a98b5b50dc3a476adb65514450b02136d11"
+    },
+    {
+      "path": ".roles/parliament/simulation-evidence-auditor.md",
+      "mode": "100644",
+      "sha256": "e2bd6c859b4f2d94555332ccd451dc85cd3e3b0585f44b36eb5a5adb36302aff",
+      "normalized_sha256": "e2bd6c859b4f2d94555332ccd451dc85cd3e3b0585f44b36eb5a5adb36302aff"
+    },
+    {
+      "path": ".roles/parliament/skeptical-game-director.md",
+      "mode": "100644",
+      "sha256": "ca6b66dfd9ad36dd5e1166654b42bb08a27856085b0275c13f6c6c788d36e4c8",
+      "normalized_sha256": "ca6b66dfd9ad36dd5e1166654b42bb08a27856085b0275c13f6c6c788d36e4c8"
+    },
+    {
+      "path": ".roles/parliament/world-building-systems-designer.md",
+      "mode": "100644",
+      "sha256": "852aee18062d3e74f639ff13f729206163c4cd0aaadf90d9b8833a8ee2ea72ae",
+      "normalized_sha256": "852aee18062d3e74f639ff13f729206163c4cd0aaadf90d9b8833a8ee2ea72ae"
+    },
+    {
+      "path": ".roles/stakeholders/future-agent.md",
+      "mode": "100644",
+      "sha256": "badc79b69ad1dde06f09097a57edfe8eae056b3e83454b33b821b45fcf791128",
+      "normalized_sha256": "badc79b69ad1dde06f09097a57edfe8eae056b3e83454b33b821b45fcf791128"
+    },
+    {
+      "path": ".roles/stakeholders/gameplay-programmer.md",
+      "mode": "100644",
+      "sha256": "e45ef3588e5fbb47380dfb6dd405f205af8762c13a902e17ee5bb466c84f96a0",
+      "normalized_sha256": "e45ef3588e5fbb47380dfb6dd405f205af8762c13a902e17ee5bb466c84f96a0"
+    },
+    {
+      "path": ".roles/stakeholders/world-builder-player.md",
+      "mode": "100644",
+      "sha256": "15c375a5c59d5b643229326eac082147a326809c05b6f3e67327a566fcc8d67a",
+      "normalized_sha256": "15c375a5c59d5b643229326eac082147a326809c05b6f3e67327a566fcc8d67a"
+    },
+    {
+      "path": "Cargo.lock",
+      "mode": "100644",
+      "sha256": "acbbaf93e5b3353cf91fd5e30b16f8f7ceb76d06ff2ace55e96edf456556c717",
+      "normalized_sha256": "acbbaf93e5b3353cf91fd5e30b16f8f7ceb76d06ff2ace55e96edf456556c717"
+    },
+    {
+      "path": "Cargo.toml",
+      "mode": "100644",
+      "sha256": "4b6785e84b68f6dec990037e8a940ef3089679e7c3081db8ae273ea0c045afbf",
+      "normalized_sha256": "4b6785e84b68f6dec990037e8a940ef3089679e7c3081db8ae273ea0c045afbf"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "sha256": "8d427843eeea88769ed30f9142116383eb408a7db3ee9897f41556b9ef2f3227",
+      "normalized_sha256": "358ff222020deb198fe8e1fb3b2fa1a3d753545217708e8795bb225cf3e56beb"
+    },
+    {
+      "path": "PRODUCT_PLAN.md",
+      "mode": "100644",
+      "sha256": "16475ece9a38ae289f4cdcda7e0629d3b2922fca38b1e48c6d029c0dc9008c37",
+      "normalized_sha256": "16475ece9a38ae289f4cdcda7e0629d3b2922fca38b1e48c6d029c0dc9008c37"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "sha256": "fbe93a83df36201e094d85b1672084e765c2b61f695d5407555789099ef34eb8",
+      "normalized_sha256": "fbe93a83df36201e094d85b1672084e765c2b61f695d5407555789099ef34eb8"
+    },
+    {
+      "path": "SHOWCASE.md",
+      "mode": "100644",
+      "sha256": "b52408efe618d8f2f735859f22c3b289cf9eac9fcd3f635f1182cf04748576b3",
+      "normalized_sha256": "b52408efe618d8f2f735859f22c3b289cf9eac9fcd3f635f1182cf04748576b3"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/WAVE.md",
+      "mode": "100644",
+      "sha256": "91fe8997ad17aec434a39528209774502cdfa9d1ec5addde20e95fc09c5f412c",
+      "normalized_sha256": "91fe8997ad17aec434a39528209774502cdfa9d1ec5addde20e95fc09c5f412c"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-01.md",
+      "mode": "100644",
+      "sha256": "b585883588b147898146807a476105987a49e9a72a7b02845ca88a3e627b4218",
+      "normalized_sha256": "b585883588b147898146807a476105987a49e9a72a7b02845ca88a3e627b4218"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-02.md",
+      "mode": "100644",
+      "sha256": "a508d8454c710a21a1d1527435a5844dd1c37e38af4ef5e5491f189ba6943ca3",
+      "normalized_sha256": "a508d8454c710a21a1d1527435a5844dd1c37e38af4ef5e5491f189ba6943ca3"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-03.md",
+      "mode": "100644",
+      "sha256": "4d198232712a8b5954a83796e4a698521fe03ca288b2f43a735cca4f7c20aa6a",
+      "normalized_sha256": "4d198232712a8b5954a83796e4a698521fe03ca288b2f43a735cca4f7c20aa6a"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-04.md",
+      "mode": "100644",
+      "sha256": "81202195cc062f03620ef93cec3df6aa2a5f1209081dd08aeb5364c7f3d1c4e9",
+      "normalized_sha256": "81202195cc062f03620ef93cec3df6aa2a5f1209081dd08aeb5364c7f3d1c4e9"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-05.md",
+      "mode": "100644",
+      "sha256": "af34cd5d0b27c5c8ffff244439b9c97145a9113f3ffa0e1eb1b35a3eb057782b",
+      "normalized_sha256": "af34cd5d0b27c5c8ffff244439b9c97145a9113f3ffa0e1eb1b35a3eb057782b"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-06.md",
+      "mode": "100644",
+      "sha256": "7cf982a0a25f854d9b091df1308c005f116590533eead362b0f1c571459eb34f",
+      "normalized_sha256": "7cf982a0a25f854d9b091df1308c005f116590533eead362b0f1c571459eb34f"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-07.md",
+      "mode": "100644",
+      "sha256": "74447fd30c35d08fb861090181f09dfe59b3e8ed7b39725210cbcdcb38a528aa",
+      "normalized_sha256": "74447fd30c35d08fb861090181f09dfe59b3e8ed7b39725210cbcdcb38a528aa"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-08.md",
+      "mode": "100644",
+      "sha256": "2c235c7d6ee64520121a81c85841039ccffcab2c16569461025435496740670f",
+      "normalized_sha256": "2c235c7d6ee64520121a81c85841039ccffcab2c16569461025435496740670f"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-09.md",
+      "mode": "100644",
+      "sha256": "3fad7dc188b9404d2a33b88a06083ec45dd4e43a4ba50aad69e44d3c8329f7f3",
+      "normalized_sha256": "3fad7dc188b9404d2a33b88a06083ec45dd4e43a4ba50aad69e44d3c8329f7f3"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-10.md",
+      "mode": "100644",
+      "sha256": "cd7f37e1d27d5c8b58a8d95b93a1948355d4354472562c50f6588404f4a938bf",
+      "normalized_sha256": "cd7f37e1d27d5c8b58a8d95b93a1948355d4354472562c50f6588404f4a938bf"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-11.md",
+      "mode": "100644",
+      "sha256": "87d561825ff09188cc561d3b3d559a57356784f83e6a2114f13eccdc04fd16e1",
+      "normalized_sha256": "87d561825ff09188cc561d3b3d559a57356784f83e6a2114f13eccdc04fd16e1"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-12.md",
+      "mode": "100644",
+      "sha256": "61b782c2df9cad47f8d659aadaba73b81d0f2b42ae8cdc3c43f1053e8ac4d0f8",
+      "normalized_sha256": "61b782c2df9cad47f8d659aadaba73b81d0f2b42ae8cdc3c43f1053e8ac4d0f8"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-13.md",
+      "mode": "100644",
+      "sha256": "4e6e325b8facc87627d0b954e10732ae04a3ab719e9053fd07ae9bf2b02563aa",
+      "normalized_sha256": "4e6e325b8facc87627d0b954e10732ae04a3ab719e9053fd07ae9bf2b02563aa"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-14.md",
+      "mode": "100644",
+      "sha256": "277f920886cc82b07fd744d61997dc0b2a4664f564b2be067c7f5d55702144a0",
+      "normalized_sha256": "277f920886cc82b07fd744d61997dc0b2a4664f564b2be067c7f5d55702144a0"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-15.md",
+      "mode": "100644",
+      "sha256": "6706b5e7da370235a3a175aa56da0d220d18377d0da2b74de5605c8c614b070b",
+      "normalized_sha256": "6706b5e7da370235a3a175aa56da0d220d18377d0da2b74de5605c8c614b070b"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-16.md",
+      "mode": "100644",
+      "sha256": "1a69abb10ae5badbe7133f7505b119ae6d9b5701739cd1ea070ad801cfa8dbc1",
+      "normalized_sha256": "1a69abb10ae5badbe7133f7505b119ae6d9b5701739cd1ea070ad801cfa8dbc1"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-17.md",
+      "mode": "100644",
+      "sha256": "1bcbeeaef0a6c08c4b3e4c189315d115e5885b618f466880915024fcdab6d35b",
+      "normalized_sha256": "1bcbeeaef0a6c08c4b3e4c189315d115e5885b618f466880915024fcdab6d35b"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-18.md",
+      "mode": "100644",
+      "sha256": "6dfd40553908ef03ca5b906ad06ddea8464447c77e25c1d11dfed2efb4f2d56a",
+      "normalized_sha256": "6dfd40553908ef03ca5b906ad06ddea8464447c77e25c1d11dfed2efb4f2d56a"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-19.md",
+      "mode": "100644",
+      "sha256": "fb5d9e698a8823fb97863fcd968776bad958ca1ad9680037ebc089c7ea3cb6ab",
+      "normalized_sha256": "fb5d9e698a8823fb97863fcd968776bad958ca1ad9680037ebc089c7ea3cb6ab"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-20.md",
+      "mode": "100644",
+      "sha256": "bdebb2c827d3eb7f744f32ebfb4744108dd8e28a57a635b9892a05cbc4e1b54a",
+      "normalized_sha256": "bdebb2c827d3eb7f744f32ebfb4744108dd8e28a57a635b9892a05cbc4e1b54a"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-21.md",
+      "mode": "100644",
+      "sha256": "2971dc3ba75cbed3d30b8bf44a3f130c37fa60578029cd8d6a97db50f339f007",
+      "normalized_sha256": "2971dc3ba75cbed3d30b8bf44a3f130c37fa60578029cd8d6a97db50f339f007"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-22.md",
+      "mode": "100644",
+      "sha256": "14c32fa1c0762988eee7eef644fabccdfc29837615dfe870a1a4d289b5abba20",
+      "normalized_sha256": "14c32fa1c0762988eee7eef644fabccdfc29837615dfe870a1a4d289b5abba20"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-23.md",
+      "mode": "100644",
+      "sha256": "97bcc21fa71f970e50e30ab00975f2d99312fe979ba295c8246d4f674d2e05f9",
+      "normalized_sha256": "97bcc21fa71f970e50e30ab00975f2d99312fe979ba295c8246d4f674d2e05f9"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-24.md",
+      "mode": "100644",
+      "sha256": "76a012ba13d8762181828ecebf113e88528f1f389b1a5eafa9c45969cb39caa9",
+      "normalized_sha256": "76a012ba13d8762181828ecebf113e88528f1f389b1a5eafa9c45969cb39caa9"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-25.md",
+      "mode": "100644",
+      "sha256": "d6fbfe42811ef8d8dd40cd59dc0618b93b39e2e205f14c898afdf6febb6c27ad",
+      "normalized_sha256": "d6fbfe42811ef8d8dd40cd59dc0618b93b39e2e205f14c898afdf6febb6c27ad"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-26.md",
+      "mode": "100644",
+      "sha256": "ef6ee285877949c46775ecbd57cdc4c7accc989e8a1b02e05ea348a1fd11fc98",
+      "normalized_sha256": "ef6ee285877949c46775ecbd57cdc4c7accc989e8a1b02e05ea348a1fd11fc98"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-27.md",
+      "mode": "100644",
+      "sha256": "132cedca10de119f06178bed27080835f62ac737177d3b72fe337f51b2fd44d8",
+      "normalized_sha256": "132cedca10de119f06178bed27080835f62ac737177d3b72fe337f51b2fd44d8"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-28.md",
+      "mode": "100644",
+      "sha256": "e82d074a7e423e6cc13b4b40e552cd769b2f56ddd7be8c4a9cffee06d99998b1",
+      "normalized_sha256": "e82d074a7e423e6cc13b4b40e552cd769b2f56ddd7be8c4a9cffee06d99998b1"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-29.md",
+      "mode": "100644",
+      "sha256": "8d22814e70a94d561745bd7a917a5c75648177b3c1d28010afdf2709697224be",
+      "normalized_sha256": "8d22814e70a94d561745bd7a917a5c75648177b3c1d28010afdf2709697224be"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-30.md",
+      "mode": "100644",
+      "sha256": "88c2ccdfdcc0768370b47516de6e370c4ccb7930710fd5b96a1c88ead51df303",
+      "normalized_sha256": "88c2ccdfdcc0768370b47516de6e370c4ccb7930710fd5b96a1c88ead51df303"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-31.md",
+      "mode": "100644",
+      "sha256": "e93f89c6acd4abd31a6b736a2e1caff9a9de05c6bb49eba68ef8a570b2bc4612",
+      "normalized_sha256": "e93f89c6acd4abd31a6b736a2e1caff9a9de05c6bb49eba68ef8a570b2bc4612"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-32.md",
+      "mode": "100644",
+      "sha256": "0cdd827bcb4b7602ecf8e02aa51320a5bfd83a7b9a08d3416fc6a36315a0e215",
+      "normalized_sha256": "0cdd827bcb4b7602ecf8e02aa51320a5bfd83a7b9a08d3416fc6a36315a0e215"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-33.md",
+      "mode": "100644",
+      "sha256": "87e6cd2691b1e2d078d56d7415767f8ae7532ead00492130ad01999aa0a7fcc9",
+      "normalized_sha256": "87e6cd2691b1e2d078d56d7415767f8ae7532ead00492130ad01999aa0a7fcc9"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-34.md",
+      "mode": "100644",
+      "sha256": "4073593eed1745df308c8bc76758ab5877d6e5bc5a580d462f7e2862f386fe51",
+      "normalized_sha256": "4073593eed1745df308c8bc76758ab5877d6e5bc5a580d462f7e2862f386fe51"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-35.md",
+      "mode": "100644",
+      "sha256": "45b8494d557973b51ebae97c1335f117abdbe12964b8914268fe7eb26bafcf37",
+      "normalized_sha256": "45b8494d557973b51ebae97c1335f117abdbe12964b8914268fe7eb26bafcf37"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-36.md",
+      "mode": "100644",
+      "sha256": "0743af85a2651482f068fac44b5343f3475dbbae2ec099c610ced9179cbc29a8",
+      "normalized_sha256": "0743af85a2651482f068fac44b5343f3475dbbae2ec099c610ced9179cbc29a8"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-37.md",
+      "mode": "100644",
+      "sha256": "f4eb6d39a73d0e240ec64b5a36bd9003aff2fa4583829659adf4816604bb660f",
+      "normalized_sha256": "f4eb6d39a73d0e240ec64b5a36bd9003aff2fa4583829659adf4816604bb660f"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-38.md",
+      "mode": "100644",
+      "sha256": "d903029229ac769b03a088108319107734d42a92e81e2c353a7262a848fe8e3f",
+      "normalized_sha256": "d903029229ac769b03a088108319107734d42a92e81e2c353a7262a848fe8e3f"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-39.md",
+      "mode": "100644",
+      "sha256": "cf6a986006c962848290a62b2878aa4955afe25f9a3da96fdeed866ca9d64955",
+      "normalized_sha256": "cf6a986006c962848290a62b2878aa4955afe25f9a3da96fdeed866ca9d64955"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-40.md",
+      "mode": "100644",
+      "sha256": "a11bdf5d866cf78a02ec6272d3a25ac166ab318c8988d1ee725413da633f527b",
+      "normalized_sha256": "a11bdf5d866cf78a02ec6272d3a25ac166ab318c8988d1ee725413da633f527b"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-41.md",
+      "mode": "100644",
+      "sha256": "1aebd209b0b76d11e52795e39fbb78251b13e1b34912874ebf6d9213aa6dd730",
+      "normalized_sha256": "1aebd209b0b76d11e52795e39fbb78251b13e1b34912874ebf6d9213aa6dd730"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-42.md",
+      "mode": "100644",
+      "sha256": "94df93ee65d3b027173cbe4f7c384b9676c68974b0355dcf90b22e68c93d61c1",
+      "normalized_sha256": "94df93ee65d3b027173cbe4f7c384b9676c68974b0355dcf90b22e68c93d61c1"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-43.md",
+      "mode": "100644",
+      "sha256": "c85d34208334f917904be49d7bde3501ce7858274c13f37292482f497422086d",
+      "normalized_sha256": "c85d34208334f917904be49d7bde3501ce7858274c13f37292482f497422086d"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-44.md",
+      "mode": "100644",
+      "sha256": "1279cc8041e11d569fc1603f86b1e9921947755b9dd249959988d428c00c345c",
+      "normalized_sha256": "1279cc8041e11d569fc1603f86b1e9921947755b9dd249959988d428c00c345c"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-45.md",
+      "mode": "100644",
+      "sha256": "8221efe332fc508131a167850aea23dcbf9a0c43e86012eccc23bd530bf565fe",
+      "normalized_sha256": "8221efe332fc508131a167850aea23dcbf9a0c43e86012eccc23bd530bf565fe"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-46.md",
+      "mode": "100644",
+      "sha256": "a690780cb0869ca75889642a25344c7ae23954ad88d31b1ba87693f5b3a45074",
+      "normalized_sha256": "a690780cb0869ca75889642a25344c7ae23954ad88d31b1ba87693f5b3a45074"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-47.md",
+      "mode": "100644",
+      "sha256": "acf2aed345de3cee7412979dc6b7256c5f59a9bcd6e9b853c6d49f9205ec9e04",
+      "normalized_sha256": "acf2aed345de3cee7412979dc6b7256c5f59a9bcd6e9b853c6d49f9205ec9e04"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-48.md",
+      "mode": "100644",
+      "sha256": "c484272866fac284b504483533fdf1181be657379a0e125330c2872bb04590ac",
+      "normalized_sha256": "c484272866fac284b504483533fdf1181be657379a0e125330c2872bb04590ac"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-49.md",
+      "mode": "100644",
+      "sha256": "2a41cd3502867df090c8726c4fef85b9cc4c995437ad2849c381f28edd409a40",
+      "normalized_sha256": "2a41cd3502867df090c8726c4fef85b9cc4c995437ad2849c381f28edd409a40"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-50.md",
+      "mode": "100644",
+      "sha256": "1db5d6e11436fb76102f1b00b9d81690036d0faa0c1ef8e3417dd7bad1f3fad8",
+      "normalized_sha256": "1db5d6e11436fb76102f1b00b9d81690036d0faa0c1ef8e3417dd7bad1f3fad8"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-51.md",
+      "mode": "100644",
+      "sha256": "e44c1fc67ad1e0e8bdbf2b03cdfb4c22da809d826ca8953efbd0475e08d9c004",
+      "normalized_sha256": "e44c1fc67ad1e0e8bdbf2b03cdfb4c22da809d826ca8953efbd0475e08d9c004"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-52.md",
+      "mode": "100644",
+      "sha256": "17a60c296175960468440eb065be42dc01033bb358cf8a90d4eeadb182bc3b94",
+      "normalized_sha256": "17a60c296175960468440eb065be42dc01033bb358cf8a90d4eeadb182bc3b94"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-53.md",
+      "mode": "100644",
+      "sha256": "14637f420afd608b270a368cbffe134e1a1159f1535e0e6849d53ac855401dac",
+      "normalized_sha256": "14637f420afd608b270a368cbffe134e1a1159f1535e0e6849d53ac855401dac"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-54.md",
+      "mode": "100644",
+      "sha256": "e80530a451ee78581b410f0fc67fcf067603aa4b7b6e302360a0e78361a5332b",
+      "normalized_sha256": "e80530a451ee78581b410f0fc67fcf067603aa4b7b6e302360a0e78361a5332b"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-55.md",
+      "mode": "100644",
+      "sha256": "9f04ad05816d61ac14211205f4a47c3882c629809ca05c5516f0843a2eb8660a",
+      "normalized_sha256": "9f04ad05816d61ac14211205f4a47c3882c629809ca05c5516f0843a2eb8660a"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-56.md",
+      "mode": "100644",
+      "sha256": "de1c72cba56f4ccf7391ee8c8434f53bf00d2e77d22de8e6919d8849582ebc31",
+      "normalized_sha256": "de1c72cba56f4ccf7391ee8c8434f53bf00d2e77d22de8e6919d8849582ebc31"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-57.md",
+      "mode": "100644",
+      "sha256": "0ad0bc97dec2ec67a4e546fd624c41a91ce6819db9a20259ab9a87ae3501dc58",
+      "normalized_sha256": "0ad0bc97dec2ec67a4e546fd624c41a91ce6819db9a20259ab9a87ae3501dc58"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-58.md",
+      "mode": "100644",
+      "sha256": "70fb4f2b9005497e157dbab53b449d462019f391d4505e800c046e7937f9512c",
+      "normalized_sha256": "70fb4f2b9005497e157dbab53b449d462019f391d4505e800c046e7937f9512c"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-59.md",
+      "mode": "100644",
+      "sha256": "c43431e5d738604ec8fab094dbb63c81cdb64f1235c25e4fe5e799d2d70c4f01",
+      "normalized_sha256": "c43431e5d738604ec8fab094dbb63c81cdb64f1235c25e4fe5e799d2d70c4f01"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-60.md",
+      "mode": "100644",
+      "sha256": "6510ba43dc097e55d454e9cf21dacf8307aaaf5c71ea388036a25b5ca198deea",
+      "normalized_sha256": "6510ba43dc097e55d454e9cf21dacf8307aaaf5c71ea388036a25b5ca198deea"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-61.md",
+      "mode": "100644",
+      "sha256": "8f04b47d0267bcc3c965df2a1fe1853795f1289d4d1dfdcf3f96eec83f3a546f",
+      "normalized_sha256": "8f04b47d0267bcc3c965df2a1fe1853795f1289d4d1dfdcf3f96eec83f3a546f"
+    },
+    {
+      "path": "context/waves/2026-05-16-first-winter-settlement-simulator/pulses/pulse-62.md",
+      "mode": "100644",
+      "sha256": "a4605ffaa2ca9d245332d6f03b0158986b9f3444570cb64449ad4544f7b0da1b",
+      "normalized_sha256": "a4605ffaa2ca9d245332d6f03b0158986b9f3444570cb64449ad4544f7b0da1b"
+    },
+    {
+      "path": "context/waves/PHASES.md",
+      "mode": "100644",
+      "sha256": "3f9ab2c78a5c7508490084e944a9fbf6d3b68ffafe35c1837b9ebfca504a5051",
+      "normalized_sha256": "3f9ab2c78a5c7508490084e944a9fbf6d3b68ffafe35c1837b9ebfca504a5051"
+    },
+    {
+      "path": "data/knowledge-system-gamepack.json",
+      "mode": "100644",
+      "sha256": "1cad3ecdd8a8f7a9f43685543646d79c7d7d072203a1f0eba847537c62320e1c",
+      "normalized_sha256": "1cad3ecdd8a8f7a9f43685543646d79c7d7d072203a1f0eba847537c62320e1c"
+    },
+    {
+      "path": "data/nature-rite-gamepack.json",
+      "mode": "100644",
+      "sha256": "59402e148b7c2d2085d50152463e6dd65667b82ca2bf5052a6ab5820c5d847b8",
+      "normalized_sha256": "59402e148b7c2d2085d50152463e6dd65667b82ca2bf5052a6ab5820c5d847b8"
+    },
+    {
+      "path": "data/panel-loop-gamepack.json",
+      "mode": "100644",
+      "sha256": "6ae3b9a2c065543ad96c35ea2695bfa6b0f3b05fd5f0cff2162fd701a2d61c75",
+      "normalized_sha256": "6ae3b9a2c065543ad96c35ea2695bfa6b0f3b05fd5f0cff2162fd701a2d61c75"
+    },
+    {
+      "path": "data/world-builder-corpus.csv",
+      "mode": "100644",
+      "sha256": "9030f6806b307ecaac68c9fa341294d6a8c173c8926374d66259e900a5455714",
+      "normalized_sha256": "9030f6806b307ecaac68c9fa341294d6a8c173c8926374d66259e900a5455714"
+    },
+    {
+      "path": "docs/canon-ash-vale-scenario.md",
+      "mode": "100644",
+      "sha256": "b2c7d9541d04cf3864b4418648a0580bbea6a6340c633841a049c99fc9ab2a79",
+      "normalized_sha256": "b2c7d9541d04cf3864b4418648a0580bbea6a6340c633841a049c99fc9ab2a79"
+    },
+    {
+      "path": "docs/corpus-50.md",
+      "mode": "100644",
+      "sha256": "c4829bb79011c6ac9f8afb01d3d1f1589c8c6d58cf4104568004590923963ffb",
+      "normalized_sha256": "c4829bb79011c6ac9f8afb01d3d1f1589c8c6d58cf4104568004590923963ffb"
+    },
+    {
+      "path": "docs/corpus-60.md",
+      "mode": "100644",
+      "sha256": "18b95d7b8cca376932c832f48977dc22d0d2156c4d57242939ca6a7cb3bb0dbe",
+      "normalized_sha256": "18b95d7b8cca376932c832f48977dc22d0d2156c4d57242939ca6a7cb3bb0dbe"
+    },
+    {
+      "path": "docs/dev/cli-layout.md",
+      "mode": "100644",
+      "sha256": "ff19313a8761294fc8525bfa309ee94a7be85eb839e048f3ad056c21a229b6d6",
+      "normalized_sha256": "ff19313a8761294fc8525bfa309ee94a7be85eb839e048f3ad056c21a229b6d6"
+    },
+    {
+      "path": "docs/evolved-categories.md",
+      "mode": "100644",
+      "sha256": "eaf83cbfde47cf009bd9bb1da488e3fd0e757e762856358b96afd8fcd1445205",
+      "normalized_sha256": "eaf83cbfde47cf009bd9bb1da488e3fd0e757e762856358b96afd8fcd1445205"
+    },
+    {
+      "path": "docs/game-analysis.md",
+      "mode": "100644",
+      "sha256": "de72b0004dd3270f36be1ebf4b93a9992295533c529e5ab6a6cf15819e44cfd9",
+      "normalized_sha256": "de72b0004dd3270f36be1ebf4b93a9992295533c529e5ab6a6cf15819e44cfd9"
+    },
+    {
+      "path": "docs/knowledge-system-gamepack.md",
+      "mode": "100644",
+      "sha256": "81453d7d60b232b242194ffc50e9b726a6becd55ac8d2ec40556d2f5beeba325",
+      "normalized_sha256": "81453d7d60b232b242194ffc50e9b726a6becd55ac8d2ec40556d2f5beeba325"
+    },
+    {
+      "path": "docs/nature-rite-gamepack.md",
+      "mode": "100644",
+      "sha256": "a65c98ee96feeddece29b28f3b9490eaaee8d9fd0f5591b020a997c9a73c5fcd",
+      "normalized_sha256": "a65c98ee96feeddece29b28f3b9490eaaee8d9fd0f5591b020a997c9a73c5fcd"
+    },
+    {
+      "path": "docs/original-designs.md",
+      "mode": "100644",
+      "sha256": "13a603e763833b9bec75a756e573f637fa89b10ea102860519263083cfa59b48",
+      "normalized_sha256": "13a603e763833b9bec75a756e573f637fa89b10ea102860519263083cfa59b48"
+    },
+    {
+      "path": "docs/panel-loop-gamepack.md",
+      "mode": "100644",
+      "sha256": "29ceb549366e4c9719bb6e95734313e009484bd3b164db1181aeaba8ff3221f0",
+      "normalized_sha256": "29ceb549366e4c9719bb6e95734313e009484bd3b164db1181aeaba8ff3221f0"
+    },
+    {
+      "path": "docs/pilgrim-loss-spine.md",
+      "mode": "100644",
+      "sha256": "3cd7dd9944bc4aa9fa07606450975bef47976d7a4bc59161f4cef7e2251e3cee",
+      "normalized_sha256": "3cd7dd9944bc4aa9fa07606450975bef47976d7a4bc59161f4cef7e2251e3cee"
+    },
+    {
+      "path": "docs/porto-ceres-map-project.md",
+      "mode": "100644",
+      "sha256": "9343c55371646eb4f387096d47b8d613e1635aad91aab698e0ce558ad9cbaa2b",
+      "normalized_sha256": "9343c55371646eb4f387096d47b8d613e1635aad91aab698e0ce558ad9cbaa2b"
+    },
+    {
+      "path": "docs/prototypes.md",
+      "mode": "100644",
+      "sha256": "f4637e9c111e1a23cf39c80d37dc70cd534b6a98fc25d4877348bc2e55f89562",
+      "normalized_sha256": "f4637e9c111e1a23cf39c80d37dc70cd534b6a98fc25d4877348bc2e55f89562"
+    },
+    {
+      "path": "docs/scenarium-adoption.md",
+      "mode": "100644",
+      "sha256": "a75cffff5ba0a6fb2bcd0118fdbbadc26b99608f1ccd2ad72b5421e1d6f0b896",
+      "normalized_sha256": "a75cffff5ba0a6fb2bcd0118fdbbadc26b99608f1ccd2ad72b5421e1d6f0b896"
+    },
+    {
+      "path": "docs/show/designer-brief.md",
+      "mode": "100644",
+      "sha256": "d4f06e70cf68339f59e1c850aa5f449dfe922ebe57977ee02bd3e89f7d7a1367",
+      "normalized_sha256": "d4f06e70cf68339f59e1c850aa5f449dfe922ebe57977ee02bd3e89f7d7a1367"
+    },
+    {
+      "path": "docs/show/implementer-brief.md",
+      "mode": "100644",
+      "sha256": "01d9b94520b98456b5501838059daccd1ad91a7f87664ecf8229e2f93d53faf4",
+      "normalized_sha256": "01d9b94520b98456b5501838059daccd1ad91a7f87664ecf8229e2f93d53faf4"
+    },
+    {
+      "path": "docs/stream-mixing-matrix.md",
+      "mode": "100644",
+      "sha256": "2f8ee3793eea64501bc13dd18476d3a8ec756f97b54e98ca57f8143aee0cc50c",
+      "normalized_sha256": "2f8ee3793eea64501bc13dd18476d3a8ec756f97b54e98ca57f8143aee0cc50c"
+    },
+    {
+      "path": "docs/streams.md",
+      "mode": "100644",
+      "sha256": "6f855099f3c4da875e7be77e3ca274e47ec4539332eadb2559b135dfad373948",
+      "normalized_sha256": "6f855099f3c4da875e7be77e3ca274e47ec4539332eadb2559b135dfad373948"
+    },
+    {
+      "path": "docs/vertical-slice.md",
+      "mode": "100644",
+      "sha256": "658697b5760231eb41289ed47b1a4c3edd330a39857ae3a0307d6996d2edafa4",
+      "normalized_sha256": "658697b5760231eb41289ed47b1a4c3edd330a39857ae3a0307d6996d2edafa4"
+    },
+    {
+      "path": "docs/vtrace/ARCHITECTURE.md",
+      "mode": "100644",
+      "sha256": "f35b6f16a8589794183c25feeba83b76da6d4cf7296aaac2febe60ff25cddf52",
+      "normalized_sha256": "f35b6f16a8589794183c25feeba83b76da6d4cf7296aaac2febe60ff25cddf52"
+    },
+    {
+      "path": "docs/vtrace/COMMUNICATIONS_STRATEGY.md",
+      "mode": "100644",
+      "sha256": "47de43f31ecf3899519b1bc425a7032dd5ac536b2fd69466b842a65b7896c1d6",
+      "normalized_sha256": "47de43f31ecf3899519b1bc425a7032dd5ac536b2fd69466b842a65b7896c1d6"
+    },
+    {
+      "path": "docs/vtrace/CONOPS.md",
+      "mode": "100644",
+      "sha256": "ac215b78952e0be0fed5521707d4de1183315106596a57de199a8ff1120b963f",
+      "normalized_sha256": "ac215b78952e0be0fed5521707d4de1183315106596a57de199a8ff1120b963f"
+    },
+    {
+      "path": "docs/vtrace/INTERFACES.md",
+      "mode": "100644",
+      "sha256": "ec6c505e14d27e15bc340eb4809c9594f77ffad632b27d95671143d230a826de",
+      "normalized_sha256": "ec6c505e14d27e15bc340eb4809c9594f77ffad632b27d95671143d230a826de"
+    },
+    {
+      "path": "docs/vtrace/MISSION.md",
+      "mode": "100644",
+      "sha256": "d0a9cf5627aa91288189ad13e7d337379387177bc16821d37cac5c7decdaab8b",
+      "normalized_sha256": "d0a9cf5627aa91288189ad13e7d337379387177bc16821d37cac5c7decdaab8b"
+    },
+    {
+      "path": "docs/vtrace/REQUIREMENTS.md",
+      "mode": "100644",
+      "sha256": "204b5c6175c1b567f9aaea0fb52445c628f03e3bde11f768fc64b0fca279abb4",
+      "normalized_sha256": "204b5c6175c1b567f9aaea0fb52445c628f03e3bde11f768fc64b0fca279abb4"
+    },
+    {
+      "path": "docs/vtrace/REVIEW.md",
+      "mode": "100644",
+      "sha256": "7bec1d8661bf39b45875763eaa5699ad160149d1383f26b8581711ebbfdab943",
+      "normalized_sha256": "7bec1d8661bf39b45875763eaa5699ad160149d1383f26b8581711ebbfdab943"
+    },
+    {
+      "path": "docs/vtrace/SPECIFICATION_BASELINE.md",
+      "mode": "100644",
+      "sha256": "621e89345e84db93da0ea57a9549944bb2da66e7876bdb16689609b3d4a131d1",
+      "normalized_sha256": "621e89345e84db93da0ea57a9549944bb2da66e7876bdb16689609b3d4a131d1"
+    },
+    {
+      "path": "docs/vtrace/TRACE.md",
+      "mode": "100644",
+      "sha256": "ccb87b95b107c1699b1220cf6a273618af7ccb7e364ed20599fcc3700237e1bc",
+      "normalized_sha256": "ccb87b95b107c1699b1220cf6a273618af7ccb7e364ed20599fcc3700237e1bc"
+    },
+    {
+      "path": "docs/vtrace/VALIDATION.md",
+      "mode": "100644",
+      "sha256": "4e58f720ad0c0818f357b57584b8ab9f44d487c97c4f8e826a93805e33bb71da",
+      "normalized_sha256": "4e58f720ad0c0818f357b57584b8ab9f44d487c97c4f8e826a93805e33bb71da"
+    },
+    {
+      "path": "docs/vtrace/VERIFICATION.md",
+      "mode": "100644",
+      "sha256": "254b9b8c772e946b6aa874a9682dc05c1b3530d4aaecba31de26e03e6c823362",
+      "normalized_sha256": "254b9b8c772e946b6aa874a9682dc05c1b3530d4aaecba31de26e03e6c823362"
+    },
+    {
+      "path": "docs/vtrace/WORK_PACKAGES.md",
+      "mode": "100644",
+      "sha256": "7efc39f61e3e961143b6cff462b24f2bb7a15dfc1cd28e6cc1258bd6d672bfea",
+      "normalized_sha256": "7efc39f61e3e961143b6cff462b24f2bb7a15dfc1cd28e6cc1258bd6d672bfea"
+    },
+    {
+      "path": "docs/world-builder-rubric.md",
+      "mode": "100644",
+      "sha256": "668e4d957aa4ec7cc9da388618c51ad37ccdce5f4e8e39433e07d41352173bd0",
+      "normalized_sha256": "668e4d957aa4ec7cc9da388618c51ad37ccdce5f4e8e39433e07d41352173bd0"
+    },
+    {
+      "path": "maxim-adoption.toml",
+      "mode": "100644",
+      "sha256": "8e829a3969bb1e2bf667562005c621770410a41aebb3d121b7908703146103a9",
+      "normalized_sha256": "8e829a3969bb1e2bf667562005c621770410a41aebb3d121b7908703146103a9"
+    },
+    {
+      "path": "repo-map.toml",
+      "mode": "100644",
+      "sha256": "b24584d46d2e98f204766388e71307e2b5407b5c0540aa85e376b9c82b83ca09",
+      "normalized_sha256": "b24584d46d2e98f204766388e71307e2b5407b5c0540aa85e376b9c82b83ca09"
+    },
+    {
+      "path": "src/bin/banish-muddle-macroquad.rs",
+      "mode": "100644",
+      "sha256": "667bfd70c859ac83fccb1bc8474ade38e94368febda1fc47fe241752a82af391",
+      "normalized_sha256": "667bfd70c859ac83fccb1bc8474ade38e94368febda1fc47fe241752a82af391"
+    },
+    {
+      "path": "src/bin/banish-muddle-window.rs",
+      "mode": "100644",
+      "sha256": "08b954285a79755601e890779cb20b85921d13f85ac0527056e4df297b97b26f",
+      "normalized_sha256": "08b954285a79755601e890779cb20b85921d13f85ac0527056e4df297b97b26f"
+    },
+    {
+      "path": "src/bin/banish-muddle.rs",
+      "mode": "100644",
+      "sha256": "ddc3605f97e16ae9eb132aaff410db68baf511b0eb7832e86667ae586a8c3d44",
+      "normalized_sha256": "ddc3605f97e16ae9eb132aaff410db68baf511b0eb7832e86667ae586a8c3d44"
+    },
+    {
+      "path": "src/bin/validate-gamepack.rs",
+      "mode": "100644",
+      "sha256": "9ecfd42c3db451d820b94e3d12d80f83c481da6e0f8c56cfc787e8c4536624cc",
+      "normalized_sha256": "9ecfd42c3db451d820b94e3d12d80f83c481da6e0f8c56cfc787e8c4536624cc"
+    },
+    {
+      "path": "src/commands.rs",
+      "mode": "100644",
+      "sha256": "9b25eef6a465511554e58ca2b087b46a66eff8430b653572fef7a1ca7d6759b8",
+      "normalized_sha256": "9b25eef6a465511554e58ca2b087b46a66eff8430b653572fef7a1ca7d6759b8"
+    },
+    {
+      "path": "src/constants.rs",
+      "mode": "100644",
+      "sha256": "b04e1eb6f98f31c293a0f8b2e687729716d1dedcea8ce84b2d040ad176b756a6",
+      "normalized_sha256": "b04e1eb6f98f31c293a0f8b2e687729716d1dedcea8ce84b2d040ad176b756a6"
+    },
+    {
+      "path": "src/lib.rs",
+      "mode": "100644",
+      "sha256": "a151876e1a3b7c7a0c9936e4fb64328212679d47e621bde08b2b582261467b48",
+      "normalized_sha256": "a151876e1a3b7c7a0c9936e4fb64328212679d47e621bde08b2b582261467b48"
+    },
+    {
+      "path": "src/main.rs",
+      "mode": "100644",
+      "sha256": "acc75ae1277319dfff016bdc183f555a04bf7d41db2274b21db7e90d734ac01b",
+      "normalized_sha256": "acc75ae1277319dfff016bdc183f555a04bf7d41db2274b21db7e90d734ac01b"
+    },
+    {
+      "path": "src/support/io.rs",
+      "mode": "100644",
+      "sha256": "e6b02371a7dfbfd01006d439b5a79c77b236aa7abaa20ec7801af639b4c40960",
+      "normalized_sha256": "e6b02371a7dfbfd01006d439b5a79c77b236aa7abaa20ec7801af639b4c40960"
+    },
+    {
+      "path": "src/support/misc.rs",
+      "mode": "100644",
+      "sha256": "895ecca257a8bc1f2893c085ae44203233ab919262ba0671c1231c6270a582e0",
+      "normalized_sha256": "895ecca257a8bc1f2893c085ae44203233ab919262ba0671c1231c6270a582e0"
+    },
+    {
+      "path": "src/support/mod.rs",
+      "mode": "100644",
+      "sha256": "a6f99c8b48f8792da53c38c5350b752dee20060b2ae1f9e00bcc50e9435d5343",
+      "normalized_sha256": "a6f99c8b48f8792da53c38c5350b752dee20060b2ae1f9e00bcc50e9435d5343"
+    },
+    {
+      "path": "src/support/print.rs",
+      "mode": "100644",
+      "sha256": "c19d112af653462a92998fa82585adc299b9c1e39e9c7e7c86fa497f1fee5c48",
+      "normalized_sha256": "c19d112af653462a92998fa82585adc299b9c1e39e9c7e7c86fa497f1fee5c48"
+    },
+    {
+      "path": "src/support/report.rs",
+      "mode": "100644",
+      "sha256": "e0cf606b01784ebd715839f1eb1b16a1582798959f8f726c9c0020c51e1279cf",
+      "normalized_sha256": "e0cf606b01784ebd715839f1eb1b16a1582798959f8f726c9c0020c51e1279cf"
+    },
+    {
+      "path": "src/support/sim.rs",
+      "mode": "100644",
+      "sha256": "7ceed279daf1f4a39f2381c980b2b57632b03e5ac4f4d316ef530f9ac9076b8c",
+      "normalized_sha256": "7ceed279daf1f4a39f2381c980b2b57632b03e5ac4f4d316ef530f9ac9076b8c"
+    },
+    {
+      "path": "src/types.rs",
+      "mode": "100644",
+      "sha256": "e720aece8db1f8ab709bec6614aa4306bcc2222ec20cca07c9ede4cf0a2b93ce",
+      "normalized_sha256": "e720aece8db1f8ab709bec6614aa4306bcc2222ec20cca07c9ede4cf0a2b93ce"
+    },
+    {
+      "path": "tests/check-launcher-readiness-scope.ps1",
+      "mode": "100644",
+      "sha256": "0beaafa567e05428393001d46ec6a7dd48ba0d91ca3bcd06b7489d87ce55ccf7",
+      "normalized_sha256": "0beaafa567e05428393001d46ec6a7dd48ba0d91ca3bcd06b7489d87ce55ccf7"
+    },
+    {
+      "path": "tools/repo_map.py",
+      "mode": "100644",
+      "sha256": "c2deedd87e67a266b06667c9bcee7161540b9750947c2a458ae3668336659a88",
+      "normalized_sha256": "c2deedd87e67a266b06667c9bcee7161540b9750947c2a458ae3668336659a88"
+    }
+  ],
+  "mutable_docs": [
+    "README.md",
+    "SHOWCASE.md",
+    ".gitignore",
+    "context/waves/PHASES.md"
+  ],
+  "dependencies": {
+    "RALLY": "dd0d9e2a82ede7e21a968ad648aaaa68f9655cfc",
+    "MUDDLE": "cf13a86b6ee9126da37f596fce467e9c4be46d60"
+  },
+  "frozen_native_sha256": "e3e3d79b32cfdaddf0bd0151bf4af2993c3868884e8d6136fe1097a45a8512ff",
+  "frozen_cli_sha256": "f7ea6d9246a7ae3716fae764b29b0975808d3f438e370f90bae46685d224bf6e"
+}

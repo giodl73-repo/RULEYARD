@@ -1,12 +1,12 @@
-mod constants;
-mod types;
 mod commands;
+mod constants;
 mod support;
+mod types;
 
-pub(crate) use constants::*;
-pub(crate) use types::*;
 pub(crate) use commands::*;
+pub(crate) use constants::*;
 pub(crate) use support::*;
+pub(crate) use types::*;
 
 fn main() {
     let seed = option_value("--seed").unwrap_or_else(|| "first-winter-smoke".to_string());
@@ -235,4 +235,3 @@ fn main() {
         println!("{}:{}: {}", finding.severity, finding.code, finding.message);
     }
 }
-

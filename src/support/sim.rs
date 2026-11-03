@@ -6,8 +6,8 @@ use rally_core::{
     SimulationRun, ValidationFinding, ValidationReport,
 };
 use std::env;
-use std::path::{Path, PathBuf};
 use std::fs;
+use std::path::{Path, PathBuf};
 
 pub(crate) fn simulate_batch(
     seed: &str,
@@ -74,14 +74,14 @@ pub(crate) fn simulate_settlement(
         let mut shortage = false;
         if food < 0 {
             shortage = true;
-            deaths += ((food.abs() as u32) / 18).max(1);
+            deaths += (food.unsigned_abs() / 18).max(1);
             food = 0;
             trace.record_blocked_turn();
             stability -= 5 + profile.social_pressure / 2;
         }
         if wood < 0 {
             shortage = true;
-            deaths += ((wood.abs() as u32) / 14).max(1);
+            deaths += (wood.unsigned_abs() / 14).max(1);
             wood = 0;
             trace.record_blocked_turn();
             stability -= 5 + profile.social_pressure / 2;
@@ -186,7 +186,11 @@ pub(crate) fn simulate_settlement(
     }
 }
 
-pub(crate) fn simulate_household(seed: &str, seasons: u32, policy: HouseholdPolicy) -> HouseholdResult {
+pub(crate) fn simulate_household(
+    seed: &str,
+    seasons: u32,
+    policy: HouseholdPolicy,
+) -> HouseholdResult {
     let run = SimulationRun::new("banish", &format!("household-{}", policy.name), seed);
     let mut rng = run.rng();
     let mut trace = ActorTrace::new("council", "household-council");
@@ -325,7 +329,11 @@ pub(crate) fn simulate_household_batch(
         .collect()
 }
 
-pub(crate) fn simulate_logistics(seed: &str, days: u32, policy: LogisticsPolicy) -> LogisticsResult {
+pub(crate) fn simulate_logistics(
+    seed: &str,
+    days: u32,
+    policy: LogisticsPolicy,
+) -> LogisticsResult {
     let run = SimulationRun::new("banish", &format!("logistics-{}", policy.name), seed);
     let mut rng = run.rng();
     let mut trace = ActorTrace::new("quartermaster", "logistics-planner");
@@ -681,7 +689,11 @@ pub(crate) fn simulate_story_batch(
         .collect()
 }
 
-pub(crate) fn simulate_pilgrim(seed: &str, migrations: u32, policy: PilgrimPolicy) -> PilgrimResult {
+pub(crate) fn simulate_pilgrim(
+    seed: &str,
+    migrations: u32,
+    policy: PilgrimPolicy,
+) -> PilgrimResult {
     let run = SimulationRun::new("banish", &format!("pilgrim-engine-{}", policy.name), seed);
     let mut rng = run.rng();
     let mut trace = ActorTrace::new("caravan", "migration-planner");
@@ -1227,7 +1239,11 @@ pub(crate) fn simulate_orchard_batch(
         .collect()
 }
 
-pub(crate) fn simulate_blacksoil(seed: &str, years: u32, policy: BlacksoilPolicy) -> BlacksoilResult {
+pub(crate) fn simulate_blacksoil(
+    seed: &str,
+    years: u32,
+    policy: BlacksoilPolicy,
+) -> BlacksoilResult {
     let run = SimulationRun::new(
         "banish",
         &format!("blacksoil-compact-{}", policy.name),
@@ -1436,7 +1452,12 @@ pub(crate) fn simulate_salt(seed: &str, years: u32, policy: SaltPolicy) -> SaltR
     }
 }
 
-pub(crate) fn simulate_salt_batch(seed: &str, runs: usize, years: u32, policy: SaltPolicy) -> Vec<SaltResult> {
+pub(crate) fn simulate_salt_batch(
+    seed: &str,
+    runs: usize,
+    years: u32,
+    policy: SaltPolicy,
+) -> Vec<SaltResult> {
     (0..runs)
         .map(|idx| simulate_salt(&format!("{seed}-{idx}"), years, policy))
         .collect()
@@ -1549,7 +1570,11 @@ pub(crate) fn simulate_lowland_batch(
         .collect()
 }
 
-pub(crate) fn simulate_hearthline(seed: &str, winters: u32, policy: HearthlinePolicy) -> HearthlineResult {
+pub(crate) fn simulate_hearthline(
+    seed: &str,
+    winters: u32,
+    policy: HearthlinePolicy,
+) -> HearthlineResult {
     let run = SimulationRun::new("banish", &format!("hearthline-{}", policy.name), seed);
     let mut rng = run.rng();
     let mut trace = ActorTrace::new("winter-council", "hearth-keeper");
@@ -1651,7 +1676,11 @@ pub(crate) fn simulate_hearthline_batch(
         .collect()
 }
 
-pub(crate) fn simulate_rootwater(seed: &str, seasons: u32, policy: RootwaterPolicy) -> RootwaterResult {
+pub(crate) fn simulate_rootwater(
+    seed: &str,
+    seasons: u32,
+    policy: RootwaterPolicy,
+) -> RootwaterResult {
     let run = SimulationRun::new("banish", &format!("rootwater-{}", policy.name), seed);
     let mut rng = run.rng();
     let mut trace = ActorTrace::new("root-council", "water-gardener");
@@ -2365,4 +2394,3 @@ pub(crate) fn simulate_campaign_replay_contract(
         replay_command,
     }
 }
-

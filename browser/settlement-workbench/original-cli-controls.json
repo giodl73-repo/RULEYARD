@@ -1,0 +1,53 @@
+[
+  {
+    "args": [
+      "--seed",
+      "first-winter-smoke"
+    ],
+    "stdout": "BANISH simulator: First Winter\nrun_id: banish:first-winter-baseline-exile-village:first-winter-smoke\nvariant: baseline\nprofile: exile-village (local survival town)\nstatus: review\nplanner_actions: 6\nplanner_blocked_turns: 5\nyear:1 population=17 food=58 wood=96 housing=19 births=0 deaths=1 shortage=true event=false stability=80\nyear:2 population=16 food=0 wood=140 housing=19 births=0 deaths=1 shortage=true event=false stability=73\nyear:3 population=15 food=0 wood=166 housing=19 births=0 deaths=1 shortage=true event=false stability=66\nyear:4 population=12 food=0 wood=178 housing=19 births=0 deaths=3 shortage=true event=true stability=54\nyear:5 population=11 food=0 wood=194 housing=19 births=0 deaths=1 shortage=true event=false stability=47\nmetric:final_population=11.00\nmetric:survived=1.00\nmetric:shortage_years=5.00\nmetric:housing_capacity=19.00\nmetric:event_years=1.00\nmetric:stability=47.00\nwarning:recurring-shortage: food, fuel, or housing shortages occurred in most simulated years\nwarning:fragile-survival: the settlement survived but fell below a stable labor pool\n"
+  },
+  {
+    "args": [
+      "--seed",
+      "first-winter-smoke",
+      "--runs",
+      "24",
+      "--years",
+      "5"
+    ],
+    "stdout": "BANISH simulator: First Winter batch\nseed: first-winter-smoke\nvariant: baseline\nprofile: exile-village\nyears: 5\nruns: 24\nsurvival_rate: 100.0%\naverage_final_population: 11.3\naverage_food: 0.0\ncollapse_rate: 0.0%\naverage_shortage_years: 4.3\naverage_stability: 58.8\nevent_year_rate: 7.5%\n"
+  },
+  {
+    "args": [
+      "--seed",
+      "first-winter-smoke",
+      "--compare-variants",
+      "--runs",
+      "24",
+      "--years",
+      "5"
+    ],
+    "stdout": "BANISH simulator: First Winter variant comparison\nseed: first-winter-smoke\nyears: 5\nprofile: exile-village\nruns_per_variant: 24\nvariant:baseline status=baseline improved=- survival_rate=100.0% avg_population=11.3 avg_food=0.0 collapse_rate=0.0% avg_shortage_years=4.3\nvariant:storehouse-first status=mixed improved=2/4 survival_rate=100.0% avg_population=16.5 avg_food=0.0 collapse_rate=0.0% avg_shortage_years=3.0\nvariant:shelter-first status=mixed improved=2/4 survival_rate=100.0% avg_population=12.0 avg_food=0.0 collapse_rate=0.0% avg_shortage_years=3.4\nvariant:forester-camp status=mixed improved=1/4 survival_rate=100.0% avg_population=11.0 avg_food=0.0 collapse_rate=0.0% avg_shortage_years=4.2\nvariant:hard-winter status=regressed improved=0/4 survival_rate=100.0% avg_population=7.2 avg_food=0.0 collapse_rate=0.0% avg_shortage_years=5.0\n"
+  },
+  {
+    "args": [
+      "--seed",
+      "first-winter-smoke",
+      "--compare-profiles",
+      "--runs",
+      "24",
+      "--years",
+      "5"
+    ],
+    "stdout": "BANISH simulator: First Winter profile comparison\nseed: first-winter-smoke\nyears: 5\nvariant: baseline\nruns_per_profile: 24\nprofile:exile-village status=baseline improved=- survival_rate=100.0% avg_population=11.3 avg_stability=58.8 event_year_rate=7.5% avg_shortage_years=4.3\nprofile:society-survival status=regressed improved=0/4 survival_rate=100.0% avg_population=8.5 avg_stability=20.1 event_year_rate=25.8% avg_shortage_years=4.9\nprofile:story-colony status=regressed improved=0/4 survival_rate=100.0% avg_population=7.8 avg_stability=21.5 event_year_rate=34.2% avg_shortage_years=4.9\nprofile:deep-fortress status=regressed improved=0/4 survival_rate=100.0% avg_population=6.3 avg_stability=29.6 event_year_rate=21.7% avg_shortage_years=5.0\nprofile:storm-cycle status=regressed improved=0/4 survival_rate=100.0% avg_population=7.7 avg_stability=24.0 event_year_rate=41.7% avg_shortage_years=5.0\n"
+  },
+  {
+    "args": [
+      "--stream",
+      "playable",
+      "--seed",
+      "slice-smoke"
+    ],
+    "stdout": "BANISH playable vertical slice: Pilgrim Loss\nseed: slice-smoke\npolicy: pilgrim-loss\npack_choice: balanced\nroute_choice: old-road\nanchor_choice: hearth-circle\nstatus: pass\nrun_id: banish:playable-slice-pilgrim-loss:slice-smoke\nplanner_actions: 4\nphase:prepare verb=pack decision=choose Balanced caravan and pack 38 mobile structures with 66 cargo consequence=identity starts at 58\nphase:migrate verb=move decision=take Old road and accept 20 route strain consequence=leave 1 structure(s) for visible loss severity 9.9\nphase:settle verb=anchor decision=choose Hearth circle and anchor 33 structures consequence=salvage 3 structure(s), carryover rises to 98\nphase:lose-visibly verb=read-loss decision=read packed 38, anchored 33, salvaged 3, abandoned 1, wasted 6, remembered 141 consequence=loss legibility is 98.5\nphase:carry-forward verb=continue decision=bank 141 memory and 82 reputation consequence=playable readiness is 95.5\nledger:packed label=Mobile structures value=38.0 explanation=Balanced caravan preserved 66 cargo and 58 identity\nledger:anchored label=Permanent settlement value=33.0 explanation=Hearth circle made the new site permanent\nledger:salvaged label=Recovered material value=3.0 explanation=Hearth circle recovered material from 1 abandoned structure(s)\nledger:abandoned label=Visible loss value=1.0 explanation=Old road left visible loss at severity 9.9\nledger:wasted label=Unrecoverable waste value=6.4 explanation=resources that could not become cargo, salvage, or memory\nledger:remembered label=Campaign memory value=141.0 explanation=carry-forward memory now explains reputation 82\npacked_structures: 38\nanchored_structures: 33\nsalvaged_structures: 3\nabandoned_structures: 1\ncarryover: 98\nreputation: 82\nmemory: 141\nvisible_loss_severity: 9.9\nplayable_readiness: 95.5\nmetric:packed_structures=38.00\nmetric:anchored_structures=33.00\nmetric:salvaged_structures=3.00\nmetric:abandoned_structures=1.00\nmetric:carryover=98.00\nmetric:reputation=82.00\nmetric:memory=141.00\nmetric:visible_loss_severity=9.93\nmetric:playable_readiness=95.50\n"
+  }
+]

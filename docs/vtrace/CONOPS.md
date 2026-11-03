@@ -33,9 +33,10 @@ traceability.
 
 ## Role Review Summary
 
-BANISH does not currently expose `.roles/`. CONOPS review used documented
-product lenses: world-builder simulation, RALLY evidence, prototype/playable
-slice, gamepack validation, MUDDLE boundary, and future maintainer.
+BANISH exposes `.roles/ROLE.md`. CONOPS review uses the local world-builder
+simulation, RALLY evidence, prototype/playable slice, gamepack validation,
+MUDDLE boundary, originality/provenance, skeptical game-director, and
+future-agent lenses.
 
 Findings:
 

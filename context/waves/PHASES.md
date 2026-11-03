@@ -4,6 +4,7 @@ BANISH uses waves to turn simulator output into video-game design decisions.
 
 | Wave | Status | Purpose |
 |---|---|---|
+| [Private WASM design desk](2026-11-03-private-wasm/WAVE.md) | Active | Self-service First Winter/Pilgrim Loss with original evidence, rights and prototype gates. |
 | [First Winter - Settlement Simulator](2026-05-16-first-winter-settlement-simulator/WAVE.md) | Active | Establish the first RALLY-backed world-building simulator. |
 
 ## Phase rules

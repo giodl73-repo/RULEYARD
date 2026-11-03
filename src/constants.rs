@@ -6,8 +6,8 @@ use rally_core::{
     SimulationRun, ValidationFinding, ValidationReport,
 };
 use std::env;
-use std::path::{Path, PathBuf};
 use std::fs;
+use std::path::{Path, PathBuf};
 
 pub(crate) const BASELINE: SettlementVariant = SettlementVariant {
     name: "baseline",
@@ -1127,4 +1127,3 @@ pub(crate) const PLAYABLE_CAMPAIGN_PRESETS: &[PlayableCampaignPreset] = &[
         goals: &["salvage", "safety", "readiness"],
     },
 ];
-
