@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-03",
+  "status": "Native IO extraction qualified on Windows; WASM/UI/package/delivery remain incomplete",
+  "baseline": "097f0f75bab6af89592d873c913a0b1212a47c77",
+  "native_original_tests": 13,
+  "native_extracted_tests": 13,
+  "native_cli_cases": 72,
+  "original_reference_verified_twice": true,
+  "complete_stdout_stderr_exit_and_all_file_mutations_match": true,
+  "frozen_original_cli_sha256": "a0c9556e1213ad70fa80166a7af88494f0b562ea95f2b35f5779ee8baa5a25f9",
+  "original_bodies_verified_after_only_two_declared_dispatch_files": 1330,
+  "raw_body_scope": "Git baseline hashes with checkout CRLF/LF accepted; two IO-dispatch files are reversed to their original bodies before hashing",
+  "platform": "Windows",
+  "rust": "1.95.0",
+  "native_manifest_lock_grants_campaign_policy_preserved": true,
+  "separate_owned_worktree": true,
+  "canonical_local_overrides_unchanged": true,
+  "governance_boundary": "Synthetic/supplied mechanical exploration only. No played-campaign continuity, rubric/style ratification, session-closeout, review/prep acceptance, LLM narration, or neutral shared adventure SDK is claimed. Native CLI behavior remains unchanged, including its narrower implemented validation relative to product process gates.",
+  "planned_reader_task": [
+    "Own supplied/editable synthetic module and party packet through all six native session CLI commands, exact request and original-file exports, complete report and explicit proposed file mutations/deletions",
+    "Original synthetic AI-DM MUDDLE host command/state/checkpoint/save/resume surface with its actual Rust rules",
+    "Original seeded dice semantics, complete rolls and logs; no JS dice or state-policy fork"
+  ],
+  "remaining": [
+    "Portable virtual IO/input boundary and admitted request limits",
+    "Actual native/WASM independent controls including state/event mutations and all MUDDLE commands/checkpoint recovery",
+    "Worker UI with own inputs, raw bytes/current packets/reports/proposals separation and explicit apply/download actions",
+    "Privacy exception, actual portable dependency and source/content/license inventory; native graphics advisory check",
+    "Browser robustness, keyboard/mobile/own inputs/export evidence",
+    "Reproducible exact source/package, both platform outside-Git rebuild, CI, actual private merged-main artifact checks",
+    "Canonical checkout requalification, TRACKER snapshot and owned-worktree QA custody/retirement"
+  ],
+  "native_graphics_advisory": {
+    "checked_date": "2026-11-03",
+    "state": "open",
+    "ghsa": "GHSA-gg76-hg3v-5q6c",
+    "package": "macroquad",
+    "range": "<= 0.4.14",
+    "patched_version_at_check": null,
+    "url": "https://github.com/giodl73-repo/QUEST/security/dependabot/1",
+    "scope": "Existing native GUI dependency; portable closure not yet selected or qualified. No native security clearance claimed."
+  }
+}

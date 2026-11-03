@@ -10,6 +10,15 @@ repository-local review panels.
 
 ---
 
+## Private Rust and WASM session desk
+
+The [session desk](browser/session-desk/BUILD.md) runs editable synthetic or
+supplied session files, seeded dice sequences and the original AI-DM table using
+QUEST's Rust core in a browser worker. Complete reports, exact input bytes, file
+proposals and native saves have separate downloads. Use authenticated private
+Actions artifacts and loopback serving; campaign, prep, closeout and rubric gates
+retain their own authority. See [source and access scope](browser/session-desk/SOURCE-SCOPE.md).
+
 ## Mission
 
 Three things happen here, in order, on a loop:

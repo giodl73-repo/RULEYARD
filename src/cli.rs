@@ -1,10 +1,11 @@
+use crate::platform::environment as env;
+use crate::platform::filesystem as fs;
+use crate::platform::input as io;
 use rally_core::{DiceRoller as RallyDiceRoller, RollKeep};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
-use std::env;
-use std::fs;
-use std::io::{self, Read};
+use std::io::Read;
 use std::path::{Path, PathBuf};
 
 const VALID_EVENT_TYPES: &[&str] = &[
@@ -178,7 +179,7 @@ fn dice_log_path() -> PathBuf {
 
 fn read_state() -> Result<Option<PersistedState>, String> {
     let path = session_path();
-    if !path.exists() {
+    if !fs::exists(&path) {
         return Ok(None);
     }
     let raw = fs::read_to_string(&path)
@@ -526,7 +527,7 @@ fn cmd_bind_module(args: &[String]) -> i32 {
         return 2;
     };
     let adv_dir = Path::new("adventures").join(adventure_slug);
-    if !adv_dir.exists() {
+    if !fs::exists(&adv_dir) {
         eprintln!("Adventure directory not found: {}", adv_dir.display());
         return 1;
     }
@@ -865,10 +866,10 @@ fn parse_dc_table(raw: &str) -> Vec<Value> {
 }
 
 fn load_party(path: &Path) -> Result<Vec<Pc>, String> {
-    if !path.exists() {
+    if !fs::exists(&path) {
         return Err(format!("party path not found: {}", path.display()));
     }
-    let files = if path.is_file() {
+    let files = if fs::is_file(path) {
         vec![path.to_path_buf()]
     } else {
         fs::read_dir(path)

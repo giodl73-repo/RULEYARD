@@ -6,6 +6,7 @@ use muddle_core::{
 };
 
 pub mod cli;
+mod platform;
 
 pub use cli::{parse_roll_expression, run_cli, DiceEngine, RollOptions, RollResult};
 
