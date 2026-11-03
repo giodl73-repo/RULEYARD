@@ -64,3 +64,8 @@ addition to inert own input and no page overflow. The corrected 390px screenshot
 was reviewed. Native policy, dependency pins and source/grant boundaries remain
 unchanged; exact follow-up source/package/browser delivery is requalified before
 the TRACKER snapshot.
+
+The mobile-edit helper used the Windows locale when reading UTF-8 source. Final
+artifact review caught damaged separator text; restore the exact UTF-8 characters
+in app and test source, preserving Unicode test inputs. Explicit UTF-8 reads and
+writes are required for subsequent edits. Requalify source and browser delivery.
