@@ -1,0 +1,12 @@
+{
+  "amaze": {"path":"projects/amaze","upstream":"AMAZE","commit":"902219ff226bd5fb29f23d2f21fef26c81814b07","manifest":"tools/amaze-harness/Cargo.toml","browser":"browser/room-workbench/Cargo.toml"},
+  "banish": {"path":"projects/banish","upstream":"BANISH","commit":"afe649dad4388c9d7a43f3269d30e33d8414736c","manifest":"Cargo.toml","browser":"browser/settlement-workbench/Cargo.toml"},
+  "hunt": {"path":"projects/hunt","upstream":"HUNT","commit":"50e4ff9017f197e3204ddf2a7b8eebabdfa15b3f","manifest":"tools/hunt-sim/Cargo.toml","browser":"browser/planner/Cargo.toml","references":{"refs/tags/migration/hunt/native-entry":"edd0f6e6fd447be78c869cfccf7101bd3f6e608b"}},
+  "parlor": {"path":"projects/parlor","upstream":"PARLOR","commit":"149e8f77a03b6accaa9b86500067674fd9bd582f","manifest":"Cargo.toml","browser":"browser/workbench/Cargo.toml","references":{"refs/tags/migration/parlor/native-entry":"aea809441e907a4f9de764ae2466c4305a13496b","refs/tags/migration/parlor/public-entry":"770ee14659cc82bda9ce70b1ddb47a9cc0cb6df7","refs/tags/migration/parlor/canonical-entry":"66ddd112827aeaff525daa0fe259f74222951bc6"}},
+  "quest": {"path":"projects/quest","upstream":"QUEST","commit":"3a1e5024125f3927f8b189a13864d28af2304c37","manifest":"Cargo.toml","browser":"browser/session-desk/Cargo.toml"},
+  "tigris": {"path":"projects/tigris","upstream":"TIGRIS","commit":"d32fa651cdd115d81678c3a673e1ceced0a89ab2","manifest":"tools/tigris-sim/Cargo.toml","browser":"browser/parliament/Cargo.toml"},
+  "court": {"path":"crates/court","upstream":"COURT","commit":"1b9ecb5193e844cb39d0dc76c8ef099ce57edda7","manifest":"Cargo.toml","browser":"browser/inspector/Cargo.toml","references":{"refs/tags/migration/court/native-entry":"8c75bfbfc2ec349b0fdded9ea1575cbfce93886e"}},
+  "muddle": {"path":"crates/muddle","upstream":"MUDDLE","commit":"08aea37b9849a2e4ec69ea3786efbc09ba57f8d1","manifest":"Cargo.toml","browser":"browser/player/Cargo.toml","references":{"refs/tags/migration/muddle/native-entry":"e04fd1c0a17ba92ef2ef258a4ebcdb9b9097bc8b"}},
+  "racket": {"path":"crates/racket","upstream":"RACKET","commit":"b6d3cb66b9909a44e5a9eb21f1eeaeeed65bd75b","manifest":"Cargo.toml","browser":"browser/workbench/Cargo.toml","references":{"refs/tags/migration/racket/native-entry":"e2166f6f9f304fca953d4c9b8aaf0d478a52fe3e"}},
+  "rally": {"path":"crates/rally","upstream":"RALLY","commit":"634227ecc2ff484c720f7fdcc7f4eccb4b103bdd","manifest":"Cargo.toml","browser":"web/adapter/Cargo.toml"}
+}
