@@ -1,0 +1,32 @@
+{
+  "contract_version": 1,
+  "project": "amaze",
+  "scenario": "synthetic-lock-example",
+  "scenario_revision": "1",
+  "method": "synthetic-fixture",
+  "start": {
+    "lock": "closed"
+  },
+  "steps": [
+    {
+      "sequence": 1,
+      "action": "wrong-attempt",
+      "status": "rejected",
+      "reason": "invalid-code",
+      "observation": {
+        "lock": "closed"
+      }
+    },
+    {
+      "sequence": 2,
+      "action": "valid-attempt",
+      "status": "accepted",
+      "observation": {
+        "lock": "open"
+      }
+    }
+  ],
+  "expected_final": {
+    "lock": "open"
+  }
+}

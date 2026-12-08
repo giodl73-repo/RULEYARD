@@ -1,0 +1,36 @@
+{
+  "contract_version": 1,
+  "project": "tigris",
+  "scenario": "synthetic-turn-example",
+  "scenario_revision": "1",
+  "method": "synthetic-fixture",
+  "start": {
+    "piece": "start",
+    "turn": 1
+  },
+  "steps": [
+    {
+      "sequence": 1,
+      "action": "unavailable-move",
+      "status": "rejected",
+      "reason": "unavailable-destination",
+      "observation": {
+        "piece": "start",
+        "turn": 1
+      }
+    },
+    {
+      "sequence": 2,
+      "action": "available-move",
+      "status": "accepted",
+      "observation": {
+        "piece": "next",
+        "turn": 2
+      }
+    }
+  ],
+  "expected_final": {
+    "piece": "next",
+    "turn": 2
+  }
+}
