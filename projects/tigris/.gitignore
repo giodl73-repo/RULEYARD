@@ -1,0 +1,58 @@
+# Local tooling — do not commit
+.claude/settings.local.json
+.vscode/
+.idea/
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Editor swap files
+*.swp
+*.swo
+*~
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.log
+*.out
+*.synctex.gz
+*.toc
+research/publications/*/main.pdf
+
+# Local/editor state (not public)
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Rust
+target/
+
+# Env files with potential secrets
+.env
+.env.local
+
+.cargo/config.toml
+
+# Parliament browser tooling
+browser/parliament/.cache/
+browser/parliament/node_modules/
+browser/parliament/test-results/
+browser/parliament/playwright-report/
