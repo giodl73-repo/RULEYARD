@@ -1,0 +1,105 @@
+{
+  "baseline": "5baa686b6f4066e0ef84de7a8aefe32c12edabad",
+  "scope": "Only filesystem existence/read/write/list/current-directory dispatch changes; no parser, timing, simulation, scoring, promotion or report policy rewritten. Native adapter delegates unchanged std implementations.",
+  "files": {
+    "main.rs": {
+      "substitutions": [
+        [
+          "mod room;",
+          "mod platform;\nmod room;"
+        ]
+      ],
+      "normalized_before_sha256": "f7dbac17b2d1aeb48b8108c2144b159a68dd11212f7c4100e7ac721a1de52251",
+      "normalized_after_sha256": "6d4963b0ffb3ffb0a0c4b8971e1c49751f6db833c8c599081f9e12c79382a892"
+    },
+    "room.rs": {
+      "substitutions": [
+        [
+          "use std::fs;\nuse std::path",
+          "use crate::platform as fs;\nuse std::path"
+        ],
+        [
+          "!path.is_dir() || !room_file_path(&path, BUILD_FILE).exists()",
+          "!fs::is_dir(&path) || !fs::exists(room_file_path(&path, BUILD_FILE))"
+        ],
+        [
+          ".filter(|path| !path.exists())",
+          ".filter(|path| !fs::exists(path))"
+        ],
+        [
+          "if room_file_path(room, file_name).exists() {",
+          "if fs::exists(room_file_path(room, file_name)) {"
+        ]
+      ],
+      "normalized_before_sha256": "670cc884e98727e3881903a8dfb1d3223c9300c12f1d2f3e4fb843822d95230b",
+      "normalized_after_sha256": "a00a84e1d82b2202f77bc115ba173765421da517c779a20573cb08c1579ecedb"
+    },
+    "commands/catalog.rs": {
+      "substitutions": [
+        [
+          "use std::fs;",
+          "use crate::platform as fs;"
+        ]
+      ],
+      "normalized_before_sha256": "461f6c7a730f1bc0b57fdf8bc542f3d19b0439b2bb87b10c401c0254092572a6",
+      "normalized_after_sha256": "2dee10126f913e918d1a5c0e2bfd936f07cfa562ccc19da7c7f971fbed5dd0fe"
+    },
+    "commands/check.rs": {
+      "substitutions": [
+        [
+          "if build_path.exists() {",
+          "if crate::platform::exists(&build_path) {"
+        ],
+        [
+          "if scenes_path.exists() {",
+          "if crate::platform::exists(&scenes_path) {"
+        ],
+        [
+          "if ops_path.exists() {",
+          "if crate::platform::exists(&ops_path) {"
+        ]
+      ],
+      "normalized_before_sha256": "1a4605e6a9bbee25ccd17270912da216650748a7918b02ebb956ee9c8d322847",
+      "normalized_after_sha256": "157e089613d5cefb1d5c8fe422db5b7526703608ee385710049e5dd0339708fd"
+    },
+    "commands/lint.rs": {
+      "substitutions": [
+        [
+          "if file_path.exists() {",
+          "if crate::platform::exists(&file_path) {"
+        ],
+        [
+          "std::env::current_dir()",
+          "crate::platform::current_dir()"
+        ]
+      ],
+      "normalized_before_sha256": "73980d8fbfb36b9f9843ad6855ffbf158d4deda22a027cfe615d74c3fb4e279a",
+      "normalized_after_sha256": "358cfd27561ab3fc6b9717029b12fec5f1a2aa684e292b17fb9bc9754ba6a624"
+    },
+    "rules/visual.rs": {
+      "substitutions": [
+        [
+          "room.join(path).exists()",
+          "crate::platform::exists(room.join(path))"
+        ],
+        [
+          "Path::new(path).exists()",
+          "crate::platform::exists(Path::new(path))"
+        ],
+        [
+          "room.join(&normalized).exists()",
+          "crate::platform::exists(room.join(&normalized))"
+        ],
+        [
+          "normalized.exists()",
+          "crate::platform::exists(&normalized)"
+        ]
+      ],
+      "normalized_before_sha256": "686203d42955b961d073cd2ba03238e2bda4db8229a1d31dfef0eedf935686df",
+      "normalized_after_sha256": "11a9f46bbcf6d838e9aa1fe35f5a7fe5dea866f136549b6476467efe46991d5d"
+    }
+  },
+  "relocations": {
+    "tools/amaze-harness/src/domain.rs": "tools/amaze-harness/src/domain/mod.rs"
+  }
+}

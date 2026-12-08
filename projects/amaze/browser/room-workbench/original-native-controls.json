@@ -1,0 +1,566 @@
+{
+  "baseline": "5baa686b6f4066e0ef84de7a8aefe32c12edabad",
+  "platform": "nt",
+  "original_source_files": [
+    {
+      "path": "tools/amaze-harness/Cargo.lock",
+      "sha256": "d08347d3fea2dd631a997627a6ba45e436eb03122100547e6923857a092bf01d"
+    },
+    {
+      "path": "tools/amaze-harness/Cargo.toml",
+      "sha256": "6f38665b512b6523c4ae5427ae649dce3da9f60687df88a50bb3e00592d4f5be"
+    },
+    {
+      "path": "tools/amaze-harness/src/bin/amaze-muddle-macroquad.rs",
+      "sha256": "9a9a1d801af252819997973ca066e148a802e6710b86b3f9839b65a5a372d932"
+    },
+    {
+      "path": "tools/amaze-harness/src/bin/amaze-muddle-window.rs",
+      "sha256": "4ee296ab0189c4e5e3c83a10e76746d2006af9dae16b03a205aeffb6b569e30a"
+    },
+    {
+      "path": "tools/amaze-harness/src/bin/amaze-muddle.rs",
+      "sha256": "0a76b616a8629065cc7ce4417b776f6b1ba22ee2cc99c8402d3f05b593fa714c"
+    },
+    {
+      "path": "tools/amaze-harness/src/bin/amaze-prism-muddle.rs",
+      "sha256": "475e4b416356f73f9b9cf8059e3152e3e6551ffea94c668a89a7c0c64b873796"
+    },
+    {
+      "path": "tools/amaze-harness/src/cli.rs",
+      "sha256": "3ff21cdda6a1e821669a58e2292831ba7344af32ddba136fa3b0bae08e55d0c8"
+    },
+    {
+      "path": "tools/amaze-harness/src/commands/bench.rs",
+      "sha256": "16f481e480c75a74f88cf3d7d8ba379b55ad121050e33e125d96d07e85dbb570"
+    },
+    {
+      "path": "tools/amaze-harness/src/commands/catalog.rs",
+      "sha256": "461f6c7a730f1bc0b57fdf8bc542f3d19b0439b2bb87b10c401c0254092572a6"
+    },
+    {
+      "path": "tools/amaze-harness/src/commands/check.rs",
+      "sha256": "1a4605e6a9bbee25ccd17270912da216650748a7918b02ebb956ee9c8d322847"
+    },
+    {
+      "path": "tools/amaze-harness/src/commands/lifecycle.rs",
+      "sha256": "71760f1be7fde4ce79091418a46ab6051ca48ef03967cd98f97eb810fcd1100b"
+    },
+    {
+      "path": "tools/amaze-harness/src/commands/lint.rs",
+      "sha256": "73980d8fbfb36b9f9843ad6855ffbf158d4deda22a027cfe615d74c3fb4e279a"
+    },
+    {
+      "path": "tools/amaze-harness/src/commands/mod.rs",
+      "sha256": "0e9555692a288ee1da6358aad10fe70f18ace42497c70fb86b0df4006e512d5d"
+    },
+    {
+      "path": "tools/amaze-harness/src/commands/ops.rs",
+      "sha256": "106d54dbfe2bf6c73fb669726a95764f579e5ee07c364da7d74e6b1637e9490b"
+    },
+    {
+      "path": "tools/amaze-harness/src/commands/score.rs",
+      "sha256": "d6bfff381a651edf9acfe990e603c18be6e5b1ca7889d1bc9e4d57e9a61b379b"
+    },
+    {
+      "path": "tools/amaze-harness/src/commands/simulation.rs",
+      "sha256": "8785e287d4d8f4c35b6d3e2d1a3546316efaf57fe354ed184bc4da3f53662bbf"
+    },
+    {
+      "path": "tools/amaze-harness/src/commands/timing.rs",
+      "sha256": "2b4e4075d7b10b0f11f57f908f3324887b6ee73d88136375f9d46eba74d80aa0"
+    },
+    {
+      "path": "tools/amaze-harness/src/commands/visuals.rs",
+      "sha256": "ddadbecff7a84e3a353570c80602ebadaed5f6635bed20598b041120581be3b2"
+    },
+    {
+      "path": "tools/amaze-harness/src/domain.rs",
+      "sha256": "51f5619cc93dba458feb289aedd1e34631d0d733ee4ef1b17d84e85e414d9d80"
+    },
+    {
+      "path": "tools/amaze-harness/src/domain/build.rs",
+      "sha256": "aaaab41b4f497690a56ddb23d8c648a03c3e3a39598e2fa99692a4ddd2cd5cc0"
+    },
+    {
+      "path": "tools/amaze-harness/src/domain/catalog.rs",
+      "sha256": "8383447ff8ef542e4ae4e053bb6364e52a3178610caedd74d5b310104bb09e5a"
+    },
+    {
+      "path": "tools/amaze-harness/src/domain/docs.rs",
+      "sha256": "add0bff4936b6cf82f50e45e3db3864b4f8ce000025d28b78df093547c562ff9"
+    },
+    {
+      "path": "tools/amaze-harness/src/domain/evidence.rs",
+      "sha256": "a7bc9cbcdc2179e6a8b681093d807235f621a71f16a76f73f8539dd8a6a5497e"
+    },
+    {
+      "path": "tools/amaze-harness/src/domain/ops.rs",
+      "sha256": "34ef4aa4c6302c6cf379c5ff3ec30241f7e59bda83366b3e7f93198ca0ed34c7"
+    },
+    {
+      "path": "tools/amaze-harness/src/domain/playtest.rs",
+      "sha256": "f52a2b49868b74702fa76933813f7b48f389dd31078fccb8db152eb129505fb1"
+    },
+    {
+      "path": "tools/amaze-harness/src/domain/scenes.rs",
+      "sha256": "6b2ec5037b95d1080b6abe8320d1f02156822219b1979e200d7ad6aa22fb0d3e"
+    },
+    {
+      "path": "tools/amaze-harness/src/evidence.rs",
+      "sha256": "47c0837b93ffac812d2399ac1e0e413c594204339372feee3b3910f588152407"
+    },
+    {
+      "path": "tools/amaze-harness/src/lib.rs",
+      "sha256": "f74a45104bfdb117ef98c8545388ce5047e535f0258ff61119c980291cc05743"
+    },
+    {
+      "path": "tools/amaze-harness/src/main.rs",
+      "sha256": "f7dbac17b2d1aeb48b8108c2144b159a68dd11212f7c4100e7ac721a1de52251"
+    },
+    {
+      "path": "tools/amaze-harness/src/markdown.rs",
+      "sha256": "9993fb344af9867c7a6b999f4eb3b504627258952bc1c7fc49e0470073e59530"
+    },
+    {
+      "path": "tools/amaze-harness/src/room.rs",
+      "sha256": "670cc884e98727e3881903a8dfb1d3223c9300c12f1d2f3e4fb843822d95230b"
+    },
+    {
+      "path": "tools/amaze-harness/src/rules/mod.rs",
+      "sha256": "8d44ccbd70071d5767dcb51b9fdcea76beea9febcec4a08d87a990efbd9e0a49"
+    },
+    {
+      "path": "tools/amaze-harness/src/rules/ops.rs",
+      "sha256": "c05f33e316e0ac3dc7830acfca1e2d5bf9d640096a36e55af93296a683b3d5d6"
+    },
+    {
+      "path": "tools/amaze-harness/src/rules/scoring.rs",
+      "sha256": "3f5cd56153b75bb98ca3acbf15326ecf059091cc4df64298c1e75d59f7870fc7"
+    },
+    {
+      "path": "tools/amaze-harness/src/rules/simulation.rs",
+      "sha256": "f6a6abbfac4d99f7d9117cddcc9039fe9f1d69464bd29ea09bd5f640066dfc68"
+    },
+    {
+      "path": "tools/amaze-harness/src/rules/timing.rs",
+      "sha256": "72e222f00cedb1271bbbc4dd932641f3a73cc5608ab17b382fa462ae24a79dea"
+    },
+    {
+      "path": "tools/amaze-harness/src/rules/unlocks.rs",
+      "sha256": "f14f702c4b31de7ce05587cd3c184391240989e87372081823dc23883b97fe72"
+    },
+    {
+      "path": "tools/amaze-harness/src/rules/visual.rs",
+      "sha256": "686203d42955b961d073cd2ba03238e2bda4db8229a1d31dfef0eedf935686df"
+    },
+    {
+      "path": "tools/amaze-harness/src/scenes.rs",
+      "sha256": "637743c386247a79ca4e352e4e3c3a2a57907d1f624d4fd39f0b113cc9156cf8"
+    },
+    {
+      "path": "tools/amaze-harness/src/sim.rs",
+      "sha256": "1bee1ded4593c556cd6db0561033bbbefed6d798c3f6b14bed1022b80d887412"
+    }
+  ],
+  "original_executable_sha256": "c51b567d0662364539456be5d436c823f2d6eaa725b2fc524c49cb0e4eb85d6b",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-pc-windows-msvc\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+  "independent_of_portable_adapter": true,
+  "runs_per_control": 2,
+  "controls": [
+    {
+      "name": "run",
+      "exit_code": 0,
+      "stdout": "# AMAZE Beat Run Sheet\n\n| Field | Value |\n|---|---|\n| Room | rooms/synthetic |\n| Team archetype | Confused family |\n| Behavior focus | not specified |\n| Session clock | room default |\n\n## Scene Order\n\n| # | Scene | Purpose | Clock | Team/behavior probes |\n|---:|---|---|---|---|\n| 1 | S1 | Order two visible signals | 12 | family and expert |\n\n## Beat Walk\n\n### Beat 1: P1 Signal order\n\n| Prompt | Value |\n|---|---|\n| Scene | S1 |\n| Player action | rotate two cards |\n| Aha | order follows icons |\n| Check | observation |\n| Behavior probe | shared observation |\n| Target min | 4 |\n| Hint at min | 3 |\n| Slow max min | 7 |\n| Mechanism | inert card prototype |\n| Reliability risk | REL-LOSS loose card |\n| DC | 10 |\n| Success | order visible |\n| Partial | clue repeated |\n| Stall/hint trigger | no order at 3 |\n| Reset effect | return cards |\n\nObserver quick-log: signal, team outcome, behavior severity, operator response, revision.\n\n### Beat 2: P2 Align dial\n\n| Prompt | Value |\n|---|---|\n| Scene | S1 |\n| Player action | align dial |\n| Aha | two icons converge |\n| Check | ordering |\n| Behavior probe | team explanation |\n| Target min | 5 |\n| Hint at min | 4 |\n| Slow max min | 8 |\n| Mechanism | inert dial mock-up |\n| Reliability risk | REL-JAM tactile feedback |\n| DC | 12 |\n| Success | marker shown |\n| Partial | point to icon |\n| Stall/hint trigger | no alignment at 4 |\n| Reset effect | zero dial |\n\nObserver quick-log: signal, team outcome, behavior severity, operator response, revision.\n\n## End-of-Run Decisions\n\n| Question | Decision |\n|---|---|\n| Did this team archetype expose a revise/block issue? | TBD |\n| Did any beat need a hint earlier than designed? | TBD |\n| Did any mechanism create reliability, safety, or reset debt? | TBD |\n| What is the top revision before adding new scope? | TBD |\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "optimize",
+      "exit_code": 0,
+      "stdout": "# AMAZE Session Optimizer\n\n| Field | Value |\n|---|---|\n| Room | rooms/synthetic |\n| Target session | 45 min |\n| Beat count | 2 |\n\n## Beat Timing\n\n| # | Beat | Scene | Target min | Hint at min | Slow max min | Pressure | Recommendation |\n|---:|---|---|---:|---:|---:|---|---|\n| 1 | P1 Signal order | S1 | 4 | 3 | 7 | normal | add acceleration path |\n| 2 | P2 Align dial | S1 | 5 | 4 | 8 | normal | add acceleration path |\n\n## Session Fit\n\n| Metric | Minutes | Status |\n|---|---:|---|\n| Planned target total | 9 | fits |\n| Slow-case total | 15 | fits |\n| Target session | 45 | baseline |\n| Planned slack | 36 | room for payoff or optional path |\n| Slow-case slack | 30 | room for payoff or optional path |\n\n## Optimization Notes\n\n- Timing model is usable for a first 45-minute simulation.\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "matrix",
+      "exit_code": 0,
+      "stdout": "# AMAZE Team Run Matrix\n\n| Field | Value |\n|---|---|\n| Room | rooms/synthetic |\n| Target session | 45 min |\n| Team passes | 2 |\n\n## Required Team Passes\n\n| # | Team archetype | Probe | Observable signal | Suggested behavior focus |\n|---:|---|---|---|---|\n| 1 | Confused family | P1-P2 | asks what changed | shared observation |\n| 2 | Fast experts | P1-P2 | premature solve | not specified |\n\n## Run Commands\n\n- `cargo run --manifest-path tools\\amaze-harness\\Cargo.toml -- run --room rooms/synthetic --team \"Confused family\" --behavior \"shared observation\" --clock 45`\n- `cargo run --manifest-path tools\\amaze-harness\\Cargo.toml -- run --room rooms/synthetic --team \"Fast experts\" --behavior \"not specified\" --clock 45`\n\nAfter each pass, analyze measured times with:\n\n`cargo run --manifest-path tools\\amaze-harness\\Cargo.toml -- analyze --room rooms/synthetic --team \"<team>\" --actual P1=?,P2=?,P3=?,P4=?,P5=? --target 45`\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "score",
+      "exit_code": 0,
+      "stdout": "# AMAZE Draft Scorecard\n\n| Room | Score | Top revision moves |\n|---|---:|---|\n| rooms/synthetic | 75/100 | improve Delight and memorability; improve Purpose mapping and integration; improve Puzzle graph |\n\n## Dimension Breakdown\n\n| Dimension | Score | Evidence |\n|---|---:|---|\n| Theme and story | 7/8 | BRIEF concept and room premise present |\n| Puzzle graph | 7/12 | 2 beats, 1 unlock paths, 0 unlock issues |\n| Physical interaction and reliability | 10/14 | 1 BOM rows, 1 transformations, 1 recoverable components |\n| Spatial flow | 8/10 | floorplan declares egress and accessibility |\n| Purpose mapping and integration | 5/8 | 1 visible state changes mapped to 1 unlock paths |\n| Safety and accessibility | 15/18 | SAFETY covers egress, accessibility, and operator controls |\n| Operator support | 8/10 | 1 acceleration paths, 0 NPC/operator voices, 0 multi-room rotation models, 0/0 evidence probes passed |\n| Throughput and timing | 8/8 | target total 9 min, slow total 15 min, session target 45 min |\n| Group-game quality | 5/8 | 2 team probes, 1 behavior probes |\n| Delight and memorability | 2/4 | 1 visible reveals/state changes |\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "check",
+      "exit_code": 0,
+      "stdout": "room check passed: rooms/synthetic\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "lint",
+      "exit_code": 0,
+      "stdout": "# AMAZE Room Pack Lint\n\n| Room | Status | Issues |\n|---|---|---:|\n| rooms/synthetic | pass | 0 |\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "visuals",
+      "exit_code": 0,
+      "stdout": "# AMAZE Visual Readiness\n\n| Field | Value |\n|---|---|\n| Room | rooms/synthetic |\n\n## C4-C5 Component Visuals\n\n| Component | Criticality | Diagram | Status | Gap / blocker |\n|---|---|---|---|---|\n| none | none | none | none | none |\n\n## Summary\n\n| Status | Count |\n|---|---:|\n| Build-ready | 0 |\n| Draft | 0 |\n| Blocked | 0 |\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "bench",
+      "exit_code": 0,
+      "stdout": "# AMAZE Bench Evidence\n\n| Field | Value |\n|---|---|\n| Room | rooms/synthetic |\n\n## Evidence Queue\n\n| Kind | Test ID | Target | Pressure | Evidence needed | Status | Blocker / next move |\n|---|---|---|---|---|---|---|\n| none | none | none | none | none | none | none |\n\n## Summary\n\n| Status | Count |\n|---|---:|\n| Passed | 0 |\n| Open | 0 |\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "ops",
+      "exit_code": 0,
+      "stdout": "# AMAZE Ops Readiness\n\n| Field | Value |\n|---|---|\n| Room | rooms/synthetic |\n\n\n## NPC and Operator Voices\n\n| NPC/voice | Function | Trigger | Delivery mode | Limits | Reset/ops burden |\n|---|---|---|---|---|---|\n| none | none | none | none | none | none |\n\n\n## Multi-room Operator Rotation\n\n| Scope | Coverage model | Max rooms | Safe when | Unsafe when | Handoff signal | Dedicated staff trigger |\n|---|---|---:|---|---|---|---|\n| none | none | 0 | none | none | none | none |\n\n\n## Room Summary\n\n| Room | NPC/voices | Rotation models | Max shared rooms | Readiness note |\n|---|---:|---:|---:|---|\n| rooms/synthetic | 0 | 0 | 0 | missing declared NPC/rotation layer |\n\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "lifecycle",
+      "exit_code": 0,
+      "stdout": "# AMAZE Room Lifecycle\n\n| Field | Value |\n|---|---|\n| Room | rooms/synthetic |\n\n## Gate Status\n\n| State | Declared next gate | Contract | Open C5 visuals | Blocked visuals | Open bench | Recommendation |\n|---|---|---:|---:|---:|---:|---|\n| Seed | not declared | 0 | 0 | 0 | 0 | complete graph/timing/tabletop gate before build evidence |\n\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "score-portfolio",
+      "exit_code": 0,
+      "stdout": "# AMAZE Draft Scorecard\n\n| Room | Score | Top revision moves |\n|---|---:|---|\n| rooms\\synthetic | 75/100 | improve Delight and memorability; improve Purpose mapping and integration; improve Puzzle graph |\n\n## Dimension Breakdown\n\n| Dimension | Score | Evidence |\n|---|---:|---|\n| Theme and story | 7/8 | BRIEF concept and room premise present |\n| Puzzle graph | 7/12 | 2 beats, 1 unlock paths, 0 unlock issues |\n| Physical interaction and reliability | 10/14 | 1 BOM rows, 1 transformations, 1 recoverable components |\n| Spatial flow | 8/10 | floorplan declares egress and accessibility |\n| Purpose mapping and integration | 5/8 | 1 visible state changes mapped to 1 unlock paths |\n| Safety and accessibility | 15/18 | SAFETY covers egress, accessibility, and operator controls |\n| Operator support | 8/10 | 1 acceleration paths, 0 NPC/operator voices, 0 multi-room rotation models, 0/0 evidence probes passed |\n| Throughput and timing | 8/8 | target total 9 min, slow total 15 min, session target 45 min |\n| Group-game quality | 5/8 | 2 team probes, 1 behavior probes |\n| Delight and memorability | 2/4 | 1 visible reveals/state changes |\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "lint-portfolio",
+      "exit_code": 0,
+      "stdout": "# AMAZE Room Pack Lint\n\n| Room | Status | Issues |\n|---|---|---:|\n| rooms\\synthetic | pass | 0 |\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "visuals-portfolio",
+      "exit_code": 0,
+      "stdout": "# AMAZE Visual Readiness Portfolio\n\n| Field | Value |\n|---|---|\n| Rooms root | rooms |\n\n## C4-C5 Component Visuals\n\n| Room | Component | Criticality | Diagram | Status | Gap / blocker |\n|---|---|---|---|---|---|\n| none | none | none | none | none | none |\n\n## Room Summary\n\n| Room | Build-ready | Draft | Blocked | Open C5 |\n|---|---:|---:|---:|---:|\n| none | 0 | 0 | 0 | 0 |\n\n## Repeated Gap Themes\n\n| Gap / blocker | Components | C5 components |\n|---|---:|---:|\n| none | 0 | 0 |\n\n## Recommended Sprint Queue\n\n| Priority | Focus | Why now | Filter command |\n|---:|---|---|---|\n| 0 | none | no open visual readiness items match this filter | `visuals --rooms rooms` |\n\n## Summary\n\n| Status | Count |\n|---|---:|\n| Build-ready | 0 |\n| Draft | 0 |\n| Blocked | 0 |\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "bench-portfolio",
+      "exit_code": 0,
+      "stdout": "# AMAZE Bench Evidence Portfolio\n\n| Field | Value |\n|---|---|\n| Rooms root | rooms |\n\n## Evidence Queue\n\n| Room | Kind | Test ID | Target | Pressure | Evidence needed | Status | Blocker / next move |\n|---|---|---|---|---|---|---|---|\n| none | none | none | none | none | none | none | none |\n\n## Room Summary\n\n| Room | Passed | Open |\n|---|---:|---:|\n| none | 0 | 0 |\n\n## Kind Summary\n\n| Kind | Passed | Open |\n|---|---:|---:|\n| none | 0 | 0 |\n\n## Recommended Evidence Sprint\n\n| Priority | Focus | Open items | Filter command |\n|---:|---|---:|---|\n| 0 | none | 0 | `bench --rooms rooms` |\n\n## Summary\n\n| Status | Count |\n|---|---:|\n| Passed | 0 |\n| Open | 0 |\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "ops-portfolio",
+      "exit_code": 0,
+      "stdout": "# AMAZE Ops Readiness\n\n| Field | Value |\n|---|---|\n| Room | rooms\\synthetic |\n\n\n## NPC and Operator Voices\n\n| NPC/voice | Function | Trigger | Delivery mode | Limits | Reset/ops burden |\n|---|---|---|---|---|---|\n| none | none | none | none | none | none |\n\n\n## Multi-room Operator Rotation\n\n| Scope | Coverage model | Max rooms | Safe when | Unsafe when | Handoff signal | Dedicated staff trigger |\n|---|---|---:|---|---|---|---|\n| none | none | 0 | none | none | none | none |\n\n\n## Room Summary\n\n| Room | NPC/voices | Rotation models | Max shared rooms | Readiness note |\n|---|---:|---:|---:|---|\n| rooms\\synthetic | 0 | 0 | 0 | missing declared NPC/rotation layer |\n\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "lifecycle-portfolio",
+      "exit_code": 0,
+      "stdout": "# AMAZE Room Lifecycle\n\n| Field | Value |\n|---|---|\n| Room | rooms\\synthetic |\n\n## Gate Status\n\n| State | Declared next gate | Contract | Open C5 visuals | Blocked visuals | Open bench | Recommendation |\n|---|---|---:|---:|---:|---:|---|\n| Seed | not declared | 0 | 0 | 0 | 0 | complete graph/timing/tabletop gate before build evidence |\n\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "simulation-0-0",
+      "exit_code": 2,
+      "stdout": "AMAZE harness\n\nCommands:\namaze check --room <room-path>\namaze lint --room <room-path>\namaze lint --rooms <rooms-root>\namaze visuals --room <room-path>\namaze visuals --rooms <rooms-root>\namaze visuals --rooms <rooms-root> --open-c5\namaze visuals --rooms <rooms-root> --status draft --gap pouch\namaze bench --room <room-path>\namaze bench --rooms <rooms-root> --open\namaze bench --rooms <rooms-root> --kind admin --status not-run\namaze bench --rooms <rooms-root> --open --blocker \"P2 promotion\"\namaze bench --rooms <rooms-root> --open --target DEV-SOCKET-001\namaze ops --room <room-path>\namaze ops --rooms <rooms-root> [--stagger 10] [--finale-window 10]\namaze lifecycle --room <room-path>\namaze lifecycle --rooms <rooms-root>\namaze run --room <room-path> --team <team archetype> [--behavior <behavior>] [--clock <minutes>]\namaze simulate --room <room-path> [--runs 100] [--seed 1] [--target <minutes>]\namaze optimize --room <room-path> [--target <minutes>]\namaze analyze --room <room-path> --actual P1=4,P2=5 [--team <team>] [--target <minutes>]\n\namaze record --room <room-path> --run <id> --actual P1=4,P2=5 [--team <team>] [--finish <minutes>] [--hints <count>]\namaze matrix --room <room-path> [--target <minutes>]\n\namaze score --room <room-path> [--target <minutes>]\namaze score --rooms <rooms-root> [--target <minutes>]\n\namaze inventory [--query <text>] [--catalog <path>]\n\namaze packages [--query <text>] [--catalog <path>]\n\nExample:\ncargo run --manifest-path tools\\amaze-harness\\Cargo.toml -- lint --rooms rooms\n",
+      "stderr": "error: --runs must be greater than 0\n\n",
+      "proposed_files": {}
+    },
+    {
+      "name": "simulation-0-1",
+      "exit_code": 0,
+      "stdout": "# AMAZE Randomized Simulation\n\n| Field | Value |\n|---|---|\n| Room | rooms/synthetic |\n| Runs | 1 |\n| Seed | 0 |\n| Target session | 45 min |\n\n## Run Samples\n\n| Run | Team | Behavior | Minutes | Hints | Events | Score | Status |\n|---:|---|---|---:|---:|---|---:|---|\n| 1 | Confused family | shared observation | 8 | 0 |  | 100 | fits |\n\n## Simulation Summary\n\n| Metric | Value |\n|---|---:|\n| Completed runs | 1 |\n| Average minutes | 8.0 |\n| Average hints | 0.0 |\n| Average run score | 100.0 |\n| Over target runs | 0 |\n| Over target rate | 0% |\n| Runs with over-slow beat | 0 |\n| Reliability/chaos events | 0 |\n| Admin recoveries in time | 0 |\n| Admin recoveries late/failed | 0 |\n| Worst run | 1 (8 min) |\n| Lowest score run | 0 (100) |\n\n## Build Time Pressure\n\n| Metric | Hours |\n|---|---:|\n| Simulated average build | 3.0 |\n| Fast build case | 3 |\n| Slow build case | 3 |\n\n| Likely bottleneck item | Runs as bottleneck |\n|---|---:|\n| inert card set (SYN-001) | 1 |\n\n## Unlock Coherence\n\n| Metric | Value |\n|---|---:|\n| Transformation states | 1 |\n| Unlock paths | 1 |\n\n| Path | Beats | Unlocks | Fast unlock min | Slow unlock min | Fast coherence | Slow coherence | Operator acceleration | Status |\n|---|---|---|---:|---:|---|---|---|---|\n| First act | P1-P2 | debrief card | 9 | 15 | explains both clues | recap both clues | operator demonstration | declared |\n\n## Design Decisions\n\n- Randomized timing looks healthy enough to test with real team archetypes.\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "simulation-0-24",
+      "exit_code": 0,
+      "stdout": "# AMAZE Randomized Simulation\n\n| Field | Value |\n|---|---|\n| Room | rooms/synthetic |\n| Runs | 24 |\n| Seed | 0 |\n| Target session | 45 min |\n\n## Run Samples\n\n| Run | Team | Behavior | Minutes | Hints | Events | Score | Status |\n|---:|---|---|---:|---:|---|---:|---|\n| 1 | Confused family | shared observation | 8 | 0 |  | 100 | fits |\n| 2 | Fast experts | not specified | 10 | 1 | REL-JAM | 98 | fits |\n| 3 | Fast experts | not specified | 9 | 1 |  | 100 | fits |\n| 4 | Confused family | shared observation | 9 | 0 |  | 100 | fits |\n| 5 | Fast experts | not specified | 15 | 2 |  | 98 | fits |\n| 6 | Confused family | shared observation | 13 | 2 |  | 98 | fits |\n| 7 | Fast experts | not specified | 7 | 0 |  | 100 | fits |\n| 8 | Confused family | shared observation | 14 | 2 | REL-JAM | 96 | fits |\n| 9 | Confused family | shared observation | 15 | 2 | REL-LOSS, REL-JAM | 94 | fits |\n| 10 | Confused family | shared observation | 8 | 0 |  | 100 | fits |\n| 11 | Fast experts | not specified | 11 | 1 |  | 100 | fits |\n| 12 | Confused family | shared observation | 10 | 1 |  | 100 | fits |\n| 13 | Confused family | shared observation | 9 | 1 |  | 100 | fits |\n| 14 | Fast experts | not specified | 11 | 1 |  | 100 | fits |\n| 15 | Confused family | shared observation | 15 | 2 |  | 98 | fits |\n| 16 | Confused family | shared observation | 13 | 2 | REL-JAM | 96 | fits |\n| 17 | Confused family | shared observation | 13 | 2 | REL-LOSS | 96 | fits |\n| 18 | Fast experts | not specified | 13 | 2 |  | 98 | fits |\n| 19 | Confused family | shared observation | 9 | 1 | ADMIN-RECOVERED SYN-001 loose card | 98 | fits |\n| 20 | Fast experts | not specified | 13 | 2 | REL-LOSS | 96 | fits |\n| 24 | Fast experts | not specified | 13 | 2 | ADMIN-RECOVERED SYN-001 loose card | 96 | fits |\n\n## Simulation Summary\n\n| Metric | Value |\n|---|---:|\n| Completed runs | 24 |\n| Average minutes | 11.3 |\n| Average hints | 1.2 |\n| Average run score | 98.3 |\n| Over target runs | 0 |\n| Over target rate | 0% |\n| Runs with over-slow beat | 0 |\n| Reliability/chaos events | 9 |\n| Admin recoveries in time | 2 |\n| Admin recoveries late/failed | 0 |\n| Worst run | 5 (15 min) |\n| Lowest score run | 9 (94) |\n\n## Build Time Pressure\n\n| Metric | Hours |\n|---|---:|\n| Simulated average build | 3.0 |\n| Fast build case | 3 |\n| Slow build case | 3 |\n\n| Likely bottleneck item | Runs as bottleneck |\n|---|---:|\n| inert card set (SYN-001) | 24 |\n\n## Unlock Coherence\n\n| Metric | Value |\n|---|---:|\n| Transformation states | 1 |\n| Unlock paths | 1 |\n\n| Path | Beats | Unlocks | Fast unlock min | Slow unlock min | Fast coherence | Slow coherence | Operator acceleration | Status |\n|---|---|---|---:|---:|---|---|---|---|\n| First act | P1-P2 | debrief card | 9 | 15 | explains both clues | recap both clues | operator demonstration | declared |\n\n## Event Pressure\n\n| Issue/probe | Count |\n|---|---:|\n| REL-JAM | 4 |\n| REL-LOSS | 3 |\n\n## Component Break/Loss Pressure\n\n| Component | Events |\n|---|---:|\n| inert card set (SYN-001) | 2 |\n\n## Design Decisions\n\n- Average hint load is high; strengthen onboarding, affordances, or early feedback.\n- Randomized timing looks healthy enough to test with real team archetypes.\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "simulation-0-128",
+      "exit_code": 0,
+      "stdout": "# AMAZE Randomized Simulation\n\n| Field | Value |\n|---|---|\n| Room | rooms/synthetic |\n| Runs | 128 |\n| Seed | 0 |\n| Target session | 45 min |\n\n## Run Samples\n\n| Run | Team | Behavior | Minutes | Hints | Events | Score | Status |\n|---:|---|---|---:|---:|---|---:|---|\n| 1 | Confused family | shared observation | 8 | 0 |  | 100 | fits |\n| 2 | Fast experts | not specified | 10 | 1 | REL-JAM | 98 | fits |\n| 3 | Fast experts | not specified | 9 | 1 |  | 100 | fits |\n| 4 | Confused family | shared observation | 9 | 0 |  | 100 | fits |\n| 5 | Fast experts | not specified | 15 | 2 |  | 98 | fits |\n| 6 | Confused family | shared observation | 13 | 2 |  | 98 | fits |\n| 7 | Fast experts | not specified | 7 | 0 |  | 100 | fits |\n| 8 | Confused family | shared observation | 14 | 2 | REL-JAM | 96 | fits |\n| 9 | Confused family | shared observation | 15 | 2 | REL-LOSS, REL-JAM | 94 | fits |\n| 10 | Confused family | shared observation | 8 | 0 |  | 100 | fits |\n| 11 | Fast experts | not specified | 11 | 1 |  | 100 | fits |\n| 12 | Confused family | shared observation | 10 | 1 |  | 100 | fits |\n| 13 | Confused family | shared observation | 9 | 1 |  | 100 | fits |\n| 14 | Fast experts | not specified | 11 | 1 |  | 100 | fits |\n| 15 | Confused family | shared observation | 15 | 2 |  | 98 | fits |\n| 16 | Confused family | shared observation | 13 | 2 | REL-JAM | 96 | fits |\n| 17 | Confused family | shared observation | 13 | 2 | REL-LOSS | 96 | fits |\n| 18 | Fast experts | not specified | 13 | 2 |  | 98 | fits |\n| 19 | Confused family | shared observation | 9 | 1 | ADMIN-RECOVERED SYN-001 loose card | 98 | fits |\n| 20 | Fast experts | not specified | 13 | 2 | REL-LOSS | 96 | fits |\n| 128 | Confused family | shared observation | 15 | 2 | REL-LOSS | 96 | fits |\n\n## Simulation Summary\n\n| Metric | Value |\n|---|---:|\n| Completed runs | 128 |\n| Average minutes | 11.9 |\n| Average hints | 1.4 |\n| Average run score | 98.0 |\n| Over target runs | 0 |\n| Over target rate | 0% |\n| Runs with over-slow beat | 0 |\n| Reliability/chaos events | 62 |\n| Admin recoveries in time | 12 |\n| Admin recoveries late/failed | 0 |\n| Worst run | 5 (15 min) |\n| Lowest score run | 38 (92) |\n\n## Build Time Pressure\n\n| Metric | Hours |\n|---|---:|\n| Simulated average build | 3.0 |\n| Fast build case | 3 |\n| Slow build case | 3 |\n\n| Likely bottleneck item | Runs as bottleneck |\n|---|---:|\n| inert card set (SYN-001) | 128 |\n\n## Unlock Coherence\n\n| Metric | Value |\n|---|---:|\n| Transformation states | 1 |\n| Unlock paths | 1 |\n\n| Path | Beats | Unlocks | Fast unlock min | Slow unlock min | Fast coherence | Slow coherence | Operator acceleration | Status |\n|---|---|---|---:|---:|---|---|---|---|\n| First act | P1-P2 | debrief card | 9 | 15 | explains both clues | recap both clues | operator demonstration | declared |\n\n## Event Pressure\n\n| Issue/probe | Count |\n|---|---:|\n| REL-JAM | 27 |\n| REL-LOSS | 23 |\n\n## Component Break/Loss Pressure\n\n| Component | Events |\n|---|---:|\n| inert card set (SYN-001) | 12 |\n\n## Design Decisions\n\n- Average hint load is high; strengthen onboarding, affordances, or early feedback.\n- Randomized timing looks healthy enough to test with real team archetypes.\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "simulation-42-0",
+      "exit_code": 2,
+      "stdout": "AMAZE harness\n\nCommands:\namaze check --room <room-path>\namaze lint --room <room-path>\namaze lint --rooms <rooms-root>\namaze visuals --room <room-path>\namaze visuals --rooms <rooms-root>\namaze visuals --rooms <rooms-root> --open-c5\namaze visuals --rooms <rooms-root> --status draft --gap pouch\namaze bench --room <room-path>\namaze bench --rooms <rooms-root> --open\namaze bench --rooms <rooms-root> --kind admin --status not-run\namaze bench --rooms <rooms-root> --open --blocker \"P2 promotion\"\namaze bench --rooms <rooms-root> --open --target DEV-SOCKET-001\namaze ops --room <room-path>\namaze ops --rooms <rooms-root> [--stagger 10] [--finale-window 10]\namaze lifecycle --room <room-path>\namaze lifecycle --rooms <rooms-root>\namaze run --room <room-path> --team <team archetype> [--behavior <behavior>] [--clock <minutes>]\namaze simulate --room <room-path> [--runs 100] [--seed 1] [--target <minutes>]\namaze optimize --room <room-path> [--target <minutes>]\namaze analyze --room <room-path> --actual P1=4,P2=5 [--team <team>] [--target <minutes>]\n\namaze record --room <room-path> --run <id> --actual P1=4,P2=5 [--team <team>] [--finish <minutes>] [--hints <count>]\namaze matrix --room <room-path> [--target <minutes>]\n\namaze score --room <room-path> [--target <minutes>]\namaze score --rooms <rooms-root> [--target <minutes>]\n\namaze inventory [--query <text>] [--catalog <path>]\n\namaze packages [--query <text>] [--catalog <path>]\n\nExample:\ncargo run --manifest-path tools\\amaze-harness\\Cargo.toml -- lint --rooms rooms\n",
+      "stderr": "error: --runs must be greater than 0\n\n",
+      "proposed_files": {}
+    },
+    {
+      "name": "simulation-42-1",
+      "exit_code": 0,
+      "stdout": "# AMAZE Randomized Simulation\n\n| Field | Value |\n|---|---|\n| Room | rooms/synthetic |\n| Runs | 1 |\n| Seed | 42 |\n| Target session | 45 min |\n\n## Run Samples\n\n| Run | Team | Behavior | Minutes | Hints | Events | Score | Status |\n|---:|---|---|---:|---:|---|---:|---|\n| 1 | Fast experts | not specified | 14 | 2 | ADMIN-RECOVERED SYN-001 loose card | 96 | fits |\n\n## Simulation Summary\n\n| Metric | Value |\n|---|---:|\n| Completed runs | 1 |\n| Average minutes | 14.0 |\n| Average hints | 2.0 |\n| Average run score | 96.0 |\n| Over target runs | 0 |\n| Over target rate | 0% |\n| Runs with over-slow beat | 0 |\n| Reliability/chaos events | 1 |\n| Admin recoveries in time | 1 |\n| Admin recoveries late/failed | 0 |\n| Worst run | 1 (14 min) |\n| Lowest score run | 1 (96) |\n\n## Build Time Pressure\n\n| Metric | Hours |\n|---|---:|\n| Simulated average build | 3.0 |\n| Fast build case | 3 |\n| Slow build case | 3 |\n\n| Likely bottleneck item | Runs as bottleneck |\n|---|---:|\n| inert card set (SYN-001) | 1 |\n\n## Unlock Coherence\n\n| Metric | Value |\n|---|---:|\n| Transformation states | 1 |\n| Unlock paths | 1 |\n\n| Path | Beats | Unlocks | Fast unlock min | Slow unlock min | Fast coherence | Slow coherence | Operator acceleration | Status |\n|---|---|---|---:|---:|---|---|---|---|\n| First act | P1-P2 | debrief card | 9 | 15 | explains both clues | recap both clues | operator demonstration | declared |\n\n## Component Break/Loss Pressure\n\n| Component | Events |\n|---|---:|\n| inert card set (SYN-001) | 1 |\n\n## Design Decisions\n\n- Average hint load is high; strengthen onboarding, affordances, or early feedback.\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "simulation-42-24",
+      "exit_code": 0,
+      "stdout": "# AMAZE Randomized Simulation\n\n| Field | Value |\n|---|---|\n| Room | rooms/synthetic |\n| Runs | 24 |\n| Seed | 42 |\n| Target session | 45 min |\n\n## Run Samples\n\n| Run | Team | Behavior | Minutes | Hints | Events | Score | Status |\n|---:|---|---|---:|---:|---|---:|---|\n| 1 | Fast experts | not specified | 14 | 2 | ADMIN-RECOVERED SYN-001 loose card | 96 | fits |\n| 2 | Confused family | shared observation | 13 | 2 | REL-LOSS | 96 | fits |\n| 3 | Fast experts | not specified | 15 | 2 | REL-JAM | 96 | fits |\n| 4 | Confused family | shared observation | 7 | 0 |  | 100 | fits |\n| 5 | Confused family | shared observation | 13 | 2 |  | 98 | fits |\n| 6 | Fast experts | not specified | 13 | 2 |  | 98 | fits |\n| 7 | Confused family | shared observation | 10 | 1 |  | 100 | fits |\n| 8 | Fast experts | not specified | 13 | 2 |  | 98 | fits |\n| 9 | Fast experts | not specified | 9 | 1 |  | 100 | fits |\n| 10 | Fast experts | not specified | 12 | 1 |  | 100 | fits |\n| 11 | Fast experts | not specified | 10 | 1 |  | 100 | fits |\n| 12 | Confused family | shared observation | 14 | 2 | REL-JAM | 96 | fits |\n| 13 | Fast experts | not specified | 14 | 2 | REL-JAM | 96 | fits |\n| 14 | Fast experts | not specified | 11 | 1 |  | 100 | fits |\n| 15 | Confused family | shared observation | 12 | 1 |  | 100 | fits |\n| 16 | Fast experts | not specified | 13 | 2 |  | 98 | fits |\n| 17 | Fast experts | not specified | 13 | 2 | REL-JAM | 96 | fits |\n| 18 | Confused family | shared observation | 14 | 2 |  | 98 | fits |\n| 19 | Confused family | shared observation | 15 | 2 | REL-JAM | 96 | fits |\n| 20 | Fast experts | not specified | 12 | 1 |  | 100 | fits |\n| 24 | Fast experts | not specified | 12 | 2 |  | 98 | fits |\n\n## Simulation Summary\n\n| Metric | Value |\n|---|---:|\n| Completed runs | 24 |\n| Average minutes | 12.2 |\n| Average hints | 1.5 |\n| Average run score | 98.2 |\n| Over target runs | 0 |\n| Over target rate | 0% |\n| Runs with over-slow beat | 0 |\n| Reliability/chaos events | 7 |\n| Admin recoveries in time | 1 |\n| Admin recoveries late/failed | 0 |\n| Worst run | 3 (15 min) |\n| Lowest score run | 1 (96) |\n\n## Build Time Pressure\n\n| Metric | Hours |\n|---|---:|\n| Simulated average build | 3.0 |\n| Fast build case | 3 |\n| Slow build case | 3 |\n\n| Likely bottleneck item | Runs as bottleneck |\n|---|---:|\n| inert card set (SYN-001) | 24 |\n\n## Unlock Coherence\n\n| Metric | Value |\n|---|---:|\n| Transformation states | 1 |\n| Unlock paths | 1 |\n\n| Path | Beats | Unlocks | Fast unlock min | Slow unlock min | Fast coherence | Slow coherence | Operator acceleration | Status |\n|---|---|---|---:|---:|---|---|---|---|\n| First act | P1-P2 | debrief card | 9 | 15 | explains both clues | recap both clues | operator demonstration | declared |\n\n## Event Pressure\n\n| Issue/probe | Count |\n|---|---:|\n| REL-JAM | 5 |\n| REL-LOSS | 1 |\n\n## Component Break/Loss Pressure\n\n| Component | Events |\n|---|---:|\n| inert card set (SYN-001) | 1 |\n\n## Design Decisions\n\n- Average hint load is high; strengthen onboarding, affordances, or early feedback.\n- Randomized timing looks healthy enough to test with real team archetypes.\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "simulation-42-128",
+      "exit_code": 0,
+      "stdout": "# AMAZE Randomized Simulation\n\n| Field | Value |\n|---|---|\n| Room | rooms/synthetic |\n| Runs | 128 |\n| Seed | 42 |\n| Target session | 45 min |\n\n## Run Samples\n\n| Run | Team | Behavior | Minutes | Hints | Events | Score | Status |\n|---:|---|---|---:|---:|---|---:|---|\n| 1 | Fast experts | not specified | 14 | 2 | ADMIN-RECOVERED SYN-001 loose card | 96 | fits |\n| 2 | Confused family | shared observation | 13 | 2 | REL-LOSS | 96 | fits |\n| 3 | Fast experts | not specified | 15 | 2 | REL-JAM | 96 | fits |\n| 4 | Confused family | shared observation | 7 | 0 |  | 100 | fits |\n| 5 | Confused family | shared observation | 13 | 2 |  | 98 | fits |\n| 6 | Fast experts | not specified | 13 | 2 |  | 98 | fits |\n| 7 | Confused family | shared observation | 10 | 1 |  | 100 | fits |\n| 8 | Fast experts | not specified | 13 | 2 |  | 98 | fits |\n| 9 | Fast experts | not specified | 9 | 1 |  | 100 | fits |\n| 10 | Fast experts | not specified | 12 | 1 |  | 100 | fits |\n| 11 | Fast experts | not specified | 10 | 1 |  | 100 | fits |\n| 12 | Confused family | shared observation | 14 | 2 | REL-JAM | 96 | fits |\n| 13 | Fast experts | not specified | 14 | 2 | REL-JAM | 96 | fits |\n| 14 | Fast experts | not specified | 11 | 1 |  | 100 | fits |\n| 15 | Confused family | shared observation | 12 | 1 |  | 100 | fits |\n| 16 | Fast experts | not specified | 13 | 2 |  | 98 | fits |\n| 17 | Fast experts | not specified | 13 | 2 | REL-JAM | 96 | fits |\n| 18 | Confused family | shared observation | 14 | 2 |  | 98 | fits |\n| 19 | Confused family | shared observation | 15 | 2 | REL-JAM | 96 | fits |\n| 20 | Fast experts | not specified | 12 | 1 |  | 100 | fits |\n| 128 | Fast experts | not specified | 13 | 2 |  | 98 | fits |\n\n## Simulation Summary\n\n| Metric | Value |\n|---|---:|\n| Completed runs | 128 |\n| Average minutes | 12.0 |\n| Average hints | 1.4 |\n| Average run score | 98.2 |\n| Over target runs | 0 |\n| Over target rate | 0% |\n| Runs with over-slow beat | 0 |\n| Reliability/chaos events | 56 |\n| Admin recoveries in time | 14 |\n| Admin recoveries late/failed | 0 |\n| Worst run | 3 (15 min) |\n| Lowest score run | 32 (94) |\n\n## Build Time Pressure\n\n| Metric | Hours |\n|---|---:|\n| Simulated average build | 3.0 |\n| Fast build case | 3 |\n| Slow build case | 3 |\n\n| Likely bottleneck item | Runs as bottleneck |\n|---|---:|\n| inert card set (SYN-001) | 128 |\n\n## Unlock Coherence\n\n| Metric | Value |\n|---|---:|\n| Transformation states | 1 |\n| Unlock paths | 1 |\n\n| Path | Beats | Unlocks | Fast unlock min | Slow unlock min | Fast coherence | Slow coherence | Operator acceleration | Status |\n|---|---|---|---:|---:|---|---|---|---|\n| First act | P1-P2 | debrief card | 9 | 15 | explains both clues | recap both clues | operator demonstration | declared |\n\n## Event Pressure\n\n| Issue/probe | Count |\n|---|---:|\n| REL-JAM | 25 |\n| REL-LOSS | 17 |\n\n## Component Break/Loss Pressure\n\n| Component | Events |\n|---|---:|\n| inert card set (SYN-001) | 14 |\n\n## Design Decisions\n\n- Average hint load is high; strengthen onboarding, affordances, or early feedback.\n- Randomized timing looks healthy enough to test with real team archetypes.\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "simulation-18446744073709551615-0",
+      "exit_code": 2,
+      "stdout": "AMAZE harness\n\nCommands:\namaze check --room <room-path>\namaze lint --room <room-path>\namaze lint --rooms <rooms-root>\namaze visuals --room <room-path>\namaze visuals --rooms <rooms-root>\namaze visuals --rooms <rooms-root> --open-c5\namaze visuals --rooms <rooms-root> --status draft --gap pouch\namaze bench --room <room-path>\namaze bench --rooms <rooms-root> --open\namaze bench --rooms <rooms-root> --kind admin --status not-run\namaze bench --rooms <rooms-root> --open --blocker \"P2 promotion\"\namaze bench --rooms <rooms-root> --open --target DEV-SOCKET-001\namaze ops --room <room-path>\namaze ops --rooms <rooms-root> [--stagger 10] [--finale-window 10]\namaze lifecycle --room <room-path>\namaze lifecycle --rooms <rooms-root>\namaze run --room <room-path> --team <team archetype> [--behavior <behavior>] [--clock <minutes>]\namaze simulate --room <room-path> [--runs 100] [--seed 1] [--target <minutes>]\namaze optimize --room <room-path> [--target <minutes>]\namaze analyze --room <room-path> --actual P1=4,P2=5 [--team <team>] [--target <minutes>]\n\namaze record --room <room-path> --run <id> --actual P1=4,P2=5 [--team <team>] [--finish <minutes>] [--hints <count>]\namaze matrix --room <room-path> [--target <minutes>]\n\namaze score --room <room-path> [--target <minutes>]\namaze score --rooms <rooms-root> [--target <minutes>]\n\namaze inventory [--query <text>] [--catalog <path>]\n\namaze packages [--query <text>] [--catalog <path>]\n\nExample:\ncargo run --manifest-path tools\\amaze-harness\\Cargo.toml -- lint --rooms rooms\n",
+      "stderr": "error: --runs must be greater than 0\n\n",
+      "proposed_files": {}
+    },
+    {
+      "name": "simulation-18446744073709551615-1",
+      "exit_code": 0,
+      "stdout": "# AMAZE Randomized Simulation\n\n| Field | Value |\n|---|---|\n| Room | rooms/synthetic |\n| Runs | 1 |\n| Seed | 18446744073709551615 |\n| Target session | 45 min |\n\n## Run Samples\n\n| Run | Team | Behavior | Minutes | Hints | Events | Score | Status |\n|---:|---|---|---:|---:|---|---:|---|\n| 1 | Fast experts | not specified | 15 | 2 | ADMIN-RECOVERED SYN-001 loose card | 96 | fits |\n\n## Simulation Summary\n\n| Metric | Value |\n|---|---:|\n| Completed runs | 1 |\n| Average minutes | 15.0 |\n| Average hints | 2.0 |\n| Average run score | 96.0 |\n| Over target runs | 0 |\n| Over target rate | 0% |\n| Runs with over-slow beat | 0 |\n| Reliability/chaos events | 1 |\n| Admin recoveries in time | 1 |\n| Admin recoveries late/failed | 0 |\n| Worst run | 1 (15 min) |\n| Lowest score run | 1 (96) |\n\n## Build Time Pressure\n\n| Metric | Hours |\n|---|---:|\n| Simulated average build | 3.0 |\n| Fast build case | 3 |\n| Slow build case | 3 |\n\n| Likely bottleneck item | Runs as bottleneck |\n|---|---:|\n| inert card set (SYN-001) | 1 |\n\n## Unlock Coherence\n\n| Metric | Value |\n|---|---:|\n| Transformation states | 1 |\n| Unlock paths | 1 |\n\n| Path | Beats | Unlocks | Fast unlock min | Slow unlock min | Fast coherence | Slow coherence | Operator acceleration | Status |\n|---|---|---|---:|---:|---|---|---|---|\n| First act | P1-P2 | debrief card | 9 | 15 | explains both clues | recap both clues | operator demonstration | declared |\n\n## Component Break/Loss Pressure\n\n| Component | Events |\n|---|---:|\n| inert card set (SYN-001) | 1 |\n\n## Design Decisions\n\n- Average hint load is high; strengthen onboarding, affordances, or early feedback.\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "simulation-18446744073709551615-24",
+      "exit_code": 0,
+      "stdout": "# AMAZE Randomized Simulation\n\n| Field | Value |\n|---|---|\n| Room | rooms/synthetic |\n| Runs | 24 |\n| Seed | 18446744073709551615 |\n| Target session | 45 min |\n\n## Run Samples\n\n| Run | Team | Behavior | Minutes | Hints | Events | Score | Status |\n|---:|---|---|---:|---:|---|---:|---|\n| 1 | Fast experts | not specified | 15 | 2 | ADMIN-RECOVERED SYN-001 loose card | 96 | fits |\n| 2 | Fast experts | not specified | 15 | 2 |  | 98 | fits |\n| 3 | Confused family | shared observation | 11 | 1 |  | 100 | fits |\n| 4 | Confused family | shared observation | 15 | 2 | REL-LOSS, REL-JAM | 94 | fits |\n| 5 | Confused family | shared observation | 14 | 2 | REL-JAM | 96 | fits |\n| 6 | Confused family | shared observation | 13 | 2 | ADMIN-RECOVERED SYN-001 loose card | 96 | fits |\n| 7 | Fast experts | not specified | 12 | 1 |  | 100 | fits |\n| 8 | Fast experts | not specified | 8 | 0 |  | 100 | fits |\n| 9 | Fast experts | not specified | 13 | 2 |  | 98 | fits |\n| 10 | Confused family | shared observation | 15 | 2 | ADMIN-RECOVERED SYN-001 loose card | 96 | fits |\n| 11 | Fast experts | not specified | 11 | 1 |  | 100 | fits |\n| 12 | Fast experts | not specified | 10 | 1 |  | 100 | fits |\n| 13 | Fast experts | not specified | 9 | 1 |  | 100 | fits |\n| 14 | Confused family | shared observation | 13 | 2 | ADMIN-RECOVERED SYN-001 loose card | 96 | fits |\n| 15 | Confused family | shared observation | 7 | 0 |  | 100 | fits |\n| 16 | Fast experts | not specified | 10 | 1 |  | 100 | fits |\n| 17 | Fast experts | not specified | 12 | 1 |  | 100 | fits |\n| 18 | Confused family | shared observation | 12 | 1 | REL-JAM | 98 | fits |\n| 19 | Confused family | shared observation | 13 | 2 | ADMIN-RECOVERED SYN-001 loose card | 96 | fits |\n| 20 | Fast experts | not specified | 12 | 1 | REL-JAM | 98 | fits |\n| 24 | Confused family | shared observation | 14 | 2 | REL-LOSS | 96 | fits |\n\n## Simulation Summary\n\n| Metric | Value |\n|---|---:|\n| Completed runs | 24 |\n| Average minutes | 12.1 |\n| Average hints | 1.4 |\n| Average run score | 98.2 |\n| Over target runs | 0 |\n| Over target rate | 0% |\n| Runs with over-slow beat | 0 |\n| Reliability/chaos events | 11 |\n| Admin recoveries in time | 5 |\n| Admin recoveries late/failed | 0 |\n| Worst run | 1 (15 min) |\n| Lowest score run | 4 (94) |\n\n## Build Time Pressure\n\n| Metric | Hours |\n|---|---:|\n| Simulated average build | 3.0 |\n| Fast build case | 3 |\n| Slow build case | 3 |\n\n| Likely bottleneck item | Runs as bottleneck |\n|---|---:|\n| inert card set (SYN-001) | 24 |\n\n## Unlock Coherence\n\n| Metric | Value |\n|---|---:|\n| Transformation states | 1 |\n| Unlock paths | 1 |\n\n| Path | Beats | Unlocks | Fast unlock min | Slow unlock min | Fast coherence | Slow coherence | Operator acceleration | Status |\n|---|---|---|---:|---:|---|---|---|---|\n| First act | P1-P2 | debrief card | 9 | 15 | explains both clues | recap both clues | operator demonstration | declared |\n\n## Event Pressure\n\n| Issue/probe | Count |\n|---|---:|\n| REL-JAM | 4 |\n| REL-LOSS | 2 |\n\n## Component Break/Loss Pressure\n\n| Component | Events |\n|---|---:|\n| inert card set (SYN-001) | 5 |\n\n## Design Decisions\n\n- Average hint load is high; strengthen onboarding, affordances, or early feedback.\n- Randomized timing looks healthy enough to test with real team archetypes.\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "simulation-18446744073709551615-128",
+      "exit_code": 0,
+      "stdout": "# AMAZE Randomized Simulation\n\n| Field | Value |\n|---|---|\n| Room | rooms/synthetic |\n| Runs | 128 |\n| Seed | 18446744073709551615 |\n| Target session | 45 min |\n\n## Run Samples\n\n| Run | Team | Behavior | Minutes | Hints | Events | Score | Status |\n|---:|---|---|---:|---:|---|---:|---|\n| 1 | Fast experts | not specified | 15 | 2 | ADMIN-RECOVERED SYN-001 loose card | 96 | fits |\n| 2 | Fast experts | not specified | 15 | 2 |  | 98 | fits |\n| 3 | Confused family | shared observation | 11 | 1 |  | 100 | fits |\n| 4 | Confused family | shared observation | 15 | 2 | REL-LOSS, REL-JAM | 94 | fits |\n| 5 | Confused family | shared observation | 14 | 2 | REL-JAM | 96 | fits |\n| 6 | Confused family | shared observation | 13 | 2 | ADMIN-RECOVERED SYN-001 loose card | 96 | fits |\n| 7 | Fast experts | not specified | 12 | 1 |  | 100 | fits |\n| 8 | Fast experts | not specified | 8 | 0 |  | 100 | fits |\n| 9 | Fast experts | not specified | 13 | 2 |  | 98 | fits |\n| 10 | Confused family | shared observation | 15 | 2 | ADMIN-RECOVERED SYN-001 loose card | 96 | fits |\n| 11 | Fast experts | not specified | 11 | 1 |  | 100 | fits |\n| 12 | Fast experts | not specified | 10 | 1 |  | 100 | fits |\n| 13 | Fast experts | not specified | 9 | 1 |  | 100 | fits |\n| 14 | Confused family | shared observation | 13 | 2 | ADMIN-RECOVERED SYN-001 loose card | 96 | fits |\n| 15 | Confused family | shared observation | 7 | 0 |  | 100 | fits |\n| 16 | Fast experts | not specified | 10 | 1 |  | 100 | fits |\n| 17 | Fast experts | not specified | 12 | 1 |  | 100 | fits |\n| 18 | Confused family | shared observation | 12 | 1 | REL-JAM | 98 | fits |\n| 19 | Confused family | shared observation | 13 | 2 | ADMIN-RECOVERED SYN-001 loose card | 96 | fits |\n| 20 | Fast experts | not specified | 12 | 1 | REL-JAM | 98 | fits |\n| 128 | Fast experts | not specified | 7 | 0 |  | 100 | fits |\n\n## Simulation Summary\n\n| Metric | Value |\n|---|---:|\n| Completed runs | 128 |\n| Average minutes | 11.9 |\n| Average hints | 1.4 |\n| Average run score | 98.2 |\n| Over target runs | 0 |\n| Over target rate | 0% |\n| Runs with over-slow beat | 0 |\n| Reliability/chaos events | 54 |\n| Admin recoveries in time | 17 |\n| Admin recoveries late/failed | 0 |\n| Worst run | 1 (15 min) |\n| Lowest score run | 4 (94) |\n\n## Build Time Pressure\n\n| Metric | Hours |\n|---|---:|\n| Simulated average build | 3.0 |\n| Fast build case | 3 |\n| Slow build case | 3 |\n\n| Likely bottleneck item | Runs as bottleneck |\n|---|---:|\n| inert card set (SYN-001) | 128 |\n\n## Unlock Coherence\n\n| Metric | Value |\n|---|---:|\n| Transformation states | 1 |\n| Unlock paths | 1 |\n\n| Path | Beats | Unlocks | Fast unlock min | Slow unlock min | Fast coherence | Slow coherence | Operator acceleration | Status |\n|---|---|---|---:|---:|---|---|---|---|\n| First act | P1-P2 | debrief card | 9 | 15 | explains both clues | recap both clues | operator demonstration | declared |\n\n## Event Pressure\n\n| Issue/probe | Count |\n|---|---:|\n| REL-JAM | 27 |\n| REL-LOSS | 10 |\n\n## Component Break/Loss Pressure\n\n| Component | Events |\n|---|---:|\n| inert card set (SYN-001) | 17 |\n\n## Design Decisions\n\n- Average hint load is high; strengthen onboarding, affordances, or early feedback.\n- Randomized timing looks healthy enough to test with real team archetypes.\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "optimize-0",
+      "exit_code": 0,
+      "stdout": "# AMAZE Session Optimizer\n\n| Field | Value |\n|---|---|\n| Room | rooms/synthetic |\n| Target session | 0 min |\n| Beat count | 2 |\n\n## Beat Timing\n\n| # | Beat | Scene | Target min | Hint at min | Slow max min | Pressure | Recommendation |\n|---:|---|---|---:|---:|---:|---|---|\n| 1 | P1 Signal order | S1 | 4 | 3 | 7 | normal | add acceleration path |\n| 2 | P2 Align dial | S1 | 5 | 4 | 8 | normal | add acceleration path |\n\n## Session Fit\n\n| Metric | Minutes | Status |\n|---|---:|---|\n| Planned target total | 9 | over target |\n| Slow-case total | 15 | over target |\n| Target session | 0 | baseline |\n| Planned slack | -9 | cut or accelerate |\n| Slow-case slack | -15 | cut or accelerate |\n\n## Optimization Notes\n\n- Cut 9 planned minutes or split/accelerate beats before playtest.\n- Slow-case run exceeds target by 15 minutes; add hard acceleration paths.\n- Best acceleration candidates: P1 Signal order (-3 min), P2 Align dial (-3 min).\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "optimize-10",
+      "exit_code": 0,
+      "stdout": "# AMAZE Session Optimizer\n\n| Field | Value |\n|---|---|\n| Room | rooms/synthetic |\n| Target session | 10 min |\n| Beat count | 2 |\n\n## Beat Timing\n\n| # | Beat | Scene | Target min | Hint at min | Slow max min | Pressure | Recommendation |\n|---:|---|---|---:|---:|---:|---|---|\n| 1 | P1 Signal order | S1 | 4 | 3 | 7 | normal | add acceleration path |\n| 2 | P2 Align dial | S1 | 5 | 4 | 8 | normal | add acceleration path |\n\n## Session Fit\n\n| Metric | Minutes | Status |\n|---|---:|---|\n| Planned target total | 9 | tight |\n| Slow-case total | 15 | over target |\n| Target session | 10 | baseline |\n| Planned slack | 1 | too little buffer |\n| Slow-case slack | -5 | cut or accelerate |\n\n## Optimization Notes\n\n- Timing model is usable for a first 10-minute simulation.\n- Add at least 3 minutes of buffer for intro, transitions, and human variance.\n- Slow-case run exceeds target by 5 minutes; add hard acceleration paths.\n- Best acceleration candidates: P1 Signal order (-3 min), P2 Align dial (-3 min).\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "optimize-30",
+      "exit_code": 0,
+      "stdout": "# AMAZE Session Optimizer\n\n| Field | Value |\n|---|---|\n| Room | rooms/synthetic |\n| Target session | 30 min |\n| Beat count | 2 |\n\n## Beat Timing\n\n| # | Beat | Scene | Target min | Hint at min | Slow max min | Pressure | Recommendation |\n|---:|---|---|---:|---:|---:|---|---|\n| 1 | P1 Signal order | S1 | 4 | 3 | 7 | normal | add acceleration path |\n| 2 | P2 Align dial | S1 | 5 | 4 | 8 | normal | add acceleration path |\n\n## Session Fit\n\n| Metric | Minutes | Status |\n|---|---:|---|\n| Planned target total | 9 | fits |\n| Slow-case total | 15 | fits |\n| Target session | 30 | baseline |\n| Planned slack | 21 | room for payoff or optional path |\n| Slow-case slack | 15 | room for payoff or optional path |\n\n## Optimization Notes\n\n- Timing model is usable for a first 30-minute simulation.\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "optimize-45",
+      "exit_code": 0,
+      "stdout": "# AMAZE Session Optimizer\n\n| Field | Value |\n|---|---|\n| Room | rooms/synthetic |\n| Target session | 45 min |\n| Beat count | 2 |\n\n## Beat Timing\n\n| # | Beat | Scene | Target min | Hint at min | Slow max min | Pressure | Recommendation |\n|---:|---|---|---:|---:|---:|---|---|\n| 1 | P1 Signal order | S1 | 4 | 3 | 7 | normal | add acceleration path |\n| 2 | P2 Align dial | S1 | 5 | 4 | 8 | normal | add acceleration path |\n\n## Session Fit\n\n| Metric | Minutes | Status |\n|---|---:|---|\n| Planned target total | 9 | fits |\n| Slow-case total | 15 | fits |\n| Target session | 45 | baseline |\n| Planned slack | 36 | room for payoff or optional path |\n| Slow-case slack | 30 | room for payoff or optional path |\n\n## Optimization Notes\n\n- Timing model is usable for a first 45-minute simulation.\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "optimize-60",
+      "exit_code": 0,
+      "stdout": "# AMAZE Session Optimizer\n\n| Field | Value |\n|---|---|\n| Room | rooms/synthetic |\n| Target session | 60 min |\n| Beat count | 2 |\n\n## Beat Timing\n\n| # | Beat | Scene | Target min | Hint at min | Slow max min | Pressure | Recommendation |\n|---:|---|---|---:|---:|---:|---|---|\n| 1 | P1 Signal order | S1 | 4 | 3 | 7 | normal | add acceleration path |\n| 2 | P2 Align dial | S1 | 5 | 4 | 8 | normal | add acceleration path |\n\n## Session Fit\n\n| Metric | Minutes | Status |\n|---|---:|---|\n| Planned target total | 9 | fits |\n| Slow-case total | 15 | fits |\n| Target session | 60 | baseline |\n| Planned slack | 51 | room for payoff or optional path |\n| Slow-case slack | 45 | room for payoff or optional path |\n\n## Optimization Notes\n\n- Timing model is usable for a first 60-minute simulation.\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "optimize-1000",
+      "exit_code": 0,
+      "stdout": "# AMAZE Session Optimizer\n\n| Field | Value |\n|---|---|\n| Room | rooms/synthetic |\n| Target session | 1000 min |\n| Beat count | 2 |\n\n## Beat Timing\n\n| # | Beat | Scene | Target min | Hint at min | Slow max min | Pressure | Recommendation |\n|---:|---|---|---:|---:|---:|---|---|\n| 1 | P1 Signal order | S1 | 4 | 3 | 7 | normal | add acceleration path |\n| 2 | P2 Align dial | S1 | 5 | 4 | 8 | normal | add acceleration path |\n\n## Session Fit\n\n| Metric | Minutes | Status |\n|---|---:|---|\n| Planned target total | 9 | fits |\n| Slow-case total | 15 | fits |\n| Target session | 1000 | baseline |\n| Planned slack | 991 | room for payoff or optional path |\n| Slow-case slack | 985 | room for payoff or optional path |\n\n## Optimization Notes\n\n- Timing model is usable for a first 1000-minute simulation.\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "analyze-P1=2,P2=3",
+      "exit_code": 0,
+      "stdout": "# AMAZE Run Timing Analysis\n\n| Field | Value |\n|---|---|\n| Room | rooms/synthetic |\n| Team archetype | not specified |\n| Target session | 45 min |\n\n## Beat Timing vs Actual\n\n| Beat | Target min | Actual min | Delta | Hint at min | Slow max min | Status |\n|---|---:|---:|---:|---:|---:|---|\n| P1 Signal order | 4 | 2 | -2 | 3 | 7 | ok |\n| P2 Align dial | 5 | 3 | -2 | 4 | 8 | ok |\n\n## Session Timing\n\n| Metric | Minutes | Status |\n|---|---:|---|\n| Planned beat total | 9 | baseline |\n| Actual beat total | 5 | fits |\n| Actual vs planned beats | -4 | under |\n| Actual vs session target | -40 | under |\n\n## Timing Decisions\n\n- Run timing is healthy enough to keep testing other team archetypes.\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "analyze-P1=4,P2=5",
+      "exit_code": 0,
+      "stdout": "# AMAZE Run Timing Analysis\n\n| Field | Value |\n|---|---|\n| Room | rooms/synthetic |\n| Team archetype | not specified |\n| Target session | 45 min |\n\n## Beat Timing vs Actual\n\n| Beat | Target min | Actual min | Delta | Hint at min | Slow max min | Status |\n|---|---:|---:|---:|---:|---:|---|\n| P1 Signal order | 4 | 4 | 0 | 3 | 7 | ok |\n| P2 Align dial | 5 | 5 | 0 | 4 | 8 | ok |\n\n## Session Timing\n\n| Metric | Minutes | Status |\n|---|---:|---|\n| Planned beat total | 9 | baseline |\n| Actual beat total | 9 | fits |\n| Actual vs planned beats | 0 | on target |\n| Actual vs session target | -36 | under |\n\n## Timing Decisions\n\n- Run timing is healthy enough to keep testing other team archetypes.\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "analyze-P1=9,P2=12",
+      "exit_code": 0,
+      "stdout": "# AMAZE Run Timing Analysis\n\n| Field | Value |\n|---|---|\n| Room | rooms/synthetic |\n| Team archetype | not specified |\n| Target session | 45 min |\n\n## Beat Timing vs Actual\n\n| Beat | Target min | Actual min | Delta | Hint at min | Slow max min | Status |\n|---|---:|---:|---:|---:|---:|---|\n| P1 Signal order | 4 | 9 | 5 | 3 | 7 | over slow max |\n| P2 Align dial | 5 | 12 | 7 | 4 | 8 | over slow max |\n\n## Session Timing\n\n| Metric | Minutes | Status |\n|---|---:|---|\n| Planned beat total | 9 | baseline |\n| Actual beat total | 21 | fits |\n| Actual vs planned beats | 12 | over |\n| Actual vs session target | -24 | under |\n\n## Timing Decisions\n\n- Beats over slow max need cut, acceleration, or redesign: P1 Signal order, P2 Align dial.\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "analyze-P1=0",
+      "exit_code": 0,
+      "stdout": "# AMAZE Run Timing Analysis\n\n| Field | Value |\n|---|---|\n| Room | rooms/synthetic |\n| Team archetype | not specified |\n| Target session | 45 min |\n\n## Beat Timing vs Actual\n\n| Beat | Target min | Actual min | Delta | Hint at min | Slow max min | Status |\n|---|---:|---:|---:|---:|---:|---|\n| P1 Signal order | 4 | 0 | -4 | 3 | 7 | ok |\n| P2 Align dial | 5 | TBD | 0 | 4 | 8 | missing actual |\n\n## Session Timing\n\n| Metric | Minutes | Status |\n|---|---:|---|\n| Planned beat total | 9 | baseline |\n| Actual beat total | 0 | fits |\n| Actual vs planned beats | -9 | under |\n| Actual vs session target | -45 | under |\n\n## Timing Decisions\n\n- Missing actual times for: P2 Align dial.\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "analyze-P1=1000,P2=1000",
+      "exit_code": 0,
+      "stdout": "# AMAZE Run Timing Analysis\n\n| Field | Value |\n|---|---|\n| Room | rooms/synthetic |\n| Team archetype | not specified |\n| Target session | 45 min |\n\n## Beat Timing vs Actual\n\n| Beat | Target min | Actual min | Delta | Hint at min | Slow max min | Status |\n|---|---:|---:|---:|---:|---:|---|\n| P1 Signal order | 4 | 1000 | 996 | 3 | 7 | over slow max |\n| P2 Align dial | 5 | 1000 | 995 | 4 | 8 | over slow max |\n\n## Session Timing\n\n| Metric | Minutes | Status |\n|---|---:|---|\n| Planned beat total | 9 | baseline |\n| Actual beat total | 2000 | over target |\n| Actual vs planned beats | 1991 | over |\n| Actual vs session target | 1955 | over |\n\n## Timing Decisions\n\n- Beats over slow max need cut, acceleration, or redesign: P1 Signal order, P2 Align dial.\n- Run exceeded target by 1955 minutes; recover time before adding scope.\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "record-proposal",
+      "exit_code": 0,
+      "stdout": "# AMAZE Record Timing\n\n| Field | Value |\n|---|---|\n| Room | rooms/synthetic |\n| Run ID | synthetic-01 |\n| Team archetype | Confused family |\n| Finish time | 12 min |\n| Actual beat total | 12 min |\n| Target session | 45 min |\n| PLAYTEST.md updated | yes |\n",
+      "stderr": "",
+      "proposed_files": {
+        "rooms/synthetic/PLAYTEST.md": "# Playtest Template\n\nUse this file for simulations, prototype tests, and external playtests. Scores\nare forward-only: keep old results and create a new entry when the room changes.\n\nDesign pulses belong to AMAZE's design cadence. Room rhythm is recorded through\nruns, scenes, beats, clocks, stuck states, hints, reveals, and reset effects.\n\n## Version history\n\n| Version | Date | State | Major change | Decision |\n|---|---|---|---|---|\n\n## Simulation and playtest runs\n\n| Run ID | Version | Date | Type | Team archetype | Personas/roles | Players | Finish time | Hints | Stuck states | Physical failures | Safety flags | Reset time | Memorable beat |\n|---|---|---|---|---|---|---:|---:|---:|---|---|---|---:|---|\n\n| synthetic-01 | TBD | 2026-11-03 | simulation | Confused family | TBD | TBD | 12 | TBD | TBD | TBD | TBD | TBD | TBD |\n## Design pulse evidence\n\n| Design pulse | Phase | Wave | Persona/team | Base skill tested | Result | Revision |\n|---|---|---|---|---|---|---|\n\n## Learning ledger\n\nUse `docs/learning-loop.md`.\n\n| Learning | Evidence | Scope | Decision | Follow-up |\n|---|---|---|---|---|\n\n## Group-game evidence\n\n| Run ID | Persona/role | Axis | Stake | Evidence beats | State | Revision |\n|---|---|---|---|---|---|---|\n\n## Team archetype evidence\n\nUse `docs/team-testing.md`.\n\n| Run ID | Team archetype | Team promise/risk | Scene/beat probe | Observable signal | Severity | Operator response | Design revision |\n|---|---|---|---|---|---|---|---|\n\n## Behavior evidence\n\nUse `docs/behavior-testing.md`.\n\n| Run ID | Behavior | Team/persona | Scene/beat probe | Observable signal | Severity | Design response | Revision |\n|---|---|---|---|---|---|---|---|\n\n## Variability matrix\n\nUse `components/RELIABILITY.md`.\n\n| Team/behavior | Beat(s) stressed | What changes | Reliability issue IDs | Mitigation | Evidence needed |\n|---|---|---|---|---|---|\n\n## Chaos protocol\n\nUse `components/RELIABILITY.md`.\n\n| Probe ID | Beat/device | Probe action | Watch signal | Expected recovery | Status |\n|---|---|---|---|---|---|\n\n## Stuck-state log\n\n| Run ID | Beat | Observable signal | Cause | Hint used | Revision |\n|---|---|---|---|---|---|\n\n## Beat timing evidence\n\n| Run ID | Beat | Target min | Actual min | Hint at min | Hint used at min | Slow max min | Timing decision |\n|---|---|---:|---:|---:|---:|---:|---|\n\n| synthetic-01 | P1 Signal order | 4 | 5 | 3 | 3 | 7 | hint pressure |\n| synthetic-01 | P2 Align dial | 5 | 7 | 4 | 4 | 8 | hint pressure |\n## Physical and reset failures\n\n| Run ID | Component/beat | Failure | Player impact | Operator recovery | Recovery time | In time? | Post-run fix | Template lesson? |\n|---|---|---|---|---|---:|---|---|---|\n\n## Reliability issue log\n\n| Run/Test ID | Beat/device | Issue ID | Failure mode | Player impact | Operator detection | Bypass | Post-run fix | Result |\n|---|---|---|---|---|---|---|---|---|\n\n## Admin replacement drills\n\nUse `components\\RELIABILITY.md`.\n\n| Test ID | Component | Criticality | Failure simulated | Spare/bypass used | Target replacement min | Actual replacement min | Result | Required change |\n|---|---|---|---|---|---:|---:|---|---|\n\n## Device bench tests\n\nUse `components/DEVICE-REVIEW.md` and `components/RELIABILITY.md`.\n\n| Test ID | Version | Device | Risk band | Crowd profile | Pass type | Required observation | Status | Follow-up |\n|---|---|---|---|---|---|---|---|---|\n\n## Safety and accessibility observations\n\n| Run ID | Observation | Severity | Mitigation | Blocks promotion? |\n|---|---|---|---|---|\n\n## Scores\n\nUse `scoring/RUBRIC.md`.\n\n| Version | Date | Rubric | Theme/story | Puzzle graph | Physical/reliability | Spatial flow | Purpose mapping | Safety/accessibility | Operator support | Throughput/timing | Group-game | Delight | Total | Top revision moves |\n|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|\n\n## Surprise log\n\n| Surprise | Evidence | Decision |\n|---|---|---|\n\n## Promotion decision\n\n| Version | Current state | Next state | Gate result | Required changes before promotion |\n|---|---|---|---|---|\n"
+      }
+    },
+    {
+      "name": "inventory-",
+      "exit_code": 0,
+      "stdout": "# AMAZE Inventory\n\nCatalog: components/INVENTORY.md\nItems: 1\n\n| ID | Item | Common sources | Unit cost band | Durability | Typical use |\n|---|---|---|---:|---|---|\n| SYN-001 | inert card set | no vendor | not quoted | mock-up | synthetic timing |\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "inventory-SYN",
+      "exit_code": 0,
+      "stdout": "# AMAZE Inventory\n\nCatalog: components/INVENTORY.md\nQuery: SYN\nItems: 1\n\n| ID | Item | Common sources | Unit cost band | Durability | Typical use |\n|---|---|---|---:|---|---|\n| SYN-001 | inert card set | no vendor | not quoted | mock-up | synthetic timing |\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "inventory-missing",
+      "exit_code": 0,
+      "stdout": "# AMAZE Inventory\n\nCatalog: components/INVENTORY.md\nQuery: missing\nItems: 0\n\n| ID | Item | Common sources | Unit cost band | Durability | Typical use |\n|---|---|---|---:|---|---|\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "inventory-café <inert>",
+      "exit_code": 0,
+      "stdout": "# AMAZE Inventory\n\nCatalog: components/INVENTORY.md\nQuery: café <inert>\nItems: 0\n\n| ID | Item | Common sources | Unit cost band | Durability | Typical use |\n|---|---|---|---:|---|---|\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "packages-",
+      "exit_code": 0,
+      "stdout": "# AMAZE Beat Packages\n\nCatalog: components/BEAT-PACKAGES.md\nPackages: 1\n\n| Package ID | Beat package | Use when | Techniques | Default devices | Evidence hooks |\n|---|---|---|---|---|---|\n| SYN-P1 | signal order | simulation only | observation | inert cards | simulated timing |\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "packages-SYN",
+      "exit_code": 0,
+      "stdout": "# AMAZE Beat Packages\n\nCatalog: components/BEAT-PACKAGES.md\nQuery: SYN\nPackages: 1\n\n| Package ID | Beat package | Use when | Techniques | Default devices | Evidence hooks |\n|---|---|---|---|---|---|\n| SYN-P1 | signal order | simulation only | observation | inert cards | simulated timing |\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "packages-missing",
+      "exit_code": 0,
+      "stdout": "# AMAZE Beat Packages\n\nCatalog: components/BEAT-PACKAGES.md\nQuery: missing\nPackages: 0\n\n| Package ID | Beat package | Use when | Techniques | Default devices | Evidence hooks |\n|---|---|---|---|---|---|\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "packages-café <inert>",
+      "exit_code": 0,
+      "stdout": "# AMAZE Beat Packages\n\nCatalog: components/BEAT-PACKAGES.md\nQuery: café <inert>\nPackages: 0\n\n| Package ID | Beat package | Use when | Techniques | Default devices | Evidence hooks |\n|---|---|---|---|---|---|\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "help",
+      "exit_code": 0,
+      "stdout": "AMAZE harness\n\nCommands:\namaze check --room <room-path>\namaze lint --room <room-path>\namaze lint --rooms <rooms-root>\namaze visuals --room <room-path>\namaze visuals --rooms <rooms-root>\namaze visuals --rooms <rooms-root> --open-c5\namaze visuals --rooms <rooms-root> --status draft --gap pouch\namaze bench --room <room-path>\namaze bench --rooms <rooms-root> --open\namaze bench --rooms <rooms-root> --kind admin --status not-run\namaze bench --rooms <rooms-root> --open --blocker \"P2 promotion\"\namaze bench --rooms <rooms-root> --open --target DEV-SOCKET-001\namaze ops --room <room-path>\namaze ops --rooms <rooms-root> [--stagger 10] [--finale-window 10]\namaze lifecycle --room <room-path>\namaze lifecycle --rooms <rooms-root>\namaze run --room <room-path> --team <team archetype> [--behavior <behavior>] [--clock <minutes>]\namaze simulate --room <room-path> [--runs 100] [--seed 1] [--target <minutes>]\namaze optimize --room <room-path> [--target <minutes>]\namaze analyze --room <room-path> --actual P1=4,P2=5 [--team <team>] [--target <minutes>]\n\namaze record --room <room-path> --run <id> --actual P1=4,P2=5 [--team <team>] [--finish <minutes>] [--hints <count>]\namaze matrix --room <room-path> [--target <minutes>]\n\namaze score --room <room-path> [--target <minutes>]\namaze score --rooms <rooms-root> [--target <minutes>]\n\namaze inventory [--query <text>] [--catalog <path>]\n\namaze packages [--query <text>] [--catalog <path>]\n\nExample:\ncargo run --manifest-path tools\\amaze-harness\\Cargo.toml -- lint --rooms rooms\n",
+      "stderr": "",
+      "proposed_files": {}
+    },
+    {
+      "name": "native-unknown",
+      "exit_code": 2,
+      "stdout": "AMAZE harness\n\nCommands:\namaze check --room <room-path>\namaze lint --room <room-path>\namaze lint --rooms <rooms-root>\namaze visuals --room <room-path>\namaze visuals --rooms <rooms-root>\namaze visuals --rooms <rooms-root> --open-c5\namaze visuals --rooms <rooms-root> --status draft --gap pouch\namaze bench --room <room-path>\namaze bench --rooms <rooms-root> --open\namaze bench --rooms <rooms-root> --kind admin --status not-run\namaze bench --rooms <rooms-root> --open --blocker \"P2 promotion\"\namaze bench --rooms <rooms-root> --open --target DEV-SOCKET-001\namaze ops --room <room-path>\namaze ops --rooms <rooms-root> [--stagger 10] [--finale-window 10]\namaze lifecycle --room <room-path>\namaze lifecycle --rooms <rooms-root>\namaze run --room <room-path> --team <team archetype> [--behavior <behavior>] [--clock <minutes>]\namaze simulate --room <room-path> [--runs 100] [--seed 1] [--target <minutes>]\namaze optimize --room <room-path> [--target <minutes>]\namaze analyze --room <room-path> --actual P1=4,P2=5 [--team <team>] [--target <minutes>]\n\namaze record --room <room-path> --run <id> --actual P1=4,P2=5 [--team <team>] [--finish <minutes>] [--hints <count>]\namaze matrix --room <room-path> [--target <minutes>]\n\namaze score --room <room-path> [--target <minutes>]\namaze score --rooms <rooms-root> [--target <minutes>]\n\namaze inventory [--query <text>] [--catalog <path>]\n\namaze packages [--query <text>] [--catalog <path>]\n\nExample:\ncargo run --manifest-path tools\\amaze-harness\\Cargo.toml -- lint --rooms rooms\n",
+      "stderr": "error: unknown command 'unknown'\n\n",
+      "proposed_files": {}
+    },
+    {
+      "name": "native-unknown-option",
+      "exit_code": 2,
+      "stdout": "AMAZE harness\n\nCommands:\namaze check --room <room-path>\namaze lint --room <room-path>\namaze lint --rooms <rooms-root>\namaze visuals --room <room-path>\namaze visuals --rooms <rooms-root>\namaze visuals --rooms <rooms-root> --open-c5\namaze visuals --rooms <rooms-root> --status draft --gap pouch\namaze bench --room <room-path>\namaze bench --rooms <rooms-root> --open\namaze bench --rooms <rooms-root> --kind admin --status not-run\namaze bench --rooms <rooms-root> --open --blocker \"P2 promotion\"\namaze bench --rooms <rooms-root> --open --target DEV-SOCKET-001\namaze ops --room <room-path>\namaze ops --rooms <rooms-root> [--stagger 10] [--finale-window 10]\namaze lifecycle --room <room-path>\namaze lifecycle --rooms <rooms-root>\namaze run --room <room-path> --team <team archetype> [--behavior <behavior>] [--clock <minutes>]\namaze simulate --room <room-path> [--runs 100] [--seed 1] [--target <minutes>]\namaze optimize --room <room-path> [--target <minutes>]\namaze analyze --room <room-path> --actual P1=4,P2=5 [--team <team>] [--target <minutes>]\n\namaze record --room <room-path> --run <id> --actual P1=4,P2=5 [--team <team>] [--finish <minutes>] [--hints <count>]\namaze matrix --room <room-path> [--target <minutes>]\n\namaze score --room <room-path> [--target <minutes>]\namaze score --rooms <rooms-root> [--target <minutes>]\n\namaze inventory [--query <text>] [--catalog <path>]\n\namaze packages [--query <text>] [--catalog <path>]\n\nExample:\ncargo run --manifest-path tools\\amaze-harness\\Cargo.toml -- lint --rooms rooms\n",
+      "stderr": "error: unknown simulate argument '--what'\n\n",
+      "proposed_files": {}
+    },
+    {
+      "name": "native-missing-argument",
+      "exit_code": 2,
+      "stdout": "AMAZE harness\n\nCommands:\namaze check --room <room-path>\namaze lint --room <room-path>\namaze lint --rooms <rooms-root>\namaze visuals --room <room-path>\namaze visuals --rooms <rooms-root>\namaze visuals --rooms <rooms-root> --open-c5\namaze visuals --rooms <rooms-root> --status draft --gap pouch\namaze bench --room <room-path>\namaze bench --rooms <rooms-root> --open\namaze bench --rooms <rooms-root> --kind admin --status not-run\namaze bench --rooms <rooms-root> --open --blocker \"P2 promotion\"\namaze bench --rooms <rooms-root> --open --target DEV-SOCKET-001\namaze ops --room <room-path>\namaze ops --rooms <rooms-root> [--stagger 10] [--finale-window 10]\namaze lifecycle --room <room-path>\namaze lifecycle --rooms <rooms-root>\namaze run --room <room-path> --team <team archetype> [--behavior <behavior>] [--clock <minutes>]\namaze simulate --room <room-path> [--runs 100] [--seed 1] [--target <minutes>]\namaze optimize --room <room-path> [--target <minutes>]\namaze analyze --room <room-path> --actual P1=4,P2=5 [--team <team>] [--target <minutes>]\n\namaze record --room <room-path> --run <id> --actual P1=4,P2=5 [--team <team>] [--finish <minutes>] [--hints <count>]\namaze matrix --room <room-path> [--target <minutes>]\n\namaze score --room <room-path> [--target <minutes>]\namaze score --rooms <rooms-root> [--target <minutes>]\n\namaze inventory [--query <text>] [--catalog <path>]\n\namaze packages [--query <text>] [--catalog <path>]\n\nExample:\ncargo run --manifest-path tools\\amaze-harness\\Cargo.toml -- lint --rooms rooms\n",
+      "stderr": "error: optimize requires --room <path>\n\n",
+      "proposed_files": {}
+    },
+    {
+      "name": "empty-beats",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "error: SCENES.md Beat cards table has no rows\n",
+      "proposed_files": {}
+    },
+    {
+      "name": "missing-heading",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "- BRIEF.md missing heading: ## Status\nerror: room check failed\n",
+      "proposed_files": {}
+    },
+    {
+      "name": "lint-heading-jump",
+      "exit_code": 1,
+      "stdout": "# AMAZE Room Pack Lint\n\n| Room | Status | Issues |\n|---|---|---:|\n| rooms/synthetic | fail | 1 |\n",
+      "stderr": "- rooms/synthetic: SCENES.md:106 heading jumps from H2 to H4\nerror: room lint failed\n",
+      "proposed_files": {}
+    },
+    {
+      "name": "unicode-beat",
+      "exit_code": 0,
+      "stdout": "# AMAZE Beat Run Sheet\n\n| Field | Value |\n|---|---|\n| Room | rooms/synthetic |\n| Team archetype | mixed café |\n| Behavior focus | not specified |\n| Session clock | room default |\n\n## Scene Order\n\n| # | Scene | Purpose | Clock | Team/behavior probes |\n|---:|---|---|---|---|\n| 1 | S1 | Order two visible signals | 12 | family and expert |\n\n## Beat Walk\n\n### Beat 1: P1 Café 星 <b>signal</b>\n\n| Prompt | Value |\n|---|---|\n| Scene | S1 |\n| Player action | rotate two cards |\n| Aha | order follows icons |\n| Check | observation |\n| Behavior probe | shared observation |\n| Target min | 4 |\n| Hint at min | 3 |\n| Slow max min | 7 |\n| Mechanism | inert card prototype |\n| Reliability risk | REL-LOSS loose card |\n| DC | 10 |\n| Success | order visible |\n| Partial | clue repeated |\n| Stall/hint trigger | no order at 3 |\n| Reset effect | return cards |\n\nObserver quick-log: signal, team outcome, behavior severity, operator response, revision.\n\n### Beat 2: P2 Align dial\n\n| Prompt | Value |\n|---|---|\n| Scene | S1 |\n| Player action | align dial |\n| Aha | two icons converge |\n| Check | ordering |\n| Behavior probe | team explanation |\n| Target min | 5 |\n| Hint at min | 4 |\n| Slow max min | 8 |\n| Mechanism | inert dial mock-up |\n| Reliability risk | REL-JAM tactile feedback |\n| DC | 12 |\n| Success | marker shown |\n| Partial | point to icon |\n| Stall/hint trigger | no alignment at 4 |\n| Reset effect | zero dial |\n\nObserver quick-log: signal, team outcome, behavior severity, operator response, revision.\n\n## End-of-Run Decisions\n\n| Question | Decision |\n|---|---|\n| Did this team archetype expose a revise/block issue? | TBD |\n| Did any beat need a hint earlier than designed? | TBD |\n| Did any mechanism create reliability, safety, or reset debt? | TBD |\n| What is the top revision before adding new scope? | TBD |\n",
+      "stderr": "",
+      "proposed_files": {}
+    }
+  ]
+}

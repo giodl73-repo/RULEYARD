@@ -1,0 +1,1409 @@
+{
+  "baseline": "5baa686b6f4066e0ef84de7a8aefe32c12edabad",
+  "files": [
+    {
+      "path": ".github/workflows/harness.yml",
+      "mode": "100644",
+      "git_blob": "19afe5fda6c448aace408456c67bec0bfbce417e",
+      "bytes": 2177,
+      "sha256": "4e489d742f9c6cfa6b81fa1cf199c6cbb61b6939bc32b335b4922ebe68d15ef7"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "git_blob": "93a8a709c7ffc079191dd2fd66ad6c2396cd622b",
+      "bytes": 263,
+      "sha256": "b78db95b17fb57fd3af2a26165b955e9d1df87f74b120cb4d456f2dd95f176a8"
+    },
+    {
+      "path": ".pitfall/PITFALL.md",
+      "mode": "100644",
+      "git_blob": "a732968999b7d7fe1e0b69f712bba5191365809a",
+      "bytes": 580,
+      "sha256": "0ce94cf3d7612f90762ca43a6bcfc9677cf92802c5a2dc05e497def450c39249"
+    },
+    {
+      "path": ".pitfall/amaze-invariants.md",
+      "mode": "100644",
+      "git_blob": "24ddd00bcbd5c265a81d5ed82abcc18071746e9e",
+      "bytes": 3116,
+      "sha256": "c6fb29bd676a8afe58a5239eff0351c37aa7ba86f314f9fd96b0d6e5281c00a6"
+    },
+    {
+      "path": ".pitfall/amaze-pitfalls.md",
+      "mode": "100644",
+      "git_blob": "5f82c2067772081914f9429c93370b6302a28fad",
+      "bytes": 3487,
+      "sha256": "601c1e3685c42c17397d830b7cca963f4d5de41e0e3df0cc5c5437f6aec38dac"
+    },
+    {
+      "path": ".pitfall/amaze-principles.md",
+      "mode": "100644",
+      "git_blob": "8a6646e4be7ffb3451a3579233cd5fae4dcd744f",
+      "bytes": 2914,
+      "sha256": "71a3886179c5f5ca294995f9974a65dbc27f32912b4489405c0ff38319b7e669"
+    },
+    {
+      "path": ".roles/ROLE.md",
+      "mode": "100644",
+      "git_blob": "b8fa9998382d54409f1c7a78ac2b1ff86e25daa6",
+      "bytes": 2794,
+      "sha256": "404efaa88dfd23fd74f19e327e4314c2a50f5f2cec2e1b4e90309cc4c1296651"
+    },
+    {
+      "path": ".roles/operations/reset-ops-reviewer.md",
+      "mode": "100644",
+      "git_blob": "2dc71a4a4b233811c34aeba6c59dc82e6085797d",
+      "bytes": 699,
+      "sha256": "d990412932ba994c21c2e3f417c158ea293db49e181a35b73591be09b563b7d7"
+    },
+    {
+      "path": ".roles/operations/throughput-hint-captain.md",
+      "mode": "100644",
+      "git_blob": "122f86906e10c6a7bd8a4b82ee64cf40f1180325",
+      "bytes": 755,
+      "sha256": "56461662c049780c81a6a079384c697a13e8ee2ff418562adc8f608da0f5d03a"
+    },
+    {
+      "path": ".roles/parliament/bom-durability-auditor.md",
+      "mode": "100644",
+      "git_blob": "92df4ae625f2d2ee898b403b616ca247b3917fad",
+      "bytes": 981,
+      "sha256": "bd221a00bfdc38c377c153c007512de4dc1f7e675fc8b2327813f62e7df2deec"
+    },
+    {
+      "path": ".roles/parliament/build-readiness-auditor.md",
+      "mode": "100644",
+      "git_blob": "edfad1617b3427caeeed33ce3fdaa83a8c5a2f41",
+      "bytes": 789,
+      "sha256": "838f2d90ab3a6859a7700c25f7fcabb4e88db70f3a71421ebaa95f319d276721"
+    },
+    {
+      "path": ".roles/parliament/safety-governance-steward.md",
+      "mode": "100644",
+      "git_blob": "514b2bf013339570c2c3f2c83186f86b04a0cc9f",
+      "bytes": 831,
+      "sha256": "f3b84bff5caedc5a318d95e6385a8aad13ef030397c921216aea4b46da4fe100"
+    },
+    {
+      "path": ".roles/playtest/simulation-evidence-analyst.md",
+      "mode": "100644",
+      "git_blob": "0554216c7652d7cdcb44f9671c6b1e095ddae426",
+      "bytes": 1633,
+      "sha256": "433891097e15b06d99d787127ff93c83c7ca4e6ddb93d839bb4e0465b41adbc4"
+    },
+    {
+      "path": ".roles/puzzle-craft/aha-graph-editor.md",
+      "mode": "100644",
+      "git_blob": "7d60fc3e6b1fcfa520954670443771231ad12ef7",
+      "bytes": 719,
+      "sha256": "9851750690822d95d718cace4971d552a5dbb9d10ac32c920ac36de0f5d88df0"
+    },
+    {
+      "path": ".roles/puzzle-craft/phase-wave-planner.md",
+      "mode": "100644",
+      "git_blob": "14cdd3bba04c9736e142ed681fe5c115e114895d",
+      "bytes": 1964,
+      "sha256": "17d3bad92d34d357d4801c19d060ad678829c8d1fbd2ae25585fbb6ae2ecb556"
+    },
+    {
+      "path": ".roles/puzzle-craft/puzzle-hopper-curator.md",
+      "mode": "100644",
+      "git_blob": "961040373d472a1cc905655ffb7577db87e4c49b",
+      "bytes": 885,
+      "sha256": "10bcd32f47ee715005ad4d43ad03e168ee8c8d5776210cb02846e91935faebbe"
+    },
+    {
+      "path": ".roles/spatial/trailer-flow-cartographer.md",
+      "mode": "100644",
+      "git_blob": "bad9143e299be74faf1143dea2fbd6fa03827d43",
+      "bytes": 743,
+      "sha256": "c1cd0d12bf7bcc5e3ae92bfa6bbce3e884cdc5211db8ee1d1fbbc92cd76d8eba"
+    },
+    {
+      "path": ".roles/system/template-contract-steward.md",
+      "mode": "100644",
+      "git_blob": "c92405c715760f4455aff3b6740a7ee507d35331",
+      "bytes": 1723,
+      "sha256": "9f524f47db08f632009c79d79c7bfc3dbfee1d3cdced58f1e3708d5ea00b1f86"
+    },
+    {
+      "path": "CLAUDE.md",
+      "mode": "100644",
+      "git_blob": "fc955ef4cbd1e416866bd3b4df56c8ccd3cc071c",
+      "bytes": 2008,
+      "sha256": "67a2f1d89031fc1155d515556cb1345983b2961ba3e324d5ccaec74c9d299fb5"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "git_blob": "413cdc99b1c2f9e919ee9574076f49e73f6d3c16",
+      "bytes": 2170,
+      "sha256": "3e9860e44fada58674a9865d96ff3b12fd2c97a985ef7b74f346bc6cf31d16bd"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "git_blob": "24d732bd35cd12efeaed3ac927822c2b3510f585",
+      "bytes": 9665,
+      "sha256": "378d001232e4284657c74a374eebe8d42992fbbe56687341183f84c9a2c7eb9c"
+    },
+    {
+      "path": "components/BEAT-PACKAGES.md",
+      "mode": "100644",
+      "git_blob": "d7ac9510e52cc3b90ba5bd748d0464d4ec3963e3",
+      "bytes": 9126,
+      "sha256": "951985781fd1ca4c093cd8506f0dd444157ff25ea6e3383900f32ba3ca905f89"
+    },
+    {
+      "path": "components/DEVICE-REVIEW.md",
+      "mode": "100644",
+      "git_blob": "7f9cdea817cae7a31df78b9ce20c824122d32b40",
+      "bytes": 5870,
+      "sha256": "9a333c992d4d848b3649b2aa491dc30211bb56cacc49f7bf15a714340772da8b"
+    },
+    {
+      "path": "components/DEVICES.md",
+      "mode": "100644",
+      "git_blob": "714b2924a997e65dfa709967ceeb6a3b1d06977a",
+      "bytes": 18959,
+      "sha256": "32dc19b30de0d71187c6741b865e6edcc7bed631a5fe8fba3da582619552e338"
+    },
+    {
+      "path": "components/INVENTORY.md",
+      "mode": "100644",
+      "git_blob": "5e316160fa4e305c890dc5d9409d3a24a512dcbe",
+      "bytes": 11202,
+      "sha256": "fa7c1552fd2b317e54a53fc66ce41bb989cc41e6ac68b67273e32c4b98fb892b"
+    },
+    {
+      "path": "components/KITS.md",
+      "mode": "100644",
+      "git_blob": "c5018212c18929144b77246b57c37ea43114f1d1",
+      "bytes": 7213,
+      "sha256": "748dc868645f88a4841dca53a6f719e7888ab7cd5d5cb98431e83ef61030baa4"
+    },
+    {
+      "path": "components/MATERIALS.md",
+      "mode": "100644",
+      "git_blob": "835b1633c653d226efabb5807f916155da97e694",
+      "bytes": 12150,
+      "sha256": "8af38e7b21c2f4c2c6a536c60aa519d2231badda1e54a77277d25857a00af53e"
+    },
+    {
+      "path": "components/README.md",
+      "mode": "100644",
+      "git_blob": "31a60917b8950a44c4c5f71b37464ea1eaeb6284",
+      "bytes": 2329,
+      "sha256": "e53a8d2f53c7ec03677bf675068b806138dbab318daeba9897f49437e31cbac4"
+    },
+    {
+      "path": "components/RELIABILITY.md",
+      "mode": "100644",
+      "git_blob": "f94776cf76fa79730d03afd797789049f77fc54e",
+      "bytes": 9773,
+      "sha256": "af68ed94e10672f4c3dfae4fa5a2e2380ad00112212ff01ac46939c96ac1ac24"
+    },
+    {
+      "path": "components/SOURCING.md",
+      "mode": "100644",
+      "git_blob": "90691448f7503142b7afa0f37db98a1edc0f0b0a",
+      "bytes": 2812,
+      "sha256": "8ee45e17fca4e6d75e6f73a130a695621575aac296b5aa4ac860451a29947535"
+    },
+    {
+      "path": "components/TECHNIQUES.md",
+      "mode": "100644",
+      "git_blob": "d2b6c4b40b293e486c5cc31c16239649609449fd",
+      "bytes": 15125,
+      "sha256": "f8a62a23edd79154a0e70792f06ac6cc846661a70a1f222473f80fac38dfd1e0"
+    },
+    {
+      "path": "components/VISUALS.md",
+      "mode": "100644",
+      "git_blob": "39e9e7227c62a105b84cdede048ab6c5faf162e2",
+      "bytes": 8636,
+      "sha256": "adb3a2dab7547ff43e6d2652151e9314d3c74c829e723e874083c8d4cd36c3d1"
+    },
+    {
+      "path": "components/diagrams/dev-counted-prop-card-set.excalidraw",
+      "mode": "100644",
+      "git_blob": "bac028191f0c23ca206a91405e4f262299772541",
+      "bytes": 2924,
+      "sha256": "09e8acad72f38d1fcc18dd48892af867e4297b9dbe817e55a8939a4d83895c64"
+    },
+    {
+      "path": "components/diagrams/dev-final-lite-vs-cabinet.excalidraw",
+      "mode": "100644",
+      "git_blob": "459e3e96f06220868952ae7298a5b686b4e32db0",
+      "bytes": 12263,
+      "sha256": "fc0b24034febd000fbc58ad64a21f5ec7046ddcb0467ebc2a3632be1dbcfa8c3"
+    },
+    {
+      "path": "components/diagrams/dev-latch-final-box.excalidraw",
+      "mode": "100644",
+      "git_blob": "2f3f8a0551145f6fc3b4d6828d75a0c9ff939ed0",
+      "bytes": 2954,
+      "sha256": "6bd0c1eeb2c26345d4e64f09263429e3c5aee47cdfc8f1259cdc92d03d00e0cd"
+    },
+    {
+      "path": "components/diagrams/dev-low-voltage-control.excalidraw",
+      "mode": "100644",
+      "git_blob": "78e6149614380aa35ba6cb12e141c218fc626b99",
+      "bytes": 2988,
+      "sha256": "59d61c251eb32a5a5f537cb2ab4a10c1de40dc862637e2970db41d6891479f23"
+    },
+    {
+      "path": "components/diagrams/dev-overlay-inspection-window.excalidraw",
+      "mode": "100644",
+      "git_blob": "1a1a6269fbb7e6119d3001c790194ad1411a6ed7",
+      "bytes": 9827,
+      "sha256": "0445b4439b1a955241b7af92ddb409f04f412c8e15dc275703a7d7e9ae3110cd"
+    },
+    {
+      "path": "components/diagrams/dev-pipe-cover-final-machine.excalidraw",
+      "mode": "100644",
+      "git_blob": "b1e74d035253911758aa758ebe769d32272eb2a3",
+      "bytes": 3709,
+      "sha256": "5681fac3b2bcdd85cf0d6af8578a7b3e2cf5977c7ba466d18b1f23e736568198"
+    },
+    {
+      "path": "components/diagrams/dev-rail-proof-order.excalidraw",
+      "mode": "100644",
+      "git_blob": "62ab708a11a9c301625076e409d4a2473b415bb9",
+      "bytes": 10893,
+      "sha256": "ce06553eee7536113356f5c47f9bbe593b9c84c12c9e2c19c72e96dc8c71df43"
+    },
+    {
+      "path": "components/diagrams/dev-socket-proof-token.excalidraw",
+      "mode": "100644",
+      "git_blob": "2118625772ccd9d72114eea2cc2c9fdd10b13795",
+      "bytes": 16093,
+      "sha256": "77d2b222739d800aaf88e67c65796e3c58c6aad09903747edce4918b1a84e761"
+    },
+    {
+      "path": "components/diagrams/dev-transform-dial-surface.excalidraw",
+      "mode": "100644",
+      "git_blob": "528b14cbdd9fff582930c0b5062d4dd9523433bc",
+      "bytes": 2981,
+      "sha256": "a74e7dfe17580237a4eb00bdb82fd7d11606bfd807a966b14146d527890c7f01"
+    },
+    {
+      "path": "components/diagrams/ops-recovery-kit.excalidraw",
+      "mode": "100644",
+      "git_blob": "19b6ccdc142ec3bef54ed1a0b2666c419d464c11",
+      "bytes": 3304,
+      "sha256": "d47a2061bce8dbec8b335bbfa347ebc6f533ac02a399452bbe6c32619b406ed0"
+    },
+    {
+      "path": "components/diagrams/part-system-overview.excalidraw",
+      "mode": "100644",
+      "git_blob": "7d92f6d178b6d39c95432e49c312d8210937f782",
+      "bytes": 29584,
+      "sha256": "e7bfc475f50ee9d9987967d099ffce8dfe9b2826bc82d33e5c58584ae21ab602"
+    },
+    {
+      "path": "context/waves/2026-08-30-pitfall-doctrine/README.md",
+      "mode": "100644",
+      "git_blob": "80bda29211c6d02562514eb4d0c519f615bf29ed",
+      "bytes": 1723,
+      "sha256": "ad46a98bdcb0b581ce45e3a4db08bfcb0731cbddf73fa785bc6b90afa9a40a8c"
+    },
+    {
+      "path": "docs/behavior-testing.md",
+      "mode": "100644",
+      "git_blob": "3d00a8ba276d2d9fb215e47a705f833d24e858d9",
+      "bytes": 6109,
+      "sha256": "a6fb36a969d1b9f51481a89f408db99eea62df7f61f63ae01939b7913dd288b1"
+    },
+    {
+      "path": "docs/build-economics.md",
+      "mode": "100644",
+      "git_blob": "4891e97250ac79654ddfd066dd4e119c154de2a6",
+      "bytes": 9268,
+      "sha256": "d4e53f6272f6fca047a6162e7bc68d138a5c49319b616f01fa4829a7ed317066"
+    },
+    {
+      "path": "docs/group-game-axes.md",
+      "mode": "100644",
+      "git_blob": "2c747f18a7d0d6622f4c75fafe816dd1b8d06fe8",
+      "bytes": 2060,
+      "sha256": "f0cba54d82b9b6bad353f7f138ffe22a59693715947eefec3108db9a0d125df5"
+    },
+    {
+      "path": "docs/harness.md",
+      "mode": "100644",
+      "git_blob": "18b987b1660a3cc519b8b9aea52163fe55e7ab2b",
+      "bytes": 23291,
+      "sha256": "bc88b184f38ae3655891e746ac32fe507e58337946425b3a6d500bdc6339b36d"
+    },
+    {
+      "path": "docs/learning-loop.md",
+      "mode": "100644",
+      "git_blob": "96bff0b5cdc5da361ae4dcad35dccfe4ad0fc18c",
+      "bytes": 4217,
+      "sha256": "911717df939f07a7a43a5afcd0361909f2f232bed1ad8457b3503e3f0dda7d58"
+    },
+    {
+      "path": "docs/puzzle-hopper.md",
+      "mode": "100644",
+      "git_blob": "839804ab494b0f56e93fd718f113432adfb21ea5",
+      "bytes": 5719,
+      "sha256": "5c3ad29e898c4db02b401960ef8d02f24a6dc28294f219a26680c8aa3380689d"
+    },
+    {
+      "path": "docs/puzzle-phases.md",
+      "mode": "100644",
+      "git_blob": "115c449b19616b7238abac080a20020fccdff5ef",
+      "bytes": 12585,
+      "sha256": "8501f36ccd54db4087be0c4864cd93863d7040b8d5132db81b73aea4b4d2487c"
+    },
+    {
+      "path": "docs/scene-beat-harness.md",
+      "mode": "100644",
+      "git_blob": "ab00223c3e1389829ee668bb8643dfdd070098e0",
+      "bytes": 5357,
+      "sha256": "9eb23aeffbbcb9e2590a04976a0c1f7e635725752d4d91f31e69a0a656ffc0ed"
+    },
+    {
+      "path": "docs/session-duration.md",
+      "mode": "100644",
+      "git_blob": "160acf4acbca92cc2bdcb209f21da7cc6aa0f83c",
+      "bytes": 3580,
+      "sha256": "afc92523d4bb0b5aabc184a00be4375f937fde372e49fd0eb71b1d46ea59061c"
+    },
+    {
+      "path": "docs/simulation-protocol.md",
+      "mode": "100644",
+      "git_blob": "3933b2286f406ea9ce3ac96fccd17f7a375af357",
+      "bytes": 2873,
+      "sha256": "20488bc13d5e89696c6645602edd14430bc20fbcd756121fbf06245a9aeb35b0"
+    },
+    {
+      "path": "docs/specs/amaze-foundation.md",
+      "mode": "100644",
+      "git_blob": "132639b9e283a0dc391ca8a62fe8fc6b8f0fecb9",
+      "bytes": 2430,
+      "sha256": "70a0c3adddf7373efa2ffeefac3feec9c2caa8332a5a0874441e3cd165d60c6c"
+    },
+    {
+      "path": "docs/specs/design-system.md",
+      "mode": "100644",
+      "git_blob": "6f27ecb6e3eb4617664723ebc2b407cb8db5a1af",
+      "bytes": 7233,
+      "sha256": "496f44e8da5c05b68b74bc7403f441ab5299fb7d7b7ecb4c6143d753aeafeb14"
+    },
+    {
+      "path": "docs/specs/room-lifecycle.md",
+      "mode": "100644",
+      "git_blob": "70d9e615f22160034f5f007a7ffe966c1c3e745c",
+      "bytes": 7484,
+      "sha256": "a2343dfde7c087cb220a2219aed4a38610dd7f710fb62d087dd0b5cba26bc8cc"
+    },
+    {
+      "path": "docs/team-testing.md",
+      "mode": "100644",
+      "git_blob": "14334c804acc543731089cd3d568588d7b2c506d",
+      "bytes": 6909,
+      "sha256": "8cdf3b35dd63fa494df97a6079a62acc9fd3e862f800c0b67bc77e0146c28b50"
+    },
+    {
+      "path": "docs/vtrace/ARCHITECTURE.md",
+      "mode": "100644",
+      "git_blob": "afe739ab737d6f0280591cb6aff9a7e38d5e10a1",
+      "bytes": 1992,
+      "sha256": "0439dcafe538818e2a8920b0a196bde49326101528b0f7dea363970a2dc13f05"
+    },
+    {
+      "path": "docs/vtrace/COMMUNICATIONS_STRATEGY.md",
+      "mode": "100644",
+      "git_blob": "b59650f8018acecc234f561d656ff968cd4c092c",
+      "bytes": 3110,
+      "sha256": "341334cd5d7be9904d64594da6dcd3bcf51d533b239e7b491cc1b48645ee4ae8"
+    },
+    {
+      "path": "docs/vtrace/CONOPS.md",
+      "mode": "100644",
+      "git_blob": "5ab11fae788e6dd3fd3d24550cca3179be8799db",
+      "bytes": 3689,
+      "sha256": "8c15b53239f70a13e2e8868bea6b50d5ecd77646873ef95b203730e80490f86c"
+    },
+    {
+      "path": "docs/vtrace/INTERFACES.md",
+      "mode": "100644",
+      "git_blob": "880739204227c503c45eb936af51610cab3d7562",
+      "bytes": 2302,
+      "sha256": "bf2fe5205c7d613d5d5841af2cb9e6bf9cb10fde7d3fd31c71ec6095aa2a00af"
+    },
+    {
+      "path": "docs/vtrace/MISSION.md",
+      "mode": "100644",
+      "git_blob": "48fac7dedb093c3b1c54d791a65cde3bd7880820",
+      "bytes": 4267,
+      "sha256": "0f55cf860279d4e5d49dfd514d87df706514fbc091d211609c493965e6aadf94"
+    },
+    {
+      "path": "docs/vtrace/REQUIREMENTS.md",
+      "mode": "100644",
+      "git_blob": "71877806628bf700d000db3968c2c8223be00f9b",
+      "bytes": 3763,
+      "sha256": "b623cb79cb95f5ec800cb936c162b15c37d3c82012342af07de7d43c3ce39bd7"
+    },
+    {
+      "path": "docs/vtrace/REVIEW.md",
+      "mode": "100644",
+      "git_blob": "78633800e2ee67f7412e912a7de6eae885230719",
+      "bytes": 1536,
+      "sha256": "ed71ce0fe3948b981ed03c855b1d64673d7c12a5d1904004d9a33c79f68e9f0a"
+    },
+    {
+      "path": "docs/vtrace/SPECIFICATION_BASELINE.md",
+      "mode": "100644",
+      "git_blob": "4e5f879d7878ce246896ffff565c31861d6a0329",
+      "bytes": 3916,
+      "sha256": "f2b6ab6d14b74603947c6d7e897a43bfb3b95c756ef7d2a92f860c58c74c9d45"
+    },
+    {
+      "path": "docs/vtrace/TRACE.md",
+      "mode": "100644",
+      "git_blob": "348a1560e2d875e0aa8ec3a73bb1bbb07b8ba8d4",
+      "bytes": 1726,
+      "sha256": "0084aab44b1c1f9917b0094c8a06d012cf3c9f7b164c698348aba19cfce01ee0"
+    },
+    {
+      "path": "docs/vtrace/VALIDATION.md",
+      "mode": "100644",
+      "git_blob": "9dbf8c08427250585c4a203f1d88179dc78b84fc",
+      "bytes": 1734,
+      "sha256": "aa6b066477db5fa4c35b6f778f330a381612fbdfeb94420c522c43b65e89c1c3"
+    },
+    {
+      "path": "docs/vtrace/VERIFICATION.md",
+      "mode": "100644",
+      "git_blob": "df541aa87551bb8684b3c507b75e6f88bd45916a",
+      "bytes": 2285,
+      "sha256": "cb14bc26af5f1b13991a5c88eef2a8a1ca3e1b395874fb8569f6540ea5e370b5"
+    },
+    {
+      "path": "docs/vtrace/WORK_PACKAGES.md",
+      "mode": "100644",
+      "git_blob": "dc8e333a54db3036a870137f99b3a18786a2ff11",
+      "bytes": 1415,
+      "sha256": "5670fd0c66241e52b7ba44bc734d6a0b44479e0dec4f5af8ac2b463b96928556"
+    },
+    {
+      "path": "personas/README.md",
+      "mode": "100644",
+      "git_blob": "9aeb2bca1b76d632fd844169f8a34987d269113b",
+      "bytes": 1654,
+      "sha256": "1e69081205249065e327c026a17acb410311b42b3efd55177c25d5b04567bf5b"
+    },
+    {
+      "path": "personas/anxious-participant.md",
+      "mode": "100644",
+      "git_blob": "a906c7e5cfb6ac41422329585c266e952c0bf086",
+      "bytes": 421,
+      "sha256": "925c03ca5ecc18b34b2e094d384bd498e1032a4dd7658c2ec48b235b2f1203f6"
+    },
+    {
+      "path": "personas/family-four.md",
+      "mode": "100644",
+      "git_blob": "1464522046ee80cd926d8825ff464ec1fff6cc19",
+      "bytes": 362,
+      "sha256": "58d1aaf11dacb5522010fd2debce5425aab87676b1c8b84df26ec54bf3a24418"
+    },
+    {
+      "path": "personas/first-date-duo.md",
+      "mode": "100644",
+      "git_blob": "3dc2db9c9cc82350edc21809597a7a91b67fb97d",
+      "bytes": 360,
+      "sha256": "33c2c8864abf0e0d471816156d8fd85ae3f3b505fe9663dd81f5bc5f375a3450"
+    },
+    {
+      "path": "personas/floor-operator.md",
+      "mode": "100644",
+      "git_blob": "083cf48167d0496b2a98335a632cee0afbff2345",
+      "bytes": 316,
+      "sha256": "8fd11fd995f46fed8dc63cc3b2b660ec3d3e08b3f0aa98904209a6f1808614af"
+    },
+    {
+      "path": "personas/mobile-builder.md",
+      "mode": "100644",
+      "git_blob": "3d530ba75592111fc9e7d03eab2dee14a8e1e0ce",
+      "bytes": 352,
+      "sha256": "41fb6a894d409684c8f3bb24b32f3acdcee067365b08a766916a685401b421a4"
+    },
+    {
+      "path": "personas/speedrun-enthusiasts.md",
+      "mode": "100644",
+      "git_blob": "a5c9420d891f6f99eaca8619865f45ef5aae5e23",
+      "bytes": 385,
+      "sha256": "0f352c2064ec0992a8c7d03548181bc66bd334acef68e70100f0b984de22b6a0"
+    },
+    {
+      "path": "personas/venue-booker.md",
+      "mode": "100644",
+      "git_blob": "4f74dd332672aa1f509772b0f309c1bf911b328f",
+      "bytes": 385,
+      "sha256": "84d8a3d2088d430f460cddf1939c8815507489dbfb7f017304593772dffcc5bb"
+    },
+    {
+      "path": "repo-map.toml",
+      "mode": "100644",
+      "git_blob": "1d6b2018e14bd53a6f02c2ab57736d2f0e81f842",
+      "bytes": 2026,
+      "sha256": "65ce15e6691b5292c1dd3aab82a6bc88f8a37b31feb40590fb35c04915a654a6"
+    },
+    {
+      "path": "rooms/0001-signal-in-the-silverstream/BRIEF.md",
+      "mode": "100644",
+      "git_blob": "6be8455666d4586dac4af204c77fa2d19fba4019",
+      "bytes": 2065,
+      "sha256": "81d8069fd5fda07c920eabb2ff07d4a0dbfc6bbd2690df90fda856e05ffc9fa2"
+    },
+    {
+      "path": "rooms/0001-signal-in-the-silverstream/BUILD.md",
+      "mode": "100644",
+      "git_blob": "98c5185223564048e0492625fff4245d900288c7",
+      "bytes": 18680,
+      "sha256": "589de10e3555fa75cb24fa480e4b51c5d978f7815ca140c56f34b07ef50fb8f9"
+    },
+    {
+      "path": "rooms/0001-signal-in-the-silverstream/FLOORPLAN.md",
+      "mode": "100644",
+      "git_blob": "41c3f9bc7a2c01731da02bb448824632a8b23f3a",
+      "bytes": 5395,
+      "sha256": "c08c0f300d3df341fd45dd07533ae25e6f4be3c06b409cf0033d3f479c312646"
+    },
+    {
+      "path": "rooms/0001-signal-in-the-silverstream/OPS.md",
+      "mode": "100644",
+      "git_blob": "0c08da12f1b0959eb48dd57dc1bce18fd400a88f",
+      "bytes": 6032,
+      "sha256": "65023b2753b0e4c22520d109406e05cae6a6e53ea7325a2a1e75b68496446032"
+    },
+    {
+      "path": "rooms/0001-signal-in-the-silverstream/PLAYTEST.md",
+      "mode": "100644",
+      "git_blob": "cececa96d9f86fc047983f20b45f85b86ce69e3b",
+      "bytes": 9870,
+      "sha256": "69ef0145aecbcda8d89a8385883cb51bdeeb4d1018cb1b3a6beb320b17fd2871"
+    },
+    {
+      "path": "rooms/0001-signal-in-the-silverstream/PUZZLE-GRAPH.md",
+      "mode": "100644",
+      "git_blob": "ef188f125fd0d56aae70a729884d0d1687981f27",
+      "bytes": 4015,
+      "sha256": "156823db22ad36f21ac593f36cfd4125d860f1ac51c16059794b907d2f31c2f8"
+    },
+    {
+      "path": "rooms/0001-signal-in-the-silverstream/SAFETY.md",
+      "mode": "100644",
+      "git_blob": "fc486fc056ddc03c03464102413f8a08dd45ec0d",
+      "bytes": 3015,
+      "sha256": "230845c0a3be4030c2dbe79b90e24339438aba8300273e4ffcf34277e5e5f54a"
+    },
+    {
+      "path": "rooms/0001-signal-in-the-silverstream/SCENES.md",
+      "mode": "100644",
+      "git_blob": "ba0f9f4cde2241834ce1b3fb1a7ba295b420087a",
+      "bytes": 11894,
+      "sha256": "89cf51bea9f4e2668f9d88674c06be1b4d480609ca9fbe4097391780174380d7"
+    },
+    {
+      "path": "rooms/0002-black-box-at-mile-zero/BRIEF.md",
+      "mode": "100644",
+      "git_blob": "d73387ebfa2abaa820db7af1ae569a48688f14ec",
+      "bytes": 4226,
+      "sha256": "cb7df4b07377daca4fb476cd41be7d5a74a5005d2b6cd7751f0a0c46f1a08ba1"
+    },
+    {
+      "path": "rooms/0002-black-box-at-mile-zero/BUILD.md",
+      "mode": "100644",
+      "git_blob": "b41561da6fc13278d961b4a32f9770a824ac7249",
+      "bytes": 23784,
+      "sha256": "14c7f11d209792838b4b47a1842de6625cd525fcfa0a6d94e9844bf6b9b798e8"
+    },
+    {
+      "path": "rooms/0002-black-box-at-mile-zero/FLOORPLAN.md",
+      "mode": "100644",
+      "git_blob": "0a7ae9c36a6c5f42e1fbe2268e67fa655852bbf5",
+      "bytes": 5519,
+      "sha256": "6a957e2984671327eda9854f672348734763f4d8c8ac1578e8c76263fd6164fa"
+    },
+    {
+      "path": "rooms/0002-black-box-at-mile-zero/OPS.md",
+      "mode": "100644",
+      "git_blob": "e42a11a84e00f0eead1042b95880d608a84d2462",
+      "bytes": 5725,
+      "sha256": "2c7eae00068494f1e0e9db4c99b3a5cdaeb26f506ed0a07b8c68c0fa414afd12"
+    },
+    {
+      "path": "rooms/0002-black-box-at-mile-zero/PLAYTEST.md",
+      "mode": "100644",
+      "git_blob": "79a71bd95824c59e5c2b9a2ef08f3d97784562af",
+      "bytes": 9954,
+      "sha256": "ef250734d89bc4c2d5413dde314e35a861982c21b6e37b8575011a7600cce7b2"
+    },
+    {
+      "path": "rooms/0002-black-box-at-mile-zero/PUZZLE-GRAPH.md",
+      "mode": "100644",
+      "git_blob": "25dde2f1c9d9552fa8f6deb6d5b4faf99e5d9d58",
+      "bytes": 8677,
+      "sha256": "34f984cb2262ac7a9d49d8115536eca160725c77be9a193fd4c6d19a28608322"
+    },
+    {
+      "path": "rooms/0002-black-box-at-mile-zero/SAFETY.md",
+      "mode": "100644",
+      "git_blob": "154c0276277640ea8a8f39ac1dbd02ecc2fa267d",
+      "bytes": 2993,
+      "sha256": "87d63cfb467444602a77c0045c1d32efd531411d24385aa2f8f7da275b38c51a"
+    },
+    {
+      "path": "rooms/0002-black-box-at-mile-zero/SCENES.md",
+      "mode": "100644",
+      "git_blob": "ee2ccc4aaa917141bb7d2b0fa7396a2ddc06ac56",
+      "bytes": 11057,
+      "sha256": "c0958266077f823c186dc724158b35b389241bf1ea65ee3e6f0aa90b73163d6d"
+    },
+    {
+      "path": "rooms/0003-manor-in-the-mirrorline/BRIEF.md",
+      "mode": "100644",
+      "git_blob": "5353329533bb7065139db12be5d64c6f2791a2b1",
+      "bytes": 5243,
+      "sha256": "32940caf24031ea4b7c3ecd7455246c782ce87d0b46d522e30287692dfc1802b"
+    },
+    {
+      "path": "rooms/0003-manor-in-the-mirrorline/BUILD.md",
+      "mode": "100644",
+      "git_blob": "c5248f4bb08020c46dd45848938a80b478361ff7",
+      "bytes": 38626,
+      "sha256": "5a7da6c2e7e4cfa420b67a4641ff5d45a27e1eb8f57ce4ea93ac1e0ce828d87a"
+    },
+    {
+      "path": "rooms/0003-manor-in-the-mirrorline/FLOORPLAN.md",
+      "mode": "100644",
+      "git_blob": "71d158aad3dfc947dd81cb4a0324fe8473a399c0",
+      "bytes": 11133,
+      "sha256": "7348a414b577620494365b5eba74803b59a7a529e98ffa8b7c53b918255ddf09"
+    },
+    {
+      "path": "rooms/0003-manor-in-the-mirrorline/OPS.md",
+      "mode": "100644",
+      "git_blob": "0c2726a1a0a875b5a7f70302d222f6d84bec545d",
+      "bytes": 13696,
+      "sha256": "959d4d3dfc3a59b2ed63f89f1fb23a10c920fe4d9bc864733b050349841d1697"
+    },
+    {
+      "path": "rooms/0003-manor-in-the-mirrorline/PLAYTEST.md",
+      "mode": "100644",
+      "git_blob": "ce3fd65170fd74f0505f84e739708ed68676f41b",
+      "bytes": 35201,
+      "sha256": "c7988419f2e36e54d257bab512733f04e6623576543870adba84cff9bb671993"
+    },
+    {
+      "path": "rooms/0003-manor-in-the-mirrorline/PUZZLE-GRAPH.md",
+      "mode": "100644",
+      "git_blob": "7b08e9e7e07858879734a6a010ef82161de658dc",
+      "bytes": 25034,
+      "sha256": "66566679388ccf7d996d73f7dfd263be2a8affbd38b026d947a514d219348d81"
+    },
+    {
+      "path": "rooms/0003-manor-in-the-mirrorline/SAFETY.md",
+      "mode": "100644",
+      "git_blob": "7ad7d6f36e8c43bcb44709e7e1f795b541905d48",
+      "bytes": 3036,
+      "sha256": "8ff3e734e670abbddb11bcc0bc5f5e530f8a198ac58df22a8ae2c73f73909c0b"
+    },
+    {
+      "path": "rooms/0003-manor-in-the-mirrorline/SCENES.md",
+      "mode": "100644",
+      "git_blob": "b242620b5579c1536f7a0ee830ed89bde24816b7",
+      "bytes": 14332,
+      "sha256": "067e52a543551ae2cff458a262288cf8bebadfd5b7e892fecb080d5fd5c47611"
+    },
+    {
+      "path": "rooms/0004-brineworks-at-low-tide/BRIEF.md",
+      "mode": "100644",
+      "git_blob": "59fe83e3df8c84f062fc8e66352201185f722b5c",
+      "bytes": 4144,
+      "sha256": "1ed552515d6ebe48cf9dc78c9792e7fd1b4d54fa7c53f3cbe4d2af161da2f283"
+    },
+    {
+      "path": "rooms/0004-brineworks-at-low-tide/BUILD.md",
+      "mode": "100644",
+      "git_blob": "ffe4c27e62a0e6f213c9e0d014a69c0dbeccfe0f",
+      "bytes": 26034,
+      "sha256": "8cec4c433190164a23ab690262e99774c5f93e28c1d25c2064a7c714ea258ac4"
+    },
+    {
+      "path": "rooms/0004-brineworks-at-low-tide/FLOORPLAN.md",
+      "mode": "100644",
+      "git_blob": "28a255af24205f9a990b312f4ab40871ee3ac12e",
+      "bytes": 6543,
+      "sha256": "c4e7c685a756150661df430c533b8322f3ad6826caa61e0f29e7b8cfd6742aa1"
+    },
+    {
+      "path": "rooms/0004-brineworks-at-low-tide/OPS.md",
+      "mode": "100644",
+      "git_blob": "a10f29f761b7d27b53e0ef1ea72941709060bd0f",
+      "bytes": 8166,
+      "sha256": "64180f850efedce54346182490faf5d7f098321d0235a886097f6aefcbaa464c"
+    },
+    {
+      "path": "rooms/0004-brineworks-at-low-tide/PLAYTEST.md",
+      "mode": "100644",
+      "git_blob": "8cd38fa62609d37e9e197b26fc058025c7c3615c",
+      "bytes": 16708,
+      "sha256": "2ed92509fe7d933f3c34f13341d8573cd160bafb1425d216cf312ff373c0620a"
+    },
+    {
+      "path": "rooms/0004-brineworks-at-low-tide/PUZZLE-GRAPH.md",
+      "mode": "100644",
+      "git_blob": "1796e7a4066984156a87f9c3977680b9568c8d57",
+      "bytes": 16576,
+      "sha256": "c08d095bae63159b360e7508fe01f9a1230f68bf96def75489aa62cc46b74229"
+    },
+    {
+      "path": "rooms/0004-brineworks-at-low-tide/SAFETY.md",
+      "mode": "100644",
+      "git_blob": "48bcaa41154f4a16e0c82a9fab7a0cc91f1b314d",
+      "bytes": 3013,
+      "sha256": "aef6ada385df091e08e4d33c8074f281a91ce4be00a2172fb88691ab2ca559b2"
+    },
+    {
+      "path": "rooms/0004-brineworks-at-low-tide/SCENES.md",
+      "mode": "100644",
+      "git_blob": "fb3fe7843e44e1ecb85d4395ed0fa62ce3c307c9",
+      "bytes": 11411,
+      "sha256": "8dcc993a77bf882c016509fc99861cb916f9929c3f0e4e824f54842c52158f0a"
+    },
+    {
+      "path": "rooms/0005-manor-lite/BRIEF.md",
+      "mode": "100644",
+      "git_blob": "bed2ef1e3b1fd87d247fddb4226c7a6c0e059f65",
+      "bytes": 5360,
+      "sha256": "2fcf18bb582e8f408ed3e526951945302df229ea72e74ca2e2948e282776913c"
+    },
+    {
+      "path": "rooms/0005-manor-lite/BUILD.md",
+      "mode": "100644",
+      "git_blob": "d6989c330cff9082dd10cd6c417f459ee0b4f309",
+      "bytes": 36032,
+      "sha256": "5e43e27d416eedf358e9bed6d8658606ac864fc8b5a877a50c071310d2e70394"
+    },
+    {
+      "path": "rooms/0005-manor-lite/FLOORPLAN.md",
+      "mode": "100644",
+      "git_blob": "71d158aad3dfc947dd81cb4a0324fe8473a399c0",
+      "bytes": 11133,
+      "sha256": "7348a414b577620494365b5eba74803b59a7a529e98ffa8b7c53b918255ddf09"
+    },
+    {
+      "path": "rooms/0005-manor-lite/OPS.md",
+      "mode": "100644",
+      "git_blob": "0c2726a1a0a875b5a7f70302d222f6d84bec545d",
+      "bytes": 13696,
+      "sha256": "959d4d3dfc3a59b2ed63f89f1fb23a10c920fe4d9bc864733b050349841d1697"
+    },
+    {
+      "path": "rooms/0005-manor-lite/PLAYTEST.md",
+      "mode": "100644",
+      "git_blob": "4d7a3d0f83d2f4ac174a6409552f1ac5fe71f01d",
+      "bytes": 37766,
+      "sha256": "7ad2c3b6d41a21c95686c4ee2c0ffcf2ccc18f4562bd306921da5307ad5761e7"
+    },
+    {
+      "path": "rooms/0005-manor-lite/PUZZLE-GRAPH.md",
+      "mode": "100644",
+      "git_blob": "7b08e9e7e07858879734a6a010ef82161de658dc",
+      "bytes": 25034,
+      "sha256": "66566679388ccf7d996d73f7dfd263be2a8affbd38b026d947a514d219348d81"
+    },
+    {
+      "path": "rooms/0005-manor-lite/SAFETY.md",
+      "mode": "100644",
+      "git_blob": "7ad7d6f36e8c43bcb44709e7e1f795b541905d48",
+      "bytes": 3036,
+      "sha256": "8ff3e734e670abbddb11bcc0bc5f5e530f8a198ac58df22a8ae2c73f73909c0b"
+    },
+    {
+      "path": "rooms/0005-manor-lite/SCENES.md",
+      "mode": "100644",
+      "git_blob": "b242620b5579c1536f7a0ee830ed89bde24816b7",
+      "bytes": 14332,
+      "sha256": "067e52a543551ae2cff458a262288cf8bebadfd5b7e892fecb080d5fd5c47611"
+    },
+    {
+      "path": "rooms/0006-stormglass-station/BRIEF.md",
+      "mode": "100644",
+      "git_blob": "044df06632a4ecd42c7cd8efe08fdd1bc64dc9a9",
+      "bytes": 2809,
+      "sha256": "d3fa9bbb08fd277d10b7c8c4bf8b59fd575e59ec1e4fafb3ccbd51c6b740697e"
+    },
+    {
+      "path": "rooms/0006-stormglass-station/BUILD.md",
+      "mode": "100644",
+      "git_blob": "51af83a7ad5a85757fac1ab0686f275b3759075f",
+      "bytes": 10333,
+      "sha256": "97aaa14d6dbe705f1eb82c981e5a56aeada67d501e507c2cbe6b73c3303a9fe8"
+    },
+    {
+      "path": "rooms/0006-stormglass-station/FLOORPLAN.md",
+      "mode": "100644",
+      "git_blob": "fcf89708a27b036ea3b6f09eb6e8f58640380c74",
+      "bytes": 6178,
+      "sha256": "3364b5ceca17a9005b6a4494a1b06b67583819a551de1615d02111e4ba43985c"
+    },
+    {
+      "path": "rooms/0006-stormglass-station/OPS.md",
+      "mode": "100644",
+      "git_blob": "4837303838ef7dc0e75e39625f12a1fc0ab3d5f5",
+      "bytes": 5763,
+      "sha256": "36131e302569166da938d9ddf51c26717f0237ea6f196cc4a8066a29f58593fd"
+    },
+    {
+      "path": "rooms/0006-stormglass-station/PLAYTEST.md",
+      "mode": "100644",
+      "git_blob": "0ffda949e9bb1420ec4924cdda42e925e7d51c32",
+      "bytes": 7700,
+      "sha256": "87a5fdfc977a878e8e95988c189ed59434fa1b16018ef31a58468495a8884b28"
+    },
+    {
+      "path": "rooms/0006-stormglass-station/PUZZLE-GRAPH.md",
+      "mode": "100644",
+      "git_blob": "c5895c466da43b5063531535b169e1f525954950",
+      "bytes": 9592,
+      "sha256": "5052f7ca7db086b651baebc19f4b7174995edeb8a3cbc2f69c1c8a70f57483ec"
+    },
+    {
+      "path": "rooms/0006-stormglass-station/SAFETY.md",
+      "mode": "100644",
+      "git_blob": "d4cef01a39944f028fe13d7f055a04e04f28ff41",
+      "bytes": 2608,
+      "sha256": "489f62adef7ab467f285e8b0b0518b95418f47679d4a36f6808f05d9da0adb2e"
+    },
+    {
+      "path": "rooms/0006-stormglass-station/SCENES.md",
+      "mode": "100644",
+      "git_blob": "bd7e11ea0e9272d4f7057f0ab795835ebf3c0f7a",
+      "bytes": 11144,
+      "sha256": "14ba113f5f40cad34e437662d7eb0922649151c31f0bb112de235b351430c41e"
+    },
+    {
+      "path": "rooms/0006-stormglass-station/diagrams/stormglass-console.excalidraw",
+      "mode": "100644",
+      "git_blob": "9cd0da97abebf478193bd859bc59a4a4ace9af29",
+      "bytes": 3321,
+      "sha256": "584beecf3f769b28253a01c110f298be15e547fe24842091c85005aa81e04bdc"
+    },
+    {
+      "path": "rooms/0007-clockwork-greenhouse/BRIEF.md",
+      "mode": "100644",
+      "git_blob": "9700bf7b3c5df4f9638b5b8d33cf5b431fbf46cb",
+      "bytes": 2674,
+      "sha256": "059b9fce6faa369c6aa6ea9f12904bac551a2ed53a14bdefdc6966516c5a9444"
+    },
+    {
+      "path": "rooms/0007-clockwork-greenhouse/BUILD.md",
+      "mode": "100644",
+      "git_blob": "24d0f3d36261bc99e6b9ced26ffeb51986d41ba1",
+      "bytes": 9078,
+      "sha256": "1835581e7287453f11a49d3e1e4a7ce161718ce1f372880d52a7ac2f5c70126d"
+    },
+    {
+      "path": "rooms/0007-clockwork-greenhouse/FLOORPLAN.md",
+      "mode": "100644",
+      "git_blob": "cb19e85b5ef07618615984cd6ad0c2f6dc6d5963",
+      "bytes": 5602,
+      "sha256": "d7c938099767703392f53489fcd3c1a2b591170f66b89d76e3a5d4992df477d3"
+    },
+    {
+      "path": "rooms/0007-clockwork-greenhouse/OPS.md",
+      "mode": "100644",
+      "git_blob": "90f04d344269894dc64d9cfb8ad58efd2c98bbef",
+      "bytes": 5437,
+      "sha256": "4af07acf0d8ca69ccb9348e0005993bb06ee53805b36c8a36b55b0c3fb1a5afb"
+    },
+    {
+      "path": "rooms/0007-clockwork-greenhouse/PLAYTEST.md",
+      "mode": "100644",
+      "git_blob": "2eb6d47a0625b6ce24a682e5c644c6539ebb624c",
+      "bytes": 7538,
+      "sha256": "47ce4dfa87477c8819fd9c80e71856fa50abf010275c1b1e2304a2cd5c5125c6"
+    },
+    {
+      "path": "rooms/0007-clockwork-greenhouse/PUZZLE-GRAPH.md",
+      "mode": "100644",
+      "git_blob": "37012d3963bf07cc9d04ffd9ed6d2a9b7ba9f090",
+      "bytes": 8732,
+      "sha256": "42df4a678c0db1501d8df00dd6ccaddf6f079092006b2a4c66c128c00b610076"
+    },
+    {
+      "path": "rooms/0007-clockwork-greenhouse/SAFETY.md",
+      "mode": "100644",
+      "git_blob": "cbbdb010bb4bf88afb8623ccba55df62c3e1f97a",
+      "bytes": 2491,
+      "sha256": "c6f8d7ae5e6dd80e11e7831f8204ca8d361d93cf7e5686f46568682686eb26aa"
+    },
+    {
+      "path": "rooms/0007-clockwork-greenhouse/SCENES.md",
+      "mode": "100644",
+      "git_blob": "fc992beabaa480d192f2cbf8467687423a467adc",
+      "bytes": 10109,
+      "sha256": "daccbe1f15faa7de554bd949201e7016da403fee31d467f9b6c5d0decd211d84"
+    },
+    {
+      "path": "rooms/0007-clockwork-greenhouse/diagrams/greenhouse-bloom-wheel.excalidraw",
+      "mode": "100644",
+      "git_blob": "cd6eb1d4d14004227e6ddc920dc7da5350344914",
+      "bytes": 2370,
+      "sha256": "a6b5edf54d191d1330fe5e3bc589c882e2d7f9e4026b1fbaa768c0826df13854"
+    },
+    {
+      "path": "rooms/0008-astral-archive-overnight/BRIEF.md",
+      "mode": "100644",
+      "git_blob": "4070fa21ab84c432e1db4d7191c4ac7b7e26d3a6",
+      "bytes": 2986,
+      "sha256": "58979c4570e3a868b328f528f998d604b99c5f15ade3af489988997454019ca5"
+    },
+    {
+      "path": "rooms/0008-astral-archive-overnight/BUILD.md",
+      "mode": "100644",
+      "git_blob": "021ed2d0926530398c40f8d57a6bbe7b7634a32d",
+      "bytes": 11027,
+      "sha256": "3abfe18fd92e8f0ca5bc44803841e2224091ff6ec3a08f92d5506679f08cc7b2"
+    },
+    {
+      "path": "rooms/0008-astral-archive-overnight/FLOORPLAN.md",
+      "mode": "100644",
+      "git_blob": "7909b59897250f66974166ea31733bdc4ec59672",
+      "bytes": 6516,
+      "sha256": "968f08025de7f2aea9af591a67ca45d984742ac41f2404cde2abb3c21a0745bb"
+    },
+    {
+      "path": "rooms/0008-astral-archive-overnight/OPS.md",
+      "mode": "100644",
+      "git_blob": "146c95a300d51034f29547b80817010c0b57133b",
+      "bytes": 6928,
+      "sha256": "2ae0f49f12254f0e9cdf14c3718e76a3ff93fd1672296cec1313da233dcae840"
+    },
+    {
+      "path": "rooms/0008-astral-archive-overnight/PLAYTEST.md",
+      "mode": "100644",
+      "git_blob": "4fcfffeb21a4d0af9e73ada3f36621c83ddb6eaf",
+      "bytes": 9286,
+      "sha256": "7575f54dba84c85626de8248d3709a4103138778d3d34a3f361933517b609b40"
+    },
+    {
+      "path": "rooms/0008-astral-archive-overnight/PUZZLE-GRAPH.md",
+      "mode": "100644",
+      "git_blob": "935e7be8cd157820eff31222dd85bf1f36e78eb6",
+      "bytes": 10582,
+      "sha256": "d69ca457623c5d61c0ca5388abd7cb2bff86feeaec7cab9047740016c56b597a"
+    },
+    {
+      "path": "rooms/0008-astral-archive-overnight/SAFETY.md",
+      "mode": "100644",
+      "git_blob": "f408a5da0f9c99b14c93332b0b3aff852b68bc04",
+      "bytes": 3130,
+      "sha256": "0251cb51be2610f35f13a023aaa98605e50c4dc488666722af448704f8d7d376"
+    },
+    {
+      "path": "rooms/0008-astral-archive-overnight/SCENES.md",
+      "mode": "100644",
+      "git_blob": "19fb586ae106124678f1bbc9d59f7caeb5156f78",
+      "bytes": 13174,
+      "sha256": "52655b435d69ce223d7bc6bae1db29a5e734a40b1e19c904a657741e7a74db4f"
+    },
+    {
+      "path": "rooms/0008-astral-archive-overnight/diagrams/astral-orrery-vault.excalidraw",
+      "mode": "100644",
+      "git_blob": "4bc287679ea6fc174bbc4383535a961a2d9012f6",
+      "bytes": 3504,
+      "sha256": "02924c69208296aeed0d6f93e56ab8a81a8785681699ee3806a0c9e3f92c482a"
+    },
+    {
+      "path": "rooms/0009-prism-vault/DESIGN-PLAN.md",
+      "mode": "100644",
+      "git_blob": "121b006e79d7b1cc217cb8ef320e7935891e9265",
+      "bytes": 3715,
+      "sha256": "9a8ea41069a6bd58854d77800e12fee351ec2687a23ac8a2166041cdf4a565f4"
+    },
+    {
+      "path": "rooms/0009-prism-vault/ROLE-REVIEW.md",
+      "mode": "100644",
+      "git_blob": "44b70d4d91ba1a1a16fd1770865f47791e935902",
+      "bytes": 3131,
+      "sha256": "f6264f2510cf3357c570b617f79234d0e3638b33876e2feab4d3eef4d7d0797f"
+    },
+    {
+      "path": "rooms/TEMPLATE/BRIEF.md",
+      "mode": "100644",
+      "git_blob": "5afcca35b67c0b087bebf0c74045595ddb9683e7",
+      "bytes": 789,
+      "sha256": "ede1f94a1c9c635e76d1c9e24faa873580070b7e16f62b9c70b7a0ded5f9cd06"
+    },
+    {
+      "path": "rooms/TEMPLATE/BUILD.md",
+      "mode": "100644",
+      "git_blob": "4f52d9383c5dc33499010593336015c530caec11",
+      "bytes": 3807,
+      "sha256": "40b9de8b817e209a5e2168e70d5c96f11b3ebc8e3290d3b40746d5e3afdb3244"
+    },
+    {
+      "path": "rooms/TEMPLATE/FLOORPLAN.md",
+      "mode": "100644",
+      "git_blob": "ea9209e480c11be8ac2babb47097e2ddd0b3775e",
+      "bytes": 2024,
+      "sha256": "5680ae73fc525bc8f522af78ccfd4b5fbbc0bba502e657b9ec2906300a8bf206"
+    },
+    {
+      "path": "rooms/TEMPLATE/OPS.md",
+      "mode": "100644",
+      "git_blob": "66f79f8906e94a5fcb63817e12ee3ba4117d38de",
+      "bytes": 1800,
+      "sha256": "b0e7f0883de2b4a361a53ad0f754bde8c2ab60aa31e70b3b8573c43a092d8938"
+    },
+    {
+      "path": "rooms/TEMPLATE/PLAYTEST.md",
+      "mode": "100644",
+      "git_blob": "2616fb341623890fc1eb4e25213e6cd824a41677",
+      "bytes": 3777,
+      "sha256": "f23dedc15bdd2827e05c9680e6c49dcf27f8c91f597b1380ccf95f1470cfada5"
+    },
+    {
+      "path": "rooms/TEMPLATE/PUZZLE-GRAPH.md",
+      "mode": "100644",
+      "git_blob": "e594a85de044628b8d69c7be74e040ef16e521a7",
+      "bytes": 2837,
+      "sha256": "9f5b9bcb794af5752e5da5848da43c92a977d98a752750ae88151e2f869ddccc"
+    },
+    {
+      "path": "rooms/TEMPLATE/SAFETY.md",
+      "mode": "100644",
+      "git_blob": "d7d635bca3b5a8f9b4ebadedcd1b73ec3ea291d9",
+      "bytes": 982,
+      "sha256": "9177aac68e755d15e2b1c2a275ff1a6bd9b18b30150661bc0cc430cba468de15"
+    },
+    {
+      "path": "rooms/TEMPLATE/SCENES.md",
+      "mode": "100644",
+      "git_blob": "1e9b3403246a7ad0207d548ff9384b6217a8c7a3",
+      "bytes": 2977,
+      "sha256": "441176ee61ea59ddd804771a52f4f36411df6042a4ee6737c1aaea3cb07e97fa"
+    },
+    {
+      "path": "scoring/RUBRIC.md",
+      "mode": "100644",
+      "git_blob": "6c78392e424cd9c56cfdab61fd8edb0c10df664e",
+      "bytes": 12872,
+      "sha256": "02389c7951544757ca04a0a9613737e49105618d3f5f95c901f7a335ea5815a0"
+    },
+    {
+      "path": "tools/amaze-harness/Cargo.lock",
+      "mode": "100644",
+      "git_blob": "770c274a4f41eb472d87bd1fbee94ab5011211c9",
+      "bytes": 12654,
+      "sha256": "d08347d3fea2dd631a997627a6ba45e436eb03122100547e6923857a092bf01d"
+    },
+    {
+      "path": "tools/amaze-harness/Cargo.toml",
+      "mode": "100644",
+      "git_blob": "71960f9d73c51cf8425469e1ad8740a7ddd52561",
+      "bytes": 1114,
+      "sha256": "6f38665b512b6523c4ae5427ae649dce3da9f60687df88a50bb3e00592d4f5be"
+    },
+    {
+      "path": "tools/amaze-harness/src/bin/amaze-muddle-macroquad.rs",
+      "mode": "100644",
+      "git_blob": "0bbc0bc1124a9ff26ac644016d26d8f6de5d4c09",
+      "bytes": 2621,
+      "sha256": "9a9a1d801af252819997973ca066e148a802e6710b86b3f9839b65a5a372d932"
+    },
+    {
+      "path": "tools/amaze-harness/src/bin/amaze-muddle-window.rs",
+      "mode": "100644",
+      "git_blob": "6f8eba51432c5ba1b9b4c51271257eff98ba95fb",
+      "bytes": 1080,
+      "sha256": "4ee296ab0189c4e5e3c83a10e76746d2006af9dae16b03a205aeffb6b569e30a"
+    },
+    {
+      "path": "tools/amaze-harness/src/bin/amaze-muddle.rs",
+      "mode": "100644",
+      "git_blob": "b8c0b22d0102c859030721c479e508c5ac5d4520",
+      "bytes": 606,
+      "sha256": "0a76b616a8629065cc7ce4417b776f6b1ba22ee2cc99c8402d3f05b593fa714c"
+    },
+    {
+      "path": "tools/amaze-harness/src/bin/amaze-prism-muddle.rs",
+      "mode": "100644",
+      "git_blob": "21ee55dabf80d08081d859f02eeab965d7b595d1",
+      "bytes": 564,
+      "sha256": "475e4b416356f73f9b9cf8059e3152e3e6551ffea94c668a89a7c0c64b873796"
+    },
+    {
+      "path": "tools/amaze-harness/src/cli.rs",
+      "mode": "100644",
+      "git_blob": "6cd5d81a462f40a211cf65c3f6723a31674d2f36",
+      "bytes": 31656,
+      "sha256": "3ff21cdda6a1e821669a58e2292831ba7344af32ddba136fa3b0bae08e55d0c8"
+    },
+    {
+      "path": "tools/amaze-harness/src/commands/bench.rs",
+      "mode": "100644",
+      "git_blob": "3dd10cea2b1b15bc7b860eb39805c2b7484ed379",
+      "bytes": 7698,
+      "sha256": "16f481e480c75a74f88cf3d7d8ba379b55ad121050e33e125d96d07e85dbb570"
+    },
+    {
+      "path": "tools/amaze-harness/src/commands/catalog.rs",
+      "mode": "100644",
+      "git_blob": "e1cd99d2a4b5bc67483a4be116c0cdeb085b8284",
+      "bytes": 3850,
+      "sha256": "461f6c7a730f1bc0b57fdf8bc542f3d19b0439b2bb87b10c401c0254092572a6"
+    },
+    {
+      "path": "tools/amaze-harness/src/commands/check.rs",
+      "mode": "100644",
+      "git_blob": "46d980b2f9cc6c581dc3691f927665ea300f92f1",
+      "bytes": 4094,
+      "sha256": "1a4605e6a9bbee25ccd17270912da216650748a7918b02ebb956ee9c8d322847"
+    },
+    {
+      "path": "tools/amaze-harness/src/commands/lifecycle.rs",
+      "mode": "100644",
+      "git_blob": "2cc5314db0f365485de42e2c93d421d99f278522",
+      "bytes": 9788,
+      "sha256": "71760f1be7fde4ce79091418a46ab6051ca48ef03967cd98f97eb810fcd1100b"
+    },
+    {
+      "path": "tools/amaze-harness/src/commands/lint.rs",
+      "mode": "100644",
+      "git_blob": "4cf8db84b3553b27e3b65f3d1c9f0e9c8f2766c1",
+      "bytes": 14300,
+      "sha256": "73980d8fbfb36b9f9843ad6855ffbf158d4deda22a027cfe615d74c3fb4e279a"
+    },
+    {
+      "path": "tools/amaze-harness/src/commands/mod.rs",
+      "mode": "100644",
+      "git_blob": "6c10db96a0f44078137c0c18ab4f9132ce347add",
+      "bytes": 1402,
+      "sha256": "0e9555692a288ee1da6358aad10fe70f18ace42497c70fb86b0df4006e512d5d"
+    },
+    {
+      "path": "tools/amaze-harness/src/commands/ops.rs",
+      "mode": "100644",
+      "git_blob": "d45160c8100ca96ce6233f31f34a809a263c8633",
+      "bytes": 14329,
+      "sha256": "106d54dbfe2bf6c73fb669726a95764f579e5ee07c364da7d74e6b1637e9490b"
+    },
+    {
+      "path": "tools/amaze-harness/src/commands/score.rs",
+      "mode": "100644",
+      "git_blob": "af5c39a49c8d8236548035144849be0d7a34d67c",
+      "bytes": 16560,
+      "sha256": "d6bfff381a651edf9acfe990e603c18be6e5b1ca7889d1bc9e4d57e9a61b379b"
+    },
+    {
+      "path": "tools/amaze-harness/src/commands/simulation.rs",
+      "mode": "100644",
+      "git_blob": "ae56e7d2bb211fc78300f282b075267aee97acfb",
+      "bytes": 14406,
+      "sha256": "8785e287d4d8f4c35b6d3e2d1a3546316efaf57fe354ed184bc4da3f53662bbf"
+    },
+    {
+      "path": "tools/amaze-harness/src/commands/timing.rs",
+      "mode": "100644",
+      "git_blob": "2cd181cf5809f3439b8d74538c9cda2e228cd81a",
+      "bytes": 18963,
+      "sha256": "2b4e4075d7b10b0f11f57f908f3324887b6ee73d88136375f9d46eba74d80aa0"
+    },
+    {
+      "path": "tools/amaze-harness/src/commands/visuals.rs",
+      "mode": "100644",
+      "git_blob": "ffe6f3ee07753fcffd18772130a5cd1c9319649d",
+      "bytes": 8354,
+      "sha256": "ddadbecff7a84e3a353570c80602ebadaed5f6635bed20598b041120581be3b2"
+    },
+    {
+      "path": "tools/amaze-harness/src/domain.rs",
+      "mode": "100644",
+      "git_blob": "62a7e0297961486bae51c2f737f2b51cdec0988d",
+      "bytes": 17390,
+      "sha256": "51f5619cc93dba458feb289aedd1e34631d0d733ee4ef1b17d84e85e414d9d80"
+    },
+    {
+      "path": "tools/amaze-harness/src/domain/build.rs",
+      "mode": "100644",
+      "git_blob": "07b135e4eb44d0b5bc69ba317d65e1d03f1fea6f",
+      "bytes": 2997,
+      "sha256": "aaaab41b4f497690a56ddb23d8c648a03c3e3a39598e2fa99692a4ddd2cd5cc0"
+    },
+    {
+      "path": "tools/amaze-harness/src/domain/catalog.rs",
+      "mode": "100644",
+      "git_blob": "cd6b8f5828cf4186a2cee9136f24271621a82b45",
+      "bytes": 2178,
+      "sha256": "8383447ff8ef542e4ae4e053bb6364e52a3178610caedd74d5b310104bb09e5a"
+    },
+    {
+      "path": "tools/amaze-harness/src/domain/docs.rs",
+      "mode": "100644",
+      "git_blob": "e6cdf7d0d097685882816d37fc89aa7e25479646",
+      "bytes": 4705,
+      "sha256": "add0bff4936b6cf82f50e45e3db3864b4f8ce000025d28b78df093547c562ff9"
+    },
+    {
+      "path": "tools/amaze-harness/src/domain/evidence.rs",
+      "mode": "100644",
+      "git_blob": "c3ee9aa0755282beab19d927cae20c0999b69cd3",
+      "bytes": 2486,
+      "sha256": "a7bc9cbcdc2179e6a8b681093d807235f621a71f16a76f73f8539dd8a6a5497e"
+    },
+    {
+      "path": "tools/amaze-harness/src/domain/ops.rs",
+      "mode": "100644",
+      "git_blob": "a2531f25ba51ae8f7380289926487c33fa5e415b",
+      "bytes": 1687,
+      "sha256": "34ef4aa4c6302c6cf379c5ff3ec30241f7e59bda83366b3e7f93198ca0ed34c7"
+    },
+    {
+      "path": "tools/amaze-harness/src/domain/playtest.rs",
+      "mode": "100644",
+      "git_blob": "1cb8e9ceb1721cc1db99489cecb31899d2e81123",
+      "bytes": 723,
+      "sha256": "f52a2b49868b74702fa76933813f7b48f389dd31078fccb8db152eb129505fb1"
+    },
+    {
+      "path": "tools/amaze-harness/src/domain/scenes.rs",
+      "mode": "100644",
+      "git_blob": "c496bfe97dd6e876c2dc46e985668ced73506221",
+      "bytes": 5118,
+      "sha256": "6b2ec5037b95d1080b6abe8320d1f02156822219b1979e200d7ad6aa22fb0d3e"
+    },
+    {
+      "path": "tools/amaze-harness/src/evidence.rs",
+      "mode": "100644",
+      "git_blob": "1016de112c09ba666729db385ff3e581522ca0ef",
+      "bytes": 6795,
+      "sha256": "47c0837b93ffac812d2399ac1e0e413c594204339372feee3b3910f588152407"
+    },
+    {
+      "path": "tools/amaze-harness/src/lib.rs",
+      "mode": "100644",
+      "git_blob": "6d85f8107ca805565e3dcf2b5c21fcd69da2fbe1",
+      "bytes": 118357,
+      "sha256": "f74a45104bfdb117ef98c8545388ce5047e535f0258ff61119c980291cc05743"
+    },
+    {
+      "path": "tools/amaze-harness/src/main.rs",
+      "mode": "100644",
+      "git_blob": "e5b1c77e7408493698bab217fd68a963154d9f6d",
+      "bytes": 478,
+      "sha256": "f7dbac17b2d1aeb48b8108c2144b159a68dd11212f7c4100e7ac721a1de52251"
+    },
+    {
+      "path": "tools/amaze-harness/src/markdown.rs",
+      "mode": "100644",
+      "git_blob": "2e2a5af881b85e26f1297c5e10edc2e29c1840f0",
+      "bytes": 5425,
+      "sha256": "9993fb344af9867c7a6b999f4eb3b504627258952bc1c7fc49e0470073e59530"
+    },
+    {
+      "path": "tools/amaze-harness/src/room.rs",
+      "mode": "100644",
+      "git_blob": "ab8bccb3b6ba1613694a54179f8199dae1b840bd",
+      "bytes": 19662,
+      "sha256": "670cc884e98727e3881903a8dfb1d3223c9300c12f1d2f3e4fb843822d95230b"
+    },
+    {
+      "path": "tools/amaze-harness/src/rules/mod.rs",
+      "mode": "100644",
+      "git_blob": "6021a338d280dbbcfc3890861e53ec033353f6e3",
+      "bytes": 141,
+      "sha256": "8d44ccbd70071d5767dcb51b9fdcea76beea9febcec4a08d87a990efbd9e0a49"
+    },
+    {
+      "path": "tools/amaze-harness/src/rules/ops.rs",
+      "mode": "100644",
+      "git_blob": "30583ee27d035d165ba8df63388428640016d75f",
+      "bytes": 3570,
+      "sha256": "c05f33e316e0ac3dc7830acfca1e2d5bf9d640096a36e55af93296a683b3d5d6"
+    },
+    {
+      "path": "tools/amaze-harness/src/rules/scoring.rs",
+      "mode": "100644",
+      "git_blob": "d0210d6e477bcee02f8ce2a51a702c04b7252aec",
+      "bytes": 1777,
+      "sha256": "3f5cd56153b75bb98ca3acbf15326ecf059091cc4df64298c1e75d59f7870fc7"
+    },
+    {
+      "path": "tools/amaze-harness/src/rules/simulation.rs",
+      "mode": "100644",
+      "git_blob": "1dee3621685c20d417c38889beb22b54a53085bf",
+      "bytes": 13443,
+      "sha256": "f6a6abbfac4d99f7d9117cddcc9039fe9f1d69464bd29ea09bd5f640066dfc68"
+    },
+    {
+      "path": "tools/amaze-harness/src/rules/timing.rs",
+      "mode": "100644",
+      "git_blob": "309e6dbb7c972d158b3cf75f5051cfbee20e5bb2",
+      "bytes": 2952,
+      "sha256": "72e222f00cedb1271bbbc4dd932641f3a73cc5608ab17b382fa462ae24a79dea"
+    },
+    {
+      "path": "tools/amaze-harness/src/rules/unlocks.rs",
+      "mode": "100644",
+      "git_blob": "be21856604e2a87ce5289b3e7abf28ef5731941b",
+      "bytes": 7827,
+      "sha256": "f14f702c4b31de7ce05587cd3c184391240989e87372081823dc23883b97fe72"
+    },
+    {
+      "path": "tools/amaze-harness/src/rules/visual.rs",
+      "mode": "100644",
+      "git_blob": "153bd550848dd038f0540ccd2b03450df4345220",
+      "bytes": 15850,
+      "sha256": "686203d42955b961d073cd2ba03238e2bda4db8229a1d31dfef0eedf935686df"
+    },
+    {
+      "path": "tools/amaze-harness/src/scenes.rs",
+      "mode": "100644",
+      "git_blob": "f73c8c03ab341387983dd9d6f71ae7e7cb23c507",
+      "bytes": 929,
+      "sha256": "637743c386247a79ca4e352e4e3c3a2a57907d1f624d4fd39f0b113cc9156cf8"
+    },
+    {
+      "path": "tools/amaze-harness/src/sim.rs",
+      "mode": "100644",
+      "git_blob": "fc4acd1bbd8cb0aa38774cda0a33038b04c93ae0",
+      "bytes": 1231,
+      "sha256": "1bee1ded4593c556cd6db0561033bbbefed6d798c3f6b14bed1022b80d887412"
+    },
+    {
+      "path": "tools/repo_map.py",
+      "mode": "100644",
+      "git_blob": "67a3e1c48d2ef1ac019f58c4659b7129d73cdb17",
+      "bytes": 8564,
+      "sha256": "c2deedd87e67a266b06667c9bcee7161540b9750947c2a458ae3668336659a88"
+    }
+  ],
+  "scope": "Original baseline bodies; three navigation/build-ignore files may change, six exact IO-only substitutions are reversed for verification, and one module body is relocated byte-identically.",
+  "io_seam_files": [
+    "tools/amaze-harness/src/main.rs",
+    "tools/amaze-harness/src/room.rs",
+    "tools/amaze-harness/src/commands/catalog.rs",
+    "tools/amaze-harness/src/commands/check.rs",
+    "tools/amaze-harness/src/commands/lint.rs",
+    "tools/amaze-harness/src/rules/visual.rs"
+  ],
+  "relocations": {
+    "tools/amaze-harness/src/domain.rs": "tools/amaze-harness/src/domain/mod.rs"
+  },
+  "mutable_docs": [
+    "README.md",
+    "docs/harness.md",
+    ".gitignore"
+  ],
+  "frozen_cli_sha256": "fdf3025af365ea857a2c338756f339f79055570079b3d8cd7772f176ae229d9d"
+}

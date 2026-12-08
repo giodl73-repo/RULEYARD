@@ -1,0 +1,65 @@
+{
+  "scope": "Dated independently qualified candidate; later documentation/head/main and replacement artifacts require their own exact-head checks",
+  "reviewed_head": "ce5ba0476693c3f51143a75d57692764059b7233",
+  "private": true,
+  "workflow_run": 41646770387,
+  "artifact": {
+    "id": 13236400197,
+    "name": "room-workbench-private-demo",
+    "digest": "sha256:c9af08befc4b7ee20c54a0d7eb5470148c4189ba05c49d6873dee071a2732d87",
+    "expires_at": "2027-02-01T13:42:42Z"
+  },
+  "authenticated_download": true,
+  "anonymous_http_status": 401,
+  "package": {
+    "commit": "ce5ba0476693c3f51143a75d57692764059b7233",
+    "files": 81,
+    "bytes": 2244336,
+    "source_files": 238,
+    "dependencies": 25,
+    "rust_notices": 12,
+    "served_all_bytes": true,
+    "all_source_matches_git": true,
+    "original_raw_files_protected": 189,
+    "original_files_verified_after_io_seam": 195,
+    "io_only_files": 6,
+    "byte_identical_relocations": 1,
+    "frozen_hash_exact": true,
+    "repository_wide_license_file_present": true
+  },
+  "windows_source_replay": {
+    "commit": "ce5ba0476693c3f51143a75d57692764059b7233",
+    "source_files": 238,
+    "native_tests": 94,
+    "original_cli_cases": 56,
+    "native_wasm_cases": 56,
+    "admission_cases": 37,
+    "raw_stdin_refusals": 2,
+    "browser_checks": 21,
+    "cargo_profile": "amaze-replay",
+    "temporary_root_outside_git": "C:\\Users\\giodl\\AppData\\Local\\Temp\\amaze delivered source 76w4d2_6\\AMAZE-source",
+    "binary_identity_claim": false
+  },
+  "linux_source_replay": {
+    "commit": "ce5ba0476693c3f51143a75d57692764059b7233",
+    "source_files": 238,
+    "native_tests": 94,
+    "original_cli_cases": 56,
+    "native_wasm_cases": 56,
+    "admission_cases": 37,
+    "raw_stdin_refusals": 2,
+    "browser_checks": 21,
+    "cargo_profile": "amaze-replay",
+    "temporary_root_outside_git": "/tmp/amaze delivered source zss_11g4/AMAZE-source",
+    "binary_identity_claim": false
+  },
+  "fresh_actual_artifact_browser_checks": 21,
+  "browser_failures": 0,
+  "authority": "Synthetic/supplied-packet simulation evidence and record proposals; no physical safety/build/playtest/field-readiness approval",
+  "review_triggers": [
+    "visibility/public subset",
+    "dependency/input/file/proposal boundary",
+    "renderer/delivery contract",
+    "artifact expiry/replacement"
+  ]
+}
