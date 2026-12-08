@@ -17,6 +17,23 @@ Six game projects and four shared components are present in RULEYARD. Each was i
 
 A fresh RULEYARD checkout passed the locked native suites and built all ten browser cores for `wasm32-unknown-unknown` using Rust 1.95.0. The upstream license files, test fixtures, and build workflows travelled with their respective trees. Shared workspaces retain their own Cargo manifests and lockfiles. Moving source into RULEYARD leaves the original dependency revisions in place.
 
+## Browser release rehearsal
+
+The existing release scripts ran in separate exact-source checkouts. The packaged sites passed 192 loopback browser cases in total. AMAZE, BANISH, HUNT, PARLOR, QUEST, TIGRIS, COURT, MUDDLE, and RACKET rebuilt from their staged source archives outside Git and passed the existing behavior checks. RALLY passed its own clean Pages build and browser checks. It uses a different source-delivery workflow. No Pages deployments, private artifact uploads, or original repository settings changed.
+
+| Component | Browser cases passed |
+| --- | ---: |
+| AMAZE | 21 |
+| BANISH | 22 |
+| HUNT | 14 |
+| PARLOR | 19 |
+| QUEST | 21 |
+| TIGRIS | 18 |
+| COURT | 16 |
+| MUDDLE | 19 |
+| RACKET | 21 |
+| RALLY | 21 |
+
 ## Verify or stage one component
 
 ```powershell
@@ -29,6 +46,8 @@ python tools/verify_migration.py stage tigris E:/scratch/ruleyard-tigris-source
 ```
 
 The staging command takes a new directory and fetches the pinned component commit, its ancestors, and any historical release references declared for that component. It checks that the isolated Git tree matches the committed component inside RULEYARD and disables automatic Windows line-ending conversion so packaging can compare exact source bytes. Run the component's original release commands from this checkout. Packaging sees the original license, Git root and commit. The stage cannot represent a later modified component as the original revision.
+
+Locally, the pinned Playwright browser was installed for the release tests. For package metadata and source replays that needed dependencies for additional targets, a fresh Cargo cache on E: avoided an unpack error in the shared Windows cache. These changes were confined to the release rehearsal environment.
 
 HUNT, COURT, MUDDLE, RACKET, and PARLOR reference historical commits outside the currently imported default histories in their release checks. The registry pins these in the workspace under `refs/tags/migration/`. Push those tags explicitly when a private hosted clone is authorized. A main-branch-only transfer can omit their objects.
 
