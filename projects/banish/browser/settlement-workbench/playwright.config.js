@@ -1,0 +1,2 @@
+import {defineConfig}from '@playwright/test';
+export default defineConfig({testDir:'tests',workers:1,timeout:300000,use:{headless:true,trace:'retain-on-failure'},webServer:process.env.BANISH_URL?undefined:{command:`python -m http.server 49306 --directory "${process.env.BANISH_SITE_DIR??'../../target/settlement-preview'}" --bind 127.0.0.1`,url:'http://127.0.0.1:49306/BANISH/',reuseExistingServer:false}});

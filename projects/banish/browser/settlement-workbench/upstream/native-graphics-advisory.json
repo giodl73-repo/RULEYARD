@@ -1,0 +1,68 @@
+{
+  "checked_at_utc": "2026-11-03T11:07:07.978231+00:00",
+  "source": "https://github.com/giodl73-repo/BANISH/security/dependabot/1",
+  "number": 1,
+  "state": "open",
+  "package": "macroquad",
+  "original_manifest": "Cargo.lock",
+  "severity": "high",
+  "advisory": "GHSA-gg76-hg3v-5q6c",
+  "summary": "macroquad vulnerable to multiple soundness issues",
+  "affected_range": "<= 0.4.14",
+  "first_patched_version_in_alert": null,
+  "references": [
+    {
+      "url": "https://github.com/not-fl3/macroquad/issues/333"
+    },
+    {
+      "url": "https://github.com/not-fl3/macroquad/issues/634"
+    },
+    {
+      "url": "https://github.com/not-fl3/macroquad/issues/723"
+    },
+    {
+      "url": "https://github.com/not-fl3/macroquad/issues/746"
+    },
+    {
+      "url": "https://rustsec.org/advisories/RUSTSEC-2025-0035.html"
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-gg76-hg3v-5q6c"
+    }
+  ],
+  "portable_target": "wasm32-unknown-unknown",
+  "portable_dependency_names": [
+    "banish-workbench",
+    "bumpalo",
+    "cfg-if",
+    "itoa",
+    "memchr",
+    "muddle-core",
+    "once_cell",
+    "proc-macro2",
+    "quote",
+    "rally-core",
+    "rune-core",
+    "rune-derive",
+    "rustversion",
+    "serde",
+    "serde_core",
+    "serde_derive",
+    "serde_json",
+    "syn",
+    "syn",
+    "unicode-ident",
+    "wasm-bindgen",
+    "wasm-bindgen-macro",
+    "wasm-bindgen-macro-support",
+    "wasm-bindgen-shared",
+    "zmij"
+  ],
+  "native_renderer_packages_excluded": [
+    "macroquad",
+    "miniquad",
+    "muddle-macroquad",
+    "muddle-window"
+  ],
+  "boundary": "Existing original native graphical dependency advisory remains open. These packages are absent from the separately locked portable target closure. No native security clearance, patched release claim or release-readiness upgrade is inferred; original native manifest/lock remain unchanged."
+}

@@ -1,0 +1,193 @@
+{
+  "schema_version": "banish.nature_rite_gamepack.v1",
+  "required_systems": ["FAUNA", "FLORA", "RITE"],
+  "rubric_axes": [
+    "banish_playability",
+    "fauna_living_pressure",
+    "flora_growth_succession",
+    "rite_meaning_obligation",
+    "cross_system_coupling"
+  ],
+  "games": [
+    {
+      "game_id": "wolf-orchard-wake",
+      "title": "Wolf Orchard Wake",
+      "canon_id": "scenario:banish:wolf-orchard-wake",
+      "thesis": "Predators enter the old orchard during mourning week, forcing the settlement to choose between funeral law, livestock safety, and fruit harvest.",
+      "systems": {
+        "FAUNA": "Wolf pack pressure, livestock fear, and scavenger behavior make the orchard edge unsafe at dusk.",
+        "FLORA": "A late-fruiting orchard and unmanaged windfall attract animals while representing years of inherited food labor.",
+        "RITE": "Mourning law forbids cutting through the orchard until the wake is complete, making the safe route socially costly."
+      },
+      "rubric": {
+        "banish_playability": 4,
+        "fauna_living_pressure": 4,
+        "flora_growth_succession": 4,
+        "rite_meaning_obligation": 4,
+        "cross_system_coupling": 4
+      }
+    },
+    {
+      "game_id": "goats-of-the-sacred-ridge",
+      "title": "Goats of the Sacred Ridge",
+      "canon_id": "scenario:banish:goats-of-the-sacred-ridge",
+      "thesis": "A drought turns sacred ridge pasture into the only viable grazing ground, testing whether oath land can be opened without breaking civic legitimacy.",
+      "systems": {
+        "FAUNA": "Goat herds convert marginal brush into milk and manure but overgraze when crowded.",
+        "FLORA": "Ridge scrub, thin soil, and slow regrowth create a visible vegetation debt.",
+        "RITE": "The ridge is oath-bound common land; opening it requires a public vow and later restitution planting."
+      },
+      "rubric": {
+        "banish_playability": 4,
+        "fauna_living_pressure": 4,
+        "flora_growth_succession": 4,
+        "rite_meaning_obligation": 4,
+        "cross_system_coupling": 4
+      }
+    },
+    {
+      "game_id": "rat-year-granary-rite",
+      "title": "Rat Year Granary Rite",
+      "canon_id": "scenario:banish:rat-year-granary-rite",
+      "thesis": "A rat bloom threatens the common granary while a taboo against opening sealed famine stores slows inspection.",
+      "systems": {
+        "FAUNA": "Rats surge around warm, poorly sealed grain and become a storage-system antagonist.",
+        "FLORA": "Stored rye and damp straw define the food floor, spoilage risk, and nesting substrate.",
+        "RITE": "The famine seal is sacred; breaking it without witnesses destroys trust even if it saves grain."
+      },
+      "rubric": {
+        "banish_playability": 4,
+        "fauna_living_pressure": 4,
+        "flora_growth_succession": 3,
+        "rite_meaning_obligation": 4,
+        "cross_system_coupling": 4
+      }
+    },
+    {
+      "game_id": "bees-before-the-frost",
+      "title": "Bees Before the Frost",
+      "canon_id": "scenario:banish:bees-before-the-frost",
+      "thesis": "The last warm week can save either pollinator hives, medicinal flowers, or the harvest procession, but not all three.",
+      "systems": {
+        "FAUNA": "Bee colony health and swarm risk turn pollination into a living timing problem.",
+        "FLORA": "Late flowers, orchard fruit set, and medicinal herbs compete for labor before frost.",
+        "RITE": "The harvest procession legitimizes winter rationing but consumes the same dry weather window."
+      },
+      "rubric": {
+        "banish_playability": 4,
+        "fauna_living_pressure": 4,
+        "flora_growth_succession": 4,
+        "rite_meaning_obligation": 4,
+        "cross_system_coupling": 4
+      }
+    },
+    {
+      "game_id": "blackthorn-boundary",
+      "title": "Blackthorn Boundary",
+      "canon_id": "scenario:banish:blackthorn-boundary",
+      "thesis": "A living hedge protects fields from boar, but its ritual boundary blocks the shortest rescue path during storm season.",
+      "systems": {
+        "FAUNA": "Boar rooting and herd movement create crop damage and route danger.",
+        "FLORA": "Blackthorn hedge growth, coppice timing, and thorn density shape both protection and obstruction.",
+        "RITE": "The hedge marks a taboo boundary; cutting it saves time but breaks a land oath."
+      },
+      "rubric": {
+        "banish_playability": 4,
+        "fauna_living_pressure": 4,
+        "flora_growth_succession": 4,
+        "rite_meaning_obligation": 4,
+        "cross_system_coupling": 4
+      }
+    },
+    {
+      "game_id": "fever-marsh-procession",
+      "title": "Fever Marsh Procession",
+      "canon_id": "scenario:banish:fever-marsh-procession",
+      "thesis": "A mosquito fever spreads from the marsh just as the annual boundary procession requires everyone to walk its edge.",
+      "systems": {
+        "FAUNA": "Mosquito vectors turn wetland timing, exposure, and shelter into health pressure.",
+        "FLORA": "Reedbeds, standing water, and marsh succession determine where fever risk concentrates.",
+        "RITE": "Skipping the boundary procession weakens land legitimacy, but walking it may spread sickness."
+      },
+      "rubric": {
+        "banish_playability": 4,
+        "fauna_living_pressure": 4,
+        "flora_growth_succession": 4,
+        "rite_meaning_obligation": 4,
+        "cross_system_coupling": 4
+      }
+    },
+    {
+      "game_id": "moth-year-cloth-fast",
+      "title": "Moth Year Cloth Fast",
+      "canon_id": "scenario:banish:moth-year-cloth-fast",
+      "thesis": "A moth outbreak eats stored wool while a winter fast forbids replacing ritual cloth with emergency blankets.",
+      "systems": {
+        "FAUNA": "Moths become a material pest whose life cycle punishes poor storage and delayed cleaning.",
+        "FLORA": "Cedar, lavender, and fiber plants offer prevention but require planned harvest and drying.",
+        "RITE": "Ritual cloth has protected status; using it for warmth solves cold but damages legitimacy."
+      },
+      "rubric": {
+        "banish_playability": 4,
+        "fauna_living_pressure": 4,
+        "flora_growth_succession": 3,
+        "rite_meaning_obligation": 4,
+        "cross_system_coupling": 4
+      }
+    },
+    {
+      "game_id": "elk-road-pilgrimage",
+      "title": "Elk Road Pilgrimage",
+      "canon_id": "scenario:banish:elk-road-pilgrimage",
+      "thesis": "An elk migration crosses the pilgrimage road, forcing a choice between meat, safe passage, and sacred timing.",
+      "systems": {
+        "FAUNA": "Elk migration creates moving abundance, trampling risk, and predator follow-on pressure.",
+        "FLORA": "Browse zones and regenerating saplings explain why the herd uses the road corridor.",
+        "RITE": "Pilgrims must arrive by the marker day; delaying for herd passage changes sacred legitimacy."
+      },
+      "rubric": {
+        "banish_playability": 4,
+        "fauna_living_pressure": 4,
+        "flora_growth_succession": 4,
+        "rite_meaning_obligation": 4,
+        "cross_system_coupling": 4
+      }
+    },
+    {
+      "game_id": "ash-grove-fire-vow",
+      "title": "Ash Grove Fire Vow",
+      "canon_id": "scenario:banish:ash-grove-fire-vow",
+      "thesis": "A sacred ash grove can be cut for firebreaks or protected for vows, while nesting birds and fuel scarcity turn delay into risk.",
+      "systems": {
+        "FAUNA": "Nesting birds and displaced small animals signal grove health and evacuation timing.",
+        "FLORA": "Ash dieback, dry understory, coppice value, and firebreak cuts define the plant pressure.",
+        "RITE": "The grove hosts oath renewals; cutting it requires a public vow to replant and remember the loss."
+      },
+      "rubric": {
+        "banish_playability": 4,
+        "fauna_living_pressure": 3,
+        "flora_growth_succession": 4,
+        "rite_meaning_obligation": 4,
+        "cross_system_coupling": 4
+      }
+    },
+    {
+      "game_id": "salmon-bell-funeral",
+      "title": "Salmon Bell Funeral",
+      "canon_id": "scenario:banish:salmon-bell-funeral",
+      "thesis": "The salmon run, riverbank willow harvest, and a funeral bell share one narrow weather window.",
+      "systems": {
+        "FAUNA": "Salmon run timing creates food abundance that collapses if the weir is late or excessive.",
+        "FLORA": "Willow coppice and riverbank plants stabilize the weir but need careful cutting.",
+        "RITE": "The funeral bell requires public attendance, pulling labor from the river at the decisive hour."
+      },
+      "rubric": {
+        "banish_playability": 4,
+        "fauna_living_pressure": 4,
+        "flora_growth_succession": 4,
+        "rite_meaning_obligation": 4,
+        "cross_system_coupling": 4
+      }
+    }
+  ]
+}

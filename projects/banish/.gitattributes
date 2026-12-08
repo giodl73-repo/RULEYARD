@@ -1,0 +1,4 @@
+# Preserve frozen controls and workbench source across Windows checkouts.
+browser/settlement-workbench/** text eol=lf
+# Preserve the upstream grant's exact mixed line endings and Git blob identity.
+browser/settlement-workbench/upstream/MUDDLE-LICENSE -text whitespace=cr-at-eol
