@@ -7,3 +7,15 @@
 Each workspace preserves its own entry points, license, and evidence. Verify the project's original build, deployment, and downstream consumers before retiring the original repository.
 
 [Open the portfolio workbenches](https://giodl73-repo.github.io/NETWORK/?portfolio=ruleyard) · [Project catalog data](catalog.json)
+
+## Current project entry points
+
+| Project | Scope | Entry point |
+| --- | --- | --- |
+| [CERES](../projects/ceres/) | Local Production Atlas | [Workbench](https://giodl73-repo.github.io/CERES/) |
+| [AMAZE](../projects/amaze/) | Escape rooms and clue design | Source |
+| [BANISH](../projects/banish/) | Settlement and adventure simulations | Source |
+| [HUNT](../projects/hunt/) | Puzzle hunt production and validation | [Workbench](https://giodl73-repo.github.io/HUNT/) |
+| [PARLOR](../projects/parlor/) | Classic-game kernels | [Workbench](https://giodl73-repo.github.io/PARLOR/) |
+| [QUEST](../projects/quest/) | Tabletop campaigns and encounters | Source |
+| [TIGRIS](../projects/tigris/) | Board-game scenarios and turns | [Workbench](https://giodl73-repo.github.io/TIGRIS/) |

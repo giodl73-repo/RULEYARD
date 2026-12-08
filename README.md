@@ -1,5 +1,9 @@
 # RULEYARD
 
+**Project portfolio.** Games, shared rules, and playable experiments. Projects include CERES, AMAZE, BANISH, HUNT, PARLOR, QUEST, TIGRIS. Start with the [project catalog](projects/README.md) for source and workbenches.
+
+[Project integration](PROJECT_INTEGRATION.md) · [Review roles](.roles/ROLE.md) · [License and source rights](LICENSE.md)
+
 RULEYARD is a workspace for games, rules, and playable experiments. Each game owns its rules, content, and release decisions. Shared crates help projects record play and verify outcomes.
 
 | Project | Planned scope | Status |
