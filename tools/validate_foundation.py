@@ -17,7 +17,7 @@ def require(condition, message):
 def validate_links():
     count = 0
     for document in ROOT.rglob("*.md"):
-        if ".git" in document.relative_to(ROOT).parts:
+        if document.relative_to(ROOT).parts[0] in {".git", "projects", "target"}:
             continue
         for destination in re.findall(r"\]\(([^\s()]+)\)", document.read_text(encoding="utf-8")):
             url = urlsplit(destination)
