@@ -1,0 +1,16 @@
+[package]
+name = "parlor-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "parlor"
+path = "src/main.rs"
+
+[dependencies]
+parlor-go.workspace = true
+parlor-checkers.workspace = true
+parlor-core.workspace = true
+parlor-chess.workspace = true
+parlor-backgammon.workspace = true
