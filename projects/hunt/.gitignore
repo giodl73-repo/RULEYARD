@@ -1,0 +1,46 @@
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Local/editor state (not public)
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Rust build artifacts
+target/
+tools/hunt-sim/target/
+
+# Env files with potential secrets
+.env
+.env.local
+
+# Reproducible JavaScript dependencies stay local.
+node_modules/
+
+.cargo/config.toml
+
+# Browser qualification captures and reports are private build evidence.
+browser/planner/.cache/
+browser/planner/test-results/
