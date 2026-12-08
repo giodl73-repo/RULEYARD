@@ -1,0 +1,52 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# Python / node / generic
+__pycache__/
+*.pyc
+node_modules/
+.env
+
+# Claude Code / agent artifacts
+.claude/
+!.claude/skills/
+!.claude/skills/**
+*.log
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Local state
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+
+# Python
+.coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Rust
+target/
+
+# Env files with potential secrets
+.env.local
+
+.cargo/config.toml

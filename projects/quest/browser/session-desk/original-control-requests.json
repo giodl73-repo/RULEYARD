@@ -1,0 +1,1024 @@
+[
+  {
+    "name": "help",
+    "args": [
+      "--help"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "no-command",
+    "args": [],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "unknown-command",
+    "args": [
+      "unknown"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "status-empty",
+    "args": [
+      "status"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-4",
+    "args": [
+      "roll",
+      "1d20+5",
+      "--seed",
+      "quest-roll"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-5",
+    "args": [
+      "roll",
+      "1d20+5",
+      "--seed",
+      "quest-roll",
+      "--adv",
+      "--bless"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-6",
+    "args": [
+      "roll",
+      "1d20+5",
+      "--seed",
+      "quest-roll",
+      "--disadv"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-7",
+    "args": [
+      "roll",
+      "1d20+5",
+      "--seed",
+      "quest-roll",
+      "--adv",
+      "--disadv"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-8",
+    "args": [
+      "roll",
+      "2d6-1",
+      "--seed",
+      "quest-roll"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-9",
+    "args": [
+      "roll",
+      "2d6-1",
+      "--seed",
+      "quest-roll",
+      "--adv",
+      "--bless"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-10",
+    "args": [
+      "roll",
+      "2d6-1",
+      "--seed",
+      "quest-roll",
+      "--disadv"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-11",
+    "args": [
+      "roll",
+      "2d6-1",
+      "--seed",
+      "quest-roll",
+      "--adv",
+      "--disadv"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-12",
+    "args": [
+      "roll",
+      "1d4",
+      "--seed",
+      "quest-roll"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-13",
+    "args": [
+      "roll",
+      "1d4",
+      "--seed",
+      "quest-roll",
+      "--adv",
+      "--bless"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-14",
+    "args": [
+      "roll",
+      "1d4",
+      "--seed",
+      "quest-roll",
+      "--disadv"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-15",
+    "args": [
+      "roll",
+      "1d4",
+      "--seed",
+      "quest-roll",
+      "--adv",
+      "--disadv"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-16",
+    "args": [
+      "roll",
+      "1d20+5",
+      "--seed",
+      "seed-42"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-17",
+    "args": [
+      "roll",
+      "1d20+5",
+      "--seed",
+      "seed-42",
+      "--adv",
+      "--bless"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-18",
+    "args": [
+      "roll",
+      "1d20+5",
+      "--seed",
+      "seed-42",
+      "--disadv"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-19",
+    "args": [
+      "roll",
+      "1d20+5",
+      "--seed",
+      "seed-42",
+      "--adv",
+      "--disadv"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-20",
+    "args": [
+      "roll",
+      "2d6-1",
+      "--seed",
+      "seed-42"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-21",
+    "args": [
+      "roll",
+      "2d6-1",
+      "--seed",
+      "seed-42",
+      "--adv",
+      "--bless"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-22",
+    "args": [
+      "roll",
+      "2d6-1",
+      "--seed",
+      "seed-42",
+      "--disadv"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-23",
+    "args": [
+      "roll",
+      "2d6-1",
+      "--seed",
+      "seed-42",
+      "--adv",
+      "--disadv"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-24",
+    "args": [
+      "roll",
+      "1d4",
+      "--seed",
+      "seed-42"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-25",
+    "args": [
+      "roll",
+      "1d4",
+      "--seed",
+      "seed-42",
+      "--adv",
+      "--bless"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-26",
+    "args": [
+      "roll",
+      "1d4",
+      "--seed",
+      "seed-42",
+      "--disadv"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-27",
+    "args": [
+      "roll",
+      "1d4",
+      "--seed",
+      "seed-42",
+      "--adv",
+      "--disadv"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-28",
+    "args": [
+      "roll",
+      "1d20+5",
+      "--seed",
+      "雪-🌱"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-29",
+    "args": [
+      "roll",
+      "1d20+5",
+      "--seed",
+      "雪-🌱",
+      "--adv",
+      "--bless"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-30",
+    "args": [
+      "roll",
+      "1d20+5",
+      "--seed",
+      "雪-🌱",
+      "--disadv"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-31",
+    "args": [
+      "roll",
+      "1d20+5",
+      "--seed",
+      "雪-🌱",
+      "--adv",
+      "--disadv"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-32",
+    "args": [
+      "roll",
+      "2d6-1",
+      "--seed",
+      "雪-🌱"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-33",
+    "args": [
+      "roll",
+      "2d6-1",
+      "--seed",
+      "雪-🌱",
+      "--adv",
+      "--bless"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-34",
+    "args": [
+      "roll",
+      "2d6-1",
+      "--seed",
+      "雪-🌱",
+      "--disadv"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-35",
+    "args": [
+      "roll",
+      "2d6-1",
+      "--seed",
+      "雪-🌱",
+      "--adv",
+      "--disadv"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-36",
+    "args": [
+      "roll",
+      "1d4",
+      "--seed",
+      "雪-🌱"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-37",
+    "args": [
+      "roll",
+      "1d4",
+      "--seed",
+      "雪-🌱",
+      "--adv",
+      "--bless"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-38",
+    "args": [
+      "roll",
+      "1d4",
+      "--seed",
+      "雪-🌱",
+      "--disadv"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "roll-39",
+    "args": [
+      "roll",
+      "1d4",
+      "--seed",
+      "雪-🌱",
+      "--adv",
+      "--disadv"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "invalid-roll-1d20+",
+    "args": [
+      "roll",
+      "1d20+"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "invalid-roll-bad",
+    "args": [
+      "roll",
+      "bad"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "invalid-roll-0d6",
+    "args": [
+      "roll",
+      "0d6"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "invalid-roll-1d0",
+    "args": [
+      "roll",
+      "1d0"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "start-own",
+    "args": [
+      "start",
+      "--adventure",
+      "synthetic",
+      "--session",
+      "SYN-01",
+      "--party",
+      "synthetic"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "start-missing-adventure-option",
+    "args": [
+      "start"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "start-missing-session-option",
+    "args": [
+      "start",
+      "--adventure",
+      "synthetic"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "start-absent-module",
+    "args": [
+      "start",
+      "--adventure",
+      "missing",
+      "--session",
+      "SYN-01",
+      "--party",
+      "synthetic"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "start-missing-party",
+    "args": [
+      "start",
+      "--adventure",
+      "synthetic",
+      "--session",
+      "SYN-01",
+      "--party",
+      "missing"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "start-bad-heuristics",
+    "args": [
+      "start",
+      "--adventure",
+      "synthetic",
+      "--session",
+      "SYN-01",
+      "--party",
+      "synthetic"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nremoved:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "start-replaces-session",
+    "args": [
+      "start",
+      "--adventure",
+      "synthetic",
+      "--session",
+      "NEW",
+      "--party",
+      "synthetic"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n",
+      "state/session.json": "{\"party\": {\"test-fighter\": {\"hp\": 28, \"hp_max\": 28, \"spell_slots\": {\"L1\": 2}, \"attunements\": [], \"lay_on_hands\": 0, \"concentration\": null, \"conditions\": []}}, \"session\": {\"adventure\": \"synthetic\", \"session\": \"SYN-01\", \"dice_seed\": \"SYN-01-rust\", \"scene_index\": 0, \"scenes_completed\": [], \"pending_checkpoint\": \"sample\", \"party_slug\": \"synthetic\", \"route\": null}, \"campaign\": {\"hints\": {}, \"campaign_permanent\": []}}",
+      "state/checkpoint.json": "{\"session\": \"SYN-01\", \"scene_id\": 0, \"scene_name\": \"Synthetic checkpoint\", \"beat_type\": \"decision\"}",
+      "state/event_log.jsonl": "{\"type\":\"attack\"}\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "status-active",
+    "args": [
+      "status"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n",
+      "state/session.json": "{\"party\": {\"test-fighter\": {\"hp\": 28, \"hp_max\": 28, \"spell_slots\": {\"L1\": 2}, \"attunements\": [], \"lay_on_hands\": 0, \"concentration\": null, \"conditions\": []}}, \"session\": {\"adventure\": \"synthetic\", \"session\": \"SYN-01\", \"dice_seed\": \"SYN-01-rust\", \"scene_index\": 0, \"scenes_completed\": [], \"pending_checkpoint\": \"sample\", \"party_slug\": \"synthetic\", \"route\": null}, \"campaign\": {\"hints\": {}, \"campaign_permanent\": []}}",
+      "state/checkpoint.json": "{\"session\": \"SYN-01\", \"scene_id\": 0, \"scene_name\": \"Synthetic checkpoint\", \"beat_type\": \"decision\"}",
+      "state/event_log.jsonl": "{\"type\":\"attack\"}\n{\"type\":\"saving_throw\"}\n",
+      "state/dice_log.jsonl": "{\"total\":5}\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "status-corrupt",
+    "args": [
+      "status"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n",
+      "state/session.json": "{bad"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "route-a",
+    "args": [
+      "set-route",
+      "a"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n",
+      "state/session.json": "{\"party\": {\"test-fighter\": {\"hp\": 28, \"hp_max\": 28, \"spell_slots\": {\"L1\": 2}, \"attunements\": [], \"lay_on_hands\": 0, \"concentration\": null, \"conditions\": []}}, \"session\": {\"adventure\": \"synthetic\", \"session\": \"SYN-01\", \"dice_seed\": \"SYN-01-rust\", \"scene_index\": 0, \"scenes_completed\": [], \"pending_checkpoint\": \"sample\", \"party_slug\": \"synthetic\", \"route\": null}, \"campaign\": {\"hints\": {}, \"campaign_permanent\": []}}",
+      "state/checkpoint.json": "{\"session\": \"SYN-01\", \"scene_id\": 0, \"scene_name\": \"Synthetic checkpoint\", \"beat_type\": \"decision\"}"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "route-D",
+    "args": [
+      "set-route",
+      "D"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n",
+      "state/session.json": "{\"party\": {\"test-fighter\": {\"hp\": 28, \"hp_max\": 28, \"spell_slots\": {\"L1\": 2}, \"attunements\": [], \"lay_on_hands\": 0, \"concentration\": null, \"conditions\": []}}, \"session\": {\"adventure\": \"synthetic\", \"session\": \"SYN-01\", \"dice_seed\": \"SYN-01-rust\", \"scene_index\": 0, \"scenes_completed\": [], \"pending_checkpoint\": \"sample\", \"party_slug\": \"synthetic\", \"route\": null}, \"campaign\": {\"hints\": {}, \"campaign_permanent\": []}}",
+      "state/checkpoint.json": "{\"session\": \"SYN-01\", \"scene_id\": 0, \"scene_name\": \"Synthetic checkpoint\", \"beat_type\": \"decision\"}"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "route-E",
+    "args": [
+      "set-route",
+      "E"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n",
+      "state/session.json": "{\"party\": {\"test-fighter\": {\"hp\": 28, \"hp_max\": 28, \"spell_slots\": {\"L1\": 2}, \"attunements\": [], \"lay_on_hands\": 0, \"concentration\": null, \"conditions\": []}}, \"session\": {\"adventure\": \"synthetic\", \"session\": \"SYN-01\", \"dice_seed\": \"SYN-01-rust\", \"scene_index\": 0, \"scenes_completed\": [], \"pending_checkpoint\": \"sample\", \"party_slug\": \"synthetic\", \"route\": null}, \"campaign\": {\"hints\": {}, \"campaign_permanent\": []}}",
+      "state/checkpoint.json": "{\"session\": \"SYN-01\", \"scene_id\": 0, \"scene_name\": \"Synthetic checkpoint\", \"beat_type\": \"decision\"}"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "route-invalid",
+    "args": [
+      "set-route",
+      "invalid"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n",
+      "state/session.json": "{\"party\": {\"test-fighter\": {\"hp\": 28, \"hp_max\": 28, \"spell_slots\": {\"L1\": 2}, \"attunements\": [], \"lay_on_hands\": 0, \"concentration\": null, \"conditions\": []}}, \"session\": {\"adventure\": \"synthetic\", \"session\": \"SYN-01\", \"dice_seed\": \"SYN-01-rust\", \"scene_index\": 0, \"scenes_completed\": [], \"pending_checkpoint\": \"sample\", \"party_slug\": \"synthetic\", \"route\": null}, \"campaign\": {\"hints\": {}, \"campaign_permanent\": []}}",
+      "state/checkpoint.json": "{\"session\": \"SYN-01\", \"scene_id\": 0, \"scene_name\": \"Synthetic checkpoint\", \"beat_type\": \"decision\"}"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "route-missing",
+    "args": [
+      "set-route"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n",
+      "state/session.json": "{\"party\": {\"test-fighter\": {\"hp\": 28, \"hp_max\": 28, \"spell_slots\": {\"L1\": 2}, \"attunements\": [], \"lay_on_hands\": 0, \"concentration\": null, \"conditions\": []}}, \"session\": {\"adventure\": \"synthetic\", \"session\": \"SYN-01\", \"dice_seed\": \"SYN-01-rust\", \"scene_index\": 0, \"scenes_completed\": [], \"pending_checkpoint\": \"sample\", \"party_slug\": \"synthetic\", \"route\": null}, \"campaign\": {\"hints\": {}, \"campaign_permanent\": []}}",
+      "state/checkpoint.json": "{\"session\": \"SYN-01\", \"scene_id\": 0, \"scene_name\": \"Synthetic checkpoint\", \"beat_type\": \"decision\"}"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "route-no-session",
+    "args": [
+      "set-route",
+      "D"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "resume-no-checkpoint",
+    "args": [
+      "resume"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "resume-no-session",
+    "args": [
+      "resume"
+    ],
+    "files": {
+      "state/checkpoint.json": "{\"session\": \"SYN-01\", \"scene_id\": 0, \"scene_name\": \"Synthetic checkpoint\", \"beat_type\": \"decision\"}"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "resume-valid",
+    "args": [
+      "resume"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n",
+      "state/session.json": "{\"party\": {\"test-fighter\": {\"hp\": 28, \"hp_max\": 28, \"spell_slots\": {\"L1\": 2}, \"attunements\": [], \"lay_on_hands\": 0, \"concentration\": null, \"conditions\": []}}, \"session\": {\"adventure\": \"synthetic\", \"session\": \"SYN-01\", \"dice_seed\": \"SYN-01-rust\", \"scene_index\": 0, \"scenes_completed\": [], \"pending_checkpoint\": \"sample\", \"party_slug\": \"synthetic\", \"route\": null}, \"campaign\": {\"hints\": {}, \"campaign_permanent\": []}}",
+      "state/checkpoint.json": "{\"session\": \"SYN-01\", \"scene_id\": 0, \"scene_name\": \"Synthetic checkpoint\", \"beat_type\": \"decision\"}"
+    },
+    "stdin": "{\"narrative\": \"Own supplied decision\", \"advance_to_scene\": 1, \"state_updates\": {\"events\": [{\"type\": \"attack\", \"pc\": \"test-fighter\"}, {\"type\": \"not-an-event\"}], \"route\": \"D\"}}"
+  },
+  {
+    "name": "resume-missing-narrative",
+    "args": [
+      "resume"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n",
+      "state/session.json": "{\"party\": {\"test-fighter\": {\"hp\": 28, \"hp_max\": 28, \"spell_slots\": {\"L1\": 2}, \"attunements\": [], \"lay_on_hands\": 0, \"concentration\": null, \"conditions\": []}}, \"session\": {\"adventure\": \"synthetic\", \"session\": \"SYN-01\", \"dice_seed\": \"SYN-01-rust\", \"scene_index\": 0, \"scenes_completed\": [], \"pending_checkpoint\": \"sample\", \"party_slug\": \"synthetic\", \"route\": null}, \"campaign\": {\"hints\": {}, \"campaign_permanent\": []}}",
+      "state/checkpoint.json": "{\"session\": \"SYN-01\", \"scene_id\": 0, \"scene_name\": \"Synthetic checkpoint\", \"beat_type\": \"decision\"}"
+    },
+    "stdin": "{\"advance_to_scene\": 1}"
+  },
+  {
+    "name": "resume-empty-narrative",
+    "args": [
+      "resume"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n",
+      "state/session.json": "{\"party\": {\"test-fighter\": {\"hp\": 28, \"hp_max\": 28, \"spell_slots\": {\"L1\": 2}, \"attunements\": [], \"lay_on_hands\": 0, \"concentration\": null, \"conditions\": []}}, \"session\": {\"adventure\": \"synthetic\", \"session\": \"SYN-01\", \"dice_seed\": \"SYN-01-rust\", \"scene_index\": 0, \"scenes_completed\": [], \"pending_checkpoint\": \"sample\", \"party_slug\": \"synthetic\", \"route\": null}, \"campaign\": {\"hints\": {}, \"campaign_permanent\": []}}",
+      "state/checkpoint.json": "{\"session\": \"SYN-01\", \"scene_id\": 0, \"scene_name\": \"Synthetic checkpoint\", \"beat_type\": \"decision\"}"
+    },
+    "stdin": "{\"narrative\": \" \", \"advance_to_scene\": 1}"
+  },
+  {
+    "name": "resume-unknown-pc",
+    "args": [
+      "resume"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n",
+      "state/session.json": "{\"party\": {\"test-fighter\": {\"hp\": 28, \"hp_max\": 28, \"spell_slots\": {\"L1\": 2}, \"attunements\": [], \"lay_on_hands\": 0, \"concentration\": null, \"conditions\": []}}, \"session\": {\"adventure\": \"synthetic\", \"session\": \"SYN-01\", \"dice_seed\": \"SYN-01-rust\", \"scene_index\": 0, \"scenes_completed\": [], \"pending_checkpoint\": \"sample\", \"party_slug\": \"synthetic\", \"route\": null}, \"campaign\": {\"hints\": {}, \"campaign_permanent\": []}}",
+      "state/checkpoint.json": "{\"session\": \"SYN-01\", \"scene_id\": 0, \"scene_name\": \"Synthetic checkpoint\", \"beat_type\": \"decision\"}"
+    },
+    "stdin": "{\"narrative\": \"x\", \"advance_to_scene\": 1, \"state_updates\": {\"unknown\": {\"hp\": 1}}}"
+  },
+  {
+    "name": "resume-missing-advance",
+    "args": [
+      "resume"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n",
+      "state/session.json": "{\"party\": {\"test-fighter\": {\"hp\": 28, \"hp_max\": 28, \"spell_slots\": {\"L1\": 2}, \"attunements\": [], \"lay_on_hands\": 0, \"concentration\": null, \"conditions\": []}}, \"session\": {\"adventure\": \"synthetic\", \"session\": \"SYN-01\", \"dice_seed\": \"SYN-01-rust\", \"scene_index\": 0, \"scenes_completed\": [], \"pending_checkpoint\": \"sample\", \"party_slug\": \"synthetic\", \"route\": null}, \"campaign\": {\"hints\": {}, \"campaign_permanent\": []}}",
+      "state/checkpoint.json": "{\"session\": \"SYN-01\", \"scene_id\": 0, \"scene_name\": \"Synthetic checkpoint\", \"beat_type\": \"decision\"}"
+    },
+    "stdin": "{\"narrative\": \"x\"}"
+  },
+  {
+    "name": "resume-malformed-json",
+    "args": [
+      "resume"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n",
+      "state/session.json": "{\"party\": {\"test-fighter\": {\"hp\": 28, \"hp_max\": 28, \"spell_slots\": {\"L1\": 2}, \"attunements\": [], \"lay_on_hands\": 0, \"concentration\": null, \"conditions\": []}}, \"session\": {\"adventure\": \"synthetic\", \"session\": \"SYN-01\", \"dice_seed\": \"SYN-01-rust\", \"scene_index\": 0, \"scenes_completed\": [], \"pending_checkpoint\": \"sample\", \"party_slug\": \"synthetic\", \"route\": null}, \"campaign\": {\"hints\": {}, \"campaign_permanent\": []}}",
+      "state/checkpoint.json": "{\"session\": \"SYN-01\", \"scene_id\": 0, \"scene_name\": \"Synthetic checkpoint\", \"beat_type\": \"decision\"}"
+    },
+    "stdin": "{bad"
+  },
+  {
+    "name": "resume-opaque-checkpoint",
+    "args": [
+      "resume"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n",
+      "state/session.json": "{\"party\": {\"test-fighter\": {\"hp\": 28, \"hp_max\": 28, \"spell_slots\": {\"L1\": 2}, \"attunements\": [], \"lay_on_hands\": 0, \"concentration\": null, \"conditions\": []}}, \"session\": {\"adventure\": \"synthetic\", \"session\": \"SYN-01\", \"dice_seed\": \"SYN-01-rust\", \"scene_index\": 0, \"scenes_completed\": [], \"pending_checkpoint\": \"sample\", \"party_slug\": \"synthetic\", \"route\": null}, \"campaign\": {\"hints\": {}, \"campaign_permanent\": []}}",
+      "state/checkpoint.json": "{bad"
+    },
+    "stdin": "{}"
+  },
+  {
+    "name": "bind-missing-slug",
+    "args": [
+      "bind-module"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "bind-missing-adventure",
+    "args": [
+      "bind-module",
+      "missing"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "bind-own-ordered-module",
+    "args": [
+      "bind-module",
+      "synthetic"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n",
+      "adventures/synthetic/premise.md": "---\nadventure: synthetic\n---\n# Synthetic room packet\nOwn example.\n",
+      "adventures/synthetic/rooms/02-vault.md": "# Vault\n\n> A practice lock.\n\nDC 12 Investigation.\n",
+      "adventures/synthetic/rooms/01-entry.md": "# Entry\n\n> An inert card.\n",
+      "adventures/synthetic/rooms/map.md": "[Entry] -> [Vault]\n"
+    },
+    "stdin": ""
+  },
+  {
+    "name": "bind-empty-existing-adventure",
+    "args": [
+      "bind-module",
+      "synthetic"
+    ],
+    "files": {
+      "adventures/synthetic/module.md": "---\nadventure: test-adventure\ntier: 1\n---\n\n# Test Adventure — DM Module\n\n## Table of Contents\n1. Summary\n\n---\n\n## Summary\n\nA two-scene test adventure.\n\n---\n\n### Scene 1 — The Arrival\n\n**Read-aloud:**\n\n> You arrive at the testing ground.\n\n**Features:**\n- A door (DC 10 Investigation to notice lock).\n\n**Encounter:** None.\n\n**GM Notes:** This is Scene 1.\n\n---\n\n### Scene 2 — The Vault\n\n**Read-aloud:**\n\n> The vault door stands before you.\n\n**Features:**\n- Locked vault (DC 15 Thieves' Tools).\n\n**Encounter:**\n\n> **Test Guard — CR ½, 100 XP.** **AC** 14 · **HP** 22 · **Speed** 30 ft.\n> **Longsword:** +4, 1d8+2 slashing.\n\n**GM Notes:** This is Scene 2.\n\n---\n\n## DM Cheatsheet\n\n### Quick Reference — Key DCs (by scene)\n\n| DC | Check | Scene | Consequence |\n|---|---|---|---|\n| 10 | Investigation (door) | 1 | Notices lock |\n| 15 | Thieves' Tools (vault) | 2 | Opens vault |\n",
+      "personas/parties/synthetic/01-test.md": "---\nparty: test-party\npc: test-fighter\nclass: fighter\nlevel: 3\nheuristics:\n  doubt_die:\n    \"1-3\": \"attack\"\n    \"4-6\": \"defend\"\n  decision_order:\n    - key: survival\n      condition: \"any_pc_below_half_hp\"\n    - key: offense\n      condition: \"always\"\n  signature_moves:\n    - id: \"power-attack\"\n      trigger: \"always\"\n      mechanical_effect: null\n  voice_tags:\n    - \"terse\"\n---\n\n# Test Fighter\n\n## Stat Block\n\n**AC** 16 (chain mail)  ·  **HP** 28  ·  **Speed** 30 ft.\n\n| Str | Dex | Con | Int | Wis | Cha |\n|---|---|---|---|---|---|\n| 16 | 12 | 14 | 10 | 12 | 10 |\n\n**Saves (proficient):** Strength +5, Constitution +4\n**Skills (proficient):** Athletics +5, Perception +3\n**Senses:** passive Perception 13\n**Languages:** Common\n**Equipment:** chain mail, longsword, shield, 15 gp\n\n**Attunement slots:** 3 (empty)\n\n**Proficiency:** +2. **Initiative:** +1.\n"
+    },
+    "stdin": ""
+  }
+]

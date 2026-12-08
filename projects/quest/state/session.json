@@ -1,0 +1,59 @@
+{
+  "party": {
+    "calla-fosse": {
+      "hp": 22,
+      "hp_max": 22,
+      "spell_slots": {
+        "1": 4,
+        "2": 2
+      },
+      "attunements": [],
+      "lay_on_hands": 0,
+      "concentration": null,
+      "conditions": []
+    },
+    "dren-holt": {
+      "hp": 31,
+      "hp_max": 31,
+      "spell_slots": {},
+      "attunements": [],
+      "lay_on_hands": 0,
+      "concentration": null,
+      "conditions": []
+    },
+    "maret-sorn": {
+      "hp": 24,
+      "hp_max": 24,
+      "spell_slots": {},
+      "attunements": [],
+      "lay_on_hands": 0,
+      "concentration": null,
+      "conditions": []
+    },
+    "renn-ashkeld": {
+      "hp": 22,
+      "hp_max": 22,
+      "spell_slots": {
+        "2": 2
+      },
+      "attunements": [],
+      "lay_on_hands": 0,
+      "concentration": null,
+      "conditions": []
+    }
+  },
+  "session": {
+    "adventure": "0021-the-keystone",
+    "session": "S7",
+    "dice_seed": "S7-20260421",
+    "scene_index": 0,
+    "scenes_completed": [],
+    "pending_checkpoint": null,
+    "route": null,
+    "party_slug": "the-witnesses"
+  },
+  "campaign": {
+    "hints": {},
+    "campaign_permanent": []
+  }
+}

@@ -1,0 +1,4 @@
+# Frozen controls and portable-source guards must retain exact bytes on Windows.
+browser/session-desk/** text eol=lf
+# Preserve original upstream notice bytes, including mixed line endings.
+browser/session-desk/upstream/*-LICENSE -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

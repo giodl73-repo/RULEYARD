@@ -1,0 +1,29 @@
+{
+  "baseline": "097f0f75bab6af89592d873c913a0b1212a47c77",
+  "substitutions": {
+    "src/lib.rs": [
+      [
+        "pub mod cli;",
+        "pub mod cli;\nmod platform;"
+      ]
+    ],
+    "src/cli.rs": [
+      [
+        "use rally_core::{DiceRoller as RallyDiceRoller, RollKeep};\nuse serde::{Deserialize, Serialize};\nuse serde_json::{json, Value};\nuse std::collections::BTreeMap;\nuse std::env;\nuse std::fs;\nuse std::io::{self, Read};\nuse std::path::{Path, PathBuf};\n\n",
+        "use crate::platform::environment as env;\nuse crate::platform::filesystem as fs;\nuse crate::platform::input as io;\nuse rally_core::{DiceRoller as RallyDiceRoller, RollKeep};\nuse serde::{Deserialize, Serialize};\nuse serde_json::{json, Value};\nuse std::collections::BTreeMap;\nuse std::io::Read;\nuse std::path::{Path, PathBuf};\n\n"
+      ],
+      [
+        "if !path.exists() {",
+        "if !fs::exists(&path) {"
+      ],
+      [
+        "!adv_dir.exists()",
+        "!fs::exists(&adv_dir)"
+      ],
+      [
+        "path.is_file()",
+        "fs::is_file(path)"
+      ]
+    ]
+  }
+}

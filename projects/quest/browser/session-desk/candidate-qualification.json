@@ -1,0 +1,162 @@
+{
+  "date": "2026-11-03",
+  "qualified_candidate_commit": "1cd1d99534ec3fc1a689641e7ae2da8e5332186d",
+  "scope": "Dated candidate only. Later documentation/reviewed/default heads require their own CI/source replay and actual merged-main artifact qualification. No main release or TRACKER snapshot is implied.",
+  "run": 41665772589,
+  "artifact": {
+    "id": 13245312256,
+    "node_id": "MDg6QXJ0aWZhY3QxMzI0NTMxMjI1Ng==",
+    "name": "session-desk-private-demo",
+    "size_in_bytes": 4458028,
+    "url": "https://api.github.com/repos/giodl73-repo/QUEST/actions/artifacts/13245312256",
+    "archive_download_url": "https://api.github.com/repos/giodl73-repo/QUEST/actions/artifacts/13245312256/zip",
+    "expired": false,
+    "digest": "sha256:a91b65884c987bb77b2c503c70e503a7b3e414913ffbc2347707716b430c3089",
+    "created_at": "2026-11-03T15:41:30Z",
+    "updated_at": "2026-11-03T15:41:30Z",
+    "expires_at": "2027-02-01T15:37:14Z",
+    "workflow_run": {
+      "id": 41665772589,
+      "repository_id": 1215278974,
+      "head_repository_id": 1215278974,
+      "head_branch": "feat/private-wasm-session-desk",
+      "head_sha": "1cd1d99534ec3fc1a689641e7ae2da8e5332186d"
+    }
+  },
+  "private_authenticated_download": true,
+  "anonymous_http_status": 401,
+  "package": {
+    "commit": "1cd1d99534ec3fc1a689641e7ae2da8e5332186d",
+    "files": 80,
+    "bytes": 5905988,
+    "source_files": 1378,
+    "dependencies": 25,
+    "rust_notices": 12,
+    "served_all_bytes": true,
+    "all_source_matches_git": true,
+    "original_raw_files_protected": 1327,
+    "original_files_verified_after_io_seam": 1329,
+    "io_only_files": 2,
+    "byte_identical_relocations": 0,
+    "frozen_hash_exact": true,
+    "repository_wide_license_file_present": true
+  },
+  "windows_source_replay": {
+    "commit": "1cd1d99534ec3fc1a689641e7ae2da8e5332186d",
+    "source_files": 1378,
+    "native_tests": 13,
+    "original_cli_cases": 72,
+    "typed_oracle_cases": 41,
+    "native_wasm_cases": 113,
+    "admission_cases": 47,
+    "raw_stdin_refusals": 2,
+    "browser_checks": 21,
+    "cargo_profile": "quest-replay",
+    "temporary_root_outside_git": "C:\\Users\\giodl\\AppData\\Local\\Temp\\quest delivered source ppdn9yfw\\QUEST-source",
+    "binary_identity_claim": false
+  },
+  "linux_source_replay": {
+    "commit": "1cd1d99534ec3fc1a689641e7ae2da8e5332186d",
+    "source_files": 1378,
+    "native_tests": 13,
+    "original_cli_cases": 72,
+    "typed_oracle_cases": 41,
+    "native_wasm_cases": 113,
+    "admission_cases": 47,
+    "raw_stdin_refusals": 2,
+    "browser_checks": 21,
+    "cargo_profile": "quest-replay",
+    "temporary_root_outside_git": "/tmp/quest delivered source ew9qqx15/QUEST-source",
+    "binary_identity_claim": false
+  },
+  "fresh_browser_stats": {
+    "startTime": "2026-11-03T15:43:56.690Z",
+    "duration": 44771.434,
+    "expected": 21,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "browser_observations": {
+    "commit": "1cd1d99534ec3fc1a689641e7ae2da8e5332186d",
+    "date": "2026-11-03T15:44:44.203Z",
+    "platform": "win32",
+    "browser": "149.0.7827.55",
+    "conditions": "Fresh headless Chromium contexts; loopback; no CPU/network throttle. Mobile is a viewport, not a physical device. Timings include automation, not device guarantees.",
+    "rows": [
+      {
+        "name": "desktop",
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        },
+        "navigation_to_ready_ms": 829,
+        "table_to_render_ms": 69,
+        "session": {
+          "native_exit": 0,
+          "args": [
+            "start",
+            "--adventure",
+            "synthetic",
+            "--session",
+            "PRACTICE",
+            "--party",
+            "synthetic"
+          ],
+          "proposals": [
+            "state/session.json"
+          ]
+        },
+        "table": {
+          "room": "encounter",
+          "state": {
+            "last_dm_move": "AI DM escalates the scene clock and pressures party focus.",
+            "party_focus": 1,
+            "party_hp": 24,
+            "scene": 2,
+            "threat": 3,
+            "treasure_sealed": true
+          },
+          "save_header": "MUDDLE_SESSION_V1"
+        }
+      },
+      {
+        "name": "mobile",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "navigation_to_ready_ms": 125,
+        "table_to_render_ms": 68,
+        "session": {
+          "native_exit": 0,
+          "args": [
+            "start",
+            "--adventure",
+            "synthetic",
+            "--session",
+            "PRACTICE",
+            "--party",
+            "synthetic"
+          ],
+          "proposals": [
+            "state/session.json"
+          ]
+        },
+        "table": {
+          "room": "encounter",
+          "state": {
+            "last_dm_move": "AI DM escalates the scene clock and pressures party focus.",
+            "party_focus": 1,
+            "party_hp": 24,
+            "scene": 2,
+            "threat": 3,
+            "treasure_sealed": true
+          },
+          "save_header": "MUDDLE_SESSION_V1"
+        }
+      }
+    ]
+  },
+  "native_graphics_advisory": "Open native macroquad advisory remains outside portable closure; no native security clearance."
+}

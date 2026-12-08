@@ -1,0 +1,36 @@
+{
+  "cases": 113,
+  "failures": [],
+  "windows_path_display_lines": 10,
+  "scope": "Core only; original raw native controls retained. Browser/source/package/private delivery unqualified.",
+  "admission_and_native_failure_cases": 47,
+  "original_native_tests": 13,
+  "original_cli_cases": 72,
+  "typed_oracle_cases": 41,
+  "raw_stdin_refusals": 2,
+  "wasm_bytes": 535155,
+  "wasm_sha256": "478300d3be6706c33f88feb241285612a8ee9614401ca0f4c1c2d344a89c8389",
+  "memory_max_bytes": 134217728,
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-pc-windows-msvc\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+  "status": "Core-stage qualified only. Worker UI, browser, source/package/notices, private CI/main delivery and canonical snapshot remain required.",
+  "date": "2026-11-03",
+  "source_scope": "Windows core-stage source before publication; private CI must qualify the published head. This is not a browser, package or default-branch delivery receipt.",
+  "original_bodies_guarded": 1330,
+  "only_original_dispatch_files": [
+    "src/lib.rs",
+    "src/cli.rs"
+  ],
+  "original_reconstructed_files": 11,
+  "original_cli_passes": 2,
+  "portable_original_tests": 13,
+  "source_files_sha256": {
+    "Cargo.toml": "aa048b047771fe7bf28b057cb8a5b7114410890612385d6417750b29c4cf4199",
+    "Cargo.lock": "f138a8502fdad463c87c82f990a89ae8c88bb700ef6f920e050c432db97c4130",
+    "src/capture.rs": "48d8c7c481b1e2ad435b26f9972f707f2fbec5c7c5a2ba224d860f2ea7e9c362",
+    "src/lib.rs": "61031a0daa06f0c5d2b2f918c34d02d8948b6ac996543760394b573412c144ce",
+    "src/main.rs": "ef2d09b25ca3a55a53ec0a67ec2bdb292a57d7b9d46f77a2d7553b37dfc960e2",
+    "src/platform.rs": "20cea099dac97dcf28101af9cb3b71f68e46eccecfd715a05f40b102d9fc16ed"
+  },
+  "path_boundary": "Only ten known fixture pathname display lines differ on Windows versus wasm32. Raw native outputs remain retained; arbitrary text, policy values and all file/proposal/deletion contents remain exact. Linux controls are rebuilt independently from eleven original native files and require no path normalization.",
+  "native_graphics_advisory": "GHSA-gg76-hg3v-5q6c remains open in native Cargo.lock. The portable closure excludes macroquad/miniquad/muddle-window/muddle-macroquad. Native GUI security is not cleared."
+}

@@ -1,0 +1,94 @@
+{
+  "date": "2026-11-03",
+  "status": "Windows editable worker UI qualified; published-head Linux browser verification and full source/package/private delivery remain required",
+  "core": {
+    "cases": 113,
+    "failures": [],
+    "windows_path_display_lines": 10,
+    "scope": "Core only; original raw native controls retained. Browser/source/package/private delivery unqualified.",
+    "admission_and_native_failure_cases": 47,
+    "original_native_tests": 13,
+    "original_cli_cases": 72,
+    "typed_oracle_cases": 41,
+    "raw_stdin_refusals": 2,
+    "wasm_bytes": 541105,
+    "wasm_sha256": "b2b2c67821c081bc8e3bfb53d831eb08128bd1b77fd47fe0dc1391ec1cec959b",
+    "memory_max_bytes": 134217728,
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-pc-windows-msvc\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+    "status": "Core-stage qualified only. Worker UI, browser, source/package/notices, private CI/main delivery and canonical snapshot remain required."
+  },
+  "browser": {
+    "startTime": "2026-11-03T15:19:00.351Z",
+    "duration": 43355.206999999995,
+    "expected": 21,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "observations": {
+    "browser": "149.0.7827.55",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/149.0.7827.55 Safari/537.36",
+    "platform": "win32",
+    "arch": "x64",
+    "node": "v22.23.4",
+    "headless": true,
+    "loopback": true,
+    "throttling": "none",
+    "mobile_scope": "390px desktop Chromium viewport; not a physical mobile device",
+    "timing_scope": "Includes browser automation and polling; not a device or network guarantee",
+    "observations": [
+      {
+        "task": "initial supplied start",
+        "viewport": "desktop",
+        "elapsed_ms": 126.10669999999664
+      },
+      {
+        "task": "four native AI-DM turns",
+        "viewport": "desktop",
+        "elapsed_ms": 93.91560000000027
+      },
+      {
+        "task": "initial supplied start",
+        "viewport": "mobile",
+        "elapsed_ms": 82.38380000000325
+      },
+      {
+        "task": "four native AI-DM turns",
+        "viewport": "mobile",
+        "elapsed_ms": 92.8573999999935
+      }
+    ]
+  },
+  "source_files_sha256": {
+    "web/app.js": "d6529189b8b5731305f1a12c0b804bf5c8336c1f48e867457e816a38fa0e8672",
+    "web/index.html": "77296268c33348184cd2dbbc770594ff4edcab53b8bfa26b1809a4eb6df504ee",
+    "web/style.css": "2e618c441d2d6bec1bcc13fa15afc450af075ed3ce9058d3901befb8f94dc039",
+    "web/worker.js": "e6f75c35f60c42ff7cc6bb4a0be73f807eb12ec8bf50e73c2cea698117ab485b",
+    "synthetic-request.json": "d444ce682afc2257d00c2b6eb1f26e42090c6827a75e32d9a625ed0e7520c519",
+    "synthetic-resume-request.json": "68b9c3be46fc5a3e6177af90766d32b83bb8d4b0a8d999e191f72100111bb16d",
+    "BUILD.md": "a9efc9c67887473329f1466c3eca4e717836e331b5dbc3024a5df1433a82d908",
+    "SOURCE-SCOPE.md": "711df7101c1439f06128543a6c0c7778c290c7c644efc3989592a6826a09a69f",
+    "package.json": "6b8b36328f3d3787eb052830b5e14f3d39c59bfc48e8d16c4d35cad4823bd681",
+    "package-lock.json": "f5ca1a993977736b03735c3ca6b0b0e9bcf75936ac12261b115fa95818342bb6",
+    "build-preview.py": "5bb3d2ebb1128d7bd7b30233f12ef2c3d02404d0cf9f6996c3b1ceff9ef62552",
+    "src/lib.rs": "6dcbe76429d596ff472fcc85f11dce4d69ebc0f27128204b28563e87dcfcf97d",
+    "tests/desk.spec.js": "a8cfee82324e0910b33844016a8e27f72b8ee1ce51165ac9b3800d3bc7a34836"
+  },
+  "screenshots_reviewed": [
+    "session-desktop.png",
+    "session-mobile.png",
+    "table-desktop.png",
+    "table-mobile.png",
+    "dice-mobile.png"
+  ],
+  "tests_scope": [
+    "All six original CLI commands and native help; explicit proposal/deletion application",
+    "Own PC contents, session label, checkpoint resume, event/route inspection and deletion",
+    "Seed sequence flags/errors/positions, native AI-DM command/save/resume, exact original upload/current/sent/answer/native stdout/stderr/save exports",
+    "Duplicate/BOM/invalid UTF8/oversized input recovery, raw-file custody, missing WASM exact retry",
+    "Input invalidation, cancellation and stale worker results, startup/compute/read deadlines, late successful file reads",
+    "Inert supplied native text and no external input requests; metadata/source fallback; keyboard and390px layout",
+    "All113 independently checked controls plus47 admission/native-failure cases inactual webworker"
+  ],
+  "delivery_scope": "Development preview only. Final exact source ZIP, target/runtime notices, both platform source replay, actual private merged-main artifact and canonical/TRACKER snapshot/QA custody remain open."
+}

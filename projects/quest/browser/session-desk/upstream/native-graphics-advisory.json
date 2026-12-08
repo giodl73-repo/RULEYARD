@@ -1,0 +1,15 @@
+{
+  "ghsa": "GHSA-gg76-hg3v-5q6c",
+  "manifest": "Cargo.lock",
+  "package": "macroquad",
+  "patched_version_at_check": null,
+  "range": "<= 0.4.14",
+  "state": "open",
+  "summary": "macroquad vulnerable to multiple soundness issues",
+  "url": "https://github.com/giodl73-repo/QUEST/security/dependabot/1",
+  "checked_date": "2026-11-03",
+  "portable_graphics_packages_absent": true,
+  "native_lock_unchanged": true,
+  "native_security_clearance": false,
+  "scope": "Existing native GUI dependency. Portable closure excludes macroquad/miniquad/MUDDLE graphical clients; no native security clearance or patched version is inferred."
+}

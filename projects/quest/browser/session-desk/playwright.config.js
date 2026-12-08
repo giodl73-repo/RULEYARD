@@ -1,0 +1,2 @@
+import {defineConfig}from '@playwright/test';
+export default defineConfig({testDir:'tests',workers:1,timeout:120000,use:{headless:true,trace:'retain-on-failure'},webServer:process.env.QUEST_URL?undefined:{command:`python -m http.server 49312 --directory "${process.env.QUEST_SITE_DIR??'../../target/session-preview'}" --bind 127.0.0.1`,url:'http://127.0.0.1:49312/QUEST/',reuseExistingServer:false}});
