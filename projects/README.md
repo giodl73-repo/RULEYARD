@@ -12,10 +12,10 @@ Each workspace preserves its own entry points, license, and evidence. Verify the
 
 | Project | Scope | Entry point |
 | --- | --- | --- |
-| [CERES](../projects/ceres/) | Local Production Atlas | [Workbench](https://giodl73-repo.github.io/CERES/) |
+| [CERES](../projects/ceres/) | Local Production Atlas | [Workbench](https://giodl73-repo.github.io/RULEYARD/ceres/) |
 | [AMAZE](../projects/amaze/) | Escape rooms and clue design | Source |
 | [BANISH](../projects/banish/) | Settlement and adventure simulations | Source |
-| [HUNT](../projects/hunt/) | Puzzle hunt production and validation | [Workbench](https://giodl73-repo.github.io/HUNT/) |
-| [PARLOR](../projects/parlor/) | Classic-game kernels | [Workbench](https://giodl73-repo.github.io/PARLOR/) |
+| [HUNT](../projects/hunt/) | Puzzle hunt production and validation | [Workbench](https://giodl73-repo.github.io/RULEYARD/hunt/) |
+| [PARLOR](../projects/parlor/) | Classic-game kernels | [Workbench](https://giodl73-repo.github.io/RULEYARD/parlor/) |
 | [QUEST](../projects/quest/) | Tabletop campaigns and encounters | Source |
-| [TIGRIS](../projects/tigris/) | Board-game scenarios and turns | [Workbench](https://giodl73-repo.github.io/TIGRIS/) |
+| [TIGRIS](../projects/tigris/) | Board-game scenarios and turns | [Workbench](https://giodl73-repo.github.io/RULEYARD/tigris/) |

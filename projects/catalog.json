@@ -7,7 +7,7 @@
       "label": "Local Production Atlas",
       "path": "projects/ceres",
       "source": "https://github.com/giodl73-repo/RULEYARD/tree/main/projects/ceres",
-      "workbench": "https://giodl73-repo.github.io/CERES/"
+      "workbench": "https://giodl73-repo.github.io/RULEYARD/ceres/"
     },
     {
       "id": "AMAZE",
@@ -28,14 +28,14 @@
       "label": "Puzzle hunt production and validation",
       "path": "projects/hunt",
       "source": "https://github.com/giodl73-repo/RULEYARD/tree/main/projects/hunt",
-      "workbench": "https://giodl73-repo.github.io/HUNT/"
+      "workbench": "https://giodl73-repo.github.io/RULEYARD/hunt/"
     },
     {
       "id": "PARLOR",
       "label": "Classic-game kernels",
       "path": "projects/parlor",
       "source": "https://github.com/giodl73-repo/RULEYARD/tree/main/projects/parlor",
-      "workbench": "https://giodl73-repo.github.io/PARLOR/"
+      "workbench": "https://giodl73-repo.github.io/RULEYARD/parlor/"
     },
     {
       "id": "QUEST",
@@ -49,7 +49,7 @@
       "label": "Board-game scenarios and turns",
       "path": "projects/tigris",
       "source": "https://github.com/giodl73-repo/RULEYARD/tree/main/projects/tigris",
-      "workbench": "https://giodl73-repo.github.io/TIGRIS/"
+      "workbench": "https://giodl73-repo.github.io/RULEYARD/tigris/"
     }
   ]
 }

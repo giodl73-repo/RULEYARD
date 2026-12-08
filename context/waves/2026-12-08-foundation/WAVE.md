@@ -11,3 +11,9 @@
 Foundation check from the repository root is `python tools/validate_foundation.py`. Before a checkpoint, run `git diff --check`. Keep observed test and playtest evidence with the relevant project or wave.
 
 [Pilot imports and verification](pilot-imports.md) · [Full workspace migration](migration.md)
+
+## Active browser releases
+
+CERES, HUNT, PARLOR, TIGRIS build from the exact imported trees under RULEYARD Pages.
+The original and active URLs passed live browser checks with matching sample downloads.
+Use the [project index](../../../projects/README.md) for the active workbenches.
