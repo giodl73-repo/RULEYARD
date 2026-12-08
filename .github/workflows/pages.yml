@@ -1,0 +1,100 @@
+name: RULEYARD workbenches
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/pages.yml
+      - tools/stage-pages.sh
+      - projects/ceres/**
+      - projects/hunt/**
+      - projects/parlor/**
+      - projects/tigris/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {project: ceres, os: ubuntu-24.04}
+          - {project: ceres, os: windows-2022}
+          - {project: hunt, os: ubuntu-24.04}
+          - {project: parlor, os: ubuntu-24.04}
+          - {project: tigris, os: ubuntu-24.04}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Qualify the independently built project
+        shell: bash
+        run: bash tools/stage-pages.sh "${{ matrix.project }}"
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: ruleyard-site-${{ matrix.project }}
+          path: target/pages
+          if-no-files-found: error
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ruleyard-site-*
+          path: site
+          merge-multiple: true
+      - name: Write the project entry page
+        run: |
+          cat > site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>RULEYARD workbenches</title>
+          <main>
+            <h1>RULEYARD workbenches</h1>
+            <ul>
+              <li><a href="ceres/">CERES production workbench</a></li>
+              <li><a href="hunt/">HUNT scenario planner</a></li>
+              <li><a href="parlor/">PARLOR kernel workbench</a></li>
+              <li><a href="tigris/">TIGRIS parliament simulator</a></li>
+            </ul>
+            <p><a href="https://github.com/giodl73-repo/RULEYARD">Project source and guides</a></p>
+          </main>
+          </html>
+          HTML
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          name: github-pages-${{ github.run_attempt }}
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
