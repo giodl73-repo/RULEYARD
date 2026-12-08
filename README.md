@@ -14,3 +14,5 @@ RULEYARD is a workspace for games, rules, and playable experiments. Each game ow
 Shared components in the workspace are [RALLY](crates/rally/README.md), [COURT](crates/court/README.md), [MUDDLE](crates/muddle/README.md), and [RACKET](crates/racket/README.md).
 
 Start with the [product plan](PRODUCT_PLAN.md), [project contract](contracts/project.md), [play evidence contract](contracts/play-evidence.md), and [review panel](.roles/ROLE.md). The [migration record](context/waves/2026-12-08-foundation/migration.md) describes source verification, test commands, and standalone release staging. The [pilot record](context/waves/2026-12-08-foundation/pilot-imports.md) covers actual AMAZE and TIGRIS play.
+
+[Consolidated project catalog](projects/README.md)

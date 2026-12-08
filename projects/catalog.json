@@ -1,0 +1,13 @@
+{
+  "schema": "portfolio.project-catalog.v1",
+  "portfolio": "ruleyard",
+  "projects": [
+    {
+      "id": "CERES",
+      "label": "Local Production Atlas",
+      "path": "projects/ceres",
+      "source": "https://github.com/giodl73-repo/RULEYARD/tree/main/projects/ceres",
+      "workbench": "https://giodl73-repo.github.io/CERES/"
+    }
+  ]
+}
