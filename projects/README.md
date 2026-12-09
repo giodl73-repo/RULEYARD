@@ -19,3 +19,5 @@ Each workspace preserves its own entry points, license, and evidence. Verify the
 | [PARLOR](../projects/parlor/) | Classic-game kernels | [Workbench](https://giodl73-repo.github.io/RULEYARD/parlor/) |
 | [QUEST](../projects/quest/) | Tabletop campaigns and encounters | Source |
 | [TIGRIS](../projects/tigris/) | Board-game scenarios and turns | [Workbench](https://giodl73-repo.github.io/RULEYARD/tigris/) |
+
+[Open the RULEYARD workflow](https://giodl73-repo.github.io/NETWORK/journeys.html#ruleyard). Test co-op participation in a draft CERES design and keep the evaluation for review.
