@@ -13,3 +13,16 @@ A reviewer should be able to identify the starting case, see each attempted acti
 A player view exposes only the current authorized observations and actions. Keep puzzle answers, hidden information, and sensitive playtest material in their appropriate evidence scope. Distinguish an automated fixture from a human playtest in the review record.
 
 The synthetic [AMAZE](fixtures/amaze.json) and [TIGRIS](fixtures/tigris.json) examples each show one rejected action and one accepted action. The foundation check verifies their recorded shape and expectations. Real game replays remain part of pilot adoption.
+
+## Run the game-owned replay checks
+
+From the workspace root:
+
+    cargo test --locked --manifest-path projects/amaze/tools/amaze-harness/Cargo.toml --lib product_owned_prism_vault
+    cargo test --locked --manifest-path projects/tigris/tools/tigris-sim/Cargo.toml --lib ai_opponent
+
+AMAZE checks a premature exit, the legal Prism Vault path, and checkpoints
+through each stage. TIGRIS checks recoverable table commands and compares a
+continued run with a checkpoint-restored run. The response and full public
+host state must match after the same AI challenge. These are automated native
+checks for the two retained scenarios.
