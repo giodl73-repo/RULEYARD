@@ -1803,6 +1803,11 @@ mod tests {
         }
 
         let save = session.save_for_host(&host);
+
+        let saved_state = host.state().clone();
+        let original_turn = session
+            .play_turn(&mut host, MuddleCommand::parse("challenge ai"))
+            .expect("original session can challenge the AI");
         assert!(save
             .host_checkpoint
             .as_deref()
@@ -1817,9 +1822,13 @@ mod tests {
         let mut resumed_host = parliament_ai_muddle_host();
         let mut resumed = MuddleSession::resume_for_host(&mut resumed_host, &checkpoint_only_save)
             .expect("session resumes from host checkpoint");
-        resumed
+        assert_eq!(resumed_host.state(), &saved_state);
+        let resumed_turn = resumed
             .play_turn(&mut resumed_host, MuddleCommand::parse("challenge ai"))
             .expect("checkpoint restored AI pressure");
+
+        assert_eq!(resumed_turn.response, original_turn.response);
+        assert_eq!(resumed_host.state(), host.state());
 
         assert_eq!(resumed.current_room, "board");
         assert_eq!(
