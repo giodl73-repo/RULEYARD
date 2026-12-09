@@ -17,3 +17,11 @@ Foundation check from the repository root is `python tools/validate_foundation.p
 CERES, HUNT, PARLOR, TIGRIS build from the exact imported trees under RULEYARD Pages.
 The original and active URLs passed live browser checks with matching sample downloads.
 Use the [project index](../../../projects/README.md) for the active workbenches.
+
+## Catalog membership validation
+
+On base 7bc066f9819135b0227e9cea6459c4669dd80fec, the host enabled CHARTER structural membership
+validation. The Rust CLI reported passing membership for all
+7 projects. The host-owned acceptance entries point
+to the project entry points and carry task and recovery expectations.
+Project runtime and readiness evidence remain pending in the new records.
