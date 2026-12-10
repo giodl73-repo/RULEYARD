@@ -1,10 +1,29 @@
 # RULEYARD
 
-**Project portfolio.** Games, shared rules, and playable experiments. Projects include CERES, AMAZE, BANISH, HUNT, PARLOR, QUEST, TIGRIS. Start with the [project catalog](projects/README.md) for source and workbenches.
+What makes a game rule interesting once someone tries to use it? RULEYARD is
+where I test that question through board games, escape rooms, puzzle hunts,
+tabletop campaigns, and simulations. You can play a turn, inspect the rules that
+produced an outcome, and in some workbenches download the record to revisit it.
+
+<a href="https://giodl73-repo.github.io/RULEYARD/tigris/"><img src="docs/images/tigris-parliament.png" alt="TIGRIS Parliament table showing round one, resources, and commands for choosing a persona or inspecting the table" width="620"></a>
+
+*In TIGRIS Parliament, choose a persona, make a move against the deterministic
+opponent, and keep the save and transcript. Select the image to play.*
+
+## Pick something to try
+
+Play [TIGRIS Parliament](https://giodl73-repo.github.io/RULEYARD/tigris/), inspect
+legal moves in [PARLOR](https://giodl73-repo.github.io/RULEYARD/parlor/), or use
+[HUNT](https://giodl73-repo.github.io/RULEYARD/hunt/) to compare synthetic puzzle
+timing and hint pressure. The [project catalog](projects/README.md) includes
+CERES and the source entry points for all seven projects.
+
+Each game owns its rules, content, and release decisions. Shared crates help
+projects record play and verify outcomes.
+
+## Projects and shared rules
 
 [Project integration](PROJECT_INTEGRATION.md) · [Review roles](.roles/ROLE.md) · [License and source rights](LICENSE.md)
-
-RULEYARD is a workspace for games, rules, and playable experiments. Each game owns its rules, content, and release decisions. Shared crates help projects record play and verify outcomes.
 
 | Project | Planned scope | Status |
 | --- | --- | --- |
