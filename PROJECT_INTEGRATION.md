@@ -17,3 +17,24 @@ For a cutover, pin the source tree, exercise the original project checks from th
 ## Shared operating rules
 
 Follow the [portfolio project-hosting standard](https://github.com/giodl73-repo/giodl73-repo/blob/main/docs/project-hosting-standard.md). Keep the [project index](projects/README.md), [catalog data](projects/catalog.json), and [review roles](.roles/ROLE.md) in sync. Record the validation command, source revision, result, and outstanding evidence for changed public contracts.
+
+## Workbench acceptance
+
+Use [CHARTER's workbench contract](https://github.com/giodl73-repo/CHARTER/blob/main/contracts/workbenches.md)
+and RULEYARD's [play evidence contract](contracts/play-evidence.md). Record the
+public route, game or rules revision, fixture and seed, expected outcome,
+runtime provenance, commands, and observations.
+
+- At mobile width, open the launcher and standalone entry. Use the keyboard
+  to run a scenario, play a legal action, or validate a supplied fixture.
+- Exercise a rejected action or invalid input using the owning rules.
+  Verify the resulting state and availability of exports, then recover
+  through the public controls.
+- Reproduce the expected end state or report. Compare a current replay,
+  transcript, or exact request and report where the project exposes them.
+  Preserve hidden information and distinguish automated evidence from
+  human playtest observations.
+
+The [HUNT record](projects/acceptance/hunt.md) demonstrates a seeded
+forecast and input recovery. Use the owning CLI or fixture procedure for
+source-only projects.
