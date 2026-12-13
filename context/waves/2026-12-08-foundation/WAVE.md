@@ -35,3 +35,14 @@ native WAVELENGTH batch and live planner's invalid-count refusal and exact
 export recovery. The browser provenance matched the checked-out project
 tree. All seven projects passed native CHARTER membership and launcher
 catalog parity.
+
+## TIGRIS hosted qualification
+
+RULEYARD #1 strengthened TIGRIS's native checkpoint replay test. The Pages
+job now runs that test on the reviewed RULEYARD-owned tree while retaining
+the archived source pin and corresponding source replay for the published
+browser package. The checkpoint test passed locally with Rust 1.95.0.
+
+PARLOR's public runner still needs authorized access to the private FERRIS
+fixture at its pinned revision. The native verification passed before that
+fixture fetch. The FERRIS check remains a required part of qualification.
