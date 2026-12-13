@@ -53,3 +53,9 @@ read access to FERRIS. Checkout does not persist credentials, and the
 fixture checkout is outside the public Pages artifact path. The existing
 PARLOR verifier checks the revision, checkout cleanliness, and consumer
 results. Without authorized access, the job reports the missing dependency.
+
+## Repository acceptance evidence
+
+The [RULEYARD acceptance record](../../../ACCEPTANCE.md) ties HUNT's browser
+validation and exact recovery to its deployed source. At base `841eb4f6`,
+the locked WAVELENGTH batch returned 36 runs and a 215-minute p95.
