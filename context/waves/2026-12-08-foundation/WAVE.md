@@ -46,3 +46,10 @@ browser package. The checkpoint test passed locally with Rust 1.95.0.
 PARLOR's public runner still needs authorized access to the private FERRIS
 fixture at its pinned revision. The native verification passed before that
 fixture fetch. The FERRIS check remains a required part of qualification.
+
+RULEYARD Pages uses the `FERRIS_READ_TOKEN` Actions secret for a PARLOR-only
+checkout of the exact FERRIS revision. The repository owner provisions
+read access to FERRIS. Checkout does not persist credentials, and the
+fixture checkout is outside the public Pages artifact path. The existing
+PARLOR verifier checks the revision, checkout cleanliness, and consumer
+results. Without authorized access, the job reports the missing dependency.

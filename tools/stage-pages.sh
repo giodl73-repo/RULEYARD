@@ -100,7 +100,11 @@ case "$name" in
         cargo test --release --locked --workspace
         cargo clippy --locked --workspace --all-targets -- -D warnings
         cargo run --release --locked -p parlor-cli -- verify
-        python tools/ferris-contract/check.py
+        if [[ -n "${2:-}" ]]; then
+            python tools/ferris-contract/check.py --ferris-source "$2"
+        else
+            python tools/ferris-contract/check.py
+        fi
         cargo fmt --manifest-path browser/workbench/Cargo.toml -- --check
         cargo test --release --locked --manifest-path browser/workbench/Cargo.toml
         cargo clippy --release --locked --manifest-path browser/workbench/Cargo.toml --all-targets -- -D warnings

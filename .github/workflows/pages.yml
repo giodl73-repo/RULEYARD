@@ -43,7 +43,31 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Check access to the pinned PARLOR fixture
+        if: matrix.project == 'parlor'
+        shell: bash
+        env:
+          FERRIS_READ_TOKEN: ${{ secrets.FERRIS_READ_TOKEN }}
+        run: |
+          if [[ -z "$FERRIS_READ_TOKEN" ]]; then
+            echo "::error::PARLOR requires a RULEYARD Actions secret named FERRIS_READ_TOKEN with read access to the pinned private FERRIS repository."
+            exit 1
+          fi
+      - name: Check out pinned FERRIS for PARLOR validation
+        if: matrix.project == 'parlor'
+        uses: actions/checkout@v4
+        with:
+          repository: giodl73-repo/FERRIS
+          ref: 5cd1aa99727a23de25c79d067090e7444bdfb5e8
+          token: ${{ secrets.FERRIS_READ_TOKEN }}
+          persist-credentials: false
+          path: target/parlor-ferris-validation
+      - name: Qualify PARLOR with the pinned FERRIS checkout
+        if: matrix.project == 'parlor'
+        shell: bash
+        run: bash tools/stage-pages.sh parlor "$GITHUB_WORKSPACE/target/parlor-ferris-validation"
       - name: Qualify the independently built project
+        if: matrix.project != 'parlor'
         shell: bash
         run: bash tools/stage-pages.sh "${{ matrix.project }}"
       - uses: actions/upload-artifact@v4
