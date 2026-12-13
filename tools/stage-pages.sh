@@ -11,7 +11,23 @@ case "$name" in
     *) echo "Unknown RULEYARD workbench: $name" >&2; exit 1 ;;
 esac
 
-test "$(git rev-parse "HEAD:projects/$name")" = "$(git rev-parse "$revision^{tree}")"
+tree="$(git rev-parse "HEAD:projects/$name")"
+release_tree="$(git rev-parse "$revision^{tree}")"
+qualify_owned_tigris=false
+if [[ "$name" == tigris && "$tree" != "$release_tree" ]]; then
+    # RULEYARD #1 strengthens a native checkpoint test. Keep published
+    # browser provenance on the original source and qualify that test here.
+    reviewed_revision=7bc066f9819135b0227e9cea6459c4669dd80fec
+    reviewed_tree="$(git rev-parse "$reviewed_revision:projects/tigris")"
+    if [[ "$tree" != "$reviewed_tree" ]]; then
+        echo "Unqualified RULEYARD TIGRIS tree: $tree (reviewed: $reviewed_tree)" >&2
+        exit 1
+    fi
+    qualify_owned_tigris=true
+elif [[ "$tree" != "$release_tree" ]]; then
+    echo "$name source tree $tree differs from release pin $release_tree" >&2
+    exit 1
+fi
 source_dir="$RUNNER_TEMP/$name-source"
 git worktree add --detach "$source_dir" "$revision"
 cd "$source_dir"
@@ -84,7 +100,11 @@ case "$name" in
         cargo test --release --locked --workspace
         cargo clippy --locked --workspace --all-targets -- -D warnings
         cargo run --release --locked -p parlor-cli -- verify
-        python tools/ferris-contract/check.py
+        if [[ -n "${2:-}" ]]; then
+            python tools/ferris-contract/check.py --ferris-source "$2"
+        else
+            python tools/ferris-contract/check.py
+        fi
         cargo fmt --manifest-path browser/workbench/Cargo.toml -- --check
         cargo test --release --locked --manifest-path browser/workbench/Cargo.toml
         cargo clippy --release --locked --manifest-path browser/workbench/Cargo.toml --all-targets -- -D warnings
@@ -103,6 +123,12 @@ case "$name" in
     tigris)
         export RUSTUP_TOOLCHAIN=1.95.0
         rustup toolchain install 1.95.0 --profile minimal --component rustfmt,clippy --target wasm32-unknown-unknown
+        if [[ "$qualify_owned_tigris" == true ]]; then
+            echo "Qualifying RULEYARD's native TIGRIS tree $tree at $reviewed_revision"
+            CARGO_TARGET_DIR="$RUNNER_TEMP/tigris-owned-target" \
+                cargo test --manifest-path "$root/projects/tigris/tools/tigris-sim/Cargo.toml" \
+                    --locked --lib ai_opponent_resumes_from_checkpoint_save
+        fi
         cargo fmt --manifest-path tools/tigris-sim/Cargo.toml --all -- --check
         cargo fmt --manifest-path browser/parliament/Cargo.toml --all -- --check
         cargo test --manifest-path tools/tigris-sim/Cargo.toml --all-targets --locked

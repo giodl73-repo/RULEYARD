@@ -25,3 +25,31 @@ validation. The Rust CLI reported passing membership for all
 7 projects. The host-owned acceptance entries point
 to the project entry points and carry task and recovery expectations.
 Project runtime and readiness evidence remain pending in the new records.
+
+## CHARTER workbench acceptance pilot
+
+On RULEYARD base `3fe9489`, the [integration contract](../../../PROJECT_INTEGRATION.md#workbench-acceptance)
+defines release evidence for playable tasks, scenario runs, and source-only
+checks. The [HUNT record](../../../projects/acceptance/hunt.md) retains the
+native WAVELENGTH batch and live planner's invalid-count refusal and exact
+export recovery. The browser provenance matched the checked-out project
+tree. All seven projects passed native CHARTER membership and launcher
+catalog parity.
+
+## TIGRIS hosted qualification
+
+RULEYARD #1 strengthened TIGRIS's native checkpoint replay test. The Pages
+job now runs that test on the reviewed RULEYARD-owned tree while retaining
+the archived source pin and corresponding source replay for the published
+browser package. The checkpoint test passed locally with Rust 1.95.0.
+
+PARLOR's public runner still needs authorized access to the private FERRIS
+fixture at its pinned revision. The native verification passed before that
+fixture fetch. The FERRIS check remains a required part of qualification.
+
+RULEYARD Pages uses the `FERRIS_READ_TOKEN` Actions secret for a PARLOR-only
+checkout of the exact FERRIS revision. The repository owner provisions
+read access to FERRIS. Checkout does not persist credentials, and the
+fixture checkout is outside the public Pages artifact path. The existing
+PARLOR verifier checks the revision, checkout cleanliness, and consumer
+results. Without authorized access, the job reports the missing dependency.
