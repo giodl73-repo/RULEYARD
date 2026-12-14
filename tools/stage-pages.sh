@@ -25,7 +25,7 @@ if [[ "$name" == tigris && "$tree" != "$release_tree" ]]; then
     fi
     qualify_owned_tigris=true
 elif [[ "$name" == hunt && "$tree" != "$release_tree" ]]; then
-    expected=$'browser/planner/tests/launcher-readiness.spec.js\nbrowser/planner/web/app.js\nbrowser/planner/web/worker.js'
+    expected=$'browser/planner/tests/launcher-readiness.spec.js\nbrowser/planner/verify-source.py\nbrowser/planner/web/app.js\nbrowser/planner/web/worker.js'
     test "$(git diff --name-only "$release_tree" "$tree")" = "$expected"
     owner_revision="$(git rev-parse HEAD)"
     date="$(git show -s --format=%cI HEAD)"
