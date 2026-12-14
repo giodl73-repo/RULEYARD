@@ -59,3 +59,11 @@ results. Without authorized access, the job reports the missing dependency.
 The [RULEYARD acceptance record](../../../ACCEPTANCE.md) ties HUNT's browser
 validation and exact recovery to its deployed source. At base `841eb4f6`,
 the locked WAVELENGTH batch returned 36 runs and a 215-minute p95.
+
+## HUNT launcher readiness
+
+HUNT completes a fixed one-run synthetic forecast before reporting engine
+readiness. The probe leaves the editor and exports alone. Fatal engine
+failure reports an error, while a refused run count preserves readiness
+and disables stale exports. The embedded check verifies retry and the
+byte-identical request and report after correction.

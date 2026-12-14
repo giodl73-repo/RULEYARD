@@ -24,6 +24,17 @@ if [[ "$name" == tigris && "$tree" != "$release_tree" ]]; then
         exit 1
     fi
     qualify_owned_tigris=true
+elif [[ "$name" == hunt && "$tree" != "$release_tree" ]]; then
+    expected=$'browser/planner/tests/launcher-readiness.spec.js\nbrowser/planner/web/app.js\nbrowser/planner/web/worker.js'
+    test "$(git diff --name-only "$release_tree" "$tree")" = "$expected"
+    owner_revision="$(git rev-parse HEAD)"
+    date="$(git show -s --format=%cI HEAD)"
+    revision="$(printf 'HUNT source from RULEYARD revision %s\n' "$owner_revision" |
+        GIT_AUTHOR_NAME='RULEYARD Pages' GIT_COMMITTER_NAME='RULEYARD Pages' \
+        GIT_AUTHOR_EMAIL='ruleyard-pages@example.invalid' GIT_COMMITTER_EMAIL='ruleyard-pages@example.invalid' \
+        GIT_AUTHOR_DATE="$date" GIT_COMMITTER_DATE="$date" \
+        git commit-tree "$tree" -p "$revision")"
+    test "$(git rev-parse "$revision^{tree}")" = "$tree"
 elif [[ "$tree" != "$release_tree" ]]; then
     echo "$name source tree $tree differs from release pin $release_tree" >&2
     exit 1
