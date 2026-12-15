@@ -80,4 +80,6 @@ At `58a6cc47`, [AMAZE](../../../projects/acceptance/amaze.md) rejected
 an out-of-sequence breaker command and revealed the breaker sequence after
 sorting the postcards. [BANISH](../../../projects/acceptance/banish.md)
 reproduced the First Winter seed. A malformed run count silently fell back
-to the default, leaving the diagnostic open.
+to the default. BANISH now rejects malformed or missing run counts before
+starting a simulation. The valid single-run and batch outputs matched the
+baseline, and all nine locked tests passed.

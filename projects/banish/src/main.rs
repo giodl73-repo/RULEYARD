@@ -13,9 +13,16 @@ fn main() {
     let years = option_value("--years")
         .and_then(|value| value.parse::<u32>().ok())
         .unwrap_or(5);
-    let runs = option_value("--runs")
-        .and_then(|value| value.parse::<usize>().ok())
-        .unwrap_or(1);
+    let runs = if has_flag("--runs") {
+        let Some(runs) = option_value("--runs").and_then(|value| value.parse::<usize>().ok())
+        else {
+            eprintln!("error: --runs requires a nonnegative integer");
+            std::process::exit(2);
+        };
+        runs
+    } else {
+        1
+    };
     let profile = option_value("--profile")
         .as_deref()
         .and_then(find_profile)
