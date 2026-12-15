@@ -67,3 +67,9 @@ readiness. The probe leaves the editor and exports alone. Fatal engine
 failure reports an error, while a refused run count preserves readiness
 and disables stale exports. The embedded check verifies retry and the
 byte-identical request and report after correction.
+
+## QUEST native session acceptance
+
+The [QUEST acceptance record](../../../projects/acceptance/quest.md) records
+the documented adventure startup, the unsupported command rejection, and the
+unchanged status on retry at the exact imported project tree.
