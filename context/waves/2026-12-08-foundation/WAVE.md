@@ -73,3 +73,11 @@ byte-identical request and report after correction.
 The [QUEST acceptance record](../../../projects/acceptance/quest.md) records
 the documented adventure startup, the unsupported command rejection, and the
 unchanged status on retry at the exact imported project tree.
+
+## AMAZE and BANISH native archive replays
+
+At `58a6cc47`, [AMAZE](../../../projects/acceptance/amaze.md) rejected
+an out-of-sequence breaker command and revealed the breaker sequence after
+sorting the postcards. [BANISH](../../../projects/acceptance/banish.md)
+reproduced the First Winter seed. A malformed run count silently fell back
+to the default, leaving the diagnostic open.
