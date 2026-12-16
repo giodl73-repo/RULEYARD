@@ -1,5 +1,5 @@
 """Stage a clean Git release candidate of the portable planner; never deploy."""
-import hashlib,html,json,pathlib,shutil,subprocess,zipfile
+import hashlib,html,json,os,pathlib,shutil,subprocess,zipfile
 B=pathlib.Path(__file__).resolve().parent;R=B.parents[1];S=R/'target/hunt-release/HUNT';P=R/'target/hunt-prototype/HUNT'
 def run(*args):return subprocess.check_output(args,cwd=R)
 def sha(data):return hashlib.sha256(data).hexdigest()
@@ -54,11 +54,21 @@ for path in sorted((rustroot/'licenses').rglob('*')):
 assert notices
 write(S/'rust/provenance.json',{'rustc':run('rustc','+1.95.0','-vV').decode().strip(),'copyright_sha256':sha((S/'rust/COPYRIGHT-library.html').read_bytes()),'notices':notices})
 legal=['<h1>HUNT planner licenses and notices</h1><p>Original split grants remain intact: MIT software and ordinary software documentation; CC BY-NC 4.0 original non-software content. No scenario assets or native answers are added. Third-party grants remain their own.</p><p><a href="../LICENSE">Original HUNT license</a> · <a href="../SOURCE-SCOPE.md">Portable source scope</a> · <a href="../dependencies.json">Resolved browser dependency inventory</a> · <a href="../rust/COPYRIGHT-library.html">Rust library copyright</a> · <a href="../rust/provenance.json">Rust notices</a></p>']
+owner = os.environ.get('HUNT_RULEYARD_OWNER_REVISION')
+if owner:
+ owner = run('git', 'rev-parse', '--verify', f'{owner}^{{commit}}').decode().strip()
+ tree = run('git', 'rev-parse', f'{head}^{{tree}}').decode().strip()
+ if run('git', 'rev-parse', f'{owner}:projects/hunt').decode().strip() != tree:
+  raise ValueError('RULEYARD owner revision does not contain the staged HUNT tree')
+ owner_source = f'https://github.com/giodl73-repo/RULEYARD/tree/{owner}/projects/hunt'
+ legal.append(f'<p><a href="{owner_source}">Pinned RULEYARD project source</a></p>')
 for package in packages:
  legal.append('<h2>'+html.escape(package['name']+' '+package['version'])+'</h2><p>'+html.escape(package['license']or'See original notices')+'</p>')
  for notice in package['notices']:legal.append('<p><a href="'+html.escape('../'+notice['path'])+'">'+html.escape(pathlib.PurePosixPath(notice['path']).name)+'</a></p>')
 (S/'licenses/index.html').write_bytes(('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HUNT planner licenses</title><body>'+''.join(legal)+'</body></html>').encode())
 provenance={'schema':'hunt.planner-release.v1','commit':head,'repository':'https://github.com/giodl73-repo/HUNT','native_entry':'edd0f6e6fd447be78c869cfccf7101bd3f6e608b','source_scope':'Complete exact buildable portable software subset; NOT a full repository/native-scenario archive. See SOURCE-SCOPE.md.','source_files':len(source),'source_zip_sha256':sha((S/'source.zip').read_bytes()),'wasm_sha256':sha((S/'pkg/hunt_planner_bg.wasm').read_bytes()),'rustc':run('rustc','+1.95.0','-vV').decode().strip(),'wasm_bindgen':'0.2.127','rally_revision':'f64d8d4a5a04d8890ebcb9448ce28eb4f25861e7','dependency_groups':len(packages),'rust_notice_files':len(notices),'runtime_files':runtime,'limits':{'request_utf8_bytes':65536,'seed_utf8_bytes':128,'runs_per_side':128,'feeders':6,'report_bytes':2097152,'wasm_linear_memory_bytes':67108864},'budgets':{'runtime_bytes':2097152,'optional_source_zip_bytes':10485760,'site_bytes':26214400},'scope':'Synthetic six-feeder native heuristic; no actual solves, blind playtest, fairness/delight, stage/toolkit approval, production schedule or causal variant recommendation. Variant names seed different native RNG streams; raw native classifier includes ties as regressed.','source_replay':'Rebuild outside Git and repeat native and WASM control outcomes separately; no cross-directory binary identity claim.'}
+if owner:
+ provenance.update(owner_commit=owner, source_tree=tree, source=owner_source)
 write(S/'provenance.json',provenance)
 files=[{'path':p.relative_to(S).as_posix(),'bytes':p.stat().st_size,'sha256':sha(p.read_bytes())}for p in sorted(S.rglob('*'))if p.is_file()];runtime_bytes=sum((S/p).stat().st_size for p in runtime)
 assert runtime_bytes<=2097152 and (S/'source.zip').stat().st_size<=10485760 and sum(p['bytes']for p in files)<=26214400

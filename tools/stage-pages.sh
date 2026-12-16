@@ -12,6 +12,7 @@ case "$name" in
 esac
 
 tree="$(git rev-parse "HEAD:projects/$name")"
+owner_revision="$(git rev-parse HEAD)"
 release_tree="$(git rev-parse "$revision^{tree}")"
 qualify_owned_tigris=false
 if [[ "$name" == tigris && "$tree" != "$release_tree" ]]; then
@@ -25,9 +26,8 @@ if [[ "$name" == tigris && "$tree" != "$release_tree" ]]; then
     fi
     qualify_owned_tigris=true
 elif [[ "$name" == hunt && "$tree" != "$release_tree" ]]; then
-    expected=$'browser/planner/tests/launcher-readiness.spec.js\nbrowser/planner/verify-source.py\nbrowser/planner/web/app.js\nbrowser/planner/web/worker.js'
+    expected=$'browser/planner/package-site.py\nbrowser/planner/tests/launcher-readiness.spec.js\nbrowser/planner/verify-source.py\nbrowser/planner/web/app.js\nbrowser/planner/web/worker.js'
     test "$(git diff --name-only "$release_tree" "$tree")" = "$expected"
-    owner_revision="$(git rev-parse HEAD)"
     date="$(git show -s --format=%cI HEAD)"
     revision="$(printf 'HUNT source from RULEYARD revision %s\n' "$owner_revision" |
         GIT_AUTHOR_NAME='RULEYARD Pages' GIT_COMMITTER_NAME='RULEYARD Pages' \
@@ -89,7 +89,7 @@ case "$name" in
         cargo clippy --locked --manifest-path browser/planner/Cargo.toml --target wasm32-unknown-unknown --lib -- -D warnings
         python browser/planner/build-prototype.py --bindgen /tmp/wasm-bindgen-0.2.127-x86_64-unknown-linux-musl/wasm-bindgen
         python browser/planner/verify-prototype-custody.py
-        python browser/planner/package-site.py
+        HUNT_RULEYARD_OWNER_REVISION="$owner_revision" python browser/planner/package-site.py
         python browser/planner/verify-site.py target/hunt-release/HUNT --commit "$(git rev-parse HEAD)"
         (cd browser/planner
             npm ci
