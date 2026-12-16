@@ -25,3 +25,8 @@ Decision and open evidence: The native CLI returned a single run with
 exit 0 for `--runs 0` and `--runs invalid`. Input refusal is verified through
 the browser planner's own bounds. The forecasts describe synthetic
 simulations within the recorded assumptions.
+
+The [published receipt](https://giodl73-repo.github.io/RULEYARD/hunt/provenance.json)
+binds the staged HUNT tree to its pinned RULEYARD revision. The notices
+page links that project tree. The source ZIP retains the portable planner
+and expressly scoped build inputs.
