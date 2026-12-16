@@ -24,6 +24,13 @@ if [[ "$name" == tigris && "$tree" != "$release_tree" ]]; then
         exit 1
     fi
     qualify_owned_tigris=true
+elif [[ "$name" == ceres && "$tree" != "$release_tree" ]]; then
+    # The owner tree adds review metadata. Keep the source archive on its release pin.
+    reviewed_tree=9d884da7f678738751bb413607ea8a0394bd883f
+    if [[ "$tree" != "$reviewed_tree" ]]; then
+        echo "Unqualified RULEYARD CERES tree: $tree (reviewed: $reviewed_tree)" >&2
+        exit 1
+    fi
 elif [[ "$name" == hunt && "$tree" != "$release_tree" ]]; then
     expected=$'browser/planner/package-site.py\nbrowser/planner/tests/launcher-readiness.spec.js\nbrowser/planner/verify-source.py\nbrowser/planner/web/app.js\nbrowser/planner/web/worker.js'
     test "$(git diff --name-only "$release_tree" "$tree")" = "$expected"
