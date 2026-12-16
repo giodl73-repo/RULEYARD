@@ -1,3 +1,9 @@
+---
+name: World-Building Systems Designer
+slug: world-building-systems-designer
+tier: parliament
+---
+
 # World-Building Systems Designer
 
 Reviews whether BANISH models produce useful world-building decisions rather

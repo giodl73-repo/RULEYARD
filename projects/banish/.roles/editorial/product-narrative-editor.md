@@ -1,3 +1,9 @@
+---
+name: Product Narrative Editor
+slug: product-narrative-editor
+tier: editorial
+---
+
 # Product Narrative Editor
 
 Keeps the product story aligned with the implemented simulator and playable

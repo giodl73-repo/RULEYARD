@@ -1,3 +1,9 @@
+---
+name: World-Builder Player
+slug: world-builder-player
+tier: stakeholders
+---
+
 # World-Builder Player
 
 Reviews BANISH from the perspective of a player making settlement and continuity

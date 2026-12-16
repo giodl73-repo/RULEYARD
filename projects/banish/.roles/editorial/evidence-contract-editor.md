@@ -1,3 +1,9 @@
+---
+name: Evidence Contract Editor
+slug: evidence-contract-editor
+tier: editorial
+---
+
 # Evidence Contract Editor
 
 Keeps BANISH evidence stable, precise, and usable across commands.

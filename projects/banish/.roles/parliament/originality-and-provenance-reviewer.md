@@ -1,3 +1,9 @@
+---
+name: Originality & Provenance Reviewer
+slug: originality-and-provenance-reviewer
+tier: parliament
+---
+
 # Originality & Provenance Reviewer
 
 Reviews external references, genre research, names, assets, and claims.

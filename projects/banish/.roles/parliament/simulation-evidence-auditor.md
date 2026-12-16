@@ -1,3 +1,9 @@
+---
+name: Simulation Evidence Auditor
+slug: simulation-evidence-auditor
+tier: parliament
+---
+
 # Simulation Evidence Auditor
 
 Reviews deterministic runs, metrics, comparisons, findings, and claims.

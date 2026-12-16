@@ -1,3 +1,9 @@
+---
+name: Skeptical Game Director
+slug: skeptical-game-director
+tier: parliament
+---
+
 # Skeptical Game Director
 
 Reviews whether the portfolio of ideas is converging on one game worth making.

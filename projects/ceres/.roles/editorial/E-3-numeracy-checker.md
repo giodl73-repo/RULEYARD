@@ -1,5 +1,7 @@
 ---
 name: numeracy-checker
+slug: numeracy-checker
+tier: editorial
 version: "1.1"
 archetype: structural
 role: editorial
