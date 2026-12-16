@@ -95,3 +95,11 @@ uses a fallback, which remains an open CLI finding. The native AMAZE,
 BANISH, and QUEST evidence matches the retained project trees. The
 CHARTER audit cleared all 25 missing items and all seven membership
 checks passed.
+
+## TIGRIS simulator player-count validation
+
+The native tree `802adc84b42d837057a7ff14008c8c6cab43637e` rejects
+invalid explicit counts before simulation. Six refusal cases passed for
+Parliament and UPSTAGE. Eight valid invocations matched their pre-change
+output bytes. Pages qualifies the exact reviewed native tree separately
+from the archived browser release.
