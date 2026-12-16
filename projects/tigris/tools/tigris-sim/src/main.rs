@@ -205,18 +205,15 @@ const UPSTAGE_VARIANTS: &[UpstageVariant] = &[
 
 fn main() {
     let seed = option_value("--seed").unwrap_or_else(|| "parliament-smoke".to_string());
-    let player_count = option_value("--players")
-        .and_then(|value| value.parse::<usize>().ok())
-        .filter(|players| (3..=4).contains(players))
-        .unwrap_or(4);
     let runs = option_value("--runs")
         .and_then(|value| value.parse::<usize>().ok())
         .unwrap_or(1);
     let game = option_value("--game").unwrap_or_else(|| "parliament".to_string());
     if game == "upstage" {
-        run_upstage_cli(&seed, runs);
+        run_upstage_cli(&seed, runs, player_count(4, 8, 6));
         return;
     }
+    let player_count = player_count(3, 4, 4);
     if has_flag("--compare-variants") {
         let runs = runs.max(20);
         let baseline_results = simulate_batch(&seed, runs, player_count, BASELINE);
@@ -308,11 +305,7 @@ fn main() {
     }
 }
 
-fn run_upstage_cli(seed: &str, runs: usize) {
-    let player_count = option_value("--players")
-        .and_then(|value| value.parse::<usize>().ok())
-        .filter(|players| (4..=8).contains(players))
-        .unwrap_or(6);
+fn run_upstage_cli(seed: &str, runs: usize, player_count: usize) {
     if has_flag("--compare-variants") {
         let runs = runs.max(24);
         let baseline_results = simulate_upstage_batch(seed, runs, player_count, UPSTAGE_BASELINE);
@@ -400,6 +393,22 @@ fn run_upstage_cli(seed: &str, runs: usize) {
     }
     for finding in &result.report.findings {
         println!("{}:{}: {}", finding.severity, finding.code, finding.message);
+    }
+}
+
+fn player_count(min: usize, max: usize, default: usize) -> usize {
+    match option_value("--players") {
+        None if !has_flag("--players") => default,
+        value => {
+            if let Some(count) = value
+                .and_then(|value| value.parse::<usize>().ok())
+                .filter(|count| (min..=max).contains(count))
+            {
+                return count;
+            }
+            eprintln!("error: --players requires an integer from {min} to {max}");
+            std::process::exit(2);
+        }
     }
 }
 

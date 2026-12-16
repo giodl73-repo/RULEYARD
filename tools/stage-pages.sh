@@ -16,10 +16,9 @@ owner_revision="$(git rev-parse HEAD)"
 release_tree="$(git rev-parse "$revision^{tree}")"
 qualify_owned_tigris=false
 if [[ "$name" == tigris && "$tree" != "$release_tree" ]]; then
-    # RULEYARD #1 strengthens a native checkpoint test. Keep published
-    # browser provenance on the original source and qualify that test here.
-    reviewed_revision=7bc066f9819135b0227e9cea6459c4669dd80fec
-    reviewed_tree="$(git rev-parse "$reviewed_revision:projects/tigris")"
+    # Qualify the reviewed native tree with checkpoint and CLI tests.
+    # The browser workbench builds from its independent release pin.
+    reviewed_tree=802adc84b42d837057a7ff14008c8c6cab43637e
     if [[ "$tree" != "$reviewed_tree" ]]; then
         echo "Unqualified RULEYARD TIGRIS tree: $tree (reviewed: $reviewed_tree)" >&2
         exit 1
@@ -135,10 +134,10 @@ case "$name" in
         export RUSTUP_TOOLCHAIN=1.95.0
         rustup toolchain install 1.95.0 --profile minimal --component rustfmt,clippy --target wasm32-unknown-unknown
         if [[ "$qualify_owned_tigris" == true ]]; then
-            echo "Qualifying RULEYARD's native TIGRIS tree $tree at $reviewed_revision"
+            echo "Qualifying RULEYARD's native TIGRIS tree $tree at $owner_revision"
             CARGO_TARGET_DIR="$RUNNER_TEMP/tigris-owned-target" \
                 cargo test --manifest-path "$root/projects/tigris/tools/tigris-sim/Cargo.toml" \
-                    --locked --lib ai_opponent_resumes_from_checkpoint_save
+                    --locked --all-targets
         fi
         cargo fmt --manifest-path tools/tigris-sim/Cargo.toml --all -- --check
         cargo fmt --manifest-path browser/parliament/Cargo.toml --all -- --check

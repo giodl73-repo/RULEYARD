@@ -10,4 +10,13 @@ retains the project's own review and verification responsibilities.
 
 Tested revision: RULEYARD `5357b81148663a853ddc53d32f1cb601f7586d38` for the native replay. The [public build receipt](https://giodl73-repo.github.io/RULEYARD/tigris/build.json) identifies the hosted source.
 Reviewer and review date: Native and Playwright Chromium replay, December 16, 2026 UTC.
-Decision and open evidence: The documented acceptance fixtures passed. The live browser workflow passed at mobile and desktop widths. The seed replay was deterministic. The CLI lacks malformed-player-count rejection: `--players invalid` exited zero and ran a fallback result. Argument validation remains open.
+Decision and open evidence: The documented acceptance fixtures passed. The live browser workflow passed at mobile and desktop widths. The seed replay was deterministic. The earlier malformed-player-count finding was resolved in native tree `802adc84b42d837057a7ff14008c8c6cab43637e`.
+
+## Player-count validation replay
+
+The locked `player_count` integration test checked Parliament and UPSTAGE
+with a missing, malformed, and out-of-range count. All six calls exited 2
+with the expected game-specific range on stderr and empty stdout. Eight
+valid default, explicit, and batch invocations reproduced their prior
+stdout byte for byte. The archived browser workbench has its own release
+and replay evidence.
