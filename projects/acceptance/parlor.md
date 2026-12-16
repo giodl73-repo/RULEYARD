@@ -5,9 +5,9 @@ retains the project's own review and verification responsibilities.
 
 | Requirement | Fixture and exact steps | Expected outcome | Observed outcome and evidence |
 |---|---|---|---|
-| One useful task | Run cargo test -p parlor-chess --test proof_surface from the project checkout. | The accepted initial position fixture reports 20 legal moves. | Pending replay. |
-| One failure and recovery | Inspect the retained rejected-input fixture in the same suite, then replay the opening fixture. | The checks distinguish valid opening moves from the rejected case. | Pending replay. |
+| One useful task | From `projects/parlor`, run `cargo test --locked -p parlor-chess --test proof_surface`. | The retained initial FEN reports 20 legal moves. | The proof passed the initial-position count. |
+| One failure and recovery | Inspect the rejected FEN in the proof, then restore the default sample after malformed FEN in the public workbench. | The native checker returns a structured field error. The browser hides stale results and restores its report. | The proof returned `FenError::Fields` for the rejected fixture. The browser recovered the exact original 400-leaf report. |
 
-Tested revision: Pending.
-Reviewer and review date: Pending.
-Decision and open evidence: Initial membership record. Runtime acceptance remains pending.
+Tested revision: RULEYARD `5357b81148663a853ddc53d32f1cb601f7586d38` for the native replay. The [public build receipt](https://giodl73-repo.github.io/RULEYARD/parlor/provenance.json) identifies the hosted source.
+Reviewer and review date: Native and Playwright Chromium replay, December 16, 2026 UTC.
+Decision and open evidence: The documented acceptance fixtures passed. The live browser workflow passed at mobile and desktop widths. The replay covers the retained chess inputs and the published default report.

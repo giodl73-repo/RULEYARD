@@ -83,3 +83,15 @@ reproduced the First Winter seed. A malformed run count silently fell back
 to the default. BANISH now rejects malformed or missing run counts before
 starting a simulation. The valid single-run and batch outputs matched the
 baseline, and all nine locked tests passed.
+
+## Project acceptance replay
+
+At RULEYARD `5357b811`, the live CERES, PARLOR, and TIGRIS workflows
+passed at mobile and desktop widths. CERES recovered identical native
+comparison outputs after a missing input. PARLOR's native FEN proof
+passed. TIGRIS reproduced the seeded result and passed all five
+AI-opponent tests. Its simulator accepts a malformed player count and
+uses a fallback, which remains an open CLI finding. The native AMAZE,
+BANISH, and QUEST evidence matches the retained project trees. The
+CHARTER audit cleared all 25 missing items and all seven membership
+checks passed.
