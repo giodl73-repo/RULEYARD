@@ -1,4 +1,4 @@
-﻿# TIGRIS
+# TIGRIS
 
 **A board game factory.** Named for *Tigris & Euphrates* (Knizia, 1997).
 
@@ -102,13 +102,17 @@ telemetry.
 
 ```powershell
 cd tools\tigris-sim
-cargo run --quiet -- --seed parliament-smoke
-cargo run --quiet -- --seed parliament-smoke --runs 20 --players 4
-cargo run --quiet -- --seed parliament-smoke --compare-variants --runs 20 --players 4
-cargo run --quiet -- --game upstage --seed upstage-smoke --players 8 --compare-variants --runs 24
+cargo run --locked --quiet --bin tigris-sim -- --seed parliament-smoke
+cargo run --locked --quiet --bin tigris-sim -- --seed parliament-smoke --runs 20 --players 4
+cargo run --locked --quiet --bin tigris-sim -- --seed parliament-smoke --compare-variants --runs 20 --players 4
+cargo run --locked --quiet --bin tigris-sim -- --game upstage --seed upstage-smoke --players 8 --compare-variants --runs 24
 cd tools\tigris-sim
 cargo run --quiet --bin tigris-muddle-macroquad
 ```
+
+Parliament accepts 3 or 4 players and defaults to 4. UPSTAGE accepts 4
+through 8 players and defaults to 6. An explicit missing, malformed, or
+out-of-range player count exits with status 2 before simulation.
 
 The native MUDDLE/Macroquad launcher opens the Parliament AI table directly with
 default save/transcript/import/export paths. The visual table now shows persona
