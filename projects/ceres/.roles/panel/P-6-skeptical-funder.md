@@ -1,5 +1,7 @@
 ---
 name: skeptical-funder
+slug: skeptical-funder
+tier: panel
 version: "1.1"
 archetype: funder
 role: panel

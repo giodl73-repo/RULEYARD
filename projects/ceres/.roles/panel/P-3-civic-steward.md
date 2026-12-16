@@ -1,5 +1,7 @@
 ---
 name: civic-steward
+slug: civic-steward
+tier: panel
 version: "1.1"
 archetype: civic
 role: panel

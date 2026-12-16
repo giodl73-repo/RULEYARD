@@ -103,3 +103,19 @@ invalid explicit counts before simulation. Six refusal cases passed for
 Parliament and UPSTAGE. Eight valid invocations matched their pre-change
 output bytes. Pages qualifies the exact reviewed native tree separately
 from the archived browser release.
+
+## CERES and BANISH review metadata
+
+At base `6da2557e`, nine CERES and eleven BANISH role cards were missing
+CHARTER metadata. CERES slugs follow the existing role names and retain
+the panel and editorial tiers. BANISH uses the titles and paths listed
+in its role index. Existing review criteria remain intact.
+
+Locked native tests passed for both projects. The RULEYARD foundation
+check verified 55 links and two play evidence fixtures. CHARTER reports
+zero findings across the seven registered games.
+
+CERES Pages qualifies the exact reviewed RULEYARD project tree while
+building and replaying the published archive from its existing release
+pin. The release tree matches the base project tree, and the reviewed
+tree differs by exactly the nine role cards.

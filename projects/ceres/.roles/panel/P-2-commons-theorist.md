@@ -1,5 +1,7 @@
 ---
 name: commons-theorist
+slug: commons-theorist
+tier: panel
 version: "1.1"
 archetype: commons
 role: panel

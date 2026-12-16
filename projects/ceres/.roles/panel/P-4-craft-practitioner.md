@@ -1,5 +1,7 @@
 ---
 name: craft-practitioner
+slug: craft-practitioner
+tier: panel
 version: "1.1"
 archetype: craft
 role: panel

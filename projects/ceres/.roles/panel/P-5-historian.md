@@ -1,5 +1,7 @@
 ---
 name: historian
+slug: historian
+tier: panel
 version: "1.1"
 archetype: historian
 role: panel

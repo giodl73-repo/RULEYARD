@@ -1,3 +1,9 @@
+---
+name: Gameplay Programmer
+slug: gameplay-programmer
+tier: stakeholders
+---
+
 # Gameplay Programmer
 
 Reviews whether BANISH can evolve safely as executable game code.

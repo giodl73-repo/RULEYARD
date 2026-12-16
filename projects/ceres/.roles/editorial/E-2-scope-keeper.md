@@ -1,5 +1,7 @@
 ---
 name: scope-keeper
+slug: scope-keeper
+tier: editorial
 version: "1.1"
 archetype: structural
 role: editorial

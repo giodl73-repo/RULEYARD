@@ -1,3 +1,9 @@
+---
+name: Playable Slice Producer
+slug: playable-slice-producer
+tier: parliament
+---
+
 # Playable Slice Producer
 
 Reviews whether simulator work advances a coherent playable slice.

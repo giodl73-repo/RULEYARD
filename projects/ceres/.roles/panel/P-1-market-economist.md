@@ -1,5 +1,7 @@
 ---
 name: market-economist
+slug: market-economist
+tier: panel
 version: "1.1"
 archetype: market
 role: panel

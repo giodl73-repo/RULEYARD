@@ -1,5 +1,7 @@
 ---
 name: citation-auditor
+slug: citation-auditor
+tier: editorial
 version: "1.1"
 archetype: structural
 role: editorial

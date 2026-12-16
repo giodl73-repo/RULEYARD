@@ -1,3 +1,9 @@
+---
+name: Shared Kernel Boundary Engineer
+slug: shared-kernel-boundary-engineer
+tier: parliament
+---
+
 # Shared Kernel Boundary Engineer
 
 Reviews boundaries between BANISH and shared portfolio crates.
