@@ -1,6 +1,0 @@
-{
-  "schema": "charter.bick.roles.v1",
-  "roles": {
-    "parlor-browser-workbench": "binary"
-  }
-}

@@ -1,7 +1,0 @@
-{
-  "schema": "charter.bick.roles.v1",
-  "roles": {
-    "ceres": "implementation",
-    "ceres-web": "binary"
-  }
-}
