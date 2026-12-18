@@ -18,3 +18,6 @@ muddle-banish-spike = { path = "../muddle-banish-spike" }
 muddle-cli = { path = "../muddle-cli" }
 muddle-core = { path = "../muddle-core" }
 muddle-mock-sim = { path = "../muddle-mock-sim" }
+
+[package.metadata.bick]
+role = "binary"
