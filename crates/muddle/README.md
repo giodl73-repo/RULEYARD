@@ -41,7 +41,8 @@ Current crates:
 
 | Crate | Purpose |
 |---|---|
-| `muddle-core` | Product-neutral rooms, exits, commands, sessions, ASCII cards, transcripts, host adapter contracts, and reusable client text/image/layout/button controls. |
+| `muddle-host-contract` | Host interface, commands and outcomes, room and exit data, checkpoint hooks, and host-provided panels and visual nodes. |
+| `muddle-core` | Session and replay runtime, the static host, client snapshots and controls, and compatibility exports for host contracts. |
 | `muddle-amaze-spike` | AMAZE Silverstream adapter spike that proves escape-room clue/lock mounting before replacing it with AMAZE-owned APIs. |
 | `muddle-banish-spike` | BANISH Pilgrim Loss adapter spike that proves launcher-style mounting before replacing it with BANISH-owned APIs. |
 | `muddle-mock-sim` | In-repo labyrinth mock host that exercises BANISH-like resources and AMAZE-like locks without depending on either repo. |
@@ -180,7 +181,8 @@ first wave. They provide explicit adapters that implement `MuddleHost`.
 
 | Layer | Responsibility |
 |---|---|
-| `muddle-core` | Defines `MuddleHost`, `MuddleRoom`, `MuddleCommand`, sessions, outcomes, transcripts, and optional host checkpoint hooks. |
+| `muddle-host-contract` | Defines `MuddleHost`, `MuddleRoom`, `MuddleCommand`, outcomes, and optional host checkpoint hooks. |
+| `muddle-core` | Runs sessions, records transcripts, and re-exports the host contract for existing callers. |
 | `muddle-mock-sim` | Proves host-owned mutable labyrinth state, resources, locks, command outcomes, and checkpoint export/import inside the MUDDLE workspace. |
 | `muddle-banish-spike` | Proves a BANISH-shaped launcher adapter surface; BANISH now exposes `pilgrim_loss_muddle_surface()` as the product-owned handoff API. |
 | `muddle-amaze-spike` | Proves an AMAZE-shaped escape-room adapter surface; AMAZE now exposes `silverstream_muddle_surface()` as the product-owned handoff API. |

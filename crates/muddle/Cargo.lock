@@ -204,6 +204,7 @@ name = "muddle-amaze-spike"
 version = "0.1.0"
 dependencies = [
  "muddle-core",
+ "muddle-host-contract",
 ]
 
 [[package]]
@@ -211,6 +212,7 @@ name = "muddle-banish-spike"
 version = "0.1.0"
 dependencies = [
  "muddle-core",
+ "muddle-host-contract",
 ]
 
 [[package]]
@@ -236,9 +238,18 @@ dependencies = [
 name = "muddle-core"
 version = "0.1.0"
 dependencies = [
+ "muddle-host-contract",
  "rune-core",
  "rune-derive",
  "serde_json",
+]
+
+[[package]]
+name = "muddle-host-contract"
+version = "0.1.0"
+dependencies = [
+ "rune-core",
+ "rune-derive",
 ]
 
 [[package]]
@@ -258,6 +269,7 @@ name = "muddle-mock-sim"
 version = "0.1.0"
 dependencies = [
  "muddle-core",
+ "muddle-host-contract",
 ]
 
 [[package]]

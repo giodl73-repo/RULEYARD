@@ -4,6 +4,9 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
+muddle-host-contract = { path = "../muddle-host-contract" }
+
+[dev-dependencies]
 muddle-core = { path = "../muddle-core" }
 
 [package.metadata.bick]

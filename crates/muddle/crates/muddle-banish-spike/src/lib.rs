@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use muddle_core::{
+use muddle_host_contract::{
     MuddleCommand, MuddleCommandHint, MuddleCommandOutcome, MuddleError, MuddleExit, MuddleHost,
     MuddleResource, MuddleRoom,
 };
