@@ -113,7 +113,7 @@ dependencies = [
 name = "muddle-console"
 version = "0.1.0"
 dependencies = [
- "muddle-core",
+ "muddle-host-contract",
 ]
 
 [[package]]

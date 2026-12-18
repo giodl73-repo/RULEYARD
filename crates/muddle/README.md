@@ -46,8 +46,8 @@ Current crates:
 | `muddle-amaze-spike` | AMAZE Silverstream adapter spike that proves escape-room clue/lock mounting before replacing it with AMAZE-owned APIs. |
 | `muddle-banish-spike` | BANISH Pilgrim Loss adapter spike that proves launcher-style mounting before replacing it with BANISH-owned APIs. |
 | `muddle-mock-sim` | In-repo labyrinth mock host that exercises BANISH-like resources and AMAZE-like locks without depending on either repo. |
-| `muddle-cli` | Terminal launcher that registers playable adapters and preserves the console library exports. |
-| `muddle-console` | Reusable terminal runner and transcript formatting shared by terminal, desktop, and browser clients. |
+| `muddle-cli` | Terminal launcher and reusable terminal session runner with save and replay support. |
+| `muddle-console` | Shared text transcript formatting for terminal, desktop, and browser clients. |
 | `muddle-macroquad` | Lightweight Macroquad game-window client and reusable native runner with a native host chooser, command input, command recall, restart/change-host controls, save-slot controls, and shared snapshot rendering inside a Rust engine loop. |
 | `muddle-window` | Reusable local browser-backed window runner, grouped/filterable host chooser, and portfolio catalog over the same host/session contracts. |
 

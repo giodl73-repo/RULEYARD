@@ -7,7 +7,7 @@ use std::{
     time::UNIX_EPOCH,
 };
 
-use muddle_console::{render_transcript, MuddleCliHostInfo};
+use muddle_console::render_transcript;
 use muddle_core::{
     MuddleClientControl, MuddleClientControlKind, MuddleClientHostRegistration, MuddleClientInfo,
     MuddleClientPanels, MuddleClientSnapshot, MuddleCommand, MuddleHost, MuddleSession,
@@ -621,12 +621,9 @@ fn persist_state(state: &MuddleWindowState) -> io::Result<()> {
         fs::write(
             path,
             render_transcript(
-                MuddleCliHostInfo {
-                    name: state.registration.name,
-                    description: state.registration.description,
-                    suggested_commands: state.registration.suggested_commands,
-                },
-                &state.session,
+                state.registration.name,
+                &state.session.current_room,
+                &state.session.transcript,
             ),
         )?;
     }
@@ -1010,12 +1007,9 @@ fn visual_kind_name(kind: MuddleVisualNodeKind) -> &'static str {
 
 fn render_window_transcript(state: &MuddleWindowState) -> String {
     render_transcript(
-        MuddleCliHostInfo {
-            name: state.registration.name,
-            description: state.registration.description,
-            suggested_commands: state.registration.suggested_commands,
-        },
-        &state.session,
+        state.registration.name,
+        &state.session.current_room,
+        &state.session.transcript,
     )
 }
 

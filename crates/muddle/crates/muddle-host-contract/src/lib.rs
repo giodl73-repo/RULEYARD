@@ -100,6 +100,38 @@ pub struct MuddleCommand {
 
 #[derive(Debug, Clone, PartialEq, Eq, DeriveRuneContract)]
 #[rune(
+    id = "muddle.turn",
+    version = "v0",
+    kind = "event",
+    requirement = "RUNE-REQ-076",
+    invariant(id = "muddle.turn.room_id.present", text = "room_id is not empty")
+)]
+pub struct MuddleTurn {
+    #[rune_field(
+        required = true,
+        sensitivity = "public",
+        example = "campfire",
+        stability = "stable"
+    )]
+    pub room_id: String,
+    #[rune_field(
+        required = true,
+        sensitivity = "public",
+        example = "MuddleCommand",
+        stability = "stable"
+    )]
+    pub command: MuddleCommand,
+    #[rune_field(
+        required = true,
+        sensitivity = "public",
+        example = "You see exits.",
+        stability = "stable"
+    )]
+    pub response: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, DeriveRuneContract)]
+#[rune(
     id = "muddle.visual_node",
     version = "v0",
     kind = "entity",
