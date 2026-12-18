@@ -1,0 +1,65 @@
+{
+  "schema": "charter.bick.discovery-roles.v1",
+  "workspaces": {
+    "crates/court/browser/inspector/Cargo.toml": {
+      "court-inspector": "binary"
+    },
+    "crates/racket/browser/workbench/Cargo.toml": {
+      "racket-workbench": "binary"
+    },
+    "crates/rally/web/adapter/Cargo.toml": {
+      "rally-web": "binary"
+    },
+    "projects/amaze/browser/room-workbench/Cargo.toml": {
+      "amaze-workbench": "binary"
+    },
+    "projects/amaze/tools/amaze-harness/Cargo.toml": {
+      "amaze-harness": "implementation"
+    },
+    "projects/banish/Cargo.toml": {
+      "banish": "implementation"
+    },
+    "projects/banish/browser/settlement-workbench/Cargo.toml": {
+      "banish-workbench": "binary"
+    },
+    "projects/banish/browser/settlement-workbench/oracle/Cargo.toml": {
+      "banish-original-oracle": "binary"
+    },
+    "projects/ceres/Cargo.toml": {
+      "ceres": "implementation",
+      "ceres-web": "binary"
+    },
+    "projects/hunt/browser/planner/Cargo.toml": {
+      "hunt-planner": "binary"
+    },
+    "projects/hunt/tools/hunt-sim/Cargo.toml": {
+      "hunt-sim": "binary"
+    },
+    "projects/hunt/tools/hunt-sim/core/Cargo.toml": {
+      "hunt-sim-core": "implementation"
+    },
+    "projects/parlor/Cargo.toml": {
+      "parlor-backgammon": "implementation",
+      "parlor-checkers": "implementation",
+      "parlor-chess": "implementation",
+      "parlor-cli": "binary",
+      "parlor-core": "contract",
+      "parlor-go": "implementation"
+    },
+    "projects/parlor/browser/workbench/Cargo.toml": {
+      "parlor-browser-workbench": "binary"
+    },
+    "projects/quest/Cargo.toml": {
+      "quest": "implementation"
+    },
+    "projects/quest/browser/session-desk/Cargo.toml": {
+      "quest-session-desk": "binary"
+    },
+    "projects/tigris/browser/parliament/Cargo.toml": {
+      "tigris-parliament-workbench": "binary"
+    },
+    "projects/tigris/tools/tigris-sim/Cargo.toml": {
+      "tigris-sim": "implementation"
+    }
+  }
+}

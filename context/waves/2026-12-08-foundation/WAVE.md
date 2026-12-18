@@ -136,3 +136,22 @@ come from the CLI and host adapters calling peer implementations.
 The locked workspace suites passed 133 tests across the four workspaces.
 RULEYARD foundation validation checked 55 local links and both play
 evidence fixtures. Hosted checks are pending.
+
+## Project and browser crate roles
+
+At RULEYARD 5f8adef, declare the 24 remaining roles in the root
+BICK discovery sidecar. Browser and native control entry points are binaries.
+Game logic and simulator libraries remain implementations. PARLOR
+core owns the shared Game and Perft interfaces and evidence records,
+so its four game implementations depend on a contract.
+
+BICK discovery enforcement passed all 23 workspaces, with no manifest
+exclusions. Cross-workspace role comparison matched 16 normal path
+edges and found no role conflicts. The foundation validator checked
+55 links and both synthetic play fixtures. PARLOR passed 33 locked
+offline tests. The first hosted run rejected per-workspace sidecars
+because five qualification jobs verify exact release trees. The
+repository-root sidecar keeps both imported source trees identical
+to the base, including Cargo manifests, lockfiles, and release pins.
+Run discovery from the repository root with CHARTER's discovery
+sidecar support.
