@@ -1,0 +1,11 @@
+{
+  "schema": "charter.bick.roles.v1",
+  "roles": {
+    "parlor-backgammon": "implementation",
+    "parlor-checkers": "implementation",
+    "parlor-chess": "implementation",
+    "parlor-cli": "binary",
+    "parlor-core": "contract",
+    "parlor-go": "implementation"
+  }
+}

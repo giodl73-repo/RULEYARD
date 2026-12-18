@@ -1,0 +1,6 @@
+{
+  "schema": "charter.bick.roles.v1",
+  "roles": {
+    "tigris-sim": "implementation"
+  }
+}

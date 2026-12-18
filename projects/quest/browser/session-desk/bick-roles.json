@@ -1,0 +1,6 @@
+{
+  "schema": "charter.bick.roles.v1",
+  "roles": {
+    "quest-session-desk": "binary"
+  }
+}
