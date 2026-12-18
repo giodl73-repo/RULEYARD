@@ -1,3 +1,5 @@
+//! Terminal session runner for MUDDLE hosts.
+
 use std::{
     env, fs,
     io::{self, BufRead, Cursor, Write},
@@ -209,24 +211,7 @@ fn write_transcript_if_requested<W: Write>(
 }
 
 pub fn render_transcript(info: MuddleCliHostInfo, session: &MuddleSession) -> String {
-    let mut lines = vec![
-        "MUDDLE_TRANSCRIPT_V1".to_string(),
-        format!("host={}", info.name),
-        format!("current_room={}", session.current_room),
-        format!("turns={}", session.transcript.len()),
-        String::new(),
-    ];
-
-    for (index, turn) in session.transcript.iter().enumerate() {
-        lines.push(format!("## Turn {}", index + 1));
-        lines.push(format!("room: {}", turn.room_id));
-        lines.push(format!("command: {}", turn.command.normalized()));
-        lines.push("response:".to_string());
-        lines.extend(turn.response.lines().map(|line| format!("  {line}")));
-        lines.push(String::new());
-    }
-
-    lines.join("\n")
+    muddle_console::render_transcript(info.name, &session.current_room, &session.transcript)
 }
 
 pub fn write_play_panels<W: Write>(

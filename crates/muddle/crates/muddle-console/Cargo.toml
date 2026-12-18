@@ -1,0 +1,10 @@
+[package]
+name = "muddle-console"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+muddle-host-contract = { path = "../muddle-host-contract" }
+
+[package.metadata.bick]
+role = "implementation"

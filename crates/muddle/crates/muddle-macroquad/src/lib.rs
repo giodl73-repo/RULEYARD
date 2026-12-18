@@ -7,7 +7,7 @@ use std::{
 use macroquad::prelude::*;
 use muddle_amaze_spike::AmazeSilverstreamHost;
 use muddle_banish_spike::BanishPilgrimLossHost;
-use muddle_cli::{render_transcript, MuddleCliHostInfo};
+use muddle_console::render_transcript;
 use muddle_core::{
     MuddleClientControl, MuddleClientHostRegistration, MuddleClientSnapshot, MuddleCommand,
     MuddleHost, MuddleSession, MuddleSessionSave, MuddleVisualNode, MuddleVisualNodeKind,
@@ -403,12 +403,9 @@ impl MuddleMacroquadState {
             fs::write(
                 path,
                 render_transcript(
-                    MuddleCliHostInfo {
-                        name: self.registration.name,
-                        description: self.registration.description,
-                        suggested_commands: self.registration.suggested_commands,
-                    },
-                    &self.session,
+                    self.registration.name,
+                    &self.session.current_room,
+                    &self.session.transcript,
                 ),
             )?;
         }

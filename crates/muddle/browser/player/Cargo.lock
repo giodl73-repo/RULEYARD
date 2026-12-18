@@ -84,14 +84,14 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 name = "muddle-amaze-spike"
 version = "0.1.0"
 dependencies = [
- "muddle-core",
+ "muddle-host-contract",
 ]
 
 [[package]]
 name = "muddle-banish-spike"
 version = "0.1.0"
 dependencies = [
- "muddle-core",
+ "muddle-host-contract",
 ]
 
 [[package]]
@@ -100,7 +100,7 @@ version = "0.1.0"
 dependencies = [
  "muddle-amaze-spike",
  "muddle-banish-spike",
- "muddle-cli",
+ "muddle-console",
  "muddle-core",
  "muddle-mock-sim",
  "serde",
@@ -110,17 +110,23 @@ dependencies = [
 ]
 
 [[package]]
-name = "muddle-cli"
+name = "muddle-console"
 version = "0.1.0"
 dependencies = [
- "muddle-amaze-spike",
- "muddle-banish-spike",
- "muddle-core",
- "muddle-mock-sim",
+ "muddle-host-contract",
 ]
 
 [[package]]
 name = "muddle-core"
+version = "0.1.0"
+dependencies = [
+ "muddle-host-contract",
+ "rune-core",
+ "rune-derive",
+]
+
+[[package]]
+name = "muddle-host-contract"
 version = "0.1.0"
 dependencies = [
  "rune-core",
@@ -131,7 +137,7 @@ dependencies = [
 name = "muddle-mock-sim"
 version = "0.1.0"
 dependencies = [
- "muddle-core",
+ "muddle-host-contract",
 ]
 
 [[package]]

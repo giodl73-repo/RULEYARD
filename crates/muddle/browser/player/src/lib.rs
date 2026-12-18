@@ -207,18 +207,14 @@ fn play(r: Request) -> Result<Value, (String, String)> {
     }
     let info=MuddleClientInfo{host:r.host.clone(),description:"MUDDLE browser-mounted host; built-ins are in-repo demonstration adapters.".into(),suggested_commands:"Use host hints or type a command. Authored static rooms support look and exact exit commands.".into()};
     let state = session.client_snapshot(host.as_ref(), info, last);
-    let transcript = muddle_cli::render_transcript(
-        muddle_cli::MuddleCliHostInfo {
-            name: match r.host.as_str() {
-                "mock-labyrinth" => "mock-labyrinth",
-                "banish-pilgrim-loss" => "banish-pilgrim-loss",
-                "amaze-silverstream" => "amaze-silverstream",
-                _ => "authored-rooms",
-            },
-            description: "",
-            suggested_commands: "",
-        },
-        &session,
+    let transcript_host_name = match r.host.as_str() {
+        "mock-labyrinth" | "banish-pilgrim-loss" | "amaze-silverstream" => r.host.as_str(),
+        _ => "authored-rooms",
+    };
+    let transcript = muddle_console::render_transcript(
+        transcript_host_name,
+        &session.current_room,
+        &session.transcript,
     );
     Ok(
         json!({"kind":"report","snapshot":snapshot_json(&state),"attempts":attempts,"save_text":session.save_for_host(host.as_ref()).encode(),"replay_save_text":session.save().encode(),"transcript_text":transcript,

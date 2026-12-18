@@ -15,7 +15,7 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 muddle-core = { path = "../../crates/muddle-core" }
-muddle-cli = { path = "../../crates/muddle-cli" }
+muddle-console = { path = "../../crates/muddle-console" }
 muddle-mock-sim = { path = "../../crates/muddle-mock-sim" }
 muddle-banish-spike = { path = "../../crates/muddle-banish-spike" }
 muddle-amaze-spike = { path = "../../crates/muddle-amaze-spike" }
@@ -29,3 +29,6 @@ opt-level = "s"
 lto = true
 codegen-units = 1
 panic = "abort"
+
+[package.metadata.bick]
+role = "binary"
