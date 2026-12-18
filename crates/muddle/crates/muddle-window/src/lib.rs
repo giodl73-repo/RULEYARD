@@ -7,7 +7,7 @@ use std::{
     time::UNIX_EPOCH,
 };
 
-use muddle_cli::{render_transcript, MuddleCliHostInfo};
+use muddle_console::{render_transcript, MuddleCliHostInfo};
 use muddle_core::{
     MuddleClientControl, MuddleClientControlKind, MuddleClientHostRegistration, MuddleClientInfo,
     MuddleClientPanels, MuddleClientSnapshot, MuddleCommand, MuddleHost, MuddleSession,

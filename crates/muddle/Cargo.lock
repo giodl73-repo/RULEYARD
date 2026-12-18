@@ -219,6 +219,15 @@ version = "0.1.0"
 dependencies = [
  "muddle-amaze-spike",
  "muddle-banish-spike",
+ "muddle-console",
+ "muddle-core",
+ "muddle-mock-sim",
+]
+
+[[package]]
+name = "muddle-console"
+version = "0.1.0"
+dependencies = [
  "muddle-core",
  "muddle-mock-sim",
 ]
@@ -239,7 +248,7 @@ dependencies = [
  "macroquad",
  "muddle-amaze-spike",
  "muddle-banish-spike",
- "muddle-cli",
+ "muddle-console",
  "muddle-core",
  "muddle-mock-sim",
 ]
@@ -257,7 +266,7 @@ version = "0.1.0"
 dependencies = [
  "muddle-amaze-spike",
  "muddle-banish-spike",
- "muddle-cli",
+ "muddle-console",
  "muddle-core",
  "muddle-mock-sim",
 ]

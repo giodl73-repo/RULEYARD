@@ -207,8 +207,8 @@ fn play(r: Request) -> Result<Value, (String, String)> {
     }
     let info=MuddleClientInfo{host:r.host.clone(),description:"MUDDLE browser-mounted host; built-ins are in-repo demonstration adapters.".into(),suggested_commands:"Use host hints or type a command. Authored static rooms support look and exact exit commands.".into()};
     let state = session.client_snapshot(host.as_ref(), info, last);
-    let transcript = muddle_cli::render_transcript(
-        muddle_cli::MuddleCliHostInfo {
+    let transcript = muddle_console::render_transcript(
+        muddle_console::MuddleCliHostInfo {
             name: match r.host.as_str() {
                 "mock-labyrinth" => "mock-labyrinth",
                 "banish-pilgrim-loss" => "banish-pilgrim-loss",

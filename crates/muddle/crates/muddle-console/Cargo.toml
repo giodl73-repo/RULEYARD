@@ -1,0 +1,13 @@
+[package]
+name = "muddle-console"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+muddle-core = { path = "../muddle-core" }
+
+[dev-dependencies]
+muddle-mock-sim = { path = "../muddle-mock-sim" }
+
+[package.metadata.bick]
+role = "implementation"

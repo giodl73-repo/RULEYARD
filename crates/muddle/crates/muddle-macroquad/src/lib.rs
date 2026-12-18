@@ -7,7 +7,7 @@ use std::{
 use macroquad::prelude::*;
 use muddle_amaze_spike::AmazeSilverstreamHost;
 use muddle_banish_spike::BanishPilgrimLossHost;
-use muddle_cli::{render_transcript, MuddleCliHostInfo};
+use muddle_console::{render_transcript, MuddleCliHostInfo};
 use muddle_core::{
     MuddleClientControl, MuddleClientHostRegistration, MuddleClientSnapshot, MuddleCommand,
     MuddleHost, MuddleSession, MuddleSessionSave, MuddleVisualNode, MuddleVisualNodeKind,

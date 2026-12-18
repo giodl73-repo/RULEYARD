@@ -4,6 +4,7 @@ members = [
     "crates/muddle-banish-spike",
     "crates/muddle-core",
     "crates/muddle-cli",
+    "crates/muddle-console",
     "crates/muddle-mock-sim",
     "crates/muddle-macroquad",
     "crates/muddle-window",
