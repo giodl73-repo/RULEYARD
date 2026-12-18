@@ -5,3 +5,6 @@ edition = "2021"
 
 [dependencies]
 muddle-core = { path = "../muddle-core" }
+
+[package.metadata.bick]
+role = "implementation"

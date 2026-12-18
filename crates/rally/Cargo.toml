@@ -12,3 +12,6 @@ scenarium = { git = "https://github.com/giodl73-repo/SCENARIUM.git", rev = "b95e
 serde_json = "1"
 
 [workspace]
+
+[package.metadata.bick]
+role = "implementation"

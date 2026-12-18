@@ -119,3 +119,20 @@ CERES Pages qualifies the exact reviewed RULEYARD project tree while
 building and replaying the published archive from its existing release
 pin. The release tree matches the base project tree, and the reviewed
 tree differs by exactly the nine role cards.
+
+## Shared crate roles
+
+On RULEYARD 4f190bd, declare roles for COURT, RALLY, RACKET and MUDDLE.
+COURT owns experience contracts. RALLY validates play evidence and RACKET
+translates snapshots into frame plans. MUDDLE's window and Macroquad packages
+own runtime entry points. The CLI package also provides a library those
+hosts consume, so its implementation role retains that dependency evidence.
+
+The four shared workspaces have no undeclared roles. COURT, RALLY, and
+RACKET pass BICK enforcement. MUDDLE now reports seven disallowed edges,
+down from seventeen, with its Cargo graph unchanged. The remaining edges
+come from the CLI and host adapters calling peer implementations.
+
+The locked workspace suites passed 133 tests across the four workspaces.
+RULEYARD foundation validation checked 55 local links and both play
+evidence fixtures. Hosted checks are pending.
